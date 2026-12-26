@@ -1,0 +1,186 @@
+{
+  "stats": {
+    "nestopia": [
+      {
+        "poses": 237,
+        "wall_tiles": 89223,
+        "wall_raw_RGB_MSE_sum": 214211333.828125,
+        "wall_gradient_MSE_sum": 71146107.390625,
+        "wall_source_edge_sum": 650904.2326049805,
+        "wall_candidate_edge_sum": 1966285.4150390625,
+        "wall_corr_sum": 610.7232956886292,
+        "wall_unique_pattern_sum": 6755,
+        "ceiling_tiles": 9305,
+        "ceiling_raw_RGB_MSE_sum": 22051973.557250977,
+        "ceiling_gradient_MSE_sum": 8986864.058959961,
+        "ceiling_source_edge_sum": 49675.70624876022,
+        "ceiling_candidate_edge_sum": 287169.93323135376,
+        "ceiling_corr_sum": 153.30865734815598,
+        "ceiling_unique_pattern_sum": 450,
+        "floor_tiles": 14887,
+        "floor_hue_correct": 14249,
+        "wall_raw_RGB_MSE": 2400.853298231678,
+        "wall_gradient_MSE": 797.3964940724364,
+        "wall_source_edge": 7.295251589892522,
+        "wall_candidate_edge": 22.03787605257683,
+        "wall_corr": 0.006844908775636653,
+        "ceiling_raw_RGB_MSE": 2369.905809484253,
+        "ceiling_gradient_MSE": 965.8102159011243,
+        "ceiling_source_edge": 5.338603573214425,
+        "ceiling_candidate_edge": 30.86189502755011,
+        "ceiling_corr": 0.016475943831075333,
+        "floor_hue_fraction": 0.9571438167528716
+      },
+      {
+        "poses": 237,
+        "wall_tiles": 89223,
+        "wall_raw_RGB_MSE_sum": 144588346.8828125,
+        "wall_gradient_MSE_sum": 22429323.88671875,
+        "wall_source_edge_sum": 650904.2326049805,
+        "wall_candidate_edge_sum": 837408.9360351562,
+        "wall_corr_sum": 2225.1592759490013,
+        "wall_unique_pattern_sum": 12697,
+        "ceiling_tiles": 9305,
+        "ceiling_raw_RGB_MSE_sum": 20777226.399536133,
+        "ceiling_gradient_MSE_sum": 1421775.3109054565,
+        "ceiling_source_edge_sum": 49675.70624876022,
+        "ceiling_candidate_edge_sum": 26556.873262405396,
+        "ceiling_corr_sum": 86.2507207468152,
+        "ceiling_unique_pattern_sum": 1049,
+        "floor_tiles": 14887,
+        "floor_hue_correct": 14249,
+        "wall_raw_RGB_MSE": 1620.5277437747275,
+        "wall_gradient_MSE": 251.3850003554997,
+        "wall_source_edge": 7.295251589892522,
+        "wall_candidate_edge": 9.38557250972458,
+        "wall_corr": 0.02493930125583091,
+        "ceiling_raw_RGB_MSE": 2232.9098763606808,
+        "ceiling_gradient_MSE": 152.79691680875405,
+        "ceiling_source_edge": 5.338603573214425,
+        "ceiling_candidate_edge": 2.8540433382488333,
+        "ceiling_corr": 0.009269287560109103,
+        "floor_hue_fraction": 0.9571438167528716
+      }
+    ],
+    "fceumm": [
+      {
+        "poses": 237,
+        "wall_tiles": 89223,
+        "wall_raw_RGB_MSE_sum": 207852098.296875,
+        "wall_gradient_MSE_sum": 54305625.1875,
+        "wall_source_edge_sum": 650904.2326049805,
+        "wall_candidate_edge_sum": 1585911.9367675781,
+        "wall_corr_sum": 616.5512510836124,
+        "wall_unique_pattern_sum": 6755,
+        "ceiling_tiles": 9305,
+        "ceiling_raw_RGB_MSE_sum": 26902380.467529297,
+        "ceiling_gradient_MSE_sum": 7415559.412963867,
+        "ceiling_source_edge_sum": 49675.70624876022,
+        "ceiling_candidate_edge_sum": 257314.50774002075,
+        "ceiling_corr_sum": 152.73017038404942,
+        "ceiling_unique_pattern_sum": 450,
+        "floor_tiles": 14887,
+        "floor_hue_correct": 13836,
+        "wall_raw_RGB_MSE": 2329.579797774957,
+        "wall_gradient_MSE": 608.6505182240005,
+        "wall_source_edge": 7.295251589892522,
+        "wall_candidate_edge": 17.774698640121695,
+        "wall_corr": 0.006910227756112353,
+        "ceiling_raw_RGB_MSE": 2891.1746875367326,
+        "ceiling_gradient_MSE": 796.9435156328713,
+        "ceiling_source_edge": 5.338603573214425,
+        "ceiling_candidate_edge": 27.653359241270365,
+        "ceiling_corr": 0.016413774356157918,
+        "floor_hue_fraction": 0.9294014912339625
+      },
+      {
+        "poses": 237,
+        "wall_tiles": 89223,
+        "wall_raw_RGB_MSE_sum": 150783497.703125,
+        "wall_gradient_MSE_sum": 21217214.125,
+        "wall_source_edge_sum": 650904.2326049805,
+        "wall_candidate_edge_sum": 785162.6130981445,
+        "wall_corr_sum": 2215.9011187553406,
+        "wall_unique_pattern_sum": 12697,
+        "ceiling_tiles": 9305,
+        "ceiling_raw_RGB_MSE_sum": 16881770.18206787,
+        "ceiling_gradient_MSE_sum": 1254771.0458450317,
+        "ceiling_source_edge_sum": 49675.70624876022,
+        "ceiling_candidate_edge_sum": 24267.178673267365,
+        "ceiling_corr_sum": 86.2470866702497,
+        "ceiling_unique_pattern_sum": 1049,
+        "floor_tiles": 14887,
+        "floor_hue_correct": 13836,
+        "wall_raw_RGB_MSE": 1689.9622037268978,
+        "wall_gradient_MSE": 237.79982879974895,
+        "wall_source_edge": 7.295251589892522,
+        "wall_candidate_edge": 8.800002388376814,
+        "wall_corr": 0.02483553701125652,
+        "ceiling_raw_RGB_MSE": 1814.2686923232532,
+        "ceiling_gradient_MSE": 134.8491183068277,
+        "ceiling_source_edge": 5.338603573214425,
+        "ceiling_candidate_edge": 2.6079719154505496,
+        "ceiling_corr": 0.00926889700916171,
+        "floor_hue_fraction": 0.9294014912339625
+      }
+    ]
+  },
+  "landmarks": [
+    {
+      "route": "zig",
+      "callback": 3678,
+      "source_scores": {
+        "ceiling": 43.26364977865224,
+        "blue": 0,
+        "amber": 124,
+        "broad": 40469.0,
+        "detail": 1856.4167518615723
+      }
+    },
+    {
+      "route": "zig",
+      "callback": 1601,
+      "source_scores": {
+        "ceiling": 0.0,
+        "blue": 133,
+        "amber": 4,
+        "broad": 35862.0,
+        "detail": 1654.2027146816254
+      }
+    },
+    {
+      "route": "zig",
+      "callback": 2941,
+      "source_scores": {
+        "ceiling": 0.0,
+        "blue": 0,
+        "amber": 541,
+        "broad": 0.0,
+        "detail": 905.7753803730011
+      }
+    },
+    {
+      "route": "zig",
+      "callback": 3544,
+      "source_scores": {
+        "ceiling": 0.0,
+        "blue": 0,
+        "amber": 109,
+        "broad": 57768.0,
+        "detail": 2039.9191513061523
+      }
+    },
+    {
+      "route": "tour",
+      "callback": 3946,
+      "source_scores": {
+        "ceiling": 0.0,
+        "blue": 0,
+        "amber": 172,
+        "broad": 16068.0,
+        "detail": 4285.852066040039
+      }
+    }
+  ],
+  "note": "Actual independent NES RGB on fixed source-only-selected unsnapped route poses; same current world state and source-linedef reference, previous callback display lag. Exclude actual OAM and pure geometry masks; per-pixel and local gradient/structure metrics on same actual tile masks. Geometry remains exact to V17, not full source polygon geometry."
+}

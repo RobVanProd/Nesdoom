@@ -1,0 +1,147 @@
+{
+  "baseline_sha256": "ab7362e3340566dafb6fa172a9785091c6af060761656c526bd622c8dffbe556",
+  "candidate_sha256": "9b51339633ad3f70c9ee39f8c3aeb6f4209d3e5a4f08ac796c9106a227b39e6f",
+  "same_capacity": true,
+  "chr_changed_bytes": 12859,
+  "prg_changed_bytes": 70598,
+  "same_geometry": true,
+  "floor_and_bottom_exact": true,
+  "appearance_ids": 6144,
+  "art_rows": 15,
+  "style": "structured",
+  "warm_palette": true,
+  "palette_operand_offset": 65575,
+  "wall": {
+    "train": {
+      "patches": 345898,
+      "source_occurrence_weight": 9335230.0,
+      "old": {
+        "raw_rgb_mse": 3041.094299475568,
+        "gradient_mse": 1840.759663253329,
+        "candidate_edge_energy": 37.65216696829701,
+        "source_edge_energy": 14.244202567483766,
+        "luma_structure_corr": 0.006821148710495299
+      },
+      "new": {
+        "raw_rgb_mse": 1063.7688711701137,
+        "gradient_mse": 373.7331402610018,
+        "candidate_edge_energy": 10.599399606242303,
+        "source_edge_energy": 14.244202567483766,
+        "luma_structure_corr": 0.12897896324837813
+      },
+      "weighted_old": {
+        "raw_rgb_mse": 1951.0640517643312,
+        "gradient_mse": 984.395123368829,
+        "candidate_edge_energy": 24.657441494160935,
+        "source_edge_energy": 11.088300010746265,
+        "luma_structure_corr": 0.0026083609472191535
+      },
+      "weighted_new": {
+        "raw_rgb_mse": 1054.473962170517,
+        "gradient_mse": 274.43330728292,
+        "candidate_edge_energy": 9.262783661014216,
+        "source_edge_energy": 11.088300010746265,
+        "luma_structure_corr": 0.07589205032532406
+      }
+    },
+    "heldout": {
+      "patches": 105548,
+      "source_occurrence_weight": 9218617.0,
+      "old": {
+        "raw_rgb_mse": 3029.7523591162317,
+        "gradient_mse": 1802.2664664418085,
+        "candidate_edge_energy": 36.93381476910979,
+        "source_edge_energy": 14.465582565219142,
+        "luma_structure_corr": 0.00745545964380716
+      },
+      "new": {
+        "raw_rgb_mse": 1224.1997432447797,
+        "gradient_mse": 400.60133659567214,
+        "candidate_edge_energy": 10.650811308895005,
+        "source_edge_energy": 14.465582565219142,
+        "luma_structure_corr": 0.08506869174678115
+      },
+      "weighted_old": {
+        "raw_rgb_mse": 2004.4931158862169,
+        "gradient_mse": 979.3301245261064,
+        "candidate_edge_energy": 24.454614554288096,
+        "source_edge_energy": 11.250782723381022,
+        "luma_structure_corr": 0.013476365378595624
+      },
+      "weighted_new": {
+        "raw_rgb_mse": 1195.6968672446453,
+        "gradient_mse": 289.40537001956056,
+        "candidate_edge_energy": 9.251767441001132,
+        "source_edge_energy": 11.250782723381022,
+        "luma_structure_corr": 0.04338207295469368
+      }
+    }
+  },
+  "ceiling": {
+    "train": {
+      "patches": 89755,
+      "source_occurrence_weight": 1114677.0,
+      "old": {
+        "raw_rgb_mse": 3138.4751464054925,
+        "gradient_mse": 1039.4159452293743,
+        "candidate_edge_energy": 30.293419760737564,
+        "source_edge_energy": 8.896300014215129,
+        "luma_structure_corr": 0.0005219222389318891
+      },
+      "new": {
+        "raw_rgb_mse": 1573.9660355794942,
+        "gradient_mse": 291.60089662483983,
+        "candidate_edge_energy": 5.205413403207429,
+        "source_edge_energy": 8.896300014215129,
+        "luma_structure_corr": 0.08800414596837275
+      },
+      "weighted_old": {
+        "raw_rgb_mse": 3750.4484888927236,
+        "gradient_mse": 1029.6513578548024,
+        "candidate_edge_energy": 29.839855902599083,
+        "source_edge_energy": 9.090260117855392,
+        "luma_structure_corr": -0.0007120497278464471
+      },
+      "weighted_new": {
+        "raw_rgb_mse": 2075.757404828075,
+        "gradient_mse": 334.31481362499073,
+        "candidate_edge_energy": 5.3797308376247015,
+        "source_edge_energy": 9.090260117855392,
+        "luma_structure_corr": 0.07185411903940528
+      }
+    },
+    "heldout": {
+      "patches": 25628,
+      "source_occurrence_weight": 1068649.0,
+      "old": {
+        "raw_rgb_mse": 3251.065879482402,
+        "gradient_mse": 1029.2799543437598,
+        "candidate_edge_energy": 30.10636483411698,
+        "source_edge_energy": 8.94995742114338,
+        "luma_structure_corr": 0.0007981900698461007
+      },
+      "new": {
+        "raw_rgb_mse": 1874.9008750195098,
+        "gradient_mse": 326.497001399074,
+        "candidate_edge_energy": 5.974772852222912,
+        "source_edge_energy": 8.94995742114338,
+        "luma_structure_corr": 0.0727475946186224
+      },
+      "weighted_old": {
+        "raw_rgb_mse": 3730.145955614774,
+        "gradient_mse": 1017.8129267868304,
+        "candidate_edge_energy": 29.63792821378267,
+        "source_edge_energy": 8.746036891209561,
+        "luma_structure_corr": 0.0011281821114269073
+      },
+      "weighted_new": {
+        "raw_rgb_mse": 2503.110345043161,
+        "gradient_mse": 342.1200302164279,
+        "candidate_edge_energy": 5.34331593529985,
+        "source_edge_energy": 8.746036891209561,
+        "luma_structure_corr": 0.05280251903862736
+      }
+    }
+  },
+  "note": "Non-art storage byte-identical; optional three palette immediate operands only, with identical instructions and timing. Whole-cell-heldout owner source perspective strips. Native RGB and input qualification separate."
+}

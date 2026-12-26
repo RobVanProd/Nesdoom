@@ -37,3 +37,12 @@ $(BUILD)/tiles-exram-hud.chr: $(BUILD)/hud.inc
 $(BUILD)/Nesdoom-v17-source-materials.nes: src/game.s src/cart.cfg $(BUILD)/region.inc $(BUILD)/hud.inc $(BUILD)/tiles-exram-hud.chr
 	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
 	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"
+
+# V18: owner-WAD perspective texture dictionary fitted offline;
+# original V17 source/physics and cartridge build remain intact.
+.PHONY: v18
+v18: $(BUILD)/Nesdoom-v18-structured.nes
+$(BUILD)/perspective-patches.npz: $(BUILD)/Nesdoom-v17-source-materials.nes src/collect_perspective.py verify/source_view.py
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) src/collect_perspective.py "$(WAD)" "$(BUILD)" "$@" --workers 7 --train 10 --held 4 > "$(BUILD)/perspective-collection.json"
+$(BUILD)/Nesdoom-v18-structured.nes: $(BUILD)/Nesdoom-v17-source-materials.nes $(BUILD)/perspective-patches.npz src/refit_perspective.py
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) src/refit_perspective.py "$(BUILD)/Nesdoom-v17-source-materials.nes" "$(BUILD)" "$(BUILD)/perspective-patches.npz" "$@" "$(BUILD)/perspective-art" --style structured --warm-palette > "$(BUILD)/perspective-fit.json"

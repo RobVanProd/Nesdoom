@@ -1,5 +1,5 @@
 {
-  "rom_sha256": "ab7362e3340566dafb6fa172a9785091c6af060761656c526bd622c8dffbe556",
+  "rom_sha256": "9b51339633ad3f70c9ee39f8c3aeb6f4209d3e5a4f08ac796c9106a227b39e6f",
   "core_callbacks": 146824,
   "enemy_steps_two_cores": 576,
   "enemy_physical_substeps_two_cores": 6912,

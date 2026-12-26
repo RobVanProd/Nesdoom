@@ -170,3 +170,20 @@ The separate HUD death/reset audit proves actual RGB and live health
 face state. Source assembly and build specify all memory assumptions;
 no ROM or derived art is checked in. Publication cadence, actual
 distinct image hashes, and minimum CPU margin are separate metrics.
+
+## V18 art dictionary qualification
+
+Build using make v18 WAD=owner-provided-input. The V17 baseline build is
+unchanged. collect_perspective.py uses disjoint whole-cell source ray
+samples and refit_perspective.py creates the final native immutable CHR
+patterns and top 15 appearance row selector bytes. Both actual palettes
+measured on stock cores. native_perspective_audit.py compares actual
+RGB on fixed unsnapped ordinary controller streams with the independent
+source-linedef view; no gameplay inputs in fitting. Use the provided
+23 plain input files, original authentic core frontends and read-only
+RAM. Native qualification and the raster observer need no artificial
+camera movement; compare V17/V18 with gameplay_preservation.py, then run
+hud_qualification.py and raster_audit.py as in V17. The actual new
+palette values are independently learned by RGB audit.
+For cycle data set CYCLES=1 on verifycycle, then
+python verify/cycle_summary.py path/to/cycle/logs.
