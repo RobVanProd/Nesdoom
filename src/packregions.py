@@ -352,15 +352,23 @@ for page in range(2*((len(cols)+511)//512)):
   for i in range(256):
    j=page*256+i;colors.append(cols[j][r] if j<len(cols) else 0)
 appearanceBase=addBanks(colors)
-outer=bytearray()
-for page in range((len(cols)+255)//256):
- for r in (16,17):
-  outer.extend(cols[j][r] if j<len(cols) else 0 for j in range(page*256,(page+1)*256))
-assert len(outer)<=8192
+# Exactly intern the three bottom-row attribute bytes in one bank.
+# One byte per appearance plus a three-page dictionary. Unlike a new
+# quantisation this preserves all selected native attributes exactly.
+bottomTriples=list(dict.fromkeys(tuple(col[15:18]) for col in cols))
+assert len(bottomTriples)<=256,len(bottomTriples)
+bottomIds={t:i for i,t in enumerate(bottomTriples)}
+outer=bytearray(bottomIds[tuple(col[15:18])] for col in cols)
+outer.extend(b'\0'*((-len(outer))%256));bottomBase=len(outer)
+for r in range(3):
+    outer.extend(bytes(t[r] for t in bottomTriples).ljust(256,b'\0'))
+assert len(outer)<=8192,len(outer)
 outerBase=addBanks(outer)
+
 
 singleBase=addBanks(bytes(single_soa[:8192]).ljust(8192,b'\xff')+bytes(single_soa[8192:]).ljust(8192,b'\xff'))
 multiBank=addBanks(m)
+pickupBank=addBanks((p/"pickup-atlas.bin").read_bytes())
 assert len(banks)<=112,len(banks)
 # Descriptor for each compact cell: physical bank, bit7 direct vs block
 # representation, and aligned row slot. No palette-group table required.
@@ -392,7 +400,7 @@ with (p/'region.inc').open('w') as f:
  raw=(p/'physics.bin').read_bytes()
  f.write('doorCX: .byte '+','.join(str(round(sum(i%S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
  f.write('doorCY: .byte '+','.join(str(round(sum(i//S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
- f.write(f'APPEARBASE={appearanceBase}\nOUTERBASE={outerBase}\nMULTIBANK={multiBank}\nDIRECTBASE={directBase}\n')
+ f.write(f'APPEARBASE={appearanceBase}\nOUTERBASE={outerBase}\nBOTTOMBASE={bottomBase}\nMULTIBANK={multiBank}\nPICKUPBANK={pickupBank}\nDIRECTBASE={directBase}\n')
  f.write('denseBanks: .byte '+','.join(str(densePalBase+i//16) for i in range(max(1,len(denseGroups))))+'\n')
  f.write('densePages: .byte '+','.join(str(0xa0+2*(i%16)) for i in range(max(1,len(denseGroups))))+'\n')
  f.write('blockBank: .byte '+','.join(str(128+blockBase+i//4 if blockBase+i//4<128 else 255) for i in range(256))+'\n')
@@ -414,4 +422,4 @@ with (p/'region.inc').open('w') as f:
   for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
-print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'near_variants_available':len(nearFreq),'near_variants_selected':len(selectedNear),'near_variant_budget':nearBudget,'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*18,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'weighted_source_tile_uses':allWeight,'weighted_low_frequency_tile_substitutions':reductions,'exram_pattern_banks':62,'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))
+print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'bottom_triples':len(bottomTriples),'bottom_bytes':len(outer),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'near_variants_available':len(nearFreq),'near_variants_selected':len(selectedNear),'near_variant_budget':nearBudget,'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*18,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'weighted_source_tile_uses':allWeight,'weighted_low_frequency_tile_substitutions':reductions,'exram_pattern_banks':62,'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))

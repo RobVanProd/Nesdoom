@@ -254,7 +254,20 @@ angularLo=$0600
 angularHi=$0700
 oam=$0200
 display=$0300
-zbuf=$0500
+; Original unused 32-byte zbuffer repurposed for item state.
+pickupAlive=$0500
+pickupHere=$0517
+pickupCount=$0518
+pickupMask=$0633 ; four source item IDs, FF terminator
+pickupCursor=$0637
+pickLastX=$0638
+pickLastY=$0639
+pickLastYaw=$063a
+pickLastCount=$063b
+bestPickup=$051c
+bestPickupDist=$051d
+itemCursor=$051e
+bestPickupScreen=$051f
 hitwall=$0520
 raySpan=$0540
 rayMeta=$0560 ; low3 mat phase, bits3..5 floor masks, bit7 ledge
@@ -327,6 +340,7 @@ reset:
  ldx #1
  jsr switch
  jsr sprites
+ jsr pickupSprites
  ldx #4
  jsr switch
  jsr vwrite
@@ -382,6 +396,7 @@ loop:
  : lda #3
  sta proof
  jsr sprites
+ jsr pickupSprites
  lda #4
  sta proof
  ; Only publish on a fresh hit. If work overruns, wait for next frame;
@@ -573,6 +588,20 @@ fresh:
  sta blocks
  sta maxsteps
  sta attackclk
+ sta pickupCount
+ lda #$ff
+ sta pickupMask
+ sta pickupMask+1
+ sta pickupMask+2
+ sta pickupMask+3
+ sta pickLastY
+ sta pickupHere
+ lda #1
+ ldx #PICKCOUNT-1
+: sta pickupAlive,x
+ dex
+ bpl :-
+ lda #0
  ldx #ENCOUNT-1
  lda #1
 : sta alive,x
@@ -621,6 +650,7 @@ logic:
  tax
  jsr move
 @use:
+ jsr pickupCollect
  lda pressed
  and #$40
  beq @fire
@@ -979,6 +1009,9 @@ loadSpan:
  sta rowptr+1
  lda (rowptr),y
  sta visibleHi
+ jsr pickupLoad
+ ldx #6
+ jsr switch ; restore descriptor bank for dense palette lookup
  lda rowBank
  bmi @dense
  ; Compressed row: 64 16-bit block IDs (128 bytes), in the
@@ -1508,10 +1541,12 @@ expand:
  lda viewReuse
  beq :+
  rts
-: lda #0
- sta col
+: ldx #OUTERBASE
+ jsr crossbank
+ lda #0
+ sta crossPtr
+ ldx #0
 @loop:
- ldx col
  lda prevShape,x
  cmp raySpan,x
  bne @refill
@@ -1531,66 +1566,25 @@ expand:
  ora #$40
  sta prevMeta,x
  inc dirtyCount
+ ; All three rows indexed by an exact shared triple. The one bank
+ ; stays mapped, regardless of which appearance IDs are visible.
  lda stepKey,x
- lsr a
- clc
- adc #APPEARBASE
- cmp crossBank
- beq :+
- tax
- jsr crossbank
-: ldx col
- lda stepKey,x
- and #1
- bne @upper
- ldy col
- ldx raySpan,y
-.repeat 1,I
- lda $a000+(I+15)*256,x
- sta display+(I+13)*32,y
-.endrepeat
- jmp @next
-@upper:
- ldy col
- ldx raySpan,y
-.repeat 1,I
- lda $b000+(I+15)*256,x
- sta display+(I+13)*32,y
-.endrepeat
-@next:
- inc col
- lda col
- cmp #32
- beq :+
- jmp @loop
-:
- lda dirtyCount
- beq @outerDone
- ldx #OUTERBASE
- jsr crossbank
- lda #0
- sta crossPtr
- ldx #0
-@outer:
- lda prevMeta,x
- and #$40
- beq @outerNext
- lda stepKey,x
- asl a
  clc
  adc #$a0
  sta crossPtr+1
  ldy raySpan,x
  lda (crossPtr),y
+ tay
+ lda $a000+BOTTOMBASE,y
+ sta display+416,x
+ lda $a100+BOTTOMBASE,y
  sta display+448,x
- inc crossPtr+1
- lda (crossPtr),y
+ lda $a200+BOTTOMBASE,y
  sta display+480,x
-@outerNext:
+@next:
  inx
  cpx #32
- bne @outer
-@outerDone:
+ bne @loop
  rts
 
 floor:
@@ -1662,6 +1656,281 @@ step:
  floorrow 16,floor1U,floor1V,floor1D,floor1E
  floorrow 17,floor2U,floor2V,floor2D,floor2E
  rts
+; One static pickup visibility-mask ID and one original item ID per
+; cell in a dedicated bank, followed by the compact dictionary.
+; Collection is live and performed only at the correct source cell.
+pickupLoad:
+ ldx #PICKUPBANK
+ jsr lowbank
+ lda #0
+ sta rowptr
+ lda aiHi
+ clc
+ adc #$80
+ sta rowptr+1
+ ldy aiLo
+ lda (rowptr),y
+ tax
+ lda $8000+PICKTABLEBASE,x
+ sta pickupMask
+ lda $8000+PICKTABLEBASE+256,x
+ sta pickupMask+1
+ lda $8000+PICKTABLEBASE+512,x
+ sta pickupMask+2
+ lda $8000+PICKTABLEBASE+768,x
+ sta pickupMask+3
+ lda aiHi
+ clc
+ adc #$80+(PICKSTRIDE/256)
+ sta rowptr+1
+ lda (rowptr),y
+ sta pickupHere
+pickupCollect:
+ ldx pickupHere
+ bmi @pcDone
+ lda pickupAlive,x
+ beq @pcDone
+ lda px
+ cmp pickX,x
+ bne @pcDone
+ lda py
+ cmp pickY,x
+ bne @pcDone
+ lda pickKind,x
+ cmp #3
+ bcs @ammo
+ lda hp
+ cmp #99
+ bcs @pcDone
+ clc
+ adc pickAmount,x
+ cmp #100
+ bcc :+
+ lda #99
+: sta hp
+ jmp @taken
+@ammo:
+ lda ammo
+ cmp #99
+ bcs @pcDone
+ clc
+ adc pickAmount,x
+ cmp #100
+ bcc :+
+ lda #99
+: sta ammo
+@taken:
+ lda #0
+ sta pickupAlive,x
+ inc pickupCount
+@pcDone:
+ rts
+
+; At most four precomputed source-visible candidate items in a cell.
+; Project nearest alive candidate actually within current yaw FOV.
+; OAM slots60..63 are independent of gun and enemy metasprites.
+pickupSprites:
+ lda mode
+ cmp #1
+ beq @active
+ lda #$ff
+ sta pickLastY
+ sta oam+240
+ sta oam+244
+ sta oam+248
+ sta oam+252
+ rts
+@active:
+ ; The previous sprite is exact for the unchanged snapped origin, yaw
+ ; and item-state revision. Keep its OAM bytes without reprojection.
+ lda px
+ cmp pickLastX
+ bne @redraw
+ lda py
+ cmp pickLastY
+ bne @redraw
+ lda yaw
+ cmp pickLastYaw
+ bne @redraw
+ lda pickupCount
+ cmp pickLastCount
+ bne @redraw
+ rts
+@redraw:
+ lda px
+ sta pickLastX
+ lda py
+ sta pickLastY
+ lda yaw
+ sta pickLastYaw
+ lda pickupCount
+ sta pickLastCount
+ lda #$ff
+ sta oam+240
+ sta oam+244
+ sta oam+248
+ sta oam+252
+ lda pickupMask
+ bpl :+
+ rts
+: lda #$ff
+ sta bestPickup
+ lda #32
+ sta bestPickupDist
+ ldx #0
+@pickLoop:
+ stx pickupCursor
+ lda pickupMask,x
+ bpl :+
+ jmp @pickDone
+: tax
+ stx itemCursor
+ lda pickupAlive,x
+ bne :+
+ jmp @pickNext
+:
+ lda px
+ asl a
+ clc
+ adc #1
+ sta temps
+ lda pickQX,x
+ sec
+ sbc temps
+ sta sxsign
+ jsr absacc
+ cmp #32
+ bcc :+
+ jmp @pickNext
+: sta mdx
+ lda py
+ asl a
+ clc
+ adc #1
+ sta temps
+ lda pickQY,x
+ sec
+ sbc temps
+ sta sysign
+ jsr absacc
+ cmp #32
+ bcc :+
+ jmp @pickNext
+: sta mdy
+ cmp mdx
+ bcs :+
+ lda mdx
+: cmp bestPickupDist
+ bcc :+
+ jmp @pickNext
+: cmp #1
+ bcs :+
+ jmp @pickNext
+: sta dist
+ lda mdy
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc #>polar
+ sta htptr+1
+ lda #0
+ sta htptr
+ lda mdy
+ and #7
+ asl a
+ asl a
+ asl a
+ asl a
+ asl a
+ ora mdx
+ tay
+ lda (htptr),y
+ ldx sxsign
+ bpl :+
+ eor #$ff
+ clc
+ adc #129
+: ldx sysign
+ bpl :+
+ eor #$ff
+ clc
+ adc #1
+: sec
+ sbc yaw
+ sta bearing
+ jsr absacc
+ cmp #23
+ bcc :+
+ jmp @pickNext
+:
+ lda dist
+ sta bestPickupDist
+ lda itemCursor
+ sta bestPickup
+ lda bearing
+ asl a
+ asl a
+ clc
+ adc bearing
+ clc
+ adc #124
+ sta bestPickupScreen
+@pickNext:
+ ldx pickupCursor
+ inx
+ cpx #4
+ beq @pickDone
+ jmp @pickLoop
+@pickDone:
+ ldx bestPickup
+ bpl :+
+ rts
+:
+ lda #240
+ sta oamidx
+ lda pickKind,x
+ cmp #3
+ bcc :+
+ lda #3
+ bne :++
+: lda #1
+: sta mflags
+ lda bestPickupDist
+ cmp #10
+ bcs @smallPickup
+ lda #2
+ sta mwidth
+ sta mheight
+ lda #144
+ sta my
+ lda bestPickupScreen
+ sec
+ sbc #8
+ sta mx
+ lda pickKind,x
+ asl a
+ asl a
+ clc
+ adc #192
+ sta basetile
+ jmp meta
+@smallPickup:
+ lda #1
+ sta mwidth
+ sta mheight
+ lda #120
+ sta my
+ lda bestPickupScreen
+ sec
+ sbc #4
+ sta mx
+ lda pickKind,x
+ clc
+ adc #212
+ sta basetile
+ jmp meta
+
 ; Source-grid LOS for the 12 fixed enemies, baked at the same
 ; snapped cell centre as the view. No visible pair crosses a door
 ; in this map; converter asserts that property. Hidden/distant
@@ -2329,6 +2598,7 @@ number:lda tens,x
 .include "tables.inc"
 .include "region.inc"
 .segment "RODATA"
+.include "pickup.inc"
 palettes:
 .byte $0f,$07,$16,$28, $0f,$2d,$08,$19, $0f,$01,$11,$21, $0f,$2d,$00,$20
 .byte $0f,$2d,$10,$30, $0f,$06,$16,$27, $0f,$2d,$00,$10, $0f,$17,$28,$30

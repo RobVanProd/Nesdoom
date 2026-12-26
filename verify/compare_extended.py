@@ -9,7 +9,7 @@ from source_view import Wad
 A=[233,234,235,236,238,239,241,242,244,245,247,248,250,252,253,255,1,3,4,6,8,9,11,12,14,15,17,18,20,21,22,23]
 p=argparse.ArgumentParser();p.add_argument('wad');p.add_argument('layout')
 p.add_argument('baseline_rom');p.add_argument('baseline_trace');p.add_argument('baseline_rays')
-p.add_argument('ext_rom');p.add_argument('ext_trace');p.add_argument('ext_rays');p.add_argument('row_tiles');p.add_argument('--base',type=int,required=True);p.add_argument('--baseline-base',type=int,default=115);p.add_argument('--outer',type=int);p.add_argument('--stride',type=int,default=29)
+p.add_argument('ext_rom');p.add_argument('ext_trace');p.add_argument('ext_rays');p.add_argument('row_tiles');p.add_argument('--base',type=int,required=True);p.add_argument('--baseline-base',type=int,default=115);p.add_argument('--outer',type=int);p.add_argument('--bottom-base',type=int);p.add_argument('--stride',type=int,default=29)
 a=p.parse_args();g=json.load(open(a.layout));w=Wad(a.wad)
 roms=[Path(q).read_bytes() for q in (a.baseline_rom,a.ext_rom)];rs=[list(csv.DictReader(open(q))) for q in (a.baseline_trace,a.ext_trace)]
 dumps=[np.fromfile(q,dtype=np.uint8).reshape(-1,144) for q in (a.baseline_rays,a.ext_rays)]
@@ -25,6 +25,9 @@ for i in sorted(set(range(121,len(rs[0]),a.stride))|{121,800,1100,1400,1874,2200
  if valid(rs[0][i]) and ix[pose(rs[0][i])]:chosen.append((i,min(ix[pose(rs[0][i])],key=lambda j:abs(j-i))))
 def byte(rom,app,row,base,outer=None):
  page=app>>8;k=app&255
+ if outer is not None and a.bottom_base is not None and row>=15:
+  j=rom[16+outer*8192+app]
+  return rom[16+outer*8192+a.bottom_base+(row-15)*256+j]
  if row>=16:return rom[16+outer*8192+page*512+(row-16)*256+k]
  return rom[16+(base+page//2)*8192+(page%2)*4096+row*256+k]
 def decode(z,i):
