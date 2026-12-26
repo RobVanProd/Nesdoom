@@ -1,0 +1,11 @@
+/build/
+/deps/
+*.wad
+*.WAD
+*.nes
+*.NES
+*.mp4
+*.zip
+*.o
+*.so
+__pycache__/
