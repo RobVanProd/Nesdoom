@@ -105,6 +105,14 @@ for di,k in enumerate(doors):
     i,j=getcell(x,y)
     if grid[j*STRIDE+i]<128:grid[j*STRIDE+i]=192+di
 raw=bytes(grid)
+# Offline source floor palette classes: blue basin vs earthy/green
+# surfaces vs neutral metal/stone. Collision height classes are unchanged.
+surface=bytearray(len(raw))
+for (i,j),secid in smap.items():
+ n=texname(secs[secid][2])
+ surface[j*STRIDE+i]=(1 if n in ('FLAT14','FLOOR1_1') else
+                     2 if n in ('NUKAGE1','NUKAGE2','NUKAGE3','FLOOR5_1','FLOOR5_2','FLOOR7_1','FLAT5_5') else 0)
+(out/'surface.bin').write_bytes(surface)
 floors=sorted({a for a,b in heightclasses})
 # Same exact-height class and clear next four Manhattan crossings:
 # per-cell bit 6 allows the prior small safe jump. The directional atlas
@@ -188,20 +196,54 @@ def compositetexture(want):
    im.alpha_composite(patch(pk),(x,y))
   return im.convert('RGB')
  raise ValueError(want)
+# Representative textures selected by measured original E1M1 wall lengths,
+# rather than arbitrary generic steel/brick/computer textures. Preserve
+# the WAD's shadows and midtones rather than forcing every texel bright.
 for m in range(4):
- im=compositetexture(('STARTAN3','BROWN1','COMPSTA1','BIGDOOR2')[m]).resize((16,48),Image.Resampling.LANCZOS).convert('L')
- l=sorted(im.getdata());lo,hi=l[len(l)*12//100],l[len(l)*90//100];lo,hi=min(lo,hi-2),max(lo+2,hi)
- # six texture-height bands; palette selection uses the material of each 16px column.
+ im=compositetexture(('STARTAN3','BROWNGRN','COMPUTE2','DOOR3')[m]).resize((16,48),Image.Resampling.LANCZOS).convert('L')
+ values=sorted(im.getdata())
+ levels=[values[len(values)*p//100] for p in (12,49,86)]
  for phase in range(2):
   for band in range(6):
    for y in range(8):
     for x in range(8):
-     vv=im.getpixel((8*phase+x,8*band+y));q=max(0,min(3,int(round((vv-lo)*2.6/(hi-lo)))))
-     bg[64+m*16+phase*8+2+band][y][x]=max(1,q)
+     vv=im.getpixel((8*phase+x,8*band+y))
+     bg[64+m*16+phase*8+2+band][y][x]=sum(vv>q for q in levels)
+# Shared perspective-distance ceiling/floor samples from original WAD flats.
+def flatimg(n):
+ raw=lump(names.index(n)); assert len(raw)==4096
+ z=Image.new('RGB',(64,64));z.putdata([tuple(pal[i*3:i*3+3]) for i in raw]);return z.convert('L')
+for begin,name_,ceiling in ((128,'CEIL3_5',True),(136,'FLOOR4_8',False)):
+ im=flatimg(name_)
+ v=sorted(im.getdata());low=v[len(v)//5];high=v[len(v)*4//5]
+ for band,span in enumerate((64,56,48,40,32,24,16,12)):
+  # Each row farther from horizon sees a smaller source footprint.
+  off=(band*7)%(65-span);sample=im.crop((off,off,off+span,off+span)).resize((8,8),Image.Resampling.LANCZOS)
   for y in range(8):
    for x in range(8):
-    bg[64+m*16+phase*8][y][x]=int((x*13+y*7)%29==0)
-    bg[65+m*16+phase*8][y][x]=int((x*7+y*13)%17<4)
+    vv=sample.getpixel((x,y))
+    # Common dim neutral shade, with restrained material high bits.
+    q=1 if vv>low else 0
+    if not ceiling and vv>low:q=2 if vv>(low+high)//2 else 1
+    if ceiling and band>=5 and vv>high and ((x+y)&1)==0:q=2
+    if band<2 and ((x+2*y)&3)==0:q=0
+    bg[begin+band][y][x]=q
+# Thin front-facing step/riser upholstery, sampled from actual STEP2 flat.
+step=flatimg('STEP2').resize((16,8),Image.Resampling.LANCZOS);sv=sorted(step.getdata())
+for k in range(8):
+ for y in range(8):
+  for x in range(8):
+   vv=step.getpixel(((x+(k&1)*8)%16,y))
+   bg[144+k][y][x]=sum(vv>sv[len(sv)*p//100] for p in (10,50,88))
+# Door lintels/supports have their own darker front-facing pattern from
+# E1M1's prominent SUPPORT2 material, not the distant wall's texture.
+lintel=compositetexture('SUPPORT2').resize((16,8),Image.Resampling.LANCZOS).convert('L')
+lv=sorted(lintel.getdata())
+for k in range(8):
+ for y in range(8):
+  for x in range(8):
+   vv=lintel.getpixel((x+8*(k&1),y))
+   bg[152+k][y][x]=sum(vv>lv[len(lv)*p//100] for p in (12,53,90))
 # Menu artwork, not the WAD soundtrack. Converted to eighty 8x8 tiles.
 logo=patch('M_DOOM').resize((128,40),Image.Resampling.LANCZOS)
 lum=sorted(p[0]*.3+p[1]*.59+p[2]*.11 for p in logo.getdata() if p[3]>128)
@@ -218,12 +260,16 @@ floor_img=Image.new('RGB',(64,64));floor_img.putdata([tuple(pal[i*3:i*3+3]) for 
 vmin,vmax=floor_small.getextrema()
 floor_lut=[floor_keys[min(15,(int(v)-vmin)*15//max(1,vmax-vmin))] for v in floor_small.getdata()]
 for k,tid in enumerate(floor_keys):
+ span=8+(15-k)*2;off=(k*5)%(65-span)
+ patch8=flatimg(flatname).crop((off,off,off+span,off+span)).resize((8,8),Image.Resampling.LANCZOS)
+ z=sorted(patch8.getdata());lo=z[10];hi=z[46]
  for y in range(8):
   for x in range(8):
-   d=(x*13+y*19+((x+y)%5)*3)%23
-   c=1 if d<3+k//2 else 0
-   if k>10 and d<k-10:c=2
-   bg[tid][y][x]=c
+   vv=patch8.getpixel((x,y))
+   q=1 if vv>lo else 0
+   if vv>(lo+hi)//2:q=2
+   if k<=2 and ((x+y)&3)==0:q=0
+   bg[tid][y][x]=q
 sp=[[[0]*8 for _ in range(8)] for i in range(256)]
 sp[0]=[[1]*8 for y in range(8)]
 def metasprite(k,base,w,h):
@@ -296,6 +342,6 @@ with (out/'tables.inc').open('w') as f:
  emitarr(f,'enX',[x[0] for x in enemypos]);emitarr(f,'enY',[x[2] for x in enemypos]);emitarr(f,'enQX',[(x[0]*2+x[1]//128)%256 for x in enemypos]);emitarr(f,'enQY',[(x[2]*2+x[3]//128)%256 for x in enemypos]);emitarr(f,'enType',[0 if t[3]==9 else 1 if t[3]==3004 else 2 for t in enemies])
  f.write('.align 256\npolar:\n')
  for y in range(32):emitarr(f,'at'+str(y),[round(math.atan2(y,x)*128/math.pi) for x in range(32)])
- f.write('.align 256\nprofiles: .incbin "profiles.bin"\n')
+ # V1 ray profile tiles are no longer referenced by the native renderer.
 (out/'map.txt').write_text('\n'.join(''.join('S' if (i,j)==(px,py) else 'X' if (i,j)==(ex,ey) else 'M' if (i,j) in [(x[0],x[2]) for x in enemypos] else '.' if raw[j*STRIDE+i]<128 else '+' if grid[j*STRIDE+i]>=192 else '#' for i in range(W)) for j in range(H)))
 print(json.dumps(dict(stage='E1M1',map_records=dict(vertices=len(vertices),lines=len(lines),things=len(things),sectors=len(secs)),gx=W,gy=H,open=len(seen),exit_nearest=reachable,monsters=len(enemies),doors=len(doors),spawn=[px,fx,py,fy,yaw],exit=[ex,ey],wad_sha256=hashlib.sha256(data).hexdigest())))

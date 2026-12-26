@@ -1,31 +1,25 @@
-# Nesdoom V4 — phase-certified geometric impostors
+# Nesdoom V5 — source-height clipping and source surface colors
 
-A reduced playable adaptation of DOOM E1M1 from your own supplied WAD. This research build preserves V3's passive cartridge geometry renderer and V2's conservative physical world. It is **not** a general port of the DOS engine.
+A reduced playable adaptation from the owner's shareware DOOM1.WAD. Same passive, standard mapper5 1MiB PRG/8KiB CHR RAM, native NES CPU/PPU, no extra processor, no MMC5 multiplication, ExRAM/expanded attributes or expansion audio. Geometry/visibility are selected live, not prerecorded frames. This is not an unrestricted general DOS engine port.
 
-## Result
-| Authentic emulator | Full controller tour | Stress tour (five extra 360° turns) |
-|---|---:|---:|
-| Nestopia UE NTSC | 4,176/4,176 hardware NMIs had scene publication | 5,464/5,464 |
-| FCEUmm NTSC | 4,175/4,175 | 5,463/5,463 |
+## Verification
+All 4,176/4,175 hardware NMIs produced one simulation tick and scene publication on the full Nestopia/FCEUmm NTSC routes respectively. Both five-extra-spin stress tours likewise passed all 5,464/5,463 NMIs. Exit reached on both. Exact cold replay on Nestopia. Over each 1,830-segment moving route, zero strict crossings of source solid/impassable lines; minimum measured clearance 13.75 units. Physical console and unrestricted actions/performance still unqualified.
 
-Zero lost ticks, both emulator implementations, both routes. Ordinary tours end with 91 HP, 37 ammo, three frags and three used doors. Both V4 routes cross zero source solid/impassable linedefs over 1,830 translation segments; minimum measured source-wall centre clearance 13.75 world units. Exact cold replay in Nestopia. This is a test-qualified 60.10 Hz scene-update rate, not an unconditional guarantee for every possible action or verification on a physical cartridge.
+An independent source-linedef software reference at **147 matched physical poses** compared center samples of actual emulated tile columns (not host-rendered gameplay). Wall/floor/ceiling agreement against reference rose from **66,547/75,264 (88.42%)** to **68,085/75,264 (90.46%)**. False-wall samples fell from 3,799 to 3,218; source-wall samples missed fell 4,918→3,961. Correctly blue-floor samples rose 104→1,228 of 1,742 source blue-floor samples; blue false positives rose 814→884. Native actual imagery recognizes the blue pool, and portal ceilings are visible. The near staircase at matched frame 1,100 is *worse* (377→284 correct of512); the far pool at spawn is still missing. These failures are retained, not concealed by aggregate scores. Source reference is a distinct geometric comparison, not authentic Doom gameplay or console evidence.
 
-Wall motion itself still quantizes. During all ordinary-tour translation steps, upper-wall pixels changed on 303 of 1,830 motion ticks (V3: 272). Actual scenery excluding gun/HUD changed more frequently. A large part of the scene still uses cell-centered visibility and fixed enemy placements. More accurate source geometry, floor/ceiling rendering, and textures remain open.
+## Renderer changes
+- Source height-class portal clipping prevents distant wall spans extending through nearer ceiling/floor openings. Full front-to-back composition would need 19,780 distinct columns/316,480 bytes just for strips, before indexes, so this candidate keeps 1,392 reusable columns with the 200 highest frequency/area upper-lintel variants; other variants keep clipped wall fallback. Existing nearest step overlay remains incomplete for multi-riser stairs.
+- Actual owner WAD flats and predominant E1M1 representative wall textures (STARTAN3, BROWNGRN, COMPUTE2, DOOR3). Gray/blue/earth floor pairs come from the first projected source-sector plane intersections across each snapped column. Color uses genuine standard 16×16 PPU attribute quadrants, not additional hardware. Dynamic door rays use neutral floor palettes to retain compact exact gate selection.
+- 232 distinct actual five-byte attribute-half patterns, paired and cached; legacy unused V1 strip space reclaimed. Extra local visibility palettes occupy previously unused halves of ordinary PRG banks, and unused fields of the two single-gate banks.
+- Early filter from the V4 source-grid enemy LOS atlas and fixed OAM slots for the gun (recomputed only when the firing state changes) give critical CPU headroom. Live enemy aim/damage/kill behavior, controls and physics preserved.
+- 256 phase-certified corrections cover 36,212 cell-angle slots; 4-unit normal movement bin, otherwise snapped 32-unit cell geometry. Tangential texture phase and some near geometry still snap.
 
-## Changes
-1. Exhaust all 256 possible quantized DDA phases of every near direction. Only accept static first-wall planes where normal-axis position, material, nearest distance, and visible-side sector are invariant; reject ledges and dynamic doors in front. Across 805,376 cell-heading combinations, 203,988 are safe near hits; 68,975 change projected row spans. The top 256 reusable corrections apply to 37,547 directions. Select one of eight appearances at live 4-unit normal-origin bins. The tangential texture phase remains centered; ambiguous angles stay snapped. No single full-screen image or replay stream is stored.
-2. Direct immutable structure-of-arrays fields for single doors: one 256-byte-aligned page per mask, gate, and appearance byte. Avoid per-ray packed-record offset multiplication/shift/carry work. A direct-mapped gate result cache was tried and rejected: cache misses increased the cost in the dense doorway corridor.
-3. Preserve V3's original sprite-zero y176 synchronization, changed-column PPU writes, and deferred VBlank restore. Max measured work before publication 21,579 CPU cycles, below V3 22,077; only deferred restore cycle1,397 within nominal ~2,273-cycle VBlank. Nominal NTSC frame budget 29,780.5 CPU cycles.
-
-## Cartridge and controls
-Exactly 1,048,592-byte iNES ROM (1 MiB PRG ROM), standard passive MMC5 mapper5 banking, 8 KiB CHR RAM, native NES 2A03 and PPU. No auxiliary CPU, external rendering, expansion RAM, MMC5 multiplication, ExRAM, expanded attributes, mapper timing IRQ, or audio. D-pad move/turn; A fire; B use; Start begin/restart.
-
-## Build
-Requires Python3+Pillow, C++ compiler, GNU Make, cc65. Supply your own DOOM1.WAD (SHA256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771) or the owner's original ZIP. No WAD, generated geometry, proprietary assets, ROM, video, or music in this source tree.
+## Rebuild
+Python3+Pillow, GNU Make, C++ compiler and cc65. Supply a legal original DOOM1.WAD, SHA256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
 
     make WAD=/path/to/DOOM1.WAD
-    sha256sum build/Nesdoom-v4-phase.nes
+    sha256sum build/Nesdoom-v5-color-patterns.nes
 
-Expected SHA256: 7f9e8bea769a9a6516a6f58c2760d64011a4275b6706e5c8ff214dddd1fbd703.
+Expected iNES SHA256 eda63587ea332975812dd49837777e7467aff264850737b1ab80d13d096d5a40 (1,048,592 bytes). No provided WAD, generated data, art, ROM, footage or music committed. Start, D-pad, A fire, B use.
 
-See [measurement evidence](evidence/results.json), [cycle audit](evidence/timing.json), [reproduction](verify/README.md), and [source geometry](evidence/geometry-tour.json).
+See [actual trace results](evidence/results.json), [cycle stats](evidence/timing.json), [source geometry comparison](evidence/source_geometry_comparison.json), and [reproduction](verify/README.md). The source reference uses only the owner's WAD and is separately labeled; it is not a substitute for actual NES gameplay evidence.

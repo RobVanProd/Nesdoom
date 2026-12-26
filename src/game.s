@@ -129,6 +129,18 @@ patchPhaseY=$0683
 prevPhaseX=$0684
 prevPhaseY=$0685
 lastPatch=$0686
+gunCached=$0687
+lastColorPair=$0688
+colorCol=$0689
+attrGroup=$068a
+colorCode=$068b
+colorPattern=$068c
+leftPat=$068d
+rightPat=$068e
+colorPatternCache=$0700
+colorCodeCache=$0710
+rayColorPair=$0690
+colorPtr=$93
 patchPtr=$93
 stepSeen=$7b
 stepRayX=$7c
@@ -222,7 +234,7 @@ lastAppHi=$0622
 lastAppMeta=$0623
 lastWall=$0624
 attrDirty=$0625
-prevAttrs=$0628
+prevAttrs=$06d8
 deferredNMI=$0630
 overlapLo=$0631
 overlapHi=$0632
@@ -237,7 +249,7 @@ rayMeta=$0560 ; low3 mat phase, bits3..5 floor masks, bit7 ledge
 stepKey=$0580
 prevShape=$05a0
 prevMeta=$05c0 ; same low3/ledge, bit6 dirty
-attrs=$05e0
+attrs=$06b0
 alive=$05e8
 .segment "CODE"
 reset:
@@ -504,6 +516,7 @@ fresh:
  sta lastViewDoors
  sta prevPhaseX
  sta prevPhaseY
+ sta gunCached
  lda #0
  sta patchCount
  lda #$ff
@@ -514,8 +527,14 @@ fresh:
  sta oldHP
  sta oldAmmo
  sta oldFrags
- ldx #7
+ ldx #39
 : sta prevAttrs,x
+ sta attrs,x
+ dex
+ bpl :-
+ ldx #15
+: sta colorPatternCache,x
+ sta colorCodeCache,x
  dex
  bpl :-
  ldx #31
@@ -949,22 +968,10 @@ loadSpan:
  lda (rowptr),y
  sta visibleHi
  pla
- pha
- lsr a
- lsr a
- lsr a
- lsr a
- cmp #6
- bne :+
- lda #113
- bne :++
-: clc
- adc #114
-: sta palBank
- pla
- and #15
- asl a
- ora #$a0
+ tay
+ lda paletteBanks,y
+ sta palBank
+ lda palettePages,y
  sta palPage
  inc setValid
 @return:rts
@@ -1173,6 +1180,8 @@ render:
  sta stepKey,x
  lda lastAppMeta
  sta rayMeta,x
+ lda lastColorPair
+ sta rayColorPair,x
  lda lastWall
  sta hitwall,x
  lda lastPatch
@@ -1192,6 +1201,7 @@ render:
  sta faceid0
  lda setsHi,x
  sta faceid1
+ and #$c0
  cmp #$40
  bne @normalState
  inc lastPatch
@@ -1199,6 +1209,13 @@ render:
  lda lastStateLo
  tay
  jsr resolvePatch
+ lda lastStateHi
+ and #7
+ asl a
+ asl a
+ asl a
+ ora faceid1
+ sta faceid1
  jmp @profile
 @normalState:
  lda faceid1
@@ -1300,6 +1317,12 @@ render:
  sta raySpan,x
  tay
  lda faceid1
+ lsr a
+ and #$1c
+ sta rayColorPair,x
+ sta lastColorPair
+ lda faceid1
+ and #7
  sta stepKey,x
  clc
  adc #>appearanceMeta
@@ -1459,44 +1482,82 @@ step:
  floorrow 14,floor1U,floor1V,floor1D,floor1E
  floorrow 15,floor2U,floor2V,floor2D,floor2E
  rts
+colorForRay:
+ ; X = representative column. Lookup the already resolved complete
+ ; five-byte attribute-half pattern: all legal source role/palette
+ ; combinations, including live phase corrections and gates.
+ lda rayMeta,x
+ lsr a
+ and #3
+ ora rayColorPair,x
+ tay
+ lda colorMapLo,y
+ sta colorPtr
+ lda colorMapHi,y
+ sta colorPtr+1
+ lda #0
+ sta crossPtr
+ lda stepKey,x
+ clc
+ adc #>appearanceRoles
+ sta crossPtr+1
+ ldy raySpan,x
+ lda (crossPtr),y
+ tay
+ lda (colorPtr),y
+ rts
 colors:
  lda #0
  sta attrDirty
+ sta attrGroup
  lda viewReuse
- beq :+
+ beq @group
  rts
-: ldx #0
- ldy #0
-@ac:
- lda rayMeta+1,x
- lsr a
- and #3
- sta mat
- lda rayMeta+3,x
- lsr a
- and #3
+@group:
+ lda attrGroup
  asl a
  asl a
- ora mat
- sta mat
+ tax
+ inx
+ jsr colorForRay
+ sta leftPat
+ lda attrGroup
  asl a
  asl a
- asl a
- asl a
- ora mat
- sta attrs,y
- cmp prevAttrs,y
- beq :+
- sta prevAttrs,y
+ tax
+ inx
+ inx
+ inx
+ jsr colorForRay
+ sta rightPat
+ ldy attrGroup
+ cmp colorCodeCache,y
+ bne @different
+ lda leftPat
+ cmp colorPatternCache,y
+ beq @next
+@different:
+ lda leftPat
+ sta colorPatternCache,y
+ lda rightPat
+ sta colorCodeCache,y
+ tay
+ ldx leftPat
+.repeat 5,R
+ lda .ident(.sprintf("colorLeft%d",R)),x
+ ora .ident(.sprintf("colorRight%d",R)),y
+ ldx attrGroup
+ sta attrs+8*R,x
+ ldx leftPat
+.endrepeat
  inc attrDirty
-: inx
- inx
- inx
- inx
- iny
- cpy #8
- bne @ac
- rts
+@next:
+ inc attrGroup
+ lda attrGroup
+ cmp #8
+ beq :+
+ jmp @group
+: rts
 ; Source-grid LOS for the 12 fixed enemies, baked at the same
 ; snapped cell centre as the view. No visible pair crosses a door
 ; in this map; converter asserts that property. Hidden/distant
@@ -1524,7 +1585,7 @@ enemySight:
 sprites:
  ; Keep marker in slot zero; remaining slots get only live, projected content.
  lda #$ff
-.repeat 63,I
+.repeat 24,I
  sta oam+(I+1)*4
 .endrepeat
  lda #175
@@ -1543,32 +1604,41 @@ sprites:
  sta viscount
  lda mode
  cmp #1
+ bne :+
+ jmp @activeSprites
+:
+ ; Gun is fixed in slots 25..59; hide it only on transition.
+ lda gunCached
+ cmp #2
  beq :+
- rts
-: lda attackclk
+ lda #$ff
+.repeat 39,I
+ sta oam+(25+I)*4
+.endrepeat
+ lda #2
+ sta gunCached
+: rts
+@activeSprites:
+ lda attackclk
  beq :+
  dec attackclk
+: lda visibleLo
+ ora visibleHi
+ bne :+
+ jmp gunDraw
 : ldx #0
 mobloop:
  stx mob
  lda alive,x
  bne :+
  jmp mobnext
-: sec
- lda enX,x
- sbc px
- jsr absacc
- cmp #17
- bcc :+
+: ; The immutable per-cell sight mask includes the exact earlier
+ ; 17-cell range rejection. Filter first, before any polar projection.
+ jsr enemySight
+ bpl :+
  jmp mobnext
-: sec
- lda enY,x
- sbc py
- jsr absacc
- cmp #17
- bcc :+
- jmp mobnext
-: lda px
+: ldx mob
+ lda px
  asl a
  sta temps
  lda vx8
@@ -1650,14 +1720,7 @@ mobloop:
  clc
  adc #124
  sta screenx
- lsr a
- lsr a
- lsr a
- tax
- jsr enemySight
- bpl :+
- jmp mobnext
-: lda bearing
+ lda bearing
  jsr absacc
  cmp #4
  bcs :+
@@ -1732,10 +1795,29 @@ mobnext:
  ldx mob
  inx
  cpx #ENCOUNT
- beq @gun
+ beq gunDraw
  jmp mobloop
-@gun:
- ; A single four-wide gun row respects eight sprites/scanline in ordinary encounters.
+gunDraw:
+ ; Fixed gun/muzzle/crosshair OAM slots preserve order after all possible
+ ; 24 enemy sprites. The static metasprite is recomputed only when its
+ ; firing-state graphic changes; enemies remain live.
+ lda cool
+ cmp #8
+ bcc @gunIdleKey
+ lda #1
+ bne @gunKey
+@gunIdleKey:lda #0
+@gunKey:
+ cmp gunCached
+ bne :+
+ rts
+: sta gunCached
+ lda #100
+ sta oamidx
+ lda #$ff
+.repeat 4,I
+ sta oam+(55+I)*4
+.endrepeat
  lda #6
  sta mwidth
  lda #5
@@ -1765,7 +1847,7 @@ mobnext:
 @idle:lda #128
 @g:sta basetile
  jsr meta
- ldx oamidx
+ ldx #236
  lda #99
  sta oam,x
  lda #120
@@ -1820,9 +1902,9 @@ vwrite:
  sta $2006
  ldx mode
  beq @logo
- lda #$00
+ lda #$2d
  sta $2007
- lda #$17
+ lda #$18
  sta $2007
  lda #$27
  sta $2007
@@ -1941,7 +2023,7 @@ vwrite:
  sta $2006
 .repeat 5,R
 .repeat 8,I
- lda attrs+I
+ lda attrs+R*8+I
  sta $2007
 .endrepeat
 .endrepeat
@@ -2092,7 +2174,7 @@ vstatic:
  lda #$c0
  sta $2006
  ldx #8
- lda #$55
+ lda #$ff
 : sta $2007
  dex
  bne :-
@@ -2107,8 +2189,8 @@ number:lda tens,x
 .include "region.inc"
 .segment "RODATA"
 palettes:
-.byte $0f,$07,$16,$28, $0f,$00,$07,$27, $0f,$00,$0c,$2c, $0f,$00,$10,$30
-.byte $0f,$10,$20,$30, $0f,$06,$25,$37, $0f,$00,$10,$30, $0f,$17,$28,$30
+.byte $0f,$07,$16,$28, $0f,$2d,$08,$19, $0f,$01,$11,$21, $0f,$2d,$00,$20
+.byte $0f,$2d,$10,$30, $0f,$06,$16,$27, $0f,$2d,$00,$10, $0f,$17,$28,$30
 
 bits:.byte 1,2,4,8,16,32,64,128
 mbases:.byte 40,64,88

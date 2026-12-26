@@ -1,61 +1,65 @@
 {
   "phase_cycles": {
     "logic": {
-      "median": 369.0,
-      "p99": 1164.0,
-      "max": 1390.0,
+      "median": 370.0,
+      "p99": 1165.0,
+      "max": 1885.0,
       "samples": 4063
     },
     "spatial": {
-      "median": 5277.0,
-      "p99": 7965.0,
-      "max": 10266.0,
+      "median": 5587.0,
+      "p99": 8287.0,
+      "max": 10637.0,
       "samples": 4063
     },
     "dirty": {
-      "median": 2030.0,
-      "p99": 3482.0,
-      "max": 3941.0,
+      "median": 2031.0,
+      "p99": 3659.0,
+      "max": 4184.0,
       "samples": 4063
     },
     "floor": {
-      "median": 2456.0,
-      "p99": 3175.0,
-      "max": 3176.0,
+      "median": 2475.0,
+      "p99": 3190.0,
+      "max": 3191.0,
       "samples": 4063
     },
     "attributes": {
-      "median": 575.0,
-      "p99": 605.0,
-      "max": 655.0,
+      "median": 1775.0,
+      "p99": 2552.0,
+      "max": 2793.0,
       "samples": 4063
     },
     "sprites": {
-      "median": 3020.0,
-      "p99": 4737.0,
-      "max": 5291.0,
+      "median": 199.0,
+      "p99": 2383.0,
+      "max": 4758.0,
       "samples": 4063
     },
     "upload": {
       "median": 2075.0,
-      "p99": 5903.0,
-      "max": 8070.5,
+      "p99": 6461.0,
+      "max": 8208.5,
       "samples": 4063
     },
     "work": {
-      "median": 12750.0,
-      "p99": 19079.0,
-      "max": 21579.0,
+      "median": 11461.0,
+      "p99": 18630.0,
+      "max": 21318.0,
       "samples": 4063
     }
   },
   "deferred_restores": [
     {
       "frame": 121,
-      "restore_cycle_within_vblank": 1397
+      "restore_cycle_within_vblank": 1535
+    },
+    {
+      "frame": 790,
+      "restore_cycle_within_vblank": 698
     }
   ],
   "nominal_nmi_cycles": 29780.5,
   "approx_vblank_cycles": 2273,
-  "margin_after_deferred_restore": 876
+  "margin_after_deferred_restore": 738
 }

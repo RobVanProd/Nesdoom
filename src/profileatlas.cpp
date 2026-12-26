@@ -11,10 +11,11 @@
 #include <vector>
 #include <set>
 using namespace std;
-struct P {int key,mat,depth,stepTop,stepBot,door;};
+struct P {int key,mat,depth,stepTop,stepBot,door,upperTop,upperBot,floorPair;};
 int main(int argc,char**argv){
  if(argc<5)return 1;ifstream f(argv[1],ios::binary);vector<uint8_t> g((istreambuf_iterator<char>(f)),{});int S=160,H=g.size()/S;ifstream ft(argv[2]),ct(argv[3]);array<int,64>floorH{},ceilH{};for(auto &v:floorH)ft>>v;for(auto &v:ceilH)ct>>v;
- string p=argv[4];array<int,256>sl,err,ax,ay;
+ string p=argv[4];ifstream surfFile(p+"/surface.bin",ios::binary);vector<uint8_t> surface((istreambuf_iterator<char>(surfFile)),{});if(surface.size()!=g.size())return 2;
+ array<int,256>sl,err,ax,ay;
  for(int a=0;a<256;a++){double r=a*2*3.141592653589793/256,ss=abs(sin(r))/(abs(cos(r))+abs(sin(r))),v=4.5/8;sl[a]=min(255,int(round(256*ss)));err[a]=(int(255*ss*((cos(r)>=0)?1-v:v))+int(255*(1-ss)*((sin(r)>=0)?v:1-v)))&255;ax[a]=round(16*abs(cos(r)));ay[a]=round(16*abs(sin(r)));}
  vector<int> reach(g.size());vector<int> q{50*S+58};reach[q[0]]=1;
  auto floor=[&](int v){return v<128?floorH[v]:v>=192?(v==192?17:14):999;};
@@ -33,7 +34,7 @@ int main(int argc,char**argv){
   return min(31,max(0,roundEven(12.0*(axis?ay[a]:ax[a])/w)));
  };
  auto getId=[&](P v){
-  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door};
+  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door,v.upperTop,v.upperBot,v.floorPair};
   auto it=profids.find(k);if(it!=profids.end())return it->second;
   int id=profs.size();profids[k]=id;profs.push_back(k);return id;
  };
@@ -43,26 +44,59 @@ int main(int argc,char**argv){
   ptr[pos]=rle.size();vector<pair<int,int>> rr;int prevState=-1;
   for(int a=0;a<256;a++){
    dirs++;int xx=x,yy=y,e=err[a],dx=(a<64||a>=192)?1:-1,dy=a<128?1:-1;
-   int stepTop=16,stepBot=16;int doormask=0;vector<int> state;bool found=false;
+   array<int,16> planeCat;planeCat.fill(-1);
+   int stepTop=16,stepBot=16, upperTop=16,upperBot=16;int clipTop=0,clipBot=16;int doormask=0;vector<int> state;bool found=false;
+   auto pair=[&](){
+     auto category=[&](int lo,int hi){
+       array<int,3> count{};for(int r=lo;r<hi;r++)count[planeCat[r]<0?surface[pos]:planeCat[r]]++;
+       return int(max_element(count.begin(),count.end())-count.begin());
+     };
+     int near=category(13,16),far=category(8,13);
+     // Gray, blue, earthy/green. Extremely rare cross-body blue/earth
+     // transitions approximate the nearer surface in one of eight pairs.
+     return far*3+near;
+   };
    auto makeProfile=[&](int axis,int mat,int before,int door){
     int d=axis?abs(yy-y):abs(xx-x),sc=scale(d,axis,a);
     int fl=before<128?floorH[before]:base,ce=before<128?ceilH[before]:cameraCeil;
     int top=min(15,project(eye-ce,sc)),bot=max(1,project(eye-fl,sc));
+    if(argc>5&&atoi(argv[5])!=0){
+     top=max(top,clipTop);bot=min(bot,clipBot);
+     if(top>=bot){top=8;bot=8;}
+    }
     int key=sc==0?0x87:((top<<4)|(bot-1));
-    return getId({key,mat*2+((xx^yy)&1),min(96,2*max(abs(xx-x),abs(yy-y))),stepTop,stepBot,door});
+    return getId({key,mat*2+((xx^yy)&1),min(96,2*max(abs(xx-x),abs(yy-y))),stepTop,stepBot,door,upperTop,upperBot,pair()});
    };
    for(int k=1;k<=38;k++){
-    int axis=e+sl[a]>=256;e=(e+sl[a])&255;int before=g[yy*S+xx];
+    int axis=e+sl[a]>=256;e=(e+sl[a])&255;int bp=yy*S+xx,before=g[bp];
     if(axis)yy+=dy;else xx+=dx;
     if(xx<0||xx>=S||yy<0||yy>=H)break;int v=g[yy*S+xx];
+    int ds=scale(axis?abs(yy-y):abs(xx-x),axis,a);
+    int beforeFloor=before<128?floorH[before]:floor(before);
+    int floorRow=project(eye-beforeFloor,ds);
+    for(int r=floorRow;r<16;r++)if(planeCat[r]<0)planeCat[r]=surface[bp];
     if(v>=192){int d=v-192;if(!(doormask&(1<<d))){doormask|=1<<d;state.push_back(d);state.push_back(makeProfile(axis,3,before,d));}continue;}
     if(v>=128){state.insert(state.begin(),makeProfile(axis,v&3,before,255));found=true;break;}
+    // Clip distant surfaces through the actual open height of each
+    // traversed portal, including ceilings. Do not clip across an
+    // unchanged sector height. Quantize overlays only if requested.
+    if(before<128&&v<128&&v!=before){
+     int sc=scale(axis?abs(yy-y):abs(xx-x),axis,a);
+     int ot=project(eye-ceilH[before],sc), ob=project(eye-floorH[before],sc);
+     int nt=project(eye-ceilH[v],sc), nb=project(eye-floorH[v],sc);
+     if(ceilH[v]<ceilH[before]&&upperTop==16&&nt>ot&&argc>5&&atoi(argv[5])>=2){
+       upperTop=max(clipTop,ot);upperBot=min(clipBot,nt);
+       if(atoi(argv[5])>=3){upperTop=(upperTop/2)*2;upperBot=min(16,((upperBot+1)/2)*2);}
+       if(upperTop>=upperBot)upperTop=upperBot=16;
+     }
+     clipTop=max(clipTop,max(ot,nt));clipBot=min(clipBot,min(ob,nb));
+    }
     if(stepTop==16&&floorH[v]-base>3){
       int sc=scale(axis?abs(yy-y):abs(xx-x),axis,a);stepTop=project(eye-floorH[v],sc);stepBot=project(eye-base,sc);
       if(stepTop>=stepBot)stepTop=stepBot=16;
     }
    }
-   if(!found)state.insert(state.begin(),getId({0x87,0,96,stepTop,stepBot,255}));
+   if(!found)state.insert(state.begin(),getId({0x87,0,96,stepTop,stepBot,255,upperTop,upperBot,pair()}));
    if(state.size()>1)withdoors++;
    if(stepTop<stepBot)withledge++;
    int id;
