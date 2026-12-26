@@ -1,0 +1,42 @@
+{
+  "combat-type1-11-cycle": {
+    "callbacks": 3074,
+    "logic_max_cycles": 20913,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 910,
+    "floor_median_cycles": 2508.0,
+    "late": 0
+  },
+  "combat-type1-9-cycle": {
+    "callbacks": 1885,
+    "logic_max_cycles": 21178,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 644,
+    "floor_median_cycles": 2389,
+    "late": 0
+  },
+  "random-51-cycle": {
+    "callbacks": 3447,
+    "logic_max_cycles": 18505,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 3318,
+    "floor_median_cycles": 2819,
+    "late": 0
+  },
+  "stress-cycle": {
+    "callbacks": 5260,
+    "logic_max_cycles": 20146,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 1673,
+    "floor_median_cycles": 2527.0,
+    "late": 0
+  },
+  "tour-cycle": {
+    "callbacks": 3972,
+    "logic_max_cycles": 20159,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 1666,
+    "floor_median_cycles": 2584.5,
+    "late": 0
+  }
+}

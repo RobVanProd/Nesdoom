@@ -1,0 +1,655 @@
+{
+  "source_bounds": [
+    -768,
+    -4864,
+    3808,
+    -2048
+  ],
+  "grid": [
+    2289,
+    1409
+  ],
+  "full_grid_cells": 3225201,
+  "physical_step": 2,
+  "spawn_world": [
+    1056,
+    -3616
+  ],
+  "source_sector_count": 85,
+  "source_linedef_count": 475,
+  "source_vertex_count": 467,
+  "source_geometry_lump_bytes": {
+    "THINGS": 1380,
+    "LINEDEFS": 6650,
+    "SIDEDEFS": 19440,
+    "VERTEXES": 1868,
+    "SEGS": 8784,
+    "SSECTORS": 948,
+    "NODES": 6608,
+    "SECTORS": 2210,
+    "REJECT": 904,
+    "BLOCKMAP": 6922
+  },
+  "cases": [
+    {
+      "door_mask": 0,
+      "name": "all_original_doors_closed",
+      "legal_physical_cells": 950775,
+      "connected_from_spawn": 173150,
+      "source_sectors": 17,
+      "reachable_source_sector_counts": {
+        "2": 12116,
+        "3": 1225,
+        "24": 29004,
+        "25": 255,
+        "26": 272,
+        "27": 272,
+        "29": 8454,
+        "32": 928,
+        "35": 9467,
+        "36": 272,
+        "37": 5311,
+        "38": 68955,
+        "39": 25885,
+        "40": 153,
+        "41": 9848,
+        "42": 444,
+        "43": 289
+      },
+      "connected_components": 15,
+      "impassable_source_linedefs": 359,
+      "reachable_open_portal_linedefs": 31,
+      "reachable_sector_pairs": 17,
+      "reachable_source_sector_pair_list": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          38
+        ],
+        [
+          24,
+          41
+        ],
+        [
+          24,
+          42
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          25,
+          43
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          38,
+          41
+        ],
+        [
+          42,
+          43
+        ]
+      ],
+      "grid_bitset_bytes": 404383,
+      "sector_row_run_count": 4373,
+      "legal_row_run_count": 3623,
+      "optimistic_3byte_sector_run_storage": 15937,
+      "coarse_sample_counts": [
+        {
+          "source_spacing_u": 4,
+          "reachable_sampled_cells": 43530
+        },
+        {
+          "source_spacing_u": 8,
+          "reachable_sampled_cells": 11045
+        },
+        {
+          "source_spacing_u": 16,
+          "reachable_sampled_cells": 2841
+        },
+        {
+          "source_spacing_u": 32,
+          "reachable_sampled_cells": 664
+        },
+        {
+          "source_spacing_u": 64,
+          "reachable_sampled_cells": 180
+        }
+      ],
+      "axis_runs": [
+        2049,
+        3392,
+        1857,
+        3529
+      ],
+      "axis_anchor_positions_by_strategy": [
+        [
+          57530,
+          14379
+        ],
+        [
+          43288,
+          12671
+        ],
+        [
+          57758,
+          14568
+        ],
+        [
+          43286,
+          12664
+        ]
+      ],
+      "view_storage": [
+        {
+          "strategy": "V25_density",
+          "axis_states": 403724,
+          "ordinary_medoids": 6825,
+          "ordinary_states": 218400,
+          "total_states": 622124,
+          "raw_selector_bytes": 358343424,
+          "shared_index_bytes": 64078772,
+          "shared_dictionary_bytes": 147456,
+          "optimistic_shared_total": 64226228,
+          "multiplier_of_1MiB": 61.25090408325195
+        },
+        {
+          "strategy": "V26_new_corridor_density",
+          "axis_states": 108564,
+          "ordinary_medoids": 3422,
+          "ordinary_states": 109504,
+          "total_states": 218068,
+          "raw_selector_bytes": 125607168,
+          "shared_index_bytes": 22461004,
+          "shared_dictionary_bytes": 147456,
+          "optimistic_shared_total": 22608460,
+          "multiplier_of_1MiB": 21.561107635498047
+        }
+      ]
+    },
+    {
+      "door_mask": 15,
+      "name": "all_original_doors_raised_physical_upper_bound",
+      "legal_physical_cells": 954985,
+      "connected_from_spawn": 753872,
+      "source_sectors": 68,
+      "reachable_source_sector_counts": {
+        "0": 2695,
+        "2": 12116,
+        "3": 1568,
+        "4": 441,
+        "5": 178953,
+        "7": 94944,
+        "8": 1808,
+        "9": 1104,
+        "10": 3201,
+        "11": 1104,
+        "12": 3201,
+        "13": 41904,
+        "16": 4226,
+        "17": 784,
+        "18": 784,
+        "19": 784,
+        "20": 9583,
+        "21": 784,
+        "22": 1938,
+        "23": 2401,
+        "24": 29004,
+        "25": 255,
+        "26": 272,
+        "27": 272,
+        "29": 8454,
+        "32": 928,
+        "35": 9467,
+        "36": 272,
+        "37": 5311,
+        "38": 68955,
+        "39": 25885,
+        "40": 153,
+        "41": 9848,
+        "42": 444,
+        "43": 289,
+        "47": 8182,
+        "48": 8105,
+        "49": 1236,
+        "50": 1158,
+        "51": 1808,
+        "52": 4633,
+        "53": 7697,
+        "54": 7397,
+        "55": 4546,
+        "56": 12724,
+        "57": 31185,
+        "60": 35085,
+        "61": 19903,
+        "63": 784,
+        "64": 784,
+        "65": 784,
+        "66": 784,
+        "67": 784,
+        "68": 833,
+        "71": 12310,
+        "72": 11153,
+        "73": 4432,
+        "74": 40872,
+        "75": 392,
+        "76": 441,
+        "77": 3087,
+        "78": 1287,
+        "79": 85,
+        "80": 204,
+        "81": 136,
+        "82": 6623,
+        "83": 85,
+        "84": 221
+      },
+      "connected_components": 11,
+      "impassable_source_linedefs": 351,
+      "reachable_open_portal_linedefs": 119,
+      "reachable_sector_pairs": 71,
+      "reachable_source_sector_pair_list": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          38
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          5,
+          22
+        ],
+        [
+          5,
+          47
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          54
+        ],
+        [
+          8,
+          51
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          77
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          22,
+          47
+        ],
+        [
+          24,
+          41
+        ],
+        [
+          24,
+          42
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          25,
+          43
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          38,
+          41
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          48,
+          77
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          63
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          53,
+          71
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          55,
+          61
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          56,
+          68
+        ],
+        [
+          56,
+          75
+        ],
+        [
+          57,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          60,
+          71
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          72,
+          74
+        ],
+        [
+          73,
+          76
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          81,
+          84
+        ],
+        [
+          82,
+          83
+        ],
+        [
+          82,
+          84
+        ]
+      ],
+      "grid_bitset_bytes": 404383,
+      "sector_row_run_count": 12273,
+      "legal_row_run_count": 8645,
+      "optimistic_3byte_sector_run_storage": 39637,
+      "coarse_sample_counts": [
+        {
+          "source_spacing_u": 4,
+          "reachable_sampled_cells": 189460
+        },
+        {
+          "source_spacing_u": 8,
+          "reachable_sampled_cells": 47957
+        },
+        {
+          "source_spacing_u": 16,
+          "reachable_sampled_cells": 12237
+        },
+        {
+          "source_spacing_u": 32,
+          "reachable_sampled_cells": 2925
+        },
+        {
+          "source_spacing_u": 64,
+          "reachable_sampled_cells": 768
+        }
+      ],
+      "axis_runs": [
+        8963,
+        13924,
+        7246,
+        14187
+      ],
+      "axis_anchor_positions_by_strategy": [
+        [
+          251408,
+          63898
+        ],
+        [
+          188557,
+          55366
+        ],
+        [
+          251579,
+          63754
+        ],
+        [
+          188582,
+          55460
+        ]
+      ],
+      "view_storage": [
+        {
+          "strategy": "V25_density",
+          "axis_states": 1760252,
+          "ordinary_medoids": 29712,
+          "ordinary_states": 950784,
+          "total_states": 2711036,
+          "raw_selector_bytes": 1561556736,
+          "shared_index_bytes": 279236708,
+          "shared_dictionary_bytes": 147456,
+          "optimistic_shared_total": 279384164,
+          "multiplier_of_1MiB": 266.44150161743164
+        },
+        {
+          "strategy": "V26_new_corridor_density",
+          "axis_states": 476956,
+          "ordinary_medoids": 14896,
+          "ordinary_states": 476672,
+          "total_states": 953628,
+          "raw_selector_bytes": 549289728,
+          "shared_index_bytes": 98223684,
+          "shared_dictionary_bytes": 147456,
+          "optimistic_shared_total": 98371140,
+          "multiplier_of_1MiB": 93.81402969360352
+        }
+      ]
+    }
+  ],
+  "note": "Actual source BSP and one-sided map interior, exact conservative 2u clearance grid. Open doors treated physical upper bound independent of locks/game logic. 8-neighbor connected components. Axis counts are full source-sector contiguous cross-section lanes, source geometry only; memory is optimistic view/index estimate excludes map/gameplay/mapper overhead. No source art or ROM generated."
+}

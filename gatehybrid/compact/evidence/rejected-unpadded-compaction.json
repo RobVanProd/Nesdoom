@@ -1,0 +1,38 @@
+{
+  "original_blocks": 35699,
+  "original_raw_block_bytes": 285592,
+  "new_logical_bytes": 181424,
+  "new_padded_record_bytes": 183296,
+  "old_block_banks": 35,
+  "new_block_banks": 23,
+  "reclaimed_8KiB_banks": 12,
+  "reclaimed_PRG_bytes": 98304,
+  "free_physical_banks": [
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "run_mask_counts": [
+    2012,
+    5830,
+    5374,
+    4349,
+    5459,
+    4352,
+    4021,
+    4302
+  ],
+  "actual_unchanged_ray_block_references": 180864,
+  "all_actual_ray_states_equal": true,
+  "other_banks_exact": true,
+  "unchanged_CHR_sha256": "5d714d1ae186e82ed34d599448d5283ba4fe3d105c4ebefbed24b7394fdf9ea0"
+}

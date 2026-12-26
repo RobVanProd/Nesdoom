@@ -1,0 +1,25 @@
+{
+  "headless-fullram": {
+    "different_callbacks": 1206,
+    "total_different_pixels": 123522,
+    "maximum_frame_pixels": 217,
+    "changed_bounds": [
+      122,
+      104,
+      177,
+      235
+    ],
+    "playfield_pixels": 123498,
+    "hud_pixels": 0,
+    "border_pixels": 24
+  },
+  "fce-headless-fullram": {
+    "different_callbacks": 0,
+    "total_different_pixels": 0,
+    "maximum_frame_pixels": 0,
+    "changed_bounds": null,
+    "playfield_pixels": 0,
+    "hud_pixels": 0,
+    "border_pixels": 0
+  }
+}
