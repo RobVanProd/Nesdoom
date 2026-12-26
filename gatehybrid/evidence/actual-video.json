@@ -1,0 +1,37 @@
+{
+  "frames": 1313,
+  "native_fps": 60.0988139,
+  "actual_nes_core": "tools/headless-fullram",
+  "codec": "H264, silent",
+  "routes": [
+    {
+      "route": "gate-route.pad",
+      "cold_start_callbacks": 2857,
+      "clip_segments": [
+        [
+          0,
+          179
+        ],
+        [
+          2370,
+          2856
+        ]
+      ],
+      "source_pad_sha256": "588814f86e5d3b5406d6bd6967a5b2a732a83ccd3945f31d21727dd545a651be"
+    },
+    {
+      "route": "gate-heldout.pad",
+      "cold_start_callbacks": 3016,
+      "clip_segments": [
+        [
+          2370,
+          3015
+        ]
+      ],
+      "source_pad_sha256": "85f7d120759192aed0ccadd931c12b2dc62181532b7fd1e2e2594b240765b945"
+    }
+  ],
+  "actual_video_sha256": "505b4b9458289d5383b885f1170462a61eae95b92da4cd191893284b78b17636",
+  "candidate_ROM_hash": "73716c67ea2a34edb536304f70d3b1515cb7d15aad9d85679e5158d14fb4a040",
+  "note": "Two real simultaneous independent native emulator runs with identical controller files. Pixel scaling and caption only; no host geometry, music or interpolation in recorded output."
+}

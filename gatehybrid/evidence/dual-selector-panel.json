@@ -1,0 +1,370 @@
+{
+  "ammo-hit-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "ammo-hit-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "ammo-miss-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "ammo-miss-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-hit-fce-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-hit-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-miss-fce-ram": {
+    "local_callbacks": 259,
+    "distinct_camera_states": 96,
+    "selected_rays": 8288,
+    "first": 1311,
+    "last": 1569,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-miss-ram": {
+    "local_callbacks": 259,
+    "distinct_camera_states": 96,
+    "selected_rays": 8288,
+    "first": 1311,
+    "last": 1569,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-reset-fce-ram": {
+    "local_callbacks": 398,
+    "distinct_camera_states": 108,
+    "selected_rays": 12736,
+    "first": 1311,
+    "last": 3128,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-reset-ram": {
+    "local_callbacks": 398,
+    "distinct_camera_states": 108,
+    "selected_rays": 12736,
+    "first": 1311,
+    "last": 3128,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-type1-11-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-type1-11-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-type1-9-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1586,
+    "last": 1634,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "combat-type1-9-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1586,
+    "last": 1634,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "health-hit-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "health-hit-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "health-miss-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "health-miss-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "hud-death-reset-fce-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "hud-death-reset-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "occluded-fce-ram": {
+    "local_callbacks": 187,
+    "distinct_camera_states": 96,
+    "selected_rays": 5984,
+    "first": 1311,
+    "last": 1497,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "occluded-ram": {
+    "local_callbacks": 187,
+    "distinct_camera_states": 96,
+    "selected_rays": 5984,
+    "first": 1311,
+    "last": 1497,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-17-fce-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-17-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-51-fce-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-51-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-93-fce-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "random-93-ram": {
+    "local_callbacks": 0,
+    "distinct_camera_states": 0,
+    "selected_rays": 0,
+    "first": null,
+    "last": null,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "reenter-ammo-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "reenter-ammo-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "reset-pickup-fce-ram": {
+    "local_callbacks": 98,
+    "distinct_camera_states": 49,
+    "selected_rays": 3136,
+    "first": 1311,
+    "last": 4922,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "reset-pickup-ram": {
+    "local_callbacks": 98,
+    "distinct_camera_states": 49,
+    "selected_rays": 3136,
+    "first": 1311,
+    "last": 4922,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "revealed-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "revealed-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "stationary-peek-fce-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "stationary-peek-ram": {
+    "local_callbacks": 199,
+    "distinct_camera_states": 108,
+    "selected_rays": 6368,
+    "first": 1311,
+    "last": 1509,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "stress-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 3196,
+    "last": 3244,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "stress-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 3196,
+    "last": 3244,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "tour-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "tour-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "wait-visible-away-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "wait-visible-away-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "wait-visible-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "wait-visible-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 2421,
+    "last": 2469,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "zig-fce-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  },
+  "zig-ram": {
+    "local_callbacks": 49,
+    "distinct_camera_states": 49,
+    "selected_rays": 1568,
+    "first": 1311,
+    "last": 1359,
+    "all_ray_ID_and_unmodified_bottom_bytes_exact": true
+  }
+}

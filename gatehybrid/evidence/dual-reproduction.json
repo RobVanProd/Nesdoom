@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "73716c67ea2a34edb536304f70d3b1515cb7d15aad9d85679e5158d14fb4a040",
+  "fresh_rebuild_sha256": "73716c67ea2a34edb536304f70d3b1515cb7d15aad9d85679e5158d14fb4a040",
+  "byte_exact": true,
+  "size": 1310736,
+  "new_source_compile": true,
+  "source_wad_hash": "ebe09505f8b4339e51eb021ed52e02814f00f8730fafd67ec804d28397a42f96"
+}

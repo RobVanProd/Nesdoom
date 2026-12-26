@@ -1,0 +1,673 @@
+{
+  "per_route": {
+    "ammo-hit": {
+      "nestopia": {
+        "callbacks": 2949,
+        "non_title": 2829,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2949,
+        "non_title": 2831,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "ammo-miss": {
+      "nestopia": {
+        "callbacks": 2941,
+        "non_title": 2821,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2941,
+        "non_title": 2823,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "combat-hit": {
+      "nestopia": {
+        "callbacks": 2011,
+        "non_title": 1891,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2011,
+        "non_title": 1893,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "combat-miss": {
+      "nestopia": {
+        "callbacks": 1570,
+        "non_title": 1450,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 1570,
+        "non_title": 1452,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "combat-reset": {
+      "nestopia": {
+        "callbacks": 3237,
+        "non_title": 2997,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3237,
+        "non_title": 3000,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "combat-type1-11": {
+      "nestopia": {
+        "callbacks": 3194,
+        "non_title": 3074,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3194,
+        "non_title": 3076,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "combat-type1-9": {
+      "nestopia": {
+        "callbacks": 2005,
+        "non_title": 1885,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "non_title": 1887,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "health-hit": {
+      "nestopia": {
+        "callbacks": 3562,
+        "non_title": 3442,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3562,
+        "non_title": 3444,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "health-miss": {
+      "nestopia": {
+        "callbacks": 3554,
+        "non_title": 3434,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3554,
+        "non_title": 3436,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "hud-death-reset": {
+      "nestopia": {
+        "callbacks": 4312,
+        "non_title": 4192,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 4312,
+        "non_title": 4194,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "occluded": {
+      "nestopia": {
+        "callbacks": 1498,
+        "non_title": 1378,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 1498,
+        "non_title": 1380,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "random-17": {
+      "nestopia": {
+        "callbacks": 3438,
+        "non_title": 3318,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3438,
+        "non_title": 3320,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "random-51": {
+      "nestopia": {
+        "callbacks": 3567,
+        "non_title": 3447,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3567,
+        "non_title": 3449,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "random-93": {
+      "nestopia": {
+        "callbacks": 3407,
+        "non_title": 3287,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3407,
+        "non_title": 3289,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "reenter-ammo": {
+      "nestopia": {
+        "callbacks": 3067,
+        "non_title": 2947,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3067,
+        "non_title": 2949,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "reset-pickup": {
+      "nestopia": {
+        "callbacks": 7125,
+        "non_title": 6885,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 7125,
+        "non_title": 6888,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "revealed": {
+      "nestopia": {
+        "callbacks": 1514,
+        "non_title": 1394,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 1514,
+        "non_title": 1396,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "stationary-peek": {
+      "nestopia": {
+        "callbacks": 1691,
+        "non_title": 1571,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 1691,
+        "non_title": 1573,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "stress": {
+      "nestopia": {
+        "callbacks": 5471,
+        "non_title": 5351,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 5471,
+        "non_title": 5353,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "tour": {
+      "nestopia": {
+        "callbacks": 4183,
+        "non_title": 4063,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 4183,
+        "non_title": 4065,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "wait-visible-away": {
+      "nestopia": {
+        "callbacks": 2673,
+        "non_title": 2553,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2673,
+        "non_title": 2555,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "wait-visible": {
+      "nestopia": {
+        "callbacks": 2673,
+        "non_title": 2553,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2673,
+        "non_title": 2555,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "zig": {
+      "nestopia": {
+        "callbacks": 3770,
+        "non_title": 3650,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 3770,
+        "non_title": 3652,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    }
+  },
+  "corresponding_non_title_callbacks_two_cores": 140872,
+  "all_world_states_and_OAM_exact": true,
+  "actual_motion_RGB_distinct_hash_counts": {
+    "nestopia": {
+      "turn_callbacks": 36659,
+      "turn_distinct_scene_hash": 32362,
+      "translation_callbacks": 23264,
+      "translation_distinct_scene_hash": 21011,
+      "stationary_callbacks": 7721,
+      "stationary_distinct_scene_hash": 10,
+      "both_callbacks": 2018,
+      "both_distinct_scene_hash": 1927
+    },
+    "fceumm": {
+      "turn_callbacks": 36659,
+      "turn_distinct_scene_hash": 32362,
+      "translation_callbacks": 23264,
+      "translation_distinct_scene_hash": 21011,
+      "stationary_callbacks": 7723,
+      "stationary_distinct_scene_hash": 10,
+      "both_callbacks": 2018,
+      "both_distinct_scene_hash": 1927
+    }
+  },
+  "note": "Actual native scenery RGB hashes exclude the central gun/HUD portions according to the authentic frontend. One measured callback offset, identical actual input. A changing camera can still map to the same coarse pixels; native 60Hz publication is not a claim of distinct RGB on every tick."
+}

@@ -1,0 +1,47 @@
+{
+  "stats": {
+    "all": {
+      "poses": 80,
+      "tiles": 43172,
+      "changed": 11348,
+      "false_wall": 46,
+      "baseline_mse": 1893.456417064301,
+      "candidate_mse": 1743.1715268287317,
+      "reduction": 0.07937066249910185,
+      "selected_mse_reduction": 0.6715358798283
+    },
+    "closed": {
+      "poses": 20,
+      "tiles": 10820,
+      "changed": 2705,
+      "false_wall": 0,
+      "baseline_mse": 1020.2963724584104,
+      "candidate_mse": 910.1710547597042,
+      "reduction": 0.10793463612279486,
+      "selected_mse_reduction": 0.4624920743365313
+    },
+    "open": {
+      "poses": 60,
+      "tiles": 32352,
+      "changed": 8643,
+      "false_wall": 46,
+      "baseline_mse": 2185.4813825265824,
+      "candidate_mse": 2021.765280160423,
+      "reduction": 0.07491077420064374,
+      "selected_mse_reduction": 0.7475501649047716
+    },
+    "local": {
+      "poses": 47,
+      "tiles": 25343,
+      "changed": 11348,
+      "false_wall": 46,
+      "baseline_mse": 1954.8778977429665,
+      "candidate_mse": 1698.8664041845875,
+      "reduction": 0.13096034992976335,
+      "selected_mse_reduction": 0.6715358798283
+    }
+  },
+  "logical_profile_bytes": 69120,
+  "wall_row_mask_bytes": 2160,
+  "note": "Offline geometric proof: shared 5 material \u00d724 depth \u00d732 U profiles, 4u snapped camera; no stored full views. Source render and actual game RGB compared; only first local walls and existing gate aperture. All gameplay stays unchanged in existing ROM, not yet native integration."
+}

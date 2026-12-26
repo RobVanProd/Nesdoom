@@ -1,0 +1,128 @@
+{
+  "nestopia": {
+    "all_near": {
+      "poses": 381,
+      "pixels": 13389208,
+      "baseline_MSE": 1775.753044491753,
+      "candidate_MSE": 1008.6563699162291,
+      "reduction": 0.4319838712680222
+    },
+    "local": {
+      "poses": 315,
+      "pixels": 11066008,
+      "baseline_MSE": 1790.006627623379,
+      "candidate_MSE": 861.86551910439,
+      "reduction": 0.5185126659286714
+    },
+    "closed_local": {
+      "poses": 94,
+      "pixels": 3308800,
+      "baseline_MSE": 968.7512121212121,
+      "candidate_MSE": 740.6410598001289,
+      "reduction": 0.23546824970841074
+    },
+    "open_local": {
+      "poses": 221,
+      "pixels": 7757208,
+      "baseline_MSE": 2140.3092002517747,
+      "candidate_MSE": 913.5732328779461,
+      "reduction": 0.573158292843633
+    },
+    "local_callbacks": 315,
+    "transfer_callbacks": [
+      2421,
+      2473,
+      2498,
+      2584,
+      2663,
+      2840
+    ],
+    "source_temporal_MSE": [
+      705.5579829109363,
+      568.9952275577825
+    ],
+    "transfer_window_temporal_MSE": [
+      484.9541493733724,
+      553.3012736002604
+    ],
+    "native_distinct_local_intervals": [
+      230,
+      204
+    ],
+    "native_hold_p95_ticks": [
+      1.0,
+      2.0
+    ],
+    "native_hold_max_ticks": [
+      9,
+      2
+    ],
+    "native_source_delta_correlation": [
+      0.021169678942190812,
+      0.030503377412427583
+    ]
+  },
+  "fceumm": {
+    "all_near": {
+      "poses": 381,
+      "pixels": 13389208,
+      "baseline_MSE": 1734.691606752742,
+      "candidate_MSE": 922.441509609829,
+      "reduction": 0.46823890424154724
+    },
+    "local": {
+      "poses": 315,
+      "pixels": 11066008,
+      "baseline_MSE": 1741.952667303331,
+      "candidate_MSE": 759.17861737795,
+      "reduction": 0.5641795373503382
+    },
+    "closed_local": {
+      "poses": 94,
+      "pixels": 3308800,
+      "baseline_MSE": 907.9853449387492,
+      "candidate_MSE": 761.5910509348807,
+      "reduction": 0.1612297982780151
+    },
+    "open_local": {
+      "poses": 221,
+      "pixels": 7757208,
+      "baseline_MSE": 2097.6774430525347,
+      "candidate_MSE": 758.1496053734797,
+      "reduction": 0.6385766515798432
+    },
+    "local_callbacks": 315,
+    "transfer_callbacks": [
+      2421,
+      2473,
+      2498,
+      2584,
+      2663,
+      2840
+    ],
+    "source_temporal_MSE": [
+      659.0383055080621,
+      555.9258006525497
+    ],
+    "transfer_window_temporal_MSE": [
+      463.5327412923177,
+      526.5018971761068
+    ],
+    "native_distinct_local_intervals": [
+      230,
+      204
+    ],
+    "native_hold_p95_ticks": [
+      1.0,
+      2.0
+    ],
+    "native_hold_max_ticks": [
+      9,
+      2
+    ],
+    "native_source_delta_correlation": [
+      0.02048421286899076,
+      0.03091049575293665
+    ]
+  }
+}

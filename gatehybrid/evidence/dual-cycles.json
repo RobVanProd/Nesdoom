@@ -1,0 +1,58 @@
+{
+  "combat-type1-11": {
+    "callbacks": 3074,
+    "logic_max_cycles": 20964,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 861,
+    "floor_median_cycles": 2502.0,
+    "late": 0
+  },
+  "combat-type1-9": {
+    "callbacks": 1885,
+    "logic_max_cycles": 21235,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 588,
+    "floor_median_cycles": 2260,
+    "late": 0
+  },
+  "gate-heldout": {
+    "callbacks": 2896,
+    "logic_max_cycles": 20241,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1582,
+    "floor_median_cycles": 2204.0,
+    "late": 0
+  },
+  "gate": {
+    "callbacks": 2737,
+    "logic_max_cycles": 20241,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1582,
+    "floor_median_cycles": 2301,
+    "late": 0
+  },
+  "stress": {
+    "callbacks": 5260,
+    "logic_max_cycles": 20206,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1617,
+    "floor_median_cycles": 2524.0,
+    "late": 0
+  },
+  "tour": {
+    "callbacks": 3972,
+    "logic_max_cycles": 20241,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1582,
+    "floor_median_cycles": 2579.0,
+    "late": 0
+  },
+  "zig": {
+    "callbacks": 3650,
+    "logic_max_cycles": 20020,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1799,
+    "floor_median_cycles": 2412.0,
+    "late": 0
+  }
+}

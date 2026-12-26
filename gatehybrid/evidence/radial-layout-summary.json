@@ -1,0 +1,23 @@
+{
+  "grid": [
+    26,
+    16
+  ],
+  "origin": [
+    1456,
+    -2432
+  ],
+  "cell": 8,
+  "physical_rows": 506,
+  "grid_bytes": 1664,
+  "logical_ray_index_bytes": 72864,
+  "profile_codebook_bytes": 9216,
+  "logical_rgb_bytes": 223838208,
+  "native_index_banks": 10,
+  "note": "128 absolute headings, independent two-state original source door, 512 shared radial column profiles. True gameplay collision and other door state stay in existing main renderer.",
+  "cluster_count": 512,
+  "nonempty": 512,
+  "source_training_mse": 536.7142152960768,
+  "bytes_per_profile": 18,
+  "codebook_sha256": "48f85f1400f92a2c0a6365529b7fa867cb216fea28bb16e0ef93f1f0b7240d95"
+}

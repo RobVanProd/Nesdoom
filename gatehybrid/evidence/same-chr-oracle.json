@@ -1,0 +1,26 @@
+{
+  "stats": {
+    "all": {
+      "poses": 80,
+      "tiles": 43172,
+      "baseline_mse": 1893.456417064301,
+      "optimal_same_chr_mse": 551.463930433788,
+      "maximum_reduction": 0.7087527732543206
+    },
+    "closed": {
+      "poses": 20,
+      "tiles": 10820,
+      "baseline_mse": 1020.2963724584104,
+      "optimal_same_chr_mse": 382.64887939001846,
+      "maximum_reduction": 0.6249630110239208
+    },
+    "open": {
+      "poses": 60,
+      "tiles": 32352,
+      "baseline_mse": 2185.4813825265824,
+      "optimal_same_chr_mse": 607.9234646911319,
+      "maximum_reduction": 0.7218354411290724
+    }
+  },
+  "note": "Unimplementable oracle: choose best per-tile selector for exact source pose, not native rendering. All poses independent natural controller replay. Source and rendered reference only, excluding sprites."
+}

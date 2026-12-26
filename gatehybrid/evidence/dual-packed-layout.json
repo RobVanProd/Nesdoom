@@ -1,0 +1,77 @@
+{
+  "grid": [
+    26,
+    16
+  ],
+  "origin": [
+    1456,
+    -2432
+  ],
+  "cell": 8,
+  "physical_rows": 506,
+  "grid_bytes": 1664,
+  "logical_ray_index_bytes": 72864,
+  "profile_codebook_bytes": 18432,
+  "logical_rgb_bytes": 223838208,
+  "native_index_banks": 9,
+  "note": "128 absolute headings, independent two-state original source door, 512 shared radial column profiles. True gameplay collision and other door state stay in existing main renderer.",
+  "cluster_count": 512,
+  "nonempty": 512,
+  "bytes_per_profile": 18,
+  "codebook_sha256": "79d7243314f7c6f95795af1dcf32eac1f6b41bf85346a54f954166b4f965fcd0",
+  "dual_codebooks": true,
+  "exact_boundary_profiles": 133,
+  "interior_states": 306,
+  "transition_states": 200,
+  "edge_state_count": 38,
+  "transition_feather_units": 40.0,
+  "chroma_weight": 3.0,
+  "smoothing": 1.5,
+  "smooth_reports": [
+    {
+      "blend_mse": 285.7781066894531,
+      "neighbor_residual_mse": 693.1021907051203
+    },
+    {
+      "blend_mse": 288.0999755859375,
+      "neighbor_residual_mse": 630.7951822813392
+    },
+    {
+      "blend_mse": 293.21173095703125,
+      "neighbor_residual_mse": 607.1302311698797
+    },
+    {
+      "blend_mse": 296.30389404296875,
+      "neighbor_residual_mse": 595.3628558241171
+    },
+    {
+      "blend_mse": 297.9715881347656,
+      "neighbor_residual_mse": 590.0785100714204
+    }
+  ],
+  "source_dictionary_bytes": 18432,
+  "physical_usage": {
+    "art_banks": [
+      94,
+      105
+    ],
+    "routine_bottom_lookup_bank": 95,
+    "index_banks": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "packed_144byte_row_slots": 496,
+    "edge_256heading_rows": 38,
+    "original_state_rows": 506,
+    "unique_row_records": 482,
+    "byte_identical_shared_rows": 24,
+    "ray_index_bytes": 71424
+  }
+}

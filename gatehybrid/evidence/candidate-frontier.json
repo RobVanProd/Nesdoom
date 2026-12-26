@@ -1,0 +1,210 @@
+{
+  "radial": {
+    "nestopia": {
+      "near_RGB_reduction": 0.46867997168904707,
+      "closed_local_RGB_reduction": 0.36244111469275886,
+      "open_local_RGB_reduction": 0.6011947569492215,
+      "transfer_temporal_regression": 0.6509371658605765,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5080660245300804,
+      "closed_local_RGB_reduction": 0.25811664963661807,
+      "open_local_RGB_reduction": 0.6775358838461917,
+      "transfer_temporal_regression": 0.6643379233254461,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "feather": {
+    "nestopia": {
+      "near_RGB_reduction": 0.42863010310138494,
+      "closed_local_RGB_reduction": 0.2356624184719308,
+      "open_local_RGB_reduction": 0.5683180718251575,
+      "transfer_temporal_regression": 0.07935737714747315,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.46673434266303004,
+      "closed_local_RGB_reduction": 0.15523852369058722,
+      "open_local_RGB_reduction": 0.6375352795635381,
+      "transfer_temporal_regression": 0.08202944330744288,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "feather-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.5897092223654152,
+      "closed_local_RGB_reduction": 0.2727271664025642,
+      "open_local_RGB_reduction": 0.6977829356451809,
+      "transfer_temporal_regression": 0.0781788235266514,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5898937227743422,
+      "closed_local_RGB_reduction": 0.1698418643209304,
+      "open_local_RGB_reduction": 0.7124733154035856,
+      "transfer_temporal_regression": 0.08230893168845466,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "exact": {
+    "nestopia": {
+      "near_RGB_reduction": 0.4319838712680222,
+      "closed_local_RGB_reduction": 0.23546824970841074,
+      "open_local_RGB_reduction": 0.573158292843633,
+      "transfer_temporal_regression": 0.14093522926899782,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.46823890424154724,
+      "closed_local_RGB_reduction": 0.1612297982780151,
+      "open_local_RGB_reduction": 0.6385766515798432,
+      "transfer_temporal_regression": 0.1358461879267312,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "exact-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.5883952626391733,
+      "closed_local_RGB_reduction": 0.2572535154241826,
+      "open_local_RGB_reduction": 0.698028890330938,
+      "transfer_temporal_regression": 0.21462265567740535,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5872096586187747,
+      "closed_local_RGB_reduction": 0.14677745883305815,
+      "open_local_RGB_reduction": 0.7118424158340713,
+      "transfer_temporal_regression": 0.2062534374332683,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "chroma": {
+    "nestopia": {
+      "near_RGB_reduction": 0.40400823076735315,
+      "closed_local_RGB_reduction": 0.22152940148481115,
+      "open_local_RGB_reduction": 0.5357871109458024,
+      "transfer_temporal_regression": 0.13927175703205696,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.45479322392643495,
+      "closed_local_RGB_reduction": 0.1499234970340917,
+      "open_local_RGB_reduction": 0.6214723440168037,
+      "transfer_temporal_regression": 0.12911353985735308,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "chroma-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.5689695748438729,
+      "closed_local_RGB_reduction": 0.25822001286121765,
+      "open_local_RGB_reduction": 0.6738378336131443,
+      "transfer_temporal_regression": 0.20226705346555107,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5838904529936921,
+      "closed_local_RGB_reduction": 0.14909686416111012,
+      "open_local_RGB_reduction": 0.7074498876455689,
+      "transfer_temporal_regression": 0.19057862926960767,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "wide": {
+    "nestopia": {
+      "near_RGB_reduction": 0.3898775582662807,
+      "closed_local_RGB_reduction": 0.22499236921983878,
+      "open_local_RGB_reduction": 0.5148828326152468,
+      "transfer_temporal_regression": 0.10095711816781106,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.4353516898765821,
+      "closed_local_RGB_reduction": 0.19220171652438,
+      "open_local_RGB_reduction": 0.5859164274733479,
+      "transfer_temporal_regression": 0.09173165785982729,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "wide-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.5561007717725632,
+      "closed_local_RGB_reduction": 0.2316990467157234,
+      "open_local_RGB_reduction": 0.6611021953500195,
+      "transfer_temporal_regression": 0.14795758925049896,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5655321302592693,
+      "closed_local_RGB_reduction": 0.16222433438531636,
+      "open_local_RGB_reduction": 0.6831200653324786,
+      "transfer_temporal_regression": 0.13514571495009187,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "graph": {
+    "nestopia": {
+      "near_RGB_reduction": 0.39271377156600173,
+      "closed_local_RGB_reduction": 0.22879474877202877,
+      "open_local_RGB_reduction": 0.5182103050076381,
+      "transfer_temporal_regression": 0.07273280462563192,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.43395218116631673,
+      "closed_local_RGB_reduction": 0.16821764119566496,
+      "open_local_RGB_reduction": 0.5883470368475519,
+      "transfer_temporal_regression": 0.06516253233861202,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "graph-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.5549909492703188,
+      "closed_local_RGB_reduction": 0.2071946001158178,
+      "open_local_RGB_reduction": 0.6626950366892287,
+      "transfer_temporal_regression": 0.11844460872044449,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5636007977142772,
+      "closed_local_RGB_reduction": 0.1290827113133155,
+      "open_local_RGB_reduction": 0.684603995822989,
+      "transfer_temporal_regression": 0.10695902297581017,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "dual": {
+    "nestopia": {
+      "near_RGB_reduction": 0.39026016874101244,
+      "closed_local_RGB_reduction": 0.20743822467328887,
+      "open_local_RGB_reduction": 0.5188198161895665,
+      "transfer_temporal_regression": 0.08120206332512891,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.43892384584374233,
+      "closed_local_RGB_reduction": 0.1508819977929614,
+      "open_local_RGB_reduction": 0.5986440854702626,
+      "transfer_temporal_regression": 0.07465761509373858,
+      "hold_p95_ticks": 2.0
+    }
+  },
+  "dual-heldout": {
+    "nestopia": {
+      "near_RGB_reduction": 0.560328055080358,
+      "closed_local_RGB_reduction": 0.22502764814162723,
+      "open_local_RGB_reduction": 0.6671491167074124,
+      "transfer_temporal_regression": 0.12860239269790674,
+      "hold_p95_ticks": 2.0
+    },
+    "fceumm": {
+      "near_RGB_reduction": 0.5752599370573015,
+      "closed_local_RGB_reduction": 0.14121341748395,
+      "open_local_RGB_reduction": 0.697658262412923,
+      "transfer_temporal_regression": 0.1163574106632641,
+      "hold_p95_ticks": 2.0
+    }
+  }
+}
