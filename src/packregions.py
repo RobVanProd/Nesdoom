@@ -129,17 +129,92 @@ for idx,n in freq.most_common():
  if not all(k in appear for k in keys):continue
  patchSelect[idx]=len(patchRecords);patchRecords.append((v[0],[appear[k] for k in keys]))
  if len(patchRecords)>=int(__import__('os').environ.get('PATCH_BUDGET','256')):break
-# Map state IDs to exact appearance-only state (door profile order retained).
+# MMC5 standard extended attributes: one byte per displayed tile includes
+# 4 KiB CHR bank selector and independent 2-bit palette. Keep fixed row
+# tile IDs in CIRAM. The full strip (including source floor/ceiling and
+# independently chosen material palette) is a compact bank/color stream.
+# 62 selector banks + title BG/sprites in bank 62/63 = 256KiB CHR ROM.
+import numpy as np
+atlas=(p/'tiles.chr16').read_bytes()[8192:12288]
+patterns8=[atlas[16*i:16*(i+1)] for i in range(256)]
+weights=[collections.Counter() for _ in range(16)]
+for i,n in profileWeights.items():
+ for j,tid in enumerate(cols[pm[i]&2047]):weights[j][tid]+=n
+floorKeys=list(range(248,255))+list(range(1,10))
+rowMap=[];bankTiles=[]
+cat=lambda t: 'ceiling' if 208<=t<216 else 'floor' if 216<=t<224 or t in floorKeys else 'wall'
+# Preserve each plane tile and the live floor LUT by construction;
+# only substitute low-frequency wall patterns within their material.
+def matof(t):
+ if 64<=t<112:return (t-64)//12
+ if 112<=t<208:return (t-112)//24
+ if 224<=t<240:return (t%8)//2
+ return -1
+dist=lambda a,b:sum((x^y).bit_count() for x,y in zip(patterns8[a],patterns8[b]))
+allWeight=0;reductions=0
+for r,w in enumerate(weights):
+ required=sorted(set(w)&set(range(208,224)))
+ if r>=14:required+=floorKeys
+ # At least one valid candidate for each material group.
+ for m in range(4):
+  z=[t for t in w if matof(t)==m]
+  if z:required.append(max(z,key=w.get))
+ chosen=list(dict.fromkeys(required))
+ for t,n in w.most_common():
+  if t not in chosen and len(chosen)<62:chosen.append(t)
+ assert len(chosen)<=62
+ choices={t:j for j,t in enumerate(chosen)}
+ for t,n in w.items():
+  allWeight+=n
+  if t not in choices:
+   candidates=[q for q in chosen if cat(q)==cat(t) and (cat(t)!='wall' or matof(q)==matof(t))]
+   assert candidates,(r,t)
+   q=min(candidates,key=lambda q:(dist(t,q),-w.get(q,0),q))
+   choices[t]=choices[q];reductions+=n
+ rowMap.append(choices);bankTiles.append(chosen)
+chrData=bytearray(256*1024)
+# Font/marker in bank0 for the extended HUD. Title uses the final pair.
+chrData[:4096]=atlas
+title=(p/'tiles.chr16').read_bytes()[:8192]
+chrData[62*4096:64*4096]=title
+for r,chosen in enumerate(bankTiles):
+ for bank,tid in enumerate(chosen):
+  off=bank*4096+(160+r)*16
+  chrData[off:off+16]=patterns8[tid]
+(p/'tiles-exram.chr').write_bytes(chrData)
+(p/'exram-row-tiles.json').write_text(json.dumps(bankTiles))
+# New compact appearance includes actual per-tile color. Reuse identical
+# streams; reserve the old metadata floor bits for world-space sampling.
+baseCols=cols;baseMeta=meta;cols=[];meta=[];newKeys={};remap={}
+def encoded(old,pairCode):
+ k=old,pairCode
+ if k in remap:return remap[k]
+ far,near=divmod(pairCodes[pairCode],3);mat=(baseMeta[old]>>1)&3
+ pp=[]
+ for r,t in enumerate(baseCols[old]):
+  # MMC5 applies palette per tile, no 16x16 alias at a ledge.
+  palette=3 if 208<=t<216 else [3,2,1][far if r<13 else near] if 216<=t<224 else mat
+  pp.append(palette*64+rowMap[r][t])
+ q=tuple(pp),baseMeta[old]
+ if q not in newKeys:
+  newKeys[q]=len(cols);cols.append(pp);meta.append(baseMeta[old])
+ remap[k]=newKeys[q];return remap[k]
+pmOriginal=pm
+pm=[encoded(x&2047,x>>11) for x in pm]
+farPm=[encoded(x,0) for x in farPm]
+# Remap the full ordered gate state with its exact independent dynamic
+# collision selection. Palette is baked into the display appearance only.
 smap={};stm=[];statevec=[]
 for v in states:
  q=(pm[v[0]],)+tuple(x for i in range(1,len(v),2) for x in (v[i],pm[v[i+1]]))
  if len(v)>1:
-  # Keep door records compact with a neutral plane palette. They still
-  # retain exact independent live gate selection and portal geometry.
   q=(farPm[v[0]],)+tuple(x for i in range(1,len(v),2) for x in (v[i],farPm[v[i+1]]))
  if q not in smap:smap[q]=len(statevec);statevec.append(q)
  stm.append(smap[q])
 assert len(statevec)<16384,len(statevec)
+# Build color-conditioned phase patches, preserving the certified source
+# geometry and selecting globally frequent (not route-derived) variants.
+oldPatchRecords=patchRecords;patchRecords=[];patchRecordIds={}
 # Direct state IDs are appearance IDs; dynamic states get sparse bank pointer IDs.
 single=[];multi=[];encode={}
 for i,v in enumerate(statevec):
@@ -169,19 +244,26 @@ dm=multi
 rows=[];cellidx=[]
 for index,off in enumerate(ptr):
  if off<0:continue
- row=[];st=0
+ row=[];originalRow=[];st=0
  while True:
   e=rle[off];i=rle[off+1]+256*rle[off+2]+65536*rle[off+3];off+=4
-  row.extend([stm[i]]*(e-st+1));st=e+1
+  row.extend([stm[i]]*(e-st+1));originalRow.extend([i]*(e-st+1));st=e+1
   if e==255:break
  assert len(row)==256
  cell=len(rows)
  for a in range(256):
   z=patchmap[cell*256+a]
   if z in patchSelect:
-   k=patchSelect[z];base=statevec[row[a]]
-   if len(base)==1 and base[0]&2047==patchRecords[k][1][4]:
-    row[a]=0x4000|((base[0]>>11)<<8)|k
+   pk=patchSelect[z];raw=states[originalRow[a]]
+   if len(raw)!=1:continue
+   q=pmOriginal[raw[0]]
+   if q&2047!=oldPatchRecords[pk][1][4]:continue
+   code=q>>11
+   patch=(oldPatchRecords[pk][0],tuple(encoded(j,code) for j in oldPatchRecords[pk][1]))
+   if patch not in patchRecordIds and len(patchRecords)<256:
+    patchRecordIds[patch]=len(patchRecords);patchRecords.append(patch)
+   if patch in patchRecordIds:
+    row[a]=0x4000|patchRecordIds[patch]
  rows.append(row);cellidx.append(index)
 
 # Encoded global state IDs are shared across all cells. Four-angle
@@ -259,7 +341,7 @@ blockData=bytearray()
 for block in blocks:
  for v in block:blockData.extend(struct.pack('<H',v))
 blockBase=addBanks(blockData)
-assert len(cols)<=2048,len(cols)
+assert len(cols)<=4096,len(cols)
 colors=bytearray()
 for page in range(2*((len(cols)+511)//512)):
  for r in range(16):
@@ -314,37 +396,11 @@ with (p/'region.inc').open('w') as f:
   for frac in range(8):
    vals=[(v[1][frac]>>shift)&255 for v in patchRecords]+[0]*(256-len(patchRecords))
    for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
- f.write('.align 256\nappearanceRoles:\n')
- for i in range(0,len(appearanceRoles),16):f.write('.byte '+','.join(map(str,appearanceRoles[i:i+16]))+'\n')
- # The complete five-byte left quadrant pattern is reusable. Across
- # all actual source geometry/pair states and all certified phase
- # variants, the dictionary is small enough for 8-bit indexing.
- actualProfiles={(x&2047,x>>11) for x in pm}
- for v in statevec:actualProfiles.update((x&2047,x>>11) for x in v[::2])
- for row in rows:
-  for x in row:
-   if x&0x4000:
-    actualProfiles.update((j,(x>>8)&7) for j in patchRecords[x&255][1])
- combos={(appearanceRoles[a],(meta[a]>>1&3)+4*p) for a,p in actualProfiles}
- assert len(roles)<=128
- colorMap=bytearray(32*128)
- patternIds={};patterns=[]
- for roleid,code in sorted(combos):
-  wall=code&3;far,near=divmod(pairCodes[code>>2],3)
-  palettes=[wall,[3,2,1][far],[3,2,1][near],3]
-  q=tuple(palettes[z&3]+16*palettes[z>>2] for z in roles[roleid])
-  if q not in patternIds:patternIds[q]=len(patterns);patterns.append(q)
-  colorMap[code*128+roleid]=patternIds[q]
- assert len(patterns)<=255,len(patterns)
- f.write('colorMapLo: .byte '+','.join(str((j*128)&255) for j in range(32))+'\n')
- f.write('colorMapHi: .byte '+','.join('>colorMap+'+str(j//2) for j in range(32))+'\n')
- f.write('.segment "GFXBANK"\n.align 256\ncolorMap:\n')
- for i in range(0,len(colorMap),16):f.write('.byte '+','.join(map(str,colorMap[i:i+16]))+'\n')
- for side in ('Left','Right'):
-  for j in range(5):
-   f.write('.align 256\ncolor'+side+str(j)+':\n')
-   values=[p[j]<<(0 if side=='Left' else 2) for p in patterns]+[0]*(256-len(patterns))
-   for i in range(0,256,16):f.write('.byte '+','.join(map(str,values[i:i+16]))+'\n')
+ f.write('.segment "GFXBANK"\n')
+ for r in (14,15):
+  f.write('exFloor'+str(r)+':\n')
+  vals=[rowMap[r].get(t,0) for t in range(256)]
+  for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
-print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'near_variants_available':len(nearFreq),'near_variants_selected':len(selectedNear),'near_variant_budget':nearBudget,'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*16,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))
+print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'near_variants_available':len(nearFreq),'near_variants_selected':len(selectedNear),'near_variant_budget':nearBudget,'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*16,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'weighted_source_tile_uses':allWeight,'weighted_low_frequency_tile_substitutions':reductions,'exram_pattern_banks':62,'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))

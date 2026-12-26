@@ -42,15 +42,27 @@ Alternate source-space route (generated from source geometry, not packed into
 the ROM):
 
     python verify/zigzag_way.py /path/to/DOOM1.WAD build build/zigzag-way.txt
-    PARK_YAW=128 build/nestopia-check build/Nesdoom-v7-texture.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
-    PARK_YAW=128 build/fceumm-check build/Nesdoom-v7-texture.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
+    PARK_YAW=128 build/nestopia-check build/Nesdoom-exram16.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
+    PARK_YAW=128 build/fceumm-check build/Nesdoom-exram16.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
 
 For the texture study, use read-only raydump telemetry from V6 and V7 pad replay.
 Get the candidate APPEARBASE decimal bank number from build/region.inc.
 
-    python verify/compare_texture.py /path/to/DOOM1.WAD build/layout.json /path/V6.nes /path/V6.csv /path/V6-rays.bin build/Nesdoom-v7-texture.nes build/tour.csv build/V7-rays.bin --candidate-base 115
+    python verify/compare_texture.py /path/to/DOOM1.WAD build/layout.json /path/V6.nes /path/V6.csv /path/V6-rays.bin build/Nesdoom-exram16.nes build/tour.csv build/V7-rays.bin --candidate-base 115
 
 The detailed comparison JSON retains older internal key names "frame_v4"/"v4_correct"
 for the first (V6) argument and "frame_v5"/"v5_correct" for V7. The script parses actual
 ROM bytes, pattern tables and read-only RAM. A software source-linedef view is
 reference-only and not a native Doom game render.
+
+For the extended-attribute build, use compare_extended.py instead of the V7
+compare_texture.py. The builder emits exram-row-tiles.json locally: it maps
+the fixed row's CHR-bank selector to input tile category for metric decoding.
+
+    BASE=$(sed -n 's/^APPEARBASE=//p' build/region.inc)
+    python verify/compare_extended.py /path/to/DOOM1.WAD build/layout.json /path/V7.nes /path/V7.csv /path/V7-rays.bin build/Nesdoom-exram16.nes build/tour.csv build/rays.bin build/exram-row-tiles.json --base "$BASE"
+    python verify/raster_audit.py build/nestopia-check build/Nesdoom-exram16.nes build/tour.pad build/tour.csv build/rays.bin --base "$BASE"
+
+Construct rays.bin with headless-raydump.c and run the raster audit separately
+with each core's recorded pad, trace and ray dump. The final ExRAM write sequence
+is actual 6502 memory traffic, not host control of the rendered image.

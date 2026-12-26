@@ -1,7 +1,7 @@
 ; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, passive MMC5 PRG banking only.
 .setcpu "6502"
 .segment "HEADER"
-.byte $4e,$45,$53,$1a,64,2,$50,0,0,0,0,0,0,0,0,0
+.byte $4e,$45,$53,$1a,64,32,$50,0,0,0,0,0,0,0,0,0
 ; Public telemetry in internal NES RAM for reproducible, frame-by-frame validation.
 nmic=$00
 simtick=$01
@@ -331,6 +331,7 @@ reset:
  jsr switch
  jsr vwrite
  jsr vstatic
+ jsr gameStatic
  lda #$88 ; NMI on, sprites second pattern table, BG first
  sta $2000
  lda #0
@@ -378,8 +379,7 @@ loop:
  jsr floor
  lda #9
  sta proof
- jsr colors
-: lda #3
+ : lda #3
  sta proof
  jsr sprites
  lda #4
@@ -459,7 +459,17 @@ ppuCommit:
  lda #0
  sta $2005
  sta $2005
+ lda mode
+ beq @titleNT
+ lda #1
+ sta $5104
+ lda #$8a
+ bne @restoreNT
+@titleNT:
+ lda #0
+ sta $5104
  lda #$88
+@restoreNT:
  sta $2000
  lda #$1e
  sta $2001
@@ -1353,13 +1363,6 @@ render:
  lda lastStateLo
  tay
  jsr resolvePatch
- lda lastStateHi
- and #7
- asl a
- asl a
- asl a
- ora faceid1
- sta faceid1
  jmp @profile
 @normalState:
  lda faceid1
@@ -1460,13 +1463,11 @@ render:
  lda faceid0
  sta raySpan,x
  tay
- lda faceid1
- lsr a
- and #$1c
+ lda #0
  sta rayColorPair,x
  sta lastColorPair
  lda faceid1
- and #7
+ and #$0f
  sta stepKey,x
  clc
  adc #>appearanceMeta
@@ -1598,16 +1599,22 @@ loop:
  tay
  lda floorlut,y
  tay
+ lda .ident(.sprintf("exFloor%d",R)),y
+ sta temps
  lda rayMeta,x
  and #(1<<(R-10))
  beq pair2
- tya
+ lda display+32*R,x
+ and #$c0
+ ora temps
  sta display+32*R,x
 pair2:
  lda rayMeta+1,x
  and #(1<<(R-10))
  beq step
- tya
+ lda display+32*R+1,x
+ and #$c0
+ ora temps
  sta display+32*R+1,x
 step:
  clc
@@ -1626,82 +1633,6 @@ step:
  floorrow 14,floor1U,floor1V,floor1D,floor1E
  floorrow 15,floor2U,floor2V,floor2D,floor2E
  rts
-colorForRay:
- ; X = representative column. Lookup the already resolved complete
- ; five-byte attribute-half pattern: all legal source role/palette
- ; combinations, including live phase corrections and gates.
- lda rayMeta,x
- lsr a
- and #3
- ora rayColorPair,x
- tay
- lda colorMapLo,y
- sta colorPtr
- lda colorMapHi,y
- sta colorPtr+1
- lda #0
- sta crossPtr
- lda stepKey,x
- clc
- adc #>appearanceRoles
- sta crossPtr+1
- ldy raySpan,x
- lda (crossPtr),y
- tay
- lda (colorPtr),y
- rts
-colors:
- lda #0
- sta attrDirty
- sta attrGroup
- lda viewReuse
- beq @group
- rts
-@group:
- lda attrGroup
- asl a
- asl a
- tax
- inx
- jsr colorForRay
- sta leftPat
- lda attrGroup
- asl a
- asl a
- tax
- inx
- inx
- inx
- jsr colorForRay
- sta rightPat
- ldy attrGroup
- cmp colorCodeCache,y
- bne @different
- lda leftPat
- cmp colorPatternCache,y
- beq @next
-@different:
- lda leftPat
- sta colorPatternCache,y
- lda rightPat
- sta colorCodeCache,y
- tay
- ldx leftPat
-.repeat 5,R
- lda .ident(.sprintf("colorLeft%d",R)),x
- ora .ident(.sprintf("colorRight%d",R)),y
- ldx attrGroup
- sta attrs+8*R,x
- ldx leftPat
-.endrepeat
- inc attrDirty
-@next:
- inc attrGroup
- lda attrGroup
- cmp #8
- beq :+
- jmp @group
-: rts
 ; Source-grid LOS for the 12 fixed enemies, baked at the same
 ; snapped cell centre as the view. No visible pair crosses a door
 ; in this map; converter asserts that property. Hidden/distant
@@ -2040,13 +1971,7 @@ vwrite:
  lda mode
  cmp prevStatus
  beq @scene
- ldx mode
- beq :+
- lda #1
- bne :++
-: lda #0
-: sta $5127
- lda #$3f
+  lda #$3f
  sta $2006
  lda #1
  sta $2006
@@ -2066,19 +1991,14 @@ vwrite:
  lda #$28
  sta $2007
 @scene:
- bit $2002
- lda #$20
- sta $2006
- lda #$a0
- sta $2006
  lda mode
  bne :+
- jmp @drawtitle
+ jmp @titleScene
 :
- ; Write just changed upper spans directly from passive ROM. No CPU tile
- ; framebuffer copy of the upper 13 rows. PPU increment32 selects columns.
- lda #$8c
- sta $2000
+ lda #$28
+ sta attrDirty ; scratch: HUD nametable high byte
+ lda #2
+ sta $5104 ; CPU read/write ordinary ExRAM while PPU forced blank
  lda dirtyCount
  bne :+
  jmp @floorOnly
@@ -2094,12 +2014,6 @@ vwrite:
  bne :+
  jmp @nextDirty
 :
- lda #$20
- sta $2006
- txa
- clc
- adc #$a0
- sta $2006
  lda stepKey,x
  lsr a
  clc
@@ -2118,7 +2032,7 @@ vwrite:
  ldx raySpan,y
 .repeat 13,I
  lda $a000+I*256,x
- sta $2007
+ sta $5ca0+I*32,y
 .endrepeat
  jmp @nextDirty
 @upper:
@@ -2126,7 +2040,7 @@ vwrite:
  ldx raySpan,y
 .repeat 13,I
  lda $b000+I*256,x
- sta $2007
+ sta $5ca0+I*32,y
 .endrepeat
 @nextDirty:
  inc col
@@ -2137,48 +2051,29 @@ vwrite:
 :
  jmp @dirtyLoop
 @floorOnly:
- lda #$88
- sta $2000
- ; Bottom rows retain live world-space floor sampling.
- lda #$22
- sta $2006
  lda viewReuse
  beq :+
  jmp @floorNear
 :
- lda #$40
- sta $2006
 .repeat 32,I
  lda display+416+I
- sta $2007
+ sta $5e40+I
 .endrepeat
- jmp @floorData
 @floorNear:
- lda #$60
- sta $2006
-@floorData:
 .repeat 64,I
  lda display+448+I
- sta $2007
+ sta $5e60+I
 .endrepeat
-@attributes:
- lda attrDirty
- bne :+
- jmp @statusJump
-:
- ; rows 1..5 of attribute table are the actual room colors.
- lda #$23
- sta $2006
- lda #$c8
- sta $2006
-.repeat 5,R
-.repeat 8,I
- lda attrs+R*8+I
- sta $2007
-.endrepeat
-.endrepeat
-@statusJump:
  jmp @status
+@titleScene:
+ lda #0
+ sta $5104
+ lda #$20
+ sta attrDirty
+ bit $2002
+ sta $2006
+ lda #$a0
+ sta $2006
 @drawtitle:
  lda titlepainted
  bne @status
@@ -2200,7 +2095,7 @@ vwrite:
  cmp oldHP
  beq @ammoHUD
  sta oldHP
- lda #$20
+ lda attrDirty
  sta $2006
  lda #$65
  sta $2006
@@ -2211,7 +2106,7 @@ vwrite:
  cmp oldAmmo
  beq @fragHUD
  sta oldAmmo
- lda #$20
+ lda attrDirty
  sta $2006
  lda #$6d
  sta $2006
@@ -2222,7 +2117,7 @@ vwrite:
  cmp oldFrags
  beq @noHUD
  sta oldFrags
- lda #$20
+ lda attrDirty
  sta $2006
  lda #$75
  sta $2006
@@ -2237,7 +2132,7 @@ vwrite:
  sta oldAmmo
  lda frags
  sta oldFrags
- lda #$20
+ lda attrDirty
  sta $2006
  lda #$62
  sta $2006
@@ -2278,7 +2173,7 @@ vwrite:
  sta $2007
  ldx frags
  jsr number
- lda #$20
+ lda attrDirty
  sta $2006
  lda #$80 ; control line row 4
  sta $2006
@@ -2329,6 +2224,65 @@ vstatic:
  dex
  bne :-
  rts
+gameStatic:
+ lda #$28
+ sta $2006
+ lda #0
+ sta $2006
+ ldx #4
+ ldy #0
+: sta $2007
+ iny
+ bne :-
+ dex
+ bne :-
+ lda #$28
+ sta $2006
+ lda #$21
+ sta $2006
+ ldx #0
+: lda title,x
+ beq :+
+ sec
+ sbc #32
+ sta $2007
+ inx
+ bne :-
+: lda #$28
+ sta $2006
+ lda #$a0
+ sta $2006
+ ldx #0
+@row:
+ txa
+ clc
+ adc #160
+ ldy #32
+: sta $2007
+ dey
+ bne :-
+ inx
+ cpx #16
+ bne @row
+ lda #$2a
+ sta $2006
+ lda #$df
+ sta $2006
+ lda #255
+ sta $2007
+ lda #2
+ sta $5104
+ lda #$c0
+ ldx #0
+: sta $5c00,x
+ sta $5d00,x
+ sta $5e00,x
+ sta $5f00,x
+ inx
+ bne :-
+ lda #0
+ sta $5104
+ rts
 number:lda tens,x
  sta $2007
  lda units,x
@@ -2370,12 +2324,75 @@ power:
  sta $5117
  lda #0
  sta $5101 ; 8 KiB CHR mode, normal pattern tables
- sta $5127
- sta $5104 ; no extended attribute, ExRAM not used
+ sta $5104
+ lda #31
+ sta $5127 ; no extended attribute, ExRAM not used
  lda #$50
  sta $5105 ; ordinary horizontal nametable mirroring
  jmp reset
 .segment "VECTORS"
 .word nmi, power, irq
-.segment "CHRDATA"
-.incbin "tiles.chr16"
+.segment "CHRDATA0"
+.incbin "tiles-exram.chr",0,8192
+.segment "CHRDATA1"
+.incbin "tiles-exram.chr",8192,8192
+.segment "CHRDATA2"
+.incbin "tiles-exram.chr",16384,8192
+.segment "CHRDATA3"
+.incbin "tiles-exram.chr",24576,8192
+.segment "CHRDATA4"
+.incbin "tiles-exram.chr",32768,8192
+.segment "CHRDATA5"
+.incbin "tiles-exram.chr",40960,8192
+.segment "CHRDATA6"
+.incbin "tiles-exram.chr",49152,8192
+.segment "CHRDATA7"
+.incbin "tiles-exram.chr",57344,8192
+.segment "CHRDATA8"
+.incbin "tiles-exram.chr",65536,8192
+.segment "CHRDATA9"
+.incbin "tiles-exram.chr",73728,8192
+.segment "CHRDATA10"
+.incbin "tiles-exram.chr",81920,8192
+.segment "CHRDATA11"
+.incbin "tiles-exram.chr",90112,8192
+.segment "CHRDATA12"
+.incbin "tiles-exram.chr",98304,8192
+.segment "CHRDATA13"
+.incbin "tiles-exram.chr",106496,8192
+.segment "CHRDATA14"
+.incbin "tiles-exram.chr",114688,8192
+.segment "CHRDATA15"
+.incbin "tiles-exram.chr",122880,8192
+.segment "CHRDATA16"
+.incbin "tiles-exram.chr",131072,8192
+.segment "CHRDATA17"
+.incbin "tiles-exram.chr",139264,8192
+.segment "CHRDATA18"
+.incbin "tiles-exram.chr",147456,8192
+.segment "CHRDATA19"
+.incbin "tiles-exram.chr",155648,8192
+.segment "CHRDATA20"
+.incbin "tiles-exram.chr",163840,8192
+.segment "CHRDATA21"
+.incbin "tiles-exram.chr",172032,8192
+.segment "CHRDATA22"
+.incbin "tiles-exram.chr",180224,8192
+.segment "CHRDATA23"
+.incbin "tiles-exram.chr",188416,8192
+.segment "CHRDATA24"
+.incbin "tiles-exram.chr",196608,8192
+.segment "CHRDATA25"
+.incbin "tiles-exram.chr",204800,8192
+.segment "CHRDATA26"
+.incbin "tiles-exram.chr",212992,8192
+.segment "CHRDATA27"
+.incbin "tiles-exram.chr",221184,8192
+.segment "CHRDATA28"
+.incbin "tiles-exram.chr",229376,8192
+.segment "CHRDATA29"
+.incbin "tiles-exram.chr",237568,8192
+.segment "CHRDATA30"
+.incbin "tiles-exram.chr",245760,8192
+.segment "CHRDATA31"
+.incbin "tiles-exram.chr",253952,8192

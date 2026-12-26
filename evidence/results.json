@@ -1,32 +1,5 @@
 {
-  "art/trial512preserve/tour.csv": {
-    "callbacks": 4183,
-    "hardware_nmi": 4180,
-    "sim_ticks": 4180,
-    "scene_publications": 4180,
-    "missed_ticks": 0,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1696,
-      "wall_changes": 302
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 2033,
-      "wall_changes": 2028
-    }
-  },
-  "art/trial512preserve/fce.csv": {
+  "exram/build/tour.csv": {
     "callbacks": 4183,
     "hardware_nmi": 4179,
     "sim_ticks": 4179,
@@ -44,25 +17,25 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1696,
-      "wall_changes": 302
+      "scenery_changes": 1699,
+      "wall_changes": 300
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2033,
-      "wall_changes": 2028
+      "scenery_changes": 2029,
+      "wall_changes": 2024
     }
   },
-  "art/trial512preserve/stress.csv": {
-    "callbacks": 5471,
-    "hardware_nmi": 5468,
-    "sim_ticks": 5468,
-    "scene_publications": 5468,
+  "exram/build/fce.csv": {
+    "callbacks": 4183,
+    "hardware_nmi": 4178,
+    "sim_ticks": 4178,
+    "scene_publications": 4178,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
     "mode": 2,
-    "hp": 83,
+    "hp": 91,
     "ammo": 37,
     "frags": 3,
     "doors_mask": 13,
@@ -71,16 +44,16 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1696,
-      "wall_changes": 301
+      "scenery_changes": 1699,
+      "wall_changes": 300
     },
     "turning": {
-      "ticks": 3398,
-      "scenery_changes": 3264,
-      "wall_changes": 3259
+      "ticks": 2112,
+      "scenery_changes": 2029,
+      "wall_changes": 2024
     }
   },
-  "art/trial512preserve/fce-stress.csv": {
+  "exram/build/stress.csv": {
     "callbacks": 5471,
     "hardware_nmi": 5467,
     "sim_ticks": 5467,
@@ -98,43 +71,43 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1696,
-      "wall_changes": 301
+      "scenery_changes": 1699,
+      "wall_changes": 299
     },
     "turning": {
       "ticks": 3398,
-      "scenery_changes": 3264,
-      "wall_changes": 3259
+      "scenery_changes": 3260,
+      "wall_changes": 3255
     }
   },
-  "art/build/zig-v7.csv": {
-    "callbacks": 3770,
-    "hardware_nmi": 3767,
-    "sim_ticks": 3767,
-    "scene_publications": 3767,
+  "exram/build/fce-stress.csv": {
+    "callbacks": 5471,
+    "hardware_nmi": 5466,
+    "sim_ticks": 5466,
+    "scene_publications": 5466,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
-    "mode": 1,
-    "hp": 91,
+    "mode": 2,
+    "hp": 83,
     "ammo": 37,
     "frags": 3,
-    "doors_mask": 11,
-    "x": 24198,
-    "y": 9842,
+    "doors_mask": 13,
+    "x": 30318,
+    "y": 22150,
     "yaw": 128,
     "moving": {
-      "ticks": 1424,
-      "scenery_changes": 1239,
-      "wall_changes": 241
+      "ticks": 1830,
+      "scenery_changes": 1699,
+      "wall_changes": 299
     },
     "turning": {
-      "ticks": 2112,
-      "scenery_changes": 2033,
-      "wall_changes": 2029
+      "ticks": 3398,
+      "scenery_changes": 3260,
+      "wall_changes": 3255
     }
   },
-  "art/build/zig-v7-fce.csv": {
+  "exram/build/zig.csv": {
     "callbacks": 3770,
     "hardware_nmi": 3766,
     "sim_ticks": 3766,
@@ -152,13 +125,40 @@
     "yaw": 128,
     "moving": {
       "ticks": 1424,
-      "scenery_changes": 1239,
-      "wall_changes": 241
+      "scenery_changes": 1241,
+      "wall_changes": 244
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2033,
-      "wall_changes": 2029
+      "scenery_changes": 2032,
+      "wall_changes": 2028
+    }
+  },
+  "exram/build/zig-fce.csv": {
+    "callbacks": 3770,
+    "hardware_nmi": 3765,
+    "sim_ticks": 3765,
+    "scene_publications": 3765,
+    "missed_ticks": 0,
+    "deferred_restores": 1,
+    "late": 0,
+    "mode": 1,
+    "hp": 91,
+    "ammo": 37,
+    "frags": 3,
+    "doors_mask": 11,
+    "x": 24198,
+    "y": 9842,
+    "yaw": 128,
+    "moving": {
+      "ticks": 1424,
+      "scenery_changes": 1241,
+      "wall_changes": 244
+    },
+    "turning": {
+      "ticks": 2112,
+      "scenery_changes": 2032,
+      "wall_changes": 2028
     }
   }
 }
