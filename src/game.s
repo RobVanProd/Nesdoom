@@ -278,6 +278,10 @@ targetDist=$06e7
 prevCrowd=$06e8
 currentCrowd=$06e9
 crowdFirst=$06ea
+hudFaceState=$06eb
+hudColumn=$06ec
+hudDigitA=$06ed
+hudDigitB=$06ee
 deferredNMI=$0630
 overlapLo=$0631
 overlapHi=$0632
@@ -3304,7 +3308,9 @@ vwrite_drawtitle:
  bne :-
 vwrite_status:
  lda mode
- cmp prevStatus
+ beq :+
+ jmp gameHUDStatus
+: cmp prevStatus
  bne vwrite_newHUD
  lda hp
  cmp oldHP
@@ -3463,17 +3469,16 @@ gameStatic:
  bne :-
  lda #$28
  sta $2006
- lda #$01
+ lda #0
  sta $2006
  ldx #0
-: lda title,x
- beq :+
- sec
- sbc #32
+@hudInit:
+ lda hudMap,x
  sta $2007
  inx
- bne :-
-: lda #$28
+ cpx #96
+ bne @hudInit
+lda #$28
  sta $2006
  lda #$60
  sta $2006
@@ -3505,8 +3510,141 @@ gameStatic:
  sta $5f00,x
  inx
  bne :-
+ ldx #0
+@hudAttr:
+ lda hudAttrs,x
+ sta $5c00,x
+ inx
+ cpx #96
+ bne @hudAttr
  lda #0
  sta $5104
+ rts
+gameHUDStatus:
+ ; Mode change updates the actual fixed 24px status panel. All changes
+ ; are normal PPU nametable writes, within the existing blank interval.
+ cmp prevStatus
+ beq @hp
+ sta prevStatus
+ lda #$ff
+ sta oldHP
+ sta oldAmmo
+ sta oldFrags
+ sta hudFaceState
+ jsr hudMessage
+@hp:
+ lda hp
+ cmp oldHP
+ beq @ammo
+ sta oldHP
+ tax
+ ldy #9
+ jsr hudNumber
+ jsr hudFace
+@ammo:
+ lda ammo
+ cmp oldAmmo
+ beq @frags
+ sta oldAmmo
+ tax
+ ldy #2
+ jsr hudNumber
+@frags:
+ lda frags
+ cmp oldFrags
+ beq @done
+ sta oldFrags
+ tax
+ ldy #20
+ jsr hudNumber
+@done:
+ rts
+hudNumber:
+ ; X=live two-digit number, Y=tile column. Real original Doom glyphs
+ ; occupy two 8px rows; no prerecorded HUD frame or fake counters.
+ lda tens,x
+ and #$0f
+ sta hudDigitA
+ lda units,x
+ and #$0f
+ sta hudDigitB
+ sty hudColumn
+ lda #$28
+ sta $2006
+ sty $2006
+ ldx hudDigitA
+ lda hudDigitTop,x
+ sta $2007
+ ldx hudDigitB
+ lda hudDigitTop,x
+ sta $2007
+ lda #$28
+ sta $2006
+ lda hudColumn
+ clc
+ adc #32
+ sta $2006
+ ldx hudDigitA
+ lda hudDigitBottom,x
+ sta $2007
+ ldx hudDigitB
+ lda hudDigitBottom,x
+ sta $2007
+ rts
+hudFace:
+ ; Choose the owner's actual healthy, damaged, critical or dead face.
+ ; Update only on live HP tier changes, not every simulation tick.
+ ldx #3
+ lda hp
+ beq @chosen
+ dex
+ cmp #35
+ bcc @chosen
+ dex
+ cmp #75
+ bcc @chosen
+ dex
+@chosen:
+ txa
+ cmp hudFaceState
+ beq @done
+ sta hudFaceState
+ asl a
+ asl a
+ sta temps
+ asl a
+ clc
+ adc temps
+ tax
+ .repeat 3,R
+ lda #$28
+ sta $2006
+ lda #(14+R*32)
+ sta $2006
+ .repeat 4,C
+ lda hudFaces,x
+ sta $2007
+ inx
+ .endrepeat
+ .endrepeat
+@done:
+ rts
+hudMessage:
+ ; Mode-dependent E1M1 / controls / CLEARED / YOU DIED status.
+ ldx mode
+ lda hudMsgOffsets,x
+ tax
+ .repeat 3,R
+ lda #$28
+ sta $2006
+ lda #(24+R*32)
+ sta $2006
+ .repeat 8,C
+ lda hudMessages,x
+ sta $2007
+ inx
+ .endrepeat
+ .endrepeat
  rts
 number:lda tens,x
  sta $2007
@@ -3520,6 +3658,8 @@ number:lda tens,x
 .include "use.inc"
 .include "pickup.inc"
 .include "enemygraph.inc"
+.include "hud.inc"
+hudMsgOffsets:.byte 0,0,24,48
 palettes:
 .byte $0f,$07,$16,$28, $0f,$2d,$08,$19, $0f,$01,$11,$21, $0f,$2d,$00,$20
 .byte $0f,$2d,$10,$30, $0f,$06,$16,$27, $0f,$2d,$00,$10, $0f,$17,$28,$30
@@ -3564,66 +3704,66 @@ power:
 .segment "VECTORS"
 .word nmi, power, irq
 .segment "CHRDATA0"
-.incbin "tiles-exram-rich.chr",0,8192
+.incbin "tiles-exram-hud.chr",0,8192
 .segment "CHRDATA1"
-.incbin "tiles-exram-rich.chr",8192,8192
+.incbin "tiles-exram-hud.chr",8192,8192
 .segment "CHRDATA2"
-.incbin "tiles-exram-rich.chr",16384,8192
+.incbin "tiles-exram-hud.chr",16384,8192
 .segment "CHRDATA3"
-.incbin "tiles-exram-rich.chr",24576,8192
+.incbin "tiles-exram-hud.chr",24576,8192
 .segment "CHRDATA4"
-.incbin "tiles-exram-rich.chr",32768,8192
+.incbin "tiles-exram-hud.chr",32768,8192
 .segment "CHRDATA5"
-.incbin "tiles-exram-rich.chr",40960,8192
+.incbin "tiles-exram-hud.chr",40960,8192
 .segment "CHRDATA6"
-.incbin "tiles-exram-rich.chr",49152,8192
+.incbin "tiles-exram-hud.chr",49152,8192
 .segment "CHRDATA7"
-.incbin "tiles-exram-rich.chr",57344,8192
+.incbin "tiles-exram-hud.chr",57344,8192
 .segment "CHRDATA8"
-.incbin "tiles-exram-rich.chr",65536,8192
+.incbin "tiles-exram-hud.chr",65536,8192
 .segment "CHRDATA9"
-.incbin "tiles-exram-rich.chr",73728,8192
+.incbin "tiles-exram-hud.chr",73728,8192
 .segment "CHRDATA10"
-.incbin "tiles-exram-rich.chr",81920,8192
+.incbin "tiles-exram-hud.chr",81920,8192
 .segment "CHRDATA11"
-.incbin "tiles-exram-rich.chr",90112,8192
+.incbin "tiles-exram-hud.chr",90112,8192
 .segment "CHRDATA12"
-.incbin "tiles-exram-rich.chr",98304,8192
+.incbin "tiles-exram-hud.chr",98304,8192
 .segment "CHRDATA13"
-.incbin "tiles-exram-rich.chr",106496,8192
+.incbin "tiles-exram-hud.chr",106496,8192
 .segment "CHRDATA14"
-.incbin "tiles-exram-rich.chr",114688,8192
+.incbin "tiles-exram-hud.chr",114688,8192
 .segment "CHRDATA15"
-.incbin "tiles-exram-rich.chr",122880,8192
+.incbin "tiles-exram-hud.chr",122880,8192
 .segment "CHRDATA16"
-.incbin "tiles-exram-rich.chr",131072,8192
+.incbin "tiles-exram-hud.chr",131072,8192
 .segment "CHRDATA17"
-.incbin "tiles-exram-rich.chr",139264,8192
+.incbin "tiles-exram-hud.chr",139264,8192
 .segment "CHRDATA18"
-.incbin "tiles-exram-rich.chr",147456,8192
+.incbin "tiles-exram-hud.chr",147456,8192
 .segment "CHRDATA19"
-.incbin "tiles-exram-rich.chr",155648,8192
+.incbin "tiles-exram-hud.chr",155648,8192
 .segment "CHRDATA20"
-.incbin "tiles-exram-rich.chr",163840,8192
+.incbin "tiles-exram-hud.chr",163840,8192
 .segment "CHRDATA21"
-.incbin "tiles-exram-rich.chr",172032,8192
+.incbin "tiles-exram-hud.chr",172032,8192
 .segment "CHRDATA22"
-.incbin "tiles-exram-rich.chr",180224,8192
+.incbin "tiles-exram-hud.chr",180224,8192
 .segment "CHRDATA23"
-.incbin "tiles-exram-rich.chr",188416,8192
+.incbin "tiles-exram-hud.chr",188416,8192
 .segment "CHRDATA24"
-.incbin "tiles-exram-rich.chr",196608,8192
+.incbin "tiles-exram-hud.chr",196608,8192
 .segment "CHRDATA25"
-.incbin "tiles-exram-rich.chr",204800,8192
+.incbin "tiles-exram-hud.chr",204800,8192
 .segment "CHRDATA26"
-.incbin "tiles-exram-rich.chr",212992,8192
+.incbin "tiles-exram-hud.chr",212992,8192
 .segment "CHRDATA27"
-.incbin "tiles-exram-rich.chr",221184,8192
+.incbin "tiles-exram-hud.chr",221184,8192
 .segment "CHRDATA28"
-.incbin "tiles-exram-rich.chr",229376,8192
+.incbin "tiles-exram-hud.chr",229376,8192
 .segment "CHRDATA29"
-.incbin "tiles-exram-rich.chr",237568,8192
+.incbin "tiles-exram-hud.chr",237568,8192
 .segment "CHRDATA30"
-.incbin "tiles-exram-rich.chr",245760,8192
+.incbin "tiles-exram-hud.chr",245760,8192
 .segment "CHRDATA31"
-.incbin "tiles-exram-rich.chr",253952,8192
+.incbin "tiles-exram-hud.chr",253952,8192

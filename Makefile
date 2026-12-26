@@ -5,7 +5,7 @@ LD65 ?= ld65
 BUILD ?= build
 WAD ?= DOOM1.WAD
 .PHONY: all
-all: $(BUILD)/Nesdoom-v15-combat.nes
+all: $(BUILD)/Nesdoom-v16-live-hud.nes
 $(BUILD)/tables.inc: $(WAD) src/convert.py
 	mkdir -p "$(BUILD)"
 	$(PYTHON) src/convert.py "$(WAD)" "$(BUILD)"
@@ -30,6 +30,10 @@ $(BUILD)/region.inc: $(BUILD)/profile-rle.bin $(BUILD)/use-atlas.bin src/enemygr
 	$(PYTHON) src/enemygraph.py "$(WAD)" "$(BUILD)" --mobile 12 --nodes 13 > "$(BUILD)/enemygraph.json"
 $(BUILD)/tiles-exram-rich.chr: $(BUILD)/region.inc src/tune_art.py verify/source_view.py
 	$(PYTHON) src/tune_art.py "$(WAD)" "$(BUILD)" --rich > "$(BUILD)/material-fit.json"
-$(BUILD)/Nesdoom-v15-combat.nes: src/game.s src/cart.cfg $(BUILD)/region.inc $(BUILD)/tiles-exram-rich.chr
+$(BUILD)/hud.inc: src/hud.py $(BUILD)/tiles-exram-rich.chr
+	$(PYTHON) src/hud.py "$(WAD)" "$(BUILD)" > "$(BUILD)/hud-generation.json"
+$(BUILD)/tiles-exram-hud.chr: $(BUILD)/hud.inc
+	@test -f "$@" || $(PYTHON) src/hud.py "$(WAD)" "$(BUILD)" > "$(BUILD)/hud-generation.json"
+$(BUILD)/Nesdoom-v16-live-hud.nes: src/game.s src/cart.cfg $(BUILD)/region.inc $(BUILD)/hud.inc $(BUILD)/tiles-exram-hud.chr
 	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
 	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"

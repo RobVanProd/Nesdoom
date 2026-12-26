@@ -1,0 +1,91 @@
+{
+  "training_frames": 198,
+  "actual_live_face_callbacks": 4063,
+  "face_and_mode_transitions": [
+    {
+      "callback": 120,
+      "mode": 1,
+      "hp": 99,
+      "face": 0
+    },
+    {
+      "callback": 4092,
+      "mode": 2,
+      "hp": 79,
+      "face": 0
+    }
+  ],
+  "palette_RGB": [
+    "000000",
+    "4f4f4f",
+    "666666",
+    "994e00",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "000000",
+    "4f4f4f",
+    "666666",
+    "ffffff"
+  ],
+  "results": [
+    {
+      "callback_offset": -1,
+      "frames": 1188,
+      "tested_pixels": 7299072,
+      "matching_pixels": 7299072,
+      "exact_frames": 1188,
+      "first_failures": []
+    },
+    {
+      "callback_offset": 0,
+      "frames": 1188,
+      "tested_pixels": 7299072,
+      "matching_pixels": 7298523,
+      "exact_frames": 1179,
+      "first_failures": [
+        [
+          1136,
+          6088
+        ],
+        [
+          1148,
+          6123
+        ],
+        [
+          1277,
+          6101
+        ],
+        [
+          1394,
+          6105
+        ],
+        [
+          1414,
+          6067
+        ],
+        [
+          1515,
+          6122
+        ],
+        [
+          2497,
+          6121
+        ],
+        [
+          2509,
+          6113
+        ],
+        [
+          4092,
+          5907
+        ]
+      ]
+    }
+  ]
+}

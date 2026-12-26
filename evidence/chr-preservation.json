@@ -1,0 +1,13 @@
+{
+  "total_CHR_bytes": 262144,
+  "changed_CHR_bytes": 1993,
+  "changed_bank": 61,
+  "within_previously_unused_pattern_indices_0_to_159": true,
+  "row_art_bytes_160_to_177_unchanged": true,
+  "sprite_CHR_unchanged": true,
+  "title_CHR_unchanged": true,
+  "changed_byte_range": [
+    249857,
+    252190
+  ]
+}

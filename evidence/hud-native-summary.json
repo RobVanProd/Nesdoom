@@ -1,0 +1,17 @@
+{
+  "clean_rom_sha256": "007b0577f0e1ed24cc4893a30b4d02636a6af566d9866f5eaf01d51b9c54fcdf",
+  "candidate_sha256": "007b0577f0e1ed24cc4893a30b4d02636a6af566d9866f5eaf01d51b9c54fcdf",
+  "exact_clean_rebuild": true,
+  "nestopia": {
+    "hud_tested_pixels": 18327552,
+    "hud_matching_pixels": 18327552,
+    "hud_tested_frames": 2983,
+    "hud_exact_frames": 2983
+  },
+  "fceumm": {
+    "hud_tested_pixels": 18327552,
+    "hud_matching_pixels": 18327552,
+    "hud_tested_frames": 2983,
+    "hud_exact_frames": 2983
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "training_frames": 208,
+  "actual_live_face_callbacks": 4192,
+  "face_and_mode_transitions": [
+    {
+      "callback": 120,
+      "mode": 1,
+      "hp": 99,
+      "face": 0
+    },
+    {
+      "callback": 2050,
+      "mode": 1,
+      "hp": 71,
+      "face": 1
+    },
+    {
+      "callback": 2950,
+      "mode": 1,
+      "hp": 31,
+      "face": 2
+    },
+    {
+      "callback": 3670,
+      "mode": 3,
+      "hp": 0,
+      "face": 3
+    },
+    {
+      "callback": 4191,
+      "mode": 1,
+      "hp": 99,
+      "face": 0
+    }
+  ],
+  "palette_RGB": [
+    "101010",
+    "585858",
+    "6c6c6c",
+    "ac4014",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "101010",
+    "585858",
+    "6c6c6c",
+    "ffffff"
+  ],
+  "results": [
+    {
+      "callback_offset": -1,
+      "frames": 1244,
+      "tested_pixels": 7643136,
+      "matching_pixels": 7643136,
+      "exact_frames": 1244,
+      "first_failures": []
+    },
+    {
+      "callback_offset": 0,
+      "frames": 1244,
+      "tested_pixels": 7643136,
+      "matching_pixels": 7640902,
+      "exact_frames": 1222,
+      "first_failures": [
+        [
+          1510,
+          6125
+        ],
+        [
+          1690,
+          6105
+        ],
+        [
+          1780,
+          6122
+        ],
+        [
+          1870,
+          6093
+        ],
+        [
+          1960,
+          6125
+        ],
+        [
+          2050,
+          5872
+        ],
+        [
+          2140,
+          6076
+        ],
+        [
+          2320,
+          6109
+        ],
+        [
+          2410,
+          6125
+        ],
+        [
+          2500,
+          6101
+        ],
+        [
+          2590,
+          6095
+        ],
+        [
+          2680,
+          6122
+        ]
+      ]
+    }
+  ]
+}

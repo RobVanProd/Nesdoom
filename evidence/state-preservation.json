@@ -1,0 +1,404 @@
+{
+  "routes": {
+    "ammo-hit": {
+      "callbacks": 2949,
+      "active_world_callbacks": 2829,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "ammo-miss": {
+      "callbacks": 2941,
+      "active_world_callbacks": 2821,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "combat-hit": {
+      "callbacks": 2011,
+      "active_world_callbacks": 1891,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "combat-miss": {
+      "callbacks": 1570,
+      "active_world_callbacks": 1450,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "combat-reset": {
+      "callbacks": 3237,
+      "active_world_callbacks": 2997,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "combat-type1-11": {
+      "callbacks": 3194,
+      "active_world_callbacks": 3074,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "combat-type1-9": {
+      "callbacks": 2005,
+      "active_world_callbacks": 1885,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "health-hit": {
+      "callbacks": 3562,
+      "active_world_callbacks": 3442,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0,
+        1
+      ]
+    },
+    "health-miss": {
+      "callbacks": 3554,
+      "active_world_callbacks": 3434,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0,
+        1
+      ]
+    },
+    "hud-death-reset": {
+      "callbacks": 4312,
+      "active_world_callbacks": 4192,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "occluded": {
+      "callbacks": 1498,
+      "active_world_callbacks": 1378,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "random-17": {
+      "callbacks": 3438,
+      "active_world_callbacks": 3318,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "random-51": {
+      "callbacks": 3567,
+      "active_world_callbacks": 3447,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "random-93": {
+      "callbacks": 3407,
+      "active_world_callbacks": 3287,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "reenter-ammo": {
+      "callbacks": 3067,
+      "active_world_callbacks": 2947,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "reset-pickup": {
+      "callbacks": 7125,
+      "active_world_callbacks": 6885,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0,
+        1
+      ]
+    },
+    "revealed": {
+      "callbacks": 1514,
+      "active_world_callbacks": 1394,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "stationary-peek": {
+      "callbacks": 1691,
+      "active_world_callbacks": 1571,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "stress": {
+      "callbacks": 5471,
+      "active_world_callbacks": 5351,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0,
+        1
+      ]
+    },
+    "tour": {
+      "callbacks": 4183,
+      "active_world_callbacks": 4063,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "wait-visible-away": {
+      "callbacks": 2673,
+      "active_world_callbacks": 2553,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "wait-visible": {
+      "callbacks": 2673,
+      "active_world_callbacks": 2553,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    },
+    "zig": {
+      "callbacks": 3770,
+      "active_world_callbacks": 3650,
+      "world_mismatches": 0,
+      "exact": {
+        "OAM": true,
+        "display": true,
+        "items": true,
+        "actor_phase": true,
+        "scene_rays": true,
+        "actor_health": true,
+        "actor_nodes": true
+      },
+      "face_modes": [
+        0
+      ]
+    }
+  },
+  "corresponding_non_title_callbacks": 70412,
+  "all_gameplay_state_and_OAM_exact": true
+}

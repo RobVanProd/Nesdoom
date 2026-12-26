@@ -1,0 +1,13 @@
+{
+  "bank": 61,
+  "unique_ordinary_8px_tiles": 146,
+  "pattern_bytes": 2336,
+  "source_faces": [
+    "STFST00",
+    "STFST20",
+    "STFST40",
+    "STFDEAD0"
+  ],
+  "source_digit_count": 10,
+  "unchanged_BG_row_patterns_160_to_177": true
+}

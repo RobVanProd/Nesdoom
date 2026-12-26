@@ -1,0 +1,65 @@
+{
+  "training_frames": 92,
+  "actual_live_face_callbacks": 1891,
+  "face_and_mode_transitions": [
+    {
+      "callback": 120,
+      "mode": 1,
+      "hp": 99,
+      "face": 0
+    }
+  ],
+  "palette_RGB": [
+    "000000",
+    "4f4f4f",
+    "666666",
+    "994e00",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "ffffffff",
+    "000000",
+    "4f4f4f",
+    "666666",
+    "ffffff"
+  ],
+  "results": [
+    {
+      "callback_offset": -1,
+      "frames": 551,
+      "tested_pixels": 3385344,
+      "matching_pixels": 3385344,
+      "exact_frames": 551,
+      "first_failures": []
+    },
+    {
+      "callback_offset": 0,
+      "frames": 551,
+      "tested_pixels": 3385344,
+      "matching_pixels": 3385171,
+      "exact_frames": 547,
+      "first_failures": [
+        [
+          1510,
+          6125
+        ],
+        [
+          1546,
+          6088
+        ],
+        [
+          1570,
+          6123
+        ],
+        [
+          1594,
+          6067
+        ]
+      ]
+    }
+  ]
+}

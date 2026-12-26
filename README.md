@@ -1,112 +1,88 @@
-# Nesdoom V15 — real multi-hit combat and exact floor work reduction
+# Nesdoom V16 — native, state-driven source Doom HUD
 
-Native NTSC NES reduced E1M1 port using **standard MMC5, 1 MiB PRG ROM,
-256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**. Same
-256×144 native view, owner WAD source geometry and textures, 23 reachable
-health/ammo pickups, 144 source-local actor graph nodes and continuous
-physical movement as V14. No host renderer, extra processor, prerecorded
-movie or audio. Authentic independent emulators, not a physical cartridge
-qualification; not the complete original Doom engine.
+Reduced E1M1 engine on an actual NTSC NES cartridge model, **standard MMC5,
+1 MiB PRG ROM, 256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**.
+V15's 256×144 first-person scene, actual sampled source-linedef geometry,
+source WAD textures, 23 reachable pickups, continuous local monster
+movement and actual multi-hit combat remain unchanged. Native hardware
+emulation only; no host renderer, extra processor, prerecorded frames or
+music/audio. This is not the complete original Doom engine or a tested
+physical cartridge.
 
-## Real gameplay
+## A real Doom HUD
 
-Nine selected source shotgun guys (editor type 9) begin with 30 HP;
-three former humans (type 3004) begin with 20 HP. Source health values
-from [id Software's original Doom `info.c`](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/info.c).
-The reduced game uses ten damage per valid shot rather than the original
-random damage and original actor combat implementation. The target is the
-nearest eligible source-visible actor aligned to the previous displayed
-view. Ammo is consumed even on misses. Frags increment on actual zero
-health. A seven-tick contrasting sprite palette marks nonlethal hits.
-Dead actors stop moving, cannot attack or be targeted. The last killed
-actor can be drawn with supplied WAD SPOSL0/POSSL0 at its frozen physical
-position, when the finite OAM budget is not needed by visible live actors.
-This is only one visible persistent corpse, not full original death animation.
+The top three 8px rows are now source metal status panels, AMMO/HEALTH/FRAG,
+original STTNUM numeric glyphs, original source STFST00/STFST20/STFST40/
+STFDEAD0 faces and STCFN lettering, all converted from the owner's supplied
+WAD directly into **146 real 8×8 CHR-ROM patterns**. The existing warm and
+gray NES palettes are unchanged. Source characters are quantized to the
+actual four-color PPU palette. Health state selects a real face: healthy
+(≥75), hurt (35–74), critical (1–34), dead (0). Mode updates the level/
+controls/CLEARED/YOU DIED/START lettering; live numeric counters update
+only when the real ammo, HP or frags change. Start from death restores
+actual game state and healthy face; not a prerecorded image or fake UI.
 
-## Exact performance changes and rejected builds
+The previously unused slice of ordinary CHR bank61 below tile 160 holds
+2,336 bytes of these patterns, with 1,993 actual changed CHR bytes.
+All existing source scene row patterns160–177 in every bank, sprite CHR,
+title CHR and overall cartridge ROM sizes remain unchanged. The top area
+uses real MMC5 per-tile palette/bank selectors and ordinary PPU tile writes.
+The black lower border is still the real timed forced-blank publication
+interval: using it as visible HUD or playfield would require a separate
+new timing architecture, not free screen real estate.
 
-The first full-health combat build missed one stress-route publication
-while a sustained two-actor crowd repeatedly emitted and shrunk the first
-metasprite. Reuse the previous narrow choice in this stable overlap;
-a just-separated first actor may remain narrow for one callback.
-Two additional source-human paths then exposed two missed publications on
-one path in both cores and one on the other in FCEUmm. The first of those
-also exposes a miss on the previous V14 ROM. Prior V14 qualification is
-valid on its tested panel, not universal. These controls were reconstructed
-and reproduced after a cloud executor reset; the new evidence archive
-preserves their raw cycle/controller records.
+## Verified native qualification
 
-The accepted build composes the two immutable floor class/bank lookups
-into one exact table and expands the sixteen fixed column pairs at assembly
-time instead of indexing and branching a loop. On 5,260 paired instrumented
-stress callbacks every floor span got faster: median **3,108→2,597 cycles**
-(saving 511), peak 3,846→3,248; paired minimum margin602→1,183 cycles.
-Controller, selected tiles and display data are unchanged. The expanded
-source-human routes now pass on both authentic cores without hiding misses.
+- Clean independent build reproduces exact 1,310,736-byte ROM SHA-256
+  `007b0577f0e1ed24cc4893a30b4d02636a6af566d9866f5eaf01d51b9c54fcdf`.
+- **146,824 callbacks**, 23 ordinary pad streams each in unmodified
+  Nestopia UE d071ee07... and FCEUmm b931a1e3..., actual NTSC
+  60.09881390 Hz. Every non-title NMI, simulation and publication counter
+  agrees; zero late ticks in the tested panel. Each of 70,412 corresponding
+  non-title callbacks agrees exactly with V15 gameplay, underlying source
+  scene IDs, dynamic display bytes and all 256 OAM bytes, including a new
+  low-health/death/Start reset path; no world/physics change for the HUD.
+- The extended source checks observe 50,568 player movement segments,
+  576 legal pursuit edges and 6,912 fractional actor substeps across the
+  cores, zero tested source impassable/gate crossings, illegal/nonunit or
+  dead movement, clearance violations, actor overlaps, marker corruption,
+  OAM overrun or >8 sprites per scanline. 350 actual shots, 60 confirmed
+  hits, no tested source-wall/gate hit, correct multi-hit health, misses,
+  original pickups, persistence and reset. All existing V15 test controls
+  are retained. The source collision field, geometry sampling and local
+  actor behavior remain reduced; tests are not proof of every possible
+  player trajectory.
+- Actual read-only native death/reset route reaches HP99 face0, HP71
+  face1, HP31 face2, HP0 face3 with YOU DIED, then Start produces HP99
+  face0 again. The same actual controller route reproduces on both cores.
+  The live native combat and tour exit also exercise real ammo, frag,
+  health and mode-dependent label changes.
+- **18,327,552 exact held-out actual native HUD pixels per core** across
+  independent death/reset, combat and exit-tour captures, by decoding
+  actual final ROM CHR and selecting the expected tiles from independently
+  observed live HP/ammo/frags/mode. A single measured one-callback
+  presentation lag, no per-frame alignment fitting. The source scene
+  separately matches 14,570,496 held-out actual background pixels per core
+  with actor/item/muzzle/live floor regions omitted. Private visual proof
+  comes from native emulator RGB, not rendered design preview.
+- Separate Nestopia observer across stress, tour, both harder enemy paths
+  and death/reset: minimum observed prepublication margin **448 CPU
+  cycles** (same as V15), maximum publication span 7,094 cycles (+8 versus
+  V15). No universal execution deadline or physical cartridge guarantee.
+  60Hz means actual live simulation/publication on tested inputs; not
+  distinct image changes on stationary frames.
 
-## Native qualification
+## Build
 
-The published evidence is regenerated from the byte-identically recovered
-ROM after the original cloud workspace reset. See `evidence/qualification.json`
-for actual full-panel outcomes, `cycles.json` for separate observer proof,
-`raster-nestopia.json`/`raster-fceumm.json` for independent native scene
-pixel equality, `floor-optimization.json` for paired native CPU results,
-`effects-*.json` for actual masked flash and source corpse pixel changes
-versus a visual-only disabled control. The exact 22 controller streams
-and read-only captures are in the private proof zip. The final full tour
-ends in mode 2 with 79 health, 34 rounds and 1 actual frag.
+Bring your own legal DOOM1.WAD or the owner's original supplied zip.
+Used WAD SHA-256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
+`make WAD=/path/to/DOOM1.WAD` builds the 1,310,736-byte iNES ROM with
+cc65 (ca65/ld65), C++ compiler and Python NumPy/SciPy/Pillow. The original
+WAD, generated CHR or map data, ROM and images/video are not in the source
+repo. `src/hud.py` generates the bounded source HUD in the ordinary
+unused CHR space and static map/selector IDs. See verify/README.md and
+private proof archive for actual inputs, full native captures, cycle
+observer and pixel audit.
 
-Source-geometry checks are against original WAD lines and sampled
-conservative grid clearance. Physics is a reduced fixed-source local actor
-model. Source visibility and strip appearance are finite samples; OAM can
-suppress pickups/actors under budget constraints. A corpse may be behind the
-foreground gun or offscreen. A 60Hz publication must not be counted as a
-distinct visual image if the scene is stationary. Physical-cart and all
-possible player-input deadline guarantees are unproven. The lower black
-border is real timed forced-blank scene publication; it is not spare visible
-playfield without a new timing architecture.
-
-## Build and reproduce
-
-Bring your own legal DOOM1.WAD or original owner-provided archive.
-WAD SHA-256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
-Requires C++ compiler, Python NumPy/SciPy/Pillow and cc65 (ca65/ld65).
-`make WAD=/path/to/DOOM1.WAD` rebuilds the 1,310,736-byte iNES ROM.
-Clean recovery after executor reset reproduced the **exact SHA-256**
-`4f0035201c223d097f303fd9d5d90a297d16bd4795de6d25cc09fc590f23df76`.
-No WAD, generated map/art, ROM or video checked into this source tree.
-See verify/README.md and the private proof archive for exact replay.
-
-Controller: Start begins/resets; D-pad up/down forward/backward, left/right
-turn; A fires, B uses/open doors. All native video is silent.
-
-### Regenerated qualification results
-
-- 138,200 native callbacks (22 streams on each of the two independent
-  unmodified cores, 60.09881390 Hz NTSC); zero active NMI/sim/publication
-  misses, exact observed actor health/phase/node, player/item and OAM parity.
-  49,744 player movement segments, 568 actual legal pursuit edges and
-  6,816 fractional actor substeps across both cores; no tested source
-  impassable/closed-gate crossings, illegal/substep clearance violations,
-  dead actor travel, overlaps, OAM corruption or >8 sprites per scanline.
-- 350 actual shots across both cores, 60 confirmed hits with all expected
-  ammo/HP/frag effects, zero source-wall/gate hits. Type 9 30→20→10→0,
-  type 3004 20→10→0 on two independently routed controls. The matched
-  blocked three-shot control consumes three rounds but no health.
-  Last corpse remains physically frozen and visible after turning away/back;
-  native reset reproduces the three hits and full initial enemy health.
-  676 actual corpse-OAM draw callbacks across the whole panel.
-- Actual RGB visual-only control (same player, health, actor phase, source
-  geometry, target and display state) changes up to 204/136 pixels for
-  hit flash, 90/89 for corpse in each authentic core's selected native
-  sprite rectangle. Present on 14/14 hit flash and 43/42 corpse compared
-  callbacks; other changed pixels counted separately, not attributed to
-  corpse or flash. Authentic captures are in private Library.
-- Exact 14,570,496 held-out static scene pixels per core, with actors,
-  pickups, gun/crosshair and dynamic bottom rows masked. Dynamic floor
-  display, selected geometry and OAM exactly match the rejected crowd
-  candidate on 11,665 actual corresponding callbacks. Reproduced
-  every previously stated paired floor timing number after cloud reset.
-- Separate four-route cycle observer measured minimum 448-cycle
-  prepublication margin on the new type-3004 path, max publication span
-  7,086 cycles. Existing source footprint and timing guards unchanged.
+Controller: Start begins/restarts, D-pad up/down forward/backward,
+left/right turn, A fires and B uses/open source doors. Silent footage.
