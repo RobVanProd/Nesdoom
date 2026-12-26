@@ -1,0 +1,22 @@
+diff --git a/source/core/NstCpu.cpp b/source/core/NstCpu.cpp
+index b90dc96..4aa1c9e 100644
+--- a/source/core/NstCpu.cpp
++++ b/source/core/NstCpu.cpp
+@@ -23,6 +23,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include <cstring>
++#include <cstdio>
+ #include <ctime>
+ #include "NstCpu.hpp"
+ #include "NstHook.hpp"
+@@ -885,7 +886,8 @@ namespace Nes
+ 
+ 		inline void Cpu::PokeRam(const uint address,const uint data)
+ 		{
+-			ram.mem[address] = busData = busDataInternal = data & 0xFF;
++			if(address == 0x4a) std::fprintf(stderr,"MARK %u %u\n",(unsigned)data,(unsigned)(cycles.count / cycles.clock[0]));
++            ram.mem[address] = busData = busDataInternal = data & 0xFF;
+ 		}
+ 
+ 		inline uint Cpu::PeekBus16(const uint address)

@@ -1,0 +1,100 @@
+{
+  "rom_sha256": "d97157c40204d4772c80a89213c274f822a03a86eee540407d8f7220d850d2bd",
+  "tour_controller_sha256": "c894594a25faa1af5f3e535631c040304195d83b0bac7381520a910831aba329",
+  "tour": {
+    "frames": 2268,
+    "last_counters": {
+      "nmi": 2265,
+      "sim": 2265,
+      "pub": 2265,
+      "late": 0
+    },
+    "start_frame": 90,
+    "exit_frame": 2050,
+    "last_game_state": {
+      "x": 15236,
+      "y": 10523,
+      "yaw": 64,
+      "hp": 83,
+      "ammo": 0,
+      "frags": 1,
+      "doors": 14,
+      "shots": 40
+    },
+    "state_hashes_match_all_frames": 2268,
+    "camera_moving_ticks": 1944,
+    "view_hash_changed_during_motion": 1933,
+    "view_hash_longest_consecutive_changed_transitions": 1185,
+    "scenery_hash_changed_during_motion": 1924,
+    "scenery_hash_longest_consecutive_changed_transitions": 1185
+  },
+  "stress": {
+    "frames": 7378,
+    "last_counters": {
+      "nmi": 7375,
+      "sim": 7375,
+      "pub": 7375,
+      "late": 0
+    },
+    "start_frame": 90,
+    "exit_frame": 7159,
+    "last_game_state": {
+      "x": 15236,
+      "y": 10506,
+      "yaw": 64,
+      "hp": 59,
+      "ammo": 0,
+      "frags": 1,
+      "doors": 13,
+      "shots": 40
+    },
+    "state_hashes_match_all_frames": null,
+    "camera_moving_ticks": 7053,
+    "view_hash_changed_during_motion": 6773,
+    "view_hash_longest_consecutive_changed_transitions": 1758,
+    "scenery_hash_changed_during_motion": 6555,
+    "scenery_hash_longest_consecutive_changed_transitions": 1758
+  },
+  "headless_two_cold_boot_replays_identical": true,
+  "controls": {
+    "no_input_end": [
+      7552,
+      6528
+    ],
+    "backward_wall_end": [
+      7552,
+      6902
+    ],
+    "blocked_attempts": 158,
+    "last_100_frames_motionless_against_wall": true,
+    "console_reset_restores_title_spawn": true
+  },
+  "second_core": {
+    "frames": 2268,
+    "last_counters": {
+      "nmi": 2264,
+      "sim": 2264,
+      "pub": 2264,
+      "late": 0
+    },
+    "start_frame": 90,
+    "exit_frame": 2050,
+    "last_game_state": {
+      "x": 15236,
+      "y": 10523,
+      "yaw": 64,
+      "hp": 83,
+      "ammo": 0,
+      "frags": 1,
+      "doors": 14,
+      "shots": 40
+    },
+    "state_hashes_match_all_frames": null,
+    "camera_moving_ticks": 1944,
+    "view_hash_changed_during_motion": 1924,
+    "view_hash_longest_consecutive_changed_transitions": 1185,
+    "scenery_hash_changed_during_motion": 1924,
+    "scenery_hash_longest_consecutive_changed_transitions": 1185
+  },
+  "second_core_same_final_game_state": true
+}
