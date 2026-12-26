@@ -14,16 +14,16 @@ Build Nestopia UE at d071ee07c39b5501bb7de5122beae05e11649fc6 and FCEUmm at b931
     cc -O2 -I"$INC" verify/headless.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-check
     python verify/waypoints.py build --tour
     : > build/unused.pad
-    build/nestopia-check build/Nesdoom-v5-color-patterns.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
-    build/nestopia-check build/Nesdoom-v5-color-patterns.nes build/tour.pad build/replay.csv no
+    build/nestopia-check build/Nesdoom-v6-risers.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
+    build/nestopia-check build/Nesdoom-v6-risers.nes build/tour.pad build/replay.csv no
     cmp build/tour.csv build/replay.csv
-    build/fceumm-check build/Nesdoom-v5-color-patterns.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
+    build/fceumm-check build/Nesdoom-v6-risers.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
 
 The optional waypoint pilot reads current position/orientation and emits normal controller bytes; it cannot write emulated memory or change the game. A waypoint line -1 256 inserts a full turn. Both cores separately consume the same waypoint plan because initial/alignment differences can alter the interpretation of a pad movie. Within one core fixed input replays reproduce exactly.
 
 Record actual pixels without the pilot:
 
-    build/nestopia-check build/Nesdoom-v5-color-patterns.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
+    build/nestopia-check build/Nesdoom-v6-risers.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
 
 Source collision proof: supply original V1 trace and owner WAD.
 

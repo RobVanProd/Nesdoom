@@ -10,7 +10,7 @@ states=[list(map(int,r.split())) for r in (p/'states.txt').read_text().splitline
 # Spend the limited strip dictionary on frequent meaningful lintels.
 # Each nonselected variant falls back to the already clipped far wall.
 import collections
-pfreq=collections.Counter();profileWeights=collections.Counter()
+pfreq=collections.Counter();profileWeights=collections.Counter();riseFreq=collections.Counter()
 for off in ptr:
  if off<0:continue
  start=0
@@ -21,16 +21,28 @@ for off in ptr:
   for j in [0]+list(range(2,len(state),2)):
    g=profs[state[j]]
    profileWeights[state[j]]+=w
-   if len(g)==9 and g[-3]<g[-2]:
-    key,mat,depth,t,b,door,u,v,pair=g
-    pfreq[(key,mat,t,b,u,v)]+=w*(v-u)
+   if len(g)==11:
+    key,mat,depth,t,b,door,u,v,pair,mask,cp=g
+    if u<v:pfreq[(key,mat,t,b,u,v)]+=w*(v-u)
+    old=((1<<b)-(1<<t))
+    changes=(mask^old).bit_count()
+    if mask and changes>=2:
+     # Global source-direction weighted visible row correction, not
+     # selected from a desired controller movie.
+     riseFreq[(key,mat,t,b,mask)]+=w*changes*changes
   if end==255:break
 upperBudget=int(__import__('os').environ.get('UPPER_BUDGET','200'))
 selectedUpper={k for k,w in pfreq.most_common(upperBudget)}
+riserBudget=int(__import__('os').environ.get('RISER_BUDGET','128'))
+selectedRisers={k for k,w in riseFreq.most_common(riserBudget)}
+chosenPairs=[]
 appear={};colhash={};cols=[];meta=[];pm=[]
-for key,mat,depth,t,b,door,u,v,pair in profs:
+for key,mat,depth,t,b,door,u,v,pair,mask,cp in profs:
+ if (key,mat,t,b,mask) in selectedRisers:pair=cp
+ else:mask=0
+ chosenPairs.append(pair)
  if (key,mat,t,b,u,v) not in selectedUpper:u=v=16
- k=(key,mat,t,b,u,v)
+ k=(key,mat,t,b,u,v,mask)
  if k not in appear:
   top=key>>4;bot=(key&15)+1;tiles=[];m=mat
   for row in range(16):
@@ -40,11 +52,11 @@ for key,mat,depth,t,b,door,u,v,pair in profs:
    else:shape=2+min(5,(6*(2*(row-top)+1))//(2*(bot-top)))
    tile=(128+min(7,max(0,7-row)) if shape==0 else
          136+min(7,max(0,row-8)) if shape==1 else 64+mat*8+shape)
-   if t<=row<b:tile=144+mat
+   if ((mask>>row)&1 if mask else t<=row<b):tile=144+mat
    if u<=row<v:tile=152+mat
    tiles.append(tile)
   for row in (13,14,15):
-   if row>=bot and not(t<=row<b) and not(u<=row<v):m|=1<<(row-10)
+   if row>=bot and not((mask>>row)&1 if mask else t<=row<b) and not(u<=row<v):m|=1<<(row-10)
   q=(tuple(tiles),m)
   if q not in colhash:
    colhash[q]=len(cols);cols.append(tiles);meta.append(m)
@@ -67,7 +79,7 @@ for tiles in cols:
 assert len(roles)<=256,len(roles)
 normalized=[]
 for i,g in enumerate(profs):
- code=g[-1];far,near=divmod(code,3);r=roles[appearanceRoles[pm[i]]]
+ code=chosenPairs[i];far,near=divmod(code,3);r=roles[appearanceRoles[pm[i]]]
  rr=[q for z in r for q in (z&3,z>>2)]
  if 1 not in rr:far=0
  if 2 not in rr:near=0
@@ -90,7 +102,7 @@ freq=collections.Counter(patchmap);freq.pop(0,None)
 patchSelect={};patchRecords=[]
 for idx,n in freq.most_common():
  v=patchvec[idx-1]
- keys=[(v[1+2*j],v[2+2*j],16,16,16,16) for j in range(8)]
+ keys=[(v[1+2*j],v[2+2*j],16,16,16,16,0) for j in range(8)]
  if not all(k in appear for k in keys):continue
  patchSelect[idx]=len(patchRecords);patchRecords.append((v[0],[appear[k] for k in keys]))
  if len(patchRecords)>=int(__import__('os').environ.get('PATCH_BUDGET','256')):break
@@ -160,7 +172,7 @@ for i,row in sorted(enumerate(rows),key=lambda q:-len(set(q[1]))):
  if best<0:best=len(groups);groups.append(set(u));members.append([])
  groups[best].update(u);members[best].append(i);assignment[i]=best
 print(f"appearance strips {len(cols)} palette groups {len(groups)} single gates {len(single)} multi gates {len(multi)}",file=__import__("sys").stderr)
-assert len(groups)<=166,len(groups)
+assert len(groups)<=186,len(groups)
 assert len(cols)<=1536,len(cols)
 pal=bytearray();maps=[]
 for g in groups:
@@ -204,6 +216,10 @@ for i in range(127,min(134,len(groups))):
 for i in range(3):(p/f'dynamic{i}.bin').write_bytes(db[i] if i<len(db) else b'\xff')
 (p/'palart.bin').write_bytes(pal[134*512:150*512] or b'\xff')
 (p/'palupload.bin').write_bytes(pal[150*512:166*512] or b'\xff')
+# Remaining palette holes at the aligned tails of map/index/pointer/
+# physics/graphics banks; these bytes are never part of gameplay arrays.
+for label,a,b in [('palptr',166,178),('palmap',178,181),('palindex',181,184),('palphys',184,185),('palgfx',185,186)]:
+ (p/(label+'.bin')).write_bytes(pal[a*512:b*512] or b'\xff')
 with (p/'region.inc').open('w') as f:
  f.write('.segment "INDEXBANK"\nspanIndex: .incbin "region-index.bin"\n.segment "PTRBANK"\nregionGroup: .incbin "region-group.bin"\n.align 256\nlosVisible: .incbin "los-visible.bin"\n')
  f.write(f'LOSHI=losVisible+{((len(rows)+255)//256)*256}\n')
@@ -211,13 +227,15 @@ with (p/'region.inc').open('w') as f:
  for i in range(6):f.write(f'.segment "PAL{i}"\n.incbin "pal{i}.bin"\n')
  for i in range(3):f.write(f'.segment "APPEAR{i}"\n.incbin "appearance{i}.bin"\n.segment "DYN{i}"\n.incbin "dynamic{i}.bin"\n')
  f.write('.segment "PALART"\n.incbin "palart.bin"\n.segment "PALUPLOAD"\n.incbin "palupload.bin"\n')
+ for tag in ('PTR','MAP','INDEX','PHYS','GFX'):
+  f.write('.segment "PAL'+tag+'"\n.incbin "pal'+tag.lower()+'.bin"\n')
  f.write('.segment "RODATA"\n.align 256\nappearanceMeta:\n')
  for i in range(0,len(meta),16):f.write('.byte '+','.join(map(str,meta[i:i+16]))+'\n')
  raw=(p/'physics.bin').read_bytes()
  f.write('doorCX: .byte '+','.join(str(round(sum(i%S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
  f.write('doorCY: .byte '+','.join(str(round(sum(i//S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
- f.write('paletteBanks: .byte '+','.join(str(114+i//16 if i<96 else 113 if i<112 else 112 if i<123 else 124 if i<127 else 123+(i-127)//4 if i<134 else 5 if i<150 else 9) for i in range(166))+'\n')
- f.write('palettePages: .byte '+','.join(str(0xa0+(2*(i%16) if i<112 else 2*(i-112+5) if i<123 else 24+2*(i-123) if i<127 else ((i-127)%4)*8+6 if i<134 else 2*(i-134) if i<150 else 2*(i-150))) for i in range(166))+'\n')
+ f.write('paletteBanks: .byte '+','.join(str(114+i//16 if i<96 else 113 if i<112 else 112 if i<123 else 124 if i<127 else 123+(i-127)//4 if i<134 else 5 if i<150 else 9 if i<166 else 13 if i<178 else 1 if i<181 else 11 if i<184 else 7 if i<185 else 3) for i in range(186))+'\n')
+ f.write('palettePages: .byte '+','.join(str(0xa0+(2*(i%16) if i<112 else 2*(i-112+5) if i<123 else 24+2*(i-123) if i<127 else ((i-127)%4)*8+6 if i<134 else 2*(i-134) if i<150 else 2*(i-150) if i<166 else 8+2*(i-166) if i<178 else 26+2*(i-178) if i<181 else 26+2*(i-181) if i<184 else 30)) for i in range(186))+'\n')
  f.write('singleBank: .byte 251,251,251,251,252,252,252,252\nsinglePage: .byte 128,136,144,152,128,136,144,152\n')
  f.write('.align 256\npatchAxis:\n.byte '+','.join(str(v[0]) for v in patchRecords+[ (0,[0]*8) ]*(256-len(patchRecords)))+'\n')
  for label,shift in [('patchLo',0),('patchHi',8)]:
@@ -258,4 +276,4 @@ with (p/'region.inc').open('w') as f:
    for i in range(0,256,16):f.write('.byte '+','.join(map(str,values[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
-print(json.dumps({'cells':len(rows),'directions_per_cell':256,'local_palettes':len(groups),'appearance_columns':len(cols),'state_count':len(statevec),'row_bytes':len(direct),'palette_bytes':len(pal),'dynamic_sets':len(dm)+len(single),'single_gate_records':len(single),'multi_gate_records':len(dm),'dynamic_banks8k':len(db),'dynamic_bytes':sum(map(len,db)),'appearance_bytes':len(cols)*16,'upper_variant_budget':upperBudget,'upper_variant_available':len(pfreq),'upper_variant_selected':len(selectedUpper),'palette_pair_counts':dict(pairs),'palette_pair_codes':pairCodes,'role_patterns':len(roles),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000),'patch_candidates_frequency':sum(freq[i] for i in patchSelect)},indent=2))
+print(json.dumps({'cells':len(rows),'directions_per_cell':256,'local_palettes':len(groups),'appearance_columns':len(cols),'state_count':len(statevec),'row_bytes':len(direct),'palette_bytes':len(pal),'dynamic_sets':len(dm)+len(single),'single_gate_records':len(single),'multi_gate_records':len(dm),'dynamic_banks8k':len(db),'dynamic_bytes':sum(map(len,db)),'appearance_bytes':len(cols)*16,'upper_variant_budget':upperBudget,'upper_variant_available':len(pfreq),'upper_variant_selected':len(selectedUpper),'riser_variant_budget':riserBudget,'riser_variant_available':len(riseFreq),'riser_variant_selected':len(selectedRisers),'palette_pair_counts':dict(pairs),'palette_pair_codes':pairCodes,'role_patterns':len(roles),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000),'patch_candidates_frequency':sum(freq[i] for i in patchSelect)},indent=2))

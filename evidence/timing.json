@@ -8,26 +8,26 @@
     },
     "spatial": {
       "median": 5587.0,
-      "p99": 8287.0,
-      "max": 10637.0,
+      "p99": 8303.0,
+      "max": 10638.0,
       "samples": 4063
     },
     "dirty": {
       "median": 2031.0,
-      "p99": 3659.0,
-      "max": 4184.0,
+      "p99": 3682.0,
+      "max": 4022.0,
       "samples": 4063
     },
     "floor": {
-      "median": 2475.0,
+      "median": 2473.0,
       "p99": 3190.0,
       "max": 3191.0,
       "samples": 4063
     },
     "attributes": {
       "median": 1775.0,
-      "p99": 2552.0,
-      "max": 2793.0,
+      "p99": 2561.0,
+      "max": 2802.0,
       "samples": 4063
     },
     "sprites": {
@@ -38,28 +38,24 @@
     },
     "upload": {
       "median": 2075.0,
-      "p99": 6461.0,
-      "max": 8208.5,
+      "p99": 6553.0,
+      "max": 8044.5,
       "samples": 4063
     },
     "work": {
       "median": 11461.0,
-      "p99": 18630.0,
-      "max": 21318.0,
+      "p99": 18568.0,
+      "max": 21222.0,
       "samples": 4063
     }
   },
   "deferred_restores": [
     {
       "frame": 121,
-      "restore_cycle_within_vblank": 1535
-    },
-    {
-      "frame": 790,
-      "restore_cycle_within_vblank": 698
+      "restore_cycle_within_vblank": 1373
     }
   ],
   "nominal_nmi_cycles": 29780.5,
   "approx_vblank_cycles": 2273,
-  "margin_after_deferred_restore": 738
+  "margin_after_deferred_restore": 900
 }

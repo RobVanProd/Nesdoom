@@ -11,7 +11,7 @@
 #include <vector>
 #include <set>
 using namespace std;
-struct P {int key,mat,depth,stepTop,stepBot,door,upperTop,upperBot,floorPair;};
+struct P {int key,mat,depth,stepTop,stepBot,door,upperTop,upperBot,floorPair,riserMask,correctedPair;};
 int main(int argc,char**argv){
  if(argc<5)return 1;ifstream f(argv[1],ios::binary);vector<uint8_t> g((istreambuf_iterator<char>(f)),{});int S=160,H=g.size()/S;ifstream ft(argv[2]),ct(argv[3]);array<int,64>floorH{},ceilH{};for(auto &v:floorH)ft>>v;for(auto &v:ceilH)ct>>v;
  string p=argv[4];ifstream surfFile(p+"/surface.bin",ios::binary);vector<uint8_t> surface((istreambuf_iterator<char>(surfFile)),{});if(surface.size()!=g.size())return 2;
@@ -34,7 +34,7 @@ int main(int argc,char**argv){
   return min(31,max(0,roundEven(12.0*(axis?ay[a]:ax[a])/w)));
  };
  auto getId=[&](P v){
-  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door,v.upperTop,v.upperBot,v.floorPair};
+  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door,v.upperTop,v.upperBot,v.floorPair,v.riserMask,v.correctedPair};
   auto it=profids.find(k);if(it!=profids.end())return it->second;
   int id=profs.size();profids[k]=id;profs.push_back(k);return id;
  };
@@ -45,15 +45,17 @@ int main(int argc,char**argv){
   for(int a=0;a<256;a++){
    dirs++;int xx=x,yy=y,e=err[a],dx=(a<64||a>=192)?1:-1,dy=a<128?1:-1;
    array<int,16> planeCat;planeCat.fill(-1);
-   int stepTop=16,stepBot=16, upperTop=16,upperBot=16;int clipTop=0,clipBot=16;int doormask=0;vector<int> state;bool found=false;
-   auto pair=[&](){
-     auto category=[&](int lo,int hi){
-       array<int,3> count{};for(int r=lo;r<hi;r++)count[planeCat[r]<0?surface[pos]:planeCat[r]]++;
-       return int(max_element(count.begin(),count.end())-count.begin());
-     };
-     int near=category(13,16),far=category(8,13);
-     // Gray, blue, earthy/green. Extremely rare cross-body blue/earth
-     // transitions approximate the nearer surface in one of eight pairs.
+   int stepTop=16,stepBot=16, upperTop=16,upperBot=16;int riserMask=0;int clipTop=0,clipBot=16;int doormask=0;vector<int> state;bool found=false;
+   auto pair=[&](int bot,int lowerMask){
+     // Only rows still available to visible floor can vote; don't
+     // substitute the camera's gray floor for hidden/unassigned samples.
+     int far=-1,near=-1;
+     for(int r=max(8,bot);r<13;r++)if(!(lowerMask&(1<<r))&&!(upperTop<=r&&r<upperBot)&&planeCat[r]>=0){far=planeCat[r];break;}
+     array<int,3> count{};
+     for(int r=max(13,bot);r<16;r++)if(!(lowerMask&(1<<r))&&planeCat[r]>=0)count[planeCat[r]]++;
+     if(count[0]+count[1]+count[2])near=int(max_element(count.begin(),count.end())-count.begin());
+     if(far<0)far=near<0?surface[pos]:near;
+     if(near<0)near=far;
      return far*3+near;
    };
    auto makeProfile=[&](int axis,int mat,int before,int door){
@@ -65,7 +67,11 @@ int main(int argc,char**argv){
      if(top>=bot){top=8;bot=8;}
     }
     int key=sc==0?0x87:((top<<4)|(bot-1));
-    return getId({key,mat*2+((xx^yy)&1),min(96,2*max(abs(xx-x),abs(yy-y))),stepTop,stepBot,door,upperTop,upperBot,pair()});
+    int lt=stepTop,lb=stepBot,mask=0;
+    if(argc>5&&atoi(argv[5])==4&&riserMask){lt=__builtin_ctz((unsigned)riserMask);lb=32-__builtin_clz((unsigned)riserMask);}
+    if(argc>5&&atoi(argv[5])>=5)mask=riserMask;
+    int cover=(1<<lb)-(1<<lt);
+    return getId({key,mat*2+((xx^yy)&1),min(96,2*max(abs(xx-x),abs(yy-y))),lt,lb,door,upperTop,upperBot,pair(bot,cover),mask,pair(bot,mask?mask:cover)});
    };
    for(int k=1;k<=38;k++){
     int axis=e+sl[a]>=256;e=(e+sl[a])&255;int bp=yy*S+xx,before=g[bp];
@@ -84,6 +90,10 @@ int main(int argc,char**argv){
      int sc=scale(axis?abs(yy-y):abs(xx-x),axis,a);
      int ot=project(eye-ceilH[before],sc), ob=project(eye-floorH[before],sc);
      int nt=project(eye-ceilH[v],sc), nb=project(eye-floorH[v],sc);
+     if(floorH[v]>floorH[before]){
+       int l=max(clipTop,nb),h=min(clipBot,ob);
+       if(h>l)riserMask|=(1<<h)-(1<<l);
+     }
      if(ceilH[v]<ceilH[before]&&upperTop==16&&nt>ot&&argc>5&&atoi(argv[5])>=2){
        upperTop=max(clipTop,ot);upperBot=min(clipBot,nt);
        if(atoi(argv[5])>=3){upperTop=(upperTop/2)*2;upperBot=min(16,((upperBot+1)/2)*2);}
@@ -96,7 +106,12 @@ int main(int argc,char**argv){
       if(stepTop>=stepBot)stepTop=stepBot=16;
     }
    }
-   if(!found)state.insert(state.begin(),getId({0x87,0,96,stepTop,stepBot,255,upperTop,upperBot,pair()}));
+   if(!found){
+    int l=stepTop,b=stepBot,m=0;
+    if(argc>5&&atoi(argv[5])==4&&riserMask){l=__builtin_ctz((unsigned)riserMask);b=32-__builtin_clz((unsigned)riserMask);}
+    if(argc>5&&atoi(argv[5])>=5)m=riserMask;
+    state.insert(state.begin(),getId({0x87,0,96,l,b,255,upperTop,upperBot,pair(8,(1<<b)-(1<<l)),m,pair(8,m?m:((1<<b)-(1<<l)))}));
+   }
    if(state.size()>1)withdoors++;
    if(stepTop<stepBot)withledge++;
    int id;
