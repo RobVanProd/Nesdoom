@@ -1,32 +1,14 @@
-# Nesdoom V6 — source-riser masks and visible floor-plane selection
+# Nesdoom: compression-only checkpoint (enabling texture work)
 
-Playable reduced E1M1 adaptation built from the owner's provided DOOM1.WAD. Native NTSC NES 2A03/PPU, passive standard mapper 5 (MMC5) 1 MiB PRG ROM/8 KiB CHR RAM. No accelerator, coprocessor, ExRAM, extra RAM, multiplication, IRQ graphics assist, or soundtrack. No prerecorded camera or frames.
+Native mapper5 1MiB PRG, 8KiB CHR RAM, same V6 authored scene geometry, physics, assets and game mechanics. No external renderer, coprocessor, new RAM, IRQ or prerecorded frames.
 
-## Qualified result
-The C candidate (100 upper / 200 lower variants) passed every hardware NMI in the full tour and five-extra-revolution stress tour in both independent emulators: Nestopia 4,176/4,176 and 5,464/5,464; FCEUmm 4,175/4,175 and 5,463/5,463. Exact cold Nestopia replay. The same exit state in both cores, 1,830 moving segments with zero original solid/impassable line crossings and 13.75-unit minimum source-wall center clearance. Physical hardware and arbitrary longer gameplay not proved.
+Global exact four-angle-state blocks share angular geometry. 384 expensive cells selected entirely by geometry/visible enemy/neighbour complexity (not controller route) retain V6's direct regional lookup. Others use a lazy, generation-stamped per-cell angular cache. The compressed block stores 4 exact state IDs (8 ROM bytes); each newly viewed window block is decoded only once while the cell remains current. The old display staging space is reclaimed for cache during play. This fits in 98 of 112 data banks, leaving 14×8KiB = 112 KiB free for richer strip dictionary and texture work.
 
-An independent source geometry reference at the same 147 actual world poses compared 75,264 center samples of actual ROM tile strips, read through emulator telemetry.
+Both independent cores completed full and stress routes with zero missed hardware NMIs (Nestopia 4176/5464; FCEUmm 4175/5463). Exact masked wall/scenery hashes on every matched playable ordinary-tour frame versus V6. No pose/target/visibility/outcome changes. All 4,183 complete OAM buffers plus firing state records exactly matched. Full-frame equality is **not** claimed: 1,709 playable callbacks differ in full pixel hash. Six actual sampled raster comparisons put five differences (28–45 pixels) in one weapon sprite tile (x120–127/y135–142) and one title transition difference (36 pixels) in a lower-border scanline. Actual cause not isolated. The scene and saved actor state are verified, not unconditional pixel parity.
 
-| Candidate | Correct wall/floor/ceiling | Blue true / false | Stair frame 1100 correct /512 | Full Nestopia |
-|---|---:|---:|---:|---:|
-| V5 | 68,085 | 1,228 / 884 | 284 | yes |
-| A: visible floor selection, unchanged upper/lower geometry | 68,085 | 1,263 / 879 | 284 | yes |
-| B: 200 upper / 96 source riser masks | 68,468 | 1,276 / 813 | 356 | yes |
-| C: 100 upper / 200 source riser masks | **68,596** | 1,244 / **692** | **466** | yes, plus both cores/stress |
-
-V6 source-category agreement 91.14%; lower-riser geometry visibly improves the staircase. The spawn's farther blue pool is partly visible (6/31 source blue tile centers, versus 0); the side pool around frame1400 improves from 6 to 20 of24. Neither blue coverage nor original texture perspective is exact. The overall source classification metric is not a physical-console performance test or a pixel-equivalence claim.
-
-## Method
-For each nearer sector floor rise, intersect its projected vertical row interval with the running open portal interval. The exact 16-row mask retains separated visible risers (not a single artificial opaque wall). Rank all 2,667 nontrivial mask variations across the complete level by affected direction frequency and squared changed row area; select the best 200 within ROM limits. The upper-lintel budget is 100, previously 200. Unselected lower masks retain V5's old nearest-riser fallback. Floor-palette voting uses actually available rendered floor rows and does not count hidden/unassigned rows as gray.
-
-The native renderer has 1,506 shared strips, 183 local visibility palettes, 242 reusable quadrant-color patterns and 256 phase corrections covering 36,318 directions. Extra palettes occupy unused aligned tails in normal map, pointer/index/graphics/physics ROM banks; no larger cartridge or additional CPU/PPU memory. All camera inputs and door states are selected live. No changes to source collision, controls, enemy mechanics or simulation acceptance.
-
-## Rebuild
-Python3+Pillow, GNU Make, cc65, C++ compiler. Supply the original shareware WAD (SHA256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771).
+Build with Python3+Pillow+numpy, C++ compiler, GNU Make and cc65, from owner original WAD:
 
     make WAD=/path/to/DOOM1.WAD
-    sha256sum build/Nesdoom-v6-risers.nes
+    sha256sum build/Nesdoom-compressed.nes
 
-Expected SHA256 fab17172656561cf28487ad9f9dc2a7efa38d5bba747ea7a4573d0a60421abe8 (1,048,592 bytes). D-pad move/turn, A fire, B use, Start. No WAD, generated data, textures, ROMs, footage or music committed.
-
-[Actual route traces](evidence/results.json) · [Timing](evidence/timing.json) · [Source category comparison C](evidence/source-comparison-c.json) · [Reproduction](verify/README.md). The independent software reference renders source linedefs/sector planes for comparison only; it is emphatically not NES gameplay footage.
+Expected iNES SHA256 b3a7b72a33bb0bae1682c9e1596d947eac1ae96d6d7d5671060df0ae2aefb2de. This is an enabling checkpoint, not a visual quality claim. All source-only; supplied content, derived ROM/art, music and footage excluded.

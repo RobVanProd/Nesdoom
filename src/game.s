@@ -137,8 +137,18 @@ colorCode=$068b
 colorPattern=$068c
 leftPat=$068d
 rightPat=$068e
-colorPatternCache=$0700
-colorCodeCache=$0710
+colorPatternCache=$05e0
+colorCodeCache=$05f4
+cacheStamp=$068f
+blockCacheLo=$0300
+blockCacheHi=$0700
+blockStamp=$0400
+blockRecordLo=$97
+blockWindowStart=$98
+blockWindowEnd=$99
+blockWindowCur=$9a
+prevWindowStart=$9b
+prevWindowEnd=$9c
 rayColorPair=$0690
 colorPtr=$93
 patchPtr=$93
@@ -209,8 +219,10 @@ secEnd=$fc
 secStart=$fd
 rowBank=$0619
 rowPage=$061a
-palBank=$061b
-palPage=$061c
+rowSlot=$061b
+rowLow=$061c
+palBank=$0610
+palPage=$0611
 losCache=$0600
 losCX=$060c
 losCY=$060d
@@ -519,6 +531,9 @@ fresh:
  sta gunCached
  lda #0
  sta patchCount
+ ; The title buffer writes zero into blockStamp, and power-on RAM
+ ; initialization starts cacheStamp at zero. Restarts retain the
+ ; stamp, which is advanced on the first actual cell load.
  lda #$ff
  sta losCX
  sta losCY
@@ -528,11 +543,10 @@ fresh:
  sta oldAmmo
  sta oldFrags
  ldx #39
-: sta prevAttrs,x
- sta attrs,x
+: sta attrs,x
  dex
  bpl :-
- ldx #15
+ ldx #7
 : sta colorPatternCache,x
  sta colorCodeCache,x
  dex
@@ -578,8 +592,12 @@ logic:
  lda mode
  cmp #1
  beq @active
+ ; Power/reset already initialized the complete title/spawn state.
+ ; Only a replay from a completed/dead game requires another fresh.
+ cmp #0
+ beq :+
  jsr fresh
- lda #1
+: lda #1
  sta mode
  inc games
 @active:
@@ -898,7 +916,20 @@ loadSpan:
  sta atlasPX
  lda py
  sta atlasPY
+ lda #$ff
+ sta prevWindowStart
+ sta prevWindowEnd
+ inc cacheStamp
+ bne @stampReady
+ ; Generation stamps keep cold-cell invalidation constant-cost,
+ ; with an explicit full clear on wraparound.
  lda #0
+ ldx #63
+@clearStamp: sta blockStamp,x
+ dex
+ bpl @clearStamp
+ inc cacheStamp
+@stampReady: lda #0
  sta setValid
  ldx #5
  jsr switch
@@ -912,45 +943,32 @@ loadSpan:
  cmp #$ff
  bne :+
  jmp @return
-:
- clc
+: clc
  adc atlasRowLo,x
  sta aiLo
  lda atlasRowHi,x
  adc #0
  sta aiHi
- ; 32 256-byte angular rows per independently switched 8KiB bank.
- lda aiHi
- asl a
- asl a
- asl a
- sta rowBank
- lda aiLo
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
- clc
- adc rowBank
- adc #14
- sta rowBank
- lda aiLo
- and #31
- ora #$80
- sta rowPage
- ; Index of the exact 256-entry regional visibility palette.
+ ; Row descriptors and fixed-enemy masks use the same compact cell ordinal.
  ldx #6
  jsr switch
- lda #<regionGroup
+ lda #<descBank
  sta rowptr
- lda #>regionGroup
+ lda #>descBank
  clc
  adc aiHi
  sta rowptr+1
  ldy aiLo
  lda (rowptr),y
- pha
+ sta rowBank
+ lda #<descSlot
+ sta rowptr
+ lda #>descSlot
+ clc
+ adc aiHi
+ sta rowptr+1
+ lda (rowptr),y
+ sta rowSlot
  lda #<losVisible
  sta rowptr
  lda #>losVisible
@@ -967,12 +985,53 @@ loadSpan:
  sta rowptr+1
  lda (rowptr),y
  sta visibleHi
+ lda rowBank
+ bmi @dense
+ ; Compressed row: 64 16-bit block IDs (128 bytes), in the
+ ; high bank while the dictionary is switched independently below.
+ lda rowSlot
+ lsr a
+ ora #$a0
+ sta rowPage
+ lda #0
+ ror a
+ sta rowLow
+ jmp @ready
+@dense:
+ ; Heavy neighborhoods use the already qualified direct rows plus
+ ; one 512-byte local vocabulary, avoiding cold block decode cost.
+ lda rowSlot
+ ora #$80
+ sta rowPage
+ lda #0
+ sta rowLow
+ sta rowptr
+ lda rowBank
+ and #$7f
+ sec
+ sbc #DIRECTBASE
+ pha
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc #>denseGroup
+ sta rowptr+1
  pla
+ asl a
+ asl a
+ asl a
+ asl a
+ asl a
+ ora rowSlot
  tay
- lda paletteBanks,y
+ lda (rowptr),y
+ tay
+ lda denseBanks,y
  sta palBank
- lda palettePages,y
+ lda densePages,y
  sta palPage
+@ready:
  inc setValid
 @return:rts
 prepareSets:
@@ -987,7 +1046,108 @@ prepareSets:
  bpl :-
  rts
 @valid:
- ldx rowBank
+ lda rowBank
+ bpl :+
+ jmp @dense
+: tax
+ jsr crossbank
+ lda rowLow
+ sta crossPtr
+ lda rowPage
+ sta crossPtr+1
+ ; Preload the contiguous angular window one block at a time.
+ ; A one-angle turn only brings one new block into the viewport;
+ ; subsequent column sampling reads ordinary internal CPU RAM.
+ lda yaw
+ clc
+ adc #233
+ lsr a
+ lsr a
+ sta blockWindowStart
+ lda yaw
+ clc
+ adc #23
+ lsr a
+ lsr a
+ sta blockWindowEnd
+ lda blockWindowStart
+ cmp prevWindowStart
+ bne @prefetch
+ lda blockWindowEnd
+ cmp prevWindowEnd
+ bne :+
+ jmp @sample
+:
+@prefetch:
+ lda blockWindowStart
+ sta prevWindowStart
+ sta blockWindowCur
+ lda blockWindowEnd
+ sta prevWindowEnd
+@block:
+ ldx blockWindowCur
+ lda blockStamp,x
+ cmp cacheStamp
+ beq @blockNext
+ txa
+ asl a
+ tay
+ lda (crossPtr),y
+ sta blockRecordLo
+ iny
+ lda (crossPtr),y
+ tay
+ lda blockBank,y
+ sta $5114
+ lda blockPage,y
+ ldy blockRecordLo
+ ora blockOffsetHi,y
+ sta spanRead+1
+ lda blockOffsetLo,y
+ sta spanRead
+ lda blockWindowCur
+ asl a
+ asl a
+ tax
+ ldy #0
+.repeat 4,I
+ lda (spanRead),y
+ sta blockCacheLo+I,x
+ iny
+ lda (spanRead),y
+ sta blockCacheHi+I,x
+ iny
+.endrepeat
+ ldx blockWindowCur
+ lda cacheStamp
+ sta blockStamp,x
+@blockNext:
+ lda blockWindowCur
+ cmp blockWindowEnd
+ beq @sample
+ clc
+ adc #1
+ and #63
+ sta blockWindowCur
+ jmp @block
+@sample:
+ ldx #0
+@next:
+ lda yaw
+ clc
+ adc rayoff,x
+ tay
+ lda blockCacheLo,y
+ sta setsLo,x
+ lda blockCacheHi,y
+ sta setsHi,x
+ inx
+ cpx #32
+ bne @next
+ rts
+@dense:
+ and #$7f
+ tax
  jsr lowbank
  ldx palBank
  jsr crossbank
@@ -999,7 +1159,7 @@ prepareSets:
  lda palPage
  sta crossPtr+1
  ldx #0
-@next:
+@direct:
  lda yaw
  clc
  adc rayoff,x
@@ -1014,7 +1174,7 @@ prepareSets:
  dec crossPtr+1
  inx
  cpx #32
- bne @next
+ bne @direct
  rts
 ; Patch a static, phase-certified nearest-plane span. Its material, nearest
 ; wall identity and front-to-back visibility are constant for ALL 256 phases.
@@ -1262,7 +1422,7 @@ render:
  and #3
  ora #$80
  sta candPtr+1
- ldx #125
+ ldx #MULTIBANK
  jsr lowbank
  ldy #0
  lda (candPtr),y
@@ -1389,7 +1549,7 @@ expand:
  lda stepKey,x
  lsr a
  clc
- adc #120
+ adc #APPEARBASE
  cmp crossBank
  beq :+
  tax
@@ -1953,7 +2113,7 @@ vwrite:
  lda stepKey,x
  lsr a
  clc
- adc #120
+ adc #APPEARBASE
  cmp crossBank
  beq :+
  pha

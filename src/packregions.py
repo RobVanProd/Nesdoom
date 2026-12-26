@@ -160,83 +160,130 @@ for index,off in enumerate(ptr):
     row[a]=0x4000|((base[0]>>11)<<8)|k
  rows.append(row);cellidx.append(index)
 
-# Palette assignment minimizes shared vocabulary, not world geometry/meaning.
-groups=[];members=[];assignment={}
-for i,row in sorted(enumerate(rows),key=lambda q:-len(set(q[1]))):
- u=set(row);best=-1;score=257
- for j,v in enumerate(groups):
-  n=len(u-v)
-  if n>=score or len(v)+n>256:continue
-  score=n;best=j
+# Encoded global state IDs are shared across all cells. Four-angle
+# blocks store eight bytes (no local palette). Dense direct rows are
+# retained for the intrinsically most expensive geometry neighborhoods.
+import numpy as np,os
+globalRows=np.asarray([[x if x&0x4000 else encode[x] for x in row] for row in rows],dtype=np.uint16)
+rays=np.asarray([233,234,235,236,238,239,241,242,244,245,247,248,250,252,253,255,1,3,4,6,8,9,11,12,14,15,17,18,20,21,22,23])
+angleWindow=(np.arange(256)[:,None]+rays[None,:])&255
+scores=[]
+indexOf={v:i for i,v in enumerate(cellidx)}
+vis=(p/'los-visible.bin').read_bytes();visStride=((len(rows)+255)//256)*256
+spawnIndex=lay['player'][2]*S+lay['player'][0]
+for start in range(0,len(rows),64):
+ q=globalRows[start:start+64,angleWindow]
+ distinct=np.ones(q.shape,dtype=bool)
+ distinct[:,:,1:]=q[:,:,1:]!=q[:,:,:-1]
+ weight=50+120*((q&0xc000)==0x8000)+220*((q&0xc000)==0xc000)+45*((q&0xc000)==0x4000)
+ resolve=np.sum(weight*distinct,axis=2)
+ for j in range(len(q)):
+  i=start+j;c=cellidx[i]
+  change=np.zeros(256,dtype=np.int16)
+  for d in (-1,1,-S,S):
+   nb=indexOf.get(c+d)
+   if nb is not None:
+    delta=(globalRows[i]!=globalRows[nb])[angleWindow]
+    change=np.maximum(change,np.sum(delta,axis=1))
+  cnt=(vis[i].bit_count()+vis[i+visStride].bit_count())
+  scores.append(int(np.max(resolve[j]+85*change))+300*cnt+450*min(cnt,2)+(1000000 if c==spawnIndex else 0))
+heavyN=int(os.environ.get('HEAVY_ROWS','128'))
+heavy=set(sorted(range(len(rows)),key=lambda i:(-scores[i],i))[:heavyN])
+banks=[]
+def addBanks(blob):
+ base=14+len(banks)
+ for i in range(0,len(blob),8192):banks.append(blob[i:i+8192])
+ return base
+# Dense rows retain one-byte local vocabulary indices; only the
+# bounded expensive subset needs regional palettes. Their runtime path
+# is the already-qualified V6 direct lookup.
+denseGroups=[];denseAssignment={}
+for i in sorted(heavy,key=lambda k:-len(set(globalRows[k]))):
+ u=set(map(int,globalRows[i]));best=-1;score=257
+ for j,g in enumerate(denseGroups):
+  n=len(u-g)
+  if n<score and len(g)+n<=256:best=j;score=n
   if n==0:break
- if best<0:best=len(groups);groups.append(set(u));members.append([])
- groups[best].update(u);members[best].append(i);assignment[i]=best
-print(f"appearance strips {len(cols)} palette groups {len(groups)} single gates {len(single)} multi gates {len(multi)}",file=__import__("sys").stderr)
-assert len(groups)<=186,len(groups)
+ if best<0:best=len(denseGroups);denseGroups.append(set())
+ denseGroups[best].update(u);denseAssignment[i]=best
+densePalette=bytearray();maps=[]
+for g in denseGroups:
+ q=sorted(g);maps.append({v:i for i,v in enumerate(q)});q+= [0]*(256-len(q))
+ densePalette.extend(v&255 for v in q);densePalette.extend(v>>8 for v in q)
+direct=bytearray();denseOrdinal={};denseGroupIds=bytearray()
+for i in sorted(heavy):
+ denseOrdinal[i]=len(direct)//256
+ group=denseAssignment[i];denseGroupIds.append(group)
+ direct.extend(maps[group][int(x)] for x in globalRows[i])
+directBase=addBanks(direct)
+densePalBase=addBanks(densePalette)
+(p/'dense-group.bin').write_bytes(denseGroupIds or b'\xff')
+blockids={};blocks=[];refs=bytearray();compOrdinal={}
+for i,r in enumerate(globalRows):
+ if i in heavy:continue
+ compOrdinal[i]=len(refs)//128
+ for k in range(0,256,4):
+  q=tuple(int(x) for x in r[k:k+4])
+  if q not in blockids:blockids[q]=len(blocks);blocks.append(q)
+  j=blockids[q];refs.extend(struct.pack('<H',j))
+assert len(blocks)<=65536,len(blocks)
+compBase=addBanks(refs)
+# Contiguous eight-byte blocks: offset computation via two fixed
+# byte tables. Consecutive input loads increment Y, not the costly
+# pointer high byte between each field.
+blockData=bytearray()
+for block in blocks:
+ for v in block:blockData.extend(struct.pack('<H',v))
+blockBase=addBanks(blockData)
 assert len(cols)<=1536,len(cols)
-pal=bytearray();maps=[]
-for g in groups:
- ordered=sorted(g);maps.append({n:i for i,n in enumerate(ordered)})
- q=[n if n&0x4000 else encode[n] for n in ordered]+[0]*(256-len(ordered))
- pal.extend([v&255 for v in q]);pal.extend([v>>8 for v in q])
-direct=bytearray()
-for i,row in enumerate(rows):direct.extend(maps[assignment[i]][j] for j in row)
-assert len(direct)<=100*8192
-# Dense local ordinal by row, exact global compact ordinal prefix.
+colors=bytearray()
+for page in range(6):
+ for r in range(16):
+  for i in range(256):
+   j=page*256+i;colors.append(cols[j][r] if j<len(cols) else 0)
+appearanceBase=addBanks(colors)
+singleBase=addBanks(bytes(single_soa[:8192]).ljust(8192,b'\xff')+bytes(single_soa[8192:]).ljust(8192,b'\xff'))
+multiBank=addBanks(m)
+assert len(banks)<=112,len(banks)
+# Descriptor for each compact cell: physical bank, bit7 direct vs block
+# representation, and aligned row slot. No palette-group table required.
+descBank=bytearray();descSlot=bytearray()
+for i in range(len(rows)):
+ if i in heavy:
+  j=denseOrdinal[i];descBank.append(128+directBase+j//32);descSlot.append(j%32)
+ else:
+  j=compOrdinal[i];descBank.append(compBase+j//64);descSlot.append(j%64)
+(p/'desc-bank.bin').write_bytes(descBank);(p/'desc-slot.bin').write_bytes(descSlot)
 idx=bytearray([255]*len(ptr));rowstarts=[];n=0
 for y in range(H):
  rowstarts.append(n);ordinal=0
  for x in range(S):
   q=y*S+x
   if ptr[q]>=0:idx[q]=ordinal;ordinal+=1;n+=1
-(p/'region-index.bin').write_bytes(idx);(p/'region-group.bin').write_bytes(bytes(assignment[i] for i in range(len(rows))))
-for i in range(100):
- dat=(pal[96*512:112*512] if i==99 else direct[i*8192:(i+1)*8192])
- if i==98:dat=dat.ljust(2560,b'\xff')+pal[112*512:123*512]
- assert len(dat)<=8192
- (p/f'row{i}.bin').write_bytes(dat or b'\xff')
-for i in range(6):(p/f'pal{i}.bin').write_bytes(pal[i*8192:(i+1)*8192] or b'\xff')
-colors=bytearray()
-for page in range(6):
- for row in range(16):
-  for i in range(256):
-   j=page*256+i;colors.append(cols[j][row] if j<len(cols) else 0)
-for i in range(3):(p/f'appearance{i}.bin').write_bytes(colors[i*8192:(i+1)*8192])
-assert len(db)<=3,len(db)
-if len(groups)>123:
- # Extra palettes use the unused tail of the second single-gate bank,
- # and its two never-read fields per group. CPU still selects the
- # regular passive ROM bank; no additional memory hardware.
- assert len(db[1])<=6144,len(db[1])
- db[1]=db[1].ljust(6144,b'\xff')+pal[123*512:127*512]
-for i in range(127,min(134,len(groups))):
- k=i-127;bank=k//4;offset=(k%4)*2048+1536
- z=bytearray(db[bank]);assert offset+512<=len(z),(i,len(z))
- z[offset:offset+512]=pal[i*512:(i+1)*512];db[bank]=bytes(z)
-for i in range(3):(p/f'dynamic{i}.bin').write_bytes(db[i] if i<len(db) else b'\xff')
-(p/'palart.bin').write_bytes(pal[134*512:150*512] or b'\xff')
-(p/'palupload.bin').write_bytes(pal[150*512:166*512] or b'\xff')
-# Remaining palette holes at the aligned tails of map/index/pointer/
-# physics/graphics banks; these bytes are never part of gameplay arrays.
-for label,a,b in [('palptr',166,178),('palmap',178,181),('palindex',181,184),('palphys',184,185),('palgfx',185,186)]:
- (p/(label+'.bin')).write_bytes(pal[a*512:b*512] or b'\xff')
+(p/'region-index.bin').write_bytes(idx)
+for i in range(112):
+ (p/f'raw{i}.bin').write_bytes(banks[i] if i<len(banks) else b'\xff')
+print("block geometry",len(blocks),"dense",len(heavy),"raw PRG banks",len(banks),"spare",112-len(banks),file=sys.stderr)
 with (p/'region.inc').open('w') as f:
- f.write('.segment "INDEXBANK"\nspanIndex: .incbin "region-index.bin"\n.segment "PTRBANK"\nregionGroup: .incbin "region-group.bin"\n.align 256\nlosVisible: .incbin "los-visible.bin"\n')
+ f.write('.segment "INDEXBANK"\nspanIndex: .incbin "region-index.bin"\n.segment "PTRBANK"\n.align 256\ndescBank: .incbin "desc-bank.bin"\n.align 256\ndescSlot: .incbin "desc-slot.bin"\n.align 256\ndenseGroup: .incbin "dense-group.bin"\n.align 256\nlosVisible: .incbin "los-visible.bin"\n')
  f.write(f'LOSHI=losVisible+{((len(rows)+255)//256)*256}\n')
- for i in range(100):f.write(f'.segment "ROW{i}"\n.incbin "row{i}.bin"\n')
- for i in range(6):f.write(f'.segment "PAL{i}"\n.incbin "pal{i}.bin"\n')
- for i in range(3):f.write(f'.segment "APPEAR{i}"\n.incbin "appearance{i}.bin"\n.segment "DYN{i}"\n.incbin "dynamic{i}.bin"\n')
- f.write('.segment "PALART"\n.incbin "palart.bin"\n.segment "PALUPLOAD"\n.incbin "palupload.bin"\n')
- for tag in ('PTR','MAP','INDEX','PHYS','GFX'):
-  f.write('.segment "PAL'+tag+'"\n.incbin "pal'+tag.lower()+'.bin"\n')
+ for i in range(112):
+  tag=f'ROW{i}' if i<100 else f'PAL{i-100}' if i<106 else f'APPEAR{i-106}' if i<109 else f'DYN{i-109}'
+  f.write(f'.segment "{tag}"\n.incbin "raw{i}.bin"\n')
  f.write('.segment "RODATA"\n.align 256\nappearanceMeta:\n')
  for i in range(0,len(meta),16):f.write('.byte '+','.join(map(str,meta[i:i+16]))+'\n')
  raw=(p/'physics.bin').read_bytes()
  f.write('doorCX: .byte '+','.join(str(round(sum(i%S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
  f.write('doorCY: .byte '+','.join(str(round(sum(i//S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
- f.write('paletteBanks: .byte '+','.join(str(114+i//16 if i<96 else 113 if i<112 else 112 if i<123 else 124 if i<127 else 123+(i-127)//4 if i<134 else 5 if i<150 else 9 if i<166 else 13 if i<178 else 1 if i<181 else 11 if i<184 else 7 if i<185 else 3) for i in range(186))+'\n')
- f.write('palettePages: .byte '+','.join(str(0xa0+(2*(i%16) if i<112 else 2*(i-112+5) if i<123 else 24+2*(i-123) if i<127 else ((i-127)%4)*8+6 if i<134 else 2*(i-134) if i<150 else 2*(i-150) if i<166 else 8+2*(i-166) if i<178 else 26+2*(i-178) if i<181 else 26+2*(i-181) if i<184 else 30)) for i in range(186))+'\n')
- f.write('singleBank: .byte 251,251,251,251,252,252,252,252\nsinglePage: .byte 128,136,144,152,128,136,144,152\n')
+ f.write(f'APPEARBASE={appearanceBase}\nMULTIBANK={multiBank}\nDIRECTBASE={directBase}\n')
+ f.write('denseBanks: .byte '+','.join(str(densePalBase+i//16) for i in range(max(1,len(denseGroups))))+'\n')
+ f.write('densePages: .byte '+','.join(str(0xa0+2*(i%16)) for i in range(max(1,len(denseGroups))))+'\n')
+ f.write('blockBank: .byte '+','.join(str(128+blockBase+i//4 if blockBase+i//4<128 else 255) for i in range(256))+'\n')
+ f.write('blockPage: .byte '+','.join(str(128+8*(i%4)) for i in range(256))+'\n')
+ f.write('blockOffsetLo: .byte '+','.join(str((i*8)&255) for i in range(256))+'\n')
+ f.write('blockOffsetHi: .byte '+','.join(str(i>>5) for i in range(256))+'\n')
+ f.write('singleBank: .byte '+','.join(str(128+singleBase+i//4) for i in range(8))+'\n')
+ f.write('singlePage: .byte 128,136,144,152,128,136,144,152\n')
  f.write('.align 256\npatchAxis:\n.byte '+','.join(str(v[0]) for v in patchRecords+[ (0,[0]*8) ]*(256-len(patchRecords)))+'\n')
  for label,shift in [('patchLo',0),('patchHi',8)]:
   f.write('.align 256\n'+label+':\n')
@@ -276,4 +323,4 @@ with (p/'region.inc').open('w') as f:
    for i in range(0,256,16):f.write('.byte '+','.join(map(str,values[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
-print(json.dumps({'cells':len(rows),'directions_per_cell':256,'local_palettes':len(groups),'appearance_columns':len(cols),'state_count':len(statevec),'row_bytes':len(direct),'palette_bytes':len(pal),'dynamic_sets':len(dm)+len(single),'single_gate_records':len(single),'multi_gate_records':len(dm),'dynamic_banks8k':len(db),'dynamic_bytes':sum(map(len,db)),'appearance_bytes':len(cols)*16,'upper_variant_budget':upperBudget,'upper_variant_available':len(pfreq),'upper_variant_selected':len(selectedUpper),'riser_variant_budget':riserBudget,'riser_variant_available':len(riseFreq),'riser_variant_selected':len(selectedRisers),'palette_pair_counts':dict(pairs),'palette_pair_codes':pairCodes,'role_patterns':len(roles),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000),'patch_candidates_frequency':sum(freq[i] for i in patchSelect)},indent=2))
+print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*16,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))

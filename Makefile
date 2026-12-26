@@ -5,7 +5,7 @@ LD65 ?= ld65
 BUILD ?= build
 WAD ?= DOOM1.WAD
 .PHONY: all
-all: $(BUILD)/Nesdoom-v6-risers.nes
+all: $(BUILD)/Nesdoom-compressed.nes
 $(BUILD)/tables.inc: $(WAD) src/convert.py
 	mkdir -p "$(BUILD)"
 	$(PYTHON) src/convert.py "$(WAD)" "$(BUILD)"
@@ -20,7 +20,7 @@ $(BUILD)/patchmap.bin: $(BUILD)/phasestudy
 	"$(BUILD)/phasestudy" "$(BUILD)/physics.bin" "$(BUILD)/floorH.txt" "$(BUILD)/ceilH.txt" "$(BUILD)" > "$(BUILD)/phase-study.json"
 $(BUILD)/region.inc: $(BUILD)/profile-rle.bin $(BUILD)/patchmap.bin src/losatlas.py src/packregions.py
 	$(PYTHON) src/losatlas.py "$(WAD)" "$(BUILD)" > "$(BUILD)/losatlas.json"
-	UPPER_BUDGET=100 RISER_BUDGET=200 PATCH_BUDGET=256 $(PYTHON) src/packregions.py "$(BUILD)" > "$(BUILD)/packing.json"
-$(BUILD)/Nesdoom-v6-risers.nes: src/game.s src/cart.cfg $(BUILD)/region.inc
+	HEAVY_ROWS=384 UPPER_BUDGET=100 RISER_BUDGET=200 PATCH_BUDGET=256 $(PYTHON) src/packregions.py "$(BUILD)" > "$(BUILD)/packing.json"
+$(BUILD)/Nesdoom-compressed.nes: src/game.s src/cart.cfg $(BUILD)/region.inc
 	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
 	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"
