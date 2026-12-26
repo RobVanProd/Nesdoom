@@ -37,3 +37,20 @@ Stress panel: append five `-1 256` full-rotation markers at intermediate waypoin
 
 ### Source geometry category comparison
 Build headless-raydump.c instead of headless.c, same unmodified Nestopia library. Set RAYDUMP=trace-rays.bin while replaying a pad stream for each version. source_view.py uses only the supplied WAD, and compare_source_geometry.py matches actual trace poses, reads actual ROM strip bytes and read-only RAM palette data, and calculates wall/floor/ceiling categories. Its software reference is not emulator/gameplay footage. Requires numpy and Pillow for this additional validation.
+
+Alternate source-space route (generated from source geometry, not packed into
+the ROM):
+
+    python verify/zigzag_way.py /path/to/DOOM1.WAD build build/zigzag-way.txt
+    PARK_YAW=128 build/nestopia-check build/Nesdoom-v7-texture.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
+    PARK_YAW=128 build/fceumm-check build/Nesdoom-v7-texture.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
+
+For the texture study, use read-only raydump telemetry from V6 and V7 pad replay.
+Get the candidate APPEARBASE decimal bank number from build/region.inc.
+
+    python verify/compare_texture.py /path/to/DOOM1.WAD build/layout.json /path/V6.nes /path/V6.csv /path/V6-rays.bin build/Nesdoom-v7-texture.nes build/tour.csv build/V7-rays.bin --candidate-base 115
+
+The detailed comparison JSON retains older internal key names "frame_v4"/"v4_correct"
+for the first (V6) argument and "frame_v5"/"v5_correct" for V7. The script parses actual
+ROM bytes, pattern tables and read-only RAM. A software source-linedef view is
+reference-only and not a native Doom game render.

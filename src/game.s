@@ -1,7 +1,7 @@
 ; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, passive MMC5 PRG banking only.
 .setcpu "6502"
 .segment "HEADER"
-.byte $4e,$45,$53,$1a,64,0,$50,0,0,0,0,0,0,0,0,0
+.byte $4e,$45,$53,$1a,64,2,$50,0,0,0,0,0,0,0,0,0
 ; Public telemetry in internal NES RAM for reproducible, frame-by-frame validation.
 nmic=$00
 simtick=$01
@@ -315,24 +315,8 @@ reset:
  bne :-
  dex
  bne :-
- ; Standard UxROM CHR-RAM load (ordinary $2007 writes, screen disabled).
- ldx #2
- jsr switch
- lda #0
- sta $2006
- sta $2006
- sta rowptr
- lda #$80
- sta rowptr+1
- ldy #0
-: lda (rowptr),y
- sta $2007
- iny
- bne :-
- inc rowptr+1
- lda rowptr+1
- cmp #$a0
- bne :-
+ ; Pattern tables are ordinary banked cartridge CHR ROM;
+ ; no CHR-RAM upload or nonstandard rendering hardware.
  ldx #0
  jsr switch
  jsr fresh
@@ -2056,6 +2040,12 @@ vwrite:
  lda mode
  cmp prevStatus
  beq @scene
+ ldx mode
+ beq :+
+ lda #1
+ bne :++
+: lda #0
+: sta $5127
  lda #$3f
  sta $2006
  lda #1
@@ -2064,7 +2054,7 @@ vwrite:
  beq @logo
  lda #$2d
  sta $2007
- lda #$18
+ lda #$00
  sta $2007
  lda #$27
  sta $2007
@@ -2381,7 +2371,6 @@ power:
  lda #0
  sta $5101 ; 8 KiB CHR mode, normal pattern tables
  sta $5127
- sta $512b
  sta $5104 ; no extended attribute, ExRAM not used
  lda #$50
  sta $5105 ; ordinary horizontal nametable mirroring
@@ -2389,4 +2378,4 @@ power:
 .segment "VECTORS"
 .word nmi, power, irq
 .segment "CHRDATA"
-.incbin "tiles.chr"
+.incbin "tiles.chr16"

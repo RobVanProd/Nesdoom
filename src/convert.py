@@ -21,14 +21,14 @@ ytop=math.ceil(max(y for x,y in vertices)/cell)*cell+cell
 W=math.ceil((max(x for x,y in vertices)-x0)/cell)+2
 H=math.ceil((ytop-min(y for x,y in vertices))/cell)+2
 STRIDE=160;assert W<STRIDE and H*STRIDE<16384
-walls=[];doornodes={};exitpos=None;sectormats={}
+walls=[];wallOffsets=[];doornodes={};exitpos=None;sectormats={}
 def mat(tex):
  return 0 if tex.startswith(('STARTAN','STARG','STARB','GRAY')) else 1 if tex.startswith(('BROWN','STONE','BRICK','SLAD')) else 2 if tex.startswith(('COMP','TEK','METAL')) else 3
 def texname(t):return t.rstrip(b'\0').decode('ascii')
 for v,w,flags,special,tag,sd1,sd2 in lines:
  a,b=vertices[v],vertices[w]
  if sd2==65535 or flags&1:
-  tex=texname(sides[sd1][4]);tex=tex if tex!='-' else texname(sides[sd1][3]);walls.append((a,b,tex,bool(sd2!=65535)))
+  tex=texname(sides[sd1][4]);tex=tex if tex!='-' else texname(sides[sd1][3]);walls.append((a,b,tex,bool(sd2!=65535)));wallOffsets.append(sides[sd1][0])
  if special==1 and sd2!=65535:
   k=next(i for i in (sides[sd1][-1],sides[sd2][-1]) if secs[i][0]==secs[i][1])
   doornodes.setdefault(k,[]).append((a,b))
@@ -77,7 +77,7 @@ def pos(x,y):
 # Sector floor values are exactly represented in the lookup, not baked away.
 heightclasses=sorted(set((c[0],c[1]) for c in secs if c[1]>c[0]))
 assert len(heightclasses)<64
-grid=bytearray([128]*(STRIDE*H));smap={};doors=list(doornodes)
+grid=bytearray([128]*(STRIDE*H));smap={};doors=list(doornodes);wallCells=[65535]*len(grid)
 for j in range(H):
  for i in range(W):
   x,y=center(i,j)
@@ -85,14 +85,14 @@ for j in range(H):
   smap[i,j]=k
   if inside(x,y):
    # Mark source interior impassables even when there is floor on both sides.
-   near=[(distseg(x,y,a,b),t) for a,b,t,inner in walls if (intersects_cell(a,b,x,y) or (inner and distseg(x,y,a,b)<(cell*.5+1)**2))]
+   near=[(distseg(x,y,a,b),t,k) for k,(a,b,t,inner) in enumerate(walls) if (intersects_cell(a,b,x,y) or (inner and distseg(x,y,a,b)<(cell*.5+1)**2))]
    if near:
-    grid[j*STRIDE+i]=128+mat(min(near)[1]);continue
+    d,t,lineid=min(near);grid[j*STRIDE+i]=128+mat(t);wallCells[j*STRIDE+i]=lineid;continue
    if k in doors:grid[j*STRIDE+i]=192+doors.index(k);continue
    if c[1]>c[0]:
     grid[j*STRIDE+i]=heightclasses.index(c[:2]);continue
-  t=min(walls,key=lambda a:distseg(x,y,*a[:2]))[2]
-  grid[j*STRIDE+i]=128+mat(t)
+  lineid=min(range(len(walls)),key=lambda k:distseg(x,y,*walls[k][:2]));t=walls[lineid][2]
+  grid[j*STRIDE+i]=128+mat(t);wallCells[j*STRIDE+i]=lineid
 # Some doors are 16 units thick: stamp a straight strip through their
 # original paired linedefs with at most 16 unit quantization each side.
 for di,k in enumerate(doors):
@@ -105,6 +105,12 @@ for di,k in enumerate(doors):
     i,j=getcell(x,y)
     if grid[j*STRIDE+i]<128:grid[j*STRIDE+i]=192+di
 raw=bytes(grid)
+# Private source geometry for offline texture-coordinate projection.
+# The collision map is identical; only the selected nearest source
+# sidedef and its offset enter texture selection.
+(out/'walluv.bin').write_bytes(struct.pack('<'+'H'*len(wallCells),*wallCells))
+(out/'walls-uv.txt').write_text(''.join(f'{a[0]} {a[1]} {b[0]} {b[1]} {wallOffsets[i]}\n' for i,(a,b,t,k) in enumerate(walls)))
+(out/'texture-origin.txt').write_text(f'{x0} {ytop}\n')
 # Offline source floor palette classes: blue basin vs earthy/green
 # surfaces vs neutral metal/stone. Collision height classes are unchanged.
 surface=bytearray(len(raw))
@@ -286,9 +292,37 @@ for m,typ in enumerate(('SPOS','POSS','TROO')):
 metasprite('PISGA0',128,48,40);metasprite('PISGB0',158,48,40)
 sp[120]=[[0]*8 for _ in range(8)]
 for a,b in ((3,0),(3,1),(3,5),(3,6),(0,3),(1,3),(5,3),(6,3)):sp[120][b][a]=2
+# A separate ordinary 8KiB CHR-ROM bank for the live view allows
+# title logo tiles to be reused for more actual texture samples.
+# Same sprite pattern table in both banks.
+import copy
+game=copy.deepcopy(bg)
+# Rehome all plane/step/lintel tiles before replacing the wall area.
+for i in range(32):game[208+i]=copy.deepcopy(bg[128+i])
+for m,name_ in enumerate(('STARTAN3','BROWNGRN','COMPUTE2','DOOR3')):
+ tex=compositetexture(name_).convert('L');tw,th=tex.size
+ values=sorted(tex.getdata());levels=[values[len(values)*p//100] for p in (12,49,86)]
+ # Far texture tiles preserve larger coverage; near tiles sample small
+ # source neighborhoods, preserving close-up texel magnification
+ # rather than repeating the entire compressed material strip.
+ far=tex.resize((16,48),Image.Resampling.LANCZOS)
+ for phase in range(2):
+  for band in range(6):
+   t=64+m*12+phase*6+band
+   for y in range(8):
+    for x in range(8):game[t][y][x]=sum(far.getpixel((phase*8+x,band*8+y))>q for q in levels)
+ for phase in range(4):
+  for band in range(6):
+   sw=max(8,tw//8);sh=max(8,th//12)
+   sx=round((phase+.5)*tw/4-sw/2);sy=round((band+.5)*th/6-sh/2)
+   sample=Image.new('L',(sw,sh));sample.putdata([tex.getpixel(((sx+x)%tw,(sy+y)%th)) for y in range(sh) for x in range(sw)])
+   sample=sample.resize((8,8),Image.Resampling.LANCZOS);t=112+m*24+phase*6+band
+   for y in range(8):
+    for x in range(8):game[t][y][x]=sum(sample.getpixel((x,y))>q for q in levels)
 def planar(tile):
  return bytes(sum(((tile[y][x]>>bit)&1)<<(7-x) for x in range(8)) for bit in (0,1) for y in range(8))
 (out/'tiles.chr').write_bytes(b''.join(map(planar,bg+sp)))
+(out/'tiles.chr16').write_bytes(b''.join(map(planar,bg+sp+game+sp)))
 # Projection: for each column, 5-bit half-height, 3-bit material/light -> sixteen tile IDs.
 profiles=bytearray()
 for row in range(16):

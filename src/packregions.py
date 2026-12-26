@@ -10,19 +10,21 @@ states=[list(map(int,r.split())) for r in (p/'states.txt').read_text().splitline
 # Spend the limited strip dictionary on frequent meaningful lintels.
 # Each nonselected variant falls back to the already clipped far wall.
 import collections
-pfreq=collections.Counter();profileWeights=collections.Counter();riseFreq=collections.Counter()
+pfreq=collections.Counter();profileWeights=collections.Counter();staticWeights=collections.Counter();riseFreq=collections.Counter()
 for off in ptr:
  if off<0:continue
  start=0
  while True:
-  end=rle[off];sid=rle[off+1]+256*rle[off+2];off+=3
+  end=rle[off];sid=rle[off+1]+256*rle[off+2]+65536*rle[off+3];off+=4
   w=end-start+1;start=end+1
   state=states[sid]
   for j in [0]+list(range(2,len(state),2)):
    g=profs[state[j]]
    profileWeights[state[j]]+=w
-   if len(g)==11:
-    key,mat,depth,t,b,door,u,v,pair,mask,cp=g
+   if len(state)==1:staticWeights[state[j]]+=w
+   if len(g)==14:
+    key,mat,depth,t,b,door,u,v,pair,mask,cp,rt,rb,legacy=g
+    mat=legacy
     if u<v:pfreq[(key,mat,t,b,u,v)]+=w*(v-u)
     old=((1<<b)-(1<<t))
     changes=(mask^old).bit_count()
@@ -35,40 +37,61 @@ upperBudget=int(__import__('os').environ.get('UPPER_BUDGET','200'))
 selectedUpper={k for k,w in pfreq.most_common(upperBudget)}
 riserBudget=int(__import__('os').environ.get('RISER_BUDGET','128'))
 selectedRisers={k for k,w in riseFreq.most_common(riserBudget)}
-chosenPairs=[]
-appear={};colhash={};cols=[];meta=[];pm=[]
-for key,mat,depth,t,b,door,u,v,pair,mask,cp in profs:
- if (key,mat,t,b,mask) in selectedRisers:pair=cp
+# Choose close-up texture patches globally by visible area/usage.
+# Far strips retain two horizontal source-UV bins. Near strips can use
+# four bins and unclipped projected wall height to select the visible
+# subsection of the original texture rather than repeat the full image.
+specs=[];nearFreq=collections.Counter();chosenPairs=[]
+for i,(key,mat,depth,t,b,door,u,v,pair,mask,cp,rt,rb,legacy) in enumerate(profs):
+ norm=mat&~1
+ if (key,legacy,t,b,mask) in selectedRisers:pair=cp
  else:mask=0
  chosenPairs.append(pair)
- if (key,mat,t,b,u,v) not in selectedUpper:u=v=16
- k=(key,mat,t,b,u,v,mask)
- if k not in appear:
-  top=key>>4;bot=(key&15)+1;tiles=[];m=mat
-  for row in range(16):
-   if row<top:shape=0
-   elif row>=bot:shape=1
-   elif bot<=top:shape=0
-   else:shape=2+min(5,(6*(2*(row-top)+1))//(2*(bot-top)))
-   tile=(128+min(7,max(0,7-row)) if shape==0 else
-         136+min(7,max(0,row-8)) if shape==1 else 64+mat*8+shape)
-   if ((mask>>row)&1 if mask else t<=row<b):tile=144+mat
-   if u<=row<v:tile=152+mat
-   tiles.append(tile)
-  for row in (13,14,15):
-   if row>=bot and not((mask>>row)&1 if mask else t<=row<b) and not(u<=row<v):m|=1<<(row-10)
-  q=(tuple(tiles),m)
-  if q not in colhash:
-   colhash[q]=len(cols);cols.append(tiles);meta.append(m)
-  appear[k]=colhash[q]
- pm.append(appear[k])
+ if (key,legacy,t,b,u,v) not in selectedUpper:u=v=16
+ farKey=(key,norm,t,b,u,v,mask,())
+ nearKey=None
+ if rb>rt:
+  bands=tuple(max(0,min(5,(6*(2*(row-rt)+1))//(2*max(1,rb-rt)))) for row in range(16))
+  nearKey=(key,mat,t,b,u,v,mask,bands)
+  top=key>>4;bot=(key&15)+1
+  area=sum(top<=r<bot and not((mask>>r)&1 if mask else t<=r<b) and not(u<=r<v) for r in range(16))
+  if area and staticWeights[i]:nearFreq[nearKey]+=staticWeights[i]*area*max(1,(rb-rt)//18)
+ specs.append((farKey,nearKey))
+nearBudget=int(__import__('os').environ.get('NEAR_BUDGET','256'))
+selectedNear={k for k,w in nearFreq.most_common(nearBudget)}
+appear={};colhash={};cols=[];meta=[];pm=[]
+# Keep the base far keys available for certified subcell patches,
+# even if some occurrences elect the close-up appearance.
+def appearance(k):
+ key,mat,t,b,u,v,mask,bands=k
+ if k in appear:return appear[k]
+ top=key>>4;bot=(key&15)+1;tiles=[];material=mat//4;phase=mat&3;m=material*2+(phase>>1)
+ for row in range(16):
+  if row<top:tile=208+min(7,max(0,7-row))
+  elif row>=bot:tile=216+min(7,max(0,row-8))
+  elif bot<=top:tile=208+min(7,max(0,7-row))
+  elif bands:tile=112+material*24+phase*6+bands[row]
+  else:tile=64+material*12+(phase>>1)*6+min(5,(6*(2*(row-top)+1))//(2*(bot-top)))
+  if ((mask>>row)&1 if mask else t<=row<b):tile=224+(m&7)
+  if u<=row<v:tile=232+(m&7)
+  tiles.append(tile)
+ for row in (13,14,15):
+  if row>=bot and not((mask>>row)&1 if mask else t<=row<b) and not(u<=row<v):m|=1<<(row-10)
+ q=(tuple(tiles),m)
+ if q not in colhash:colhash[q]=len(cols);cols.append(tiles);meta.append(m)
+ appear[k]=colhash[q]
+ return appear[k]
+farPm=[]
+for far,near in specs:
+ base=appearance(far);farPm.append(base)
+ pm.append(appearance(near) if near in selectedNear else base)
 # One role for each representative 16px vertical quadrant. The first
 # quadrant includes the HUD; the final one includes the lower border.
 def role(tiles,r):
  if r<0:return 3
  tile=tiles[min(15,r)]
- if 128<=tile<136:return 3
- if 136<=tile<144:return 1 if r<13 else 2
+ if 208<=tile<216:return 3
+ if 216<=tile<224:return 1 if r<13 else 2
  return 0
 roles=[];rolemap={};appearanceRoles=[]
 for tiles in cols:
@@ -102,7 +125,7 @@ freq=collections.Counter(patchmap);freq.pop(0,None)
 patchSelect={};patchRecords=[]
 for idx,n in freq.most_common():
  v=patchvec[idx-1]
- keys=[(v[1+2*j],v[2+2*j],16,16,16,16,0) for j in range(8)]
+ keys=[(v[1+2*j],v[2+2*j],16,16,16,16,0,()) for j in range(8)]
  if not all(k in appear for k in keys):continue
  patchSelect[idx]=len(patchRecords);patchRecords.append((v[0],[appear[k] for k in keys]))
  if len(patchRecords)>=int(__import__('os').environ.get('PATCH_BUDGET','256')):break
@@ -113,9 +136,10 @@ for v in states:
  if len(v)>1:
   # Keep door records compact with a neutral plane palette. They still
   # retain exact independent live gate selection and portal geometry.
-  q=(q[0]&2047,)+tuple(x for i in range(1,len(q),2) for x in (q[i],q[i+1]&2047))
+  q=(farPm[v[0]],)+tuple(x for i in range(1,len(v),2) for x in (v[i],farPm[v[i+1]]))
  if q not in smap:smap[q]=len(statevec);statevec.append(q)
  stm.append(smap[q])
+assert len(statevec)<16384,len(statevec)
 # Direct state IDs are appearance IDs; dynamic states get sparse bank pointer IDs.
 single=[];multi=[];encode={}
 for i,v in enumerate(statevec):
@@ -147,7 +171,7 @@ for index,off in enumerate(ptr):
  if off<0:continue
  row=[];st=0
  while True:
-  e=rle[off];i=rle[off+1]+256*rle[off+2];off+=3
+  e=rle[off];i=rle[off+1]+256*rle[off+2]+65536*rle[off+3];off+=4
   row.extend([stm[i]]*(e-st+1));st=e+1
   if e==255:break
  assert len(row)==256
@@ -235,9 +259,9 @@ blockData=bytearray()
 for block in blocks:
  for v in block:blockData.extend(struct.pack('<H',v))
 blockBase=addBanks(blockData)
-assert len(cols)<=1536,len(cols)
+assert len(cols)<=2048,len(cols)
 colors=bytearray()
-for page in range(6):
+for page in range(2*((len(cols)+511)//512)):
  for r in range(16):
   for i in range(256):
    j=page*256+i;colors.append(cols[j][r] if j<len(cols) else 0)
@@ -323,4 +347,4 @@ with (p/'region.inc').open('w') as f:
    for i in range(0,256,16):f.write('.byte '+','.join(map(str,values[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
-print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*16,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))
+print(json.dumps({'cells':len(rows),'heavy_rows':len(heavy),'compressed_rows':len(rows)-len(heavy),'direct_row_bytes':len(direct),'dense_palettes':len(denseGroups),'dense_palette_bytes':len(densePalette),'compressed_row_bytes':len(refs),'blocks':len(blocks),'block_dictionary_bytes':len(blockData),'raw_banks':len(banks),'spare_8k_banks':112-len(banks),'appearance_columns':len(cols),'near_variants_available':len(nearFreq),'near_variants_selected':len(selectedNear),'near_variant_budget':nearBudget,'state_count':len(statevec),'single_gate_records':len(single),'multi_gate_records':len(dm),'appearance_bytes':len(cols)*16,'riser_variant_selected':len(selectedRisers),'upper_variant_selected':len(selectedUpper),'quad_color_patterns':len(patterns),'phase_patch_records':len(patchRecords),'patch_direction_slots':sum(1 for row in rows for v in row if v&0x4000)},indent=2))

@@ -10,11 +10,12 @@
 #include <map>
 #include <vector>
 #include <set>
+#include "uvsource.hpp"
 using namespace std;
-struct P {int key,mat,depth,stepTop,stepBot,door,upperTop,upperBot,floorPair,riserMask,correctedPair;};
+struct P {int key,mat,depth,stepTop,stepBot,door,upperTop,upperBot,floorPair,riserMask,correctedPair,rawTop,rawBot,legacyMat;};
 int main(int argc,char**argv){
  if(argc<5)return 1;ifstream f(argv[1],ios::binary);vector<uint8_t> g((istreambuf_iterator<char>(f)),{});int S=160,H=g.size()/S;ifstream ft(argv[2]),ct(argv[3]);array<int,64>floorH{},ceilH{};for(auto &v:floorH)ft>>v;for(auto &v:ceilH)ct>>v;
- string p=argv[4];ifstream surfFile(p+"/surface.bin",ios::binary);vector<uint8_t> surface((istreambuf_iterator<char>(surfFile)),{});if(surface.size()!=g.size())return 2;
+ string p=argv[4];SourceUV uv(p);ifstream surfFile(p+"/surface.bin",ios::binary);vector<uint8_t> surface((istreambuf_iterator<char>(surfFile)),{});if(surface.size()!=g.size())return 2;
  array<int,256>sl,err,ax,ay;
  for(int a=0;a<256;a++){double r=a*2*3.141592653589793/256,ss=abs(sin(r))/(abs(cos(r))+abs(sin(r))),v=4.5/8;sl[a]=min(255,int(round(256*ss)));err[a]=(int(255*ss*((cos(r)>=0)?1-v:v))+int(255*(1-ss)*((sin(r)>=0)?v:1-v)))&255;ax[a]=round(16*abs(cos(r)));ay[a]=round(16*abs(sin(r)));}
  vector<int> reach(g.size());vector<int> q{50*S+58};reach[q[0]]=1;
@@ -34,7 +35,7 @@ int main(int argc,char**argv){
   return min(31,max(0,roundEven(12.0*(axis?ay[a]:ax[a])/w)));
  };
  auto getId=[&](P v){
-  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door,v.upperTop,v.upperBot,v.floorPair,v.riserMask,v.correctedPair};
+  vector<int> k{v.key,v.mat,v.depth,v.stepTop,v.stepBot,v.door,v.upperTop,v.upperBot,v.floorPair,v.riserMask,v.correctedPair,v.rawTop,v.rawBot,v.legacyMat};
   auto it=profids.find(k);if(it!=profids.end())return it->second;
   int id=profs.size();profids[k]=id;profs.push_back(k);return id;
  };
@@ -62,6 +63,8 @@ int main(int argc,char**argv){
     int d=axis?abs(yy-y):abs(xx-x),sc=scale(d,axis,a);
     int fl=before<128?floorH[before]:base,ce=before<128?ceilH[before]:cameraCeil;
     int top=min(15,project(eye-ce,sc)),bot=max(1,project(eye-fl,sc));
+    int rawTop=roundEven(8.0+(eye-ce)*sc/4.0),rawBot=roundEven(8.0+(eye-fl)*sc/4.0);
+    if(rawBot-rawTop<18||d>8){rawTop=rawBot=0;}
     if(argc>5&&atoi(argv[5])!=0){
      top=max(top,clipTop);bot=min(bot,clipBot);
      if(top>=bot){top=8;bot=8;}
@@ -71,7 +74,7 @@ int main(int argc,char**argv){
     if(argc>5&&atoi(argv[5])==4&&riserMask){lt=__builtin_ctz((unsigned)riserMask);lb=32-__builtin_clz((unsigned)riserMask);}
     if(argc>5&&atoi(argv[5])>=5)mask=riserMask;
     int cover=(1<<lb)-(1<<lt);
-    return getId({key,mat*2+((xx^yy)&1),min(96,2*max(abs(xx-x),abs(yy-y))),lt,lb,door,upperTop,upperBot,pair(bot,cover),mask,pair(bot,mask?mask:cover)});
+    return getId({key,mat*4+uv.phase4(x,y,xx,yy,axis,a,mat,S),min(96,2*max(abs(xx-x),abs(yy-y))),lt,lb,door,upperTop,upperBot,pair(bot,cover),mask,pair(bot,mask?mask:cover),rawTop,rawBot,mat*2+((xx^yy)&1)});
    };
    for(int k=1;k<=38;k++){
     int axis=e+sl[a]>=256;e=(e+sl[a])&255;int bp=yy*S+xx,before=g[bp];
@@ -110,7 +113,7 @@ int main(int argc,char**argv){
     int l=stepTop,b=stepBot,m=0;
     if(argc>5&&atoi(argv[5])==4&&riserMask){l=__builtin_ctz((unsigned)riserMask);b=32-__builtin_clz((unsigned)riserMask);}
     if(argc>5&&atoi(argv[5])>=5)m=riserMask;
-    state.insert(state.begin(),getId({0x87,0,96,l,b,255,upperTop,upperBot,pair(8,(1<<b)-(1<<l)),m,pair(8,m?m:((1<<b)-(1<<l)))}));
+    state.insert(state.begin(),getId({0x87,0,96,l,b,255,upperTop,upperBot,pair(8,(1<<b)-(1<<l)),m,pair(8,m?m:((1<<b)-(1<<l))),0,0,0}));
    }
    if(state.size()>1)withdoors++;
    if(stepTop<stepBot)withledge++;
@@ -119,7 +122,7 @@ int main(int argc,char**argv){
    if(id!=prevState){rr.push_back({a,id});prevState=id;}
   }
   runs+=rr.size();maxRuns=max(maxRuns,(int)rr.size());
-  for(size_t j=0;j<rr.size();j++){int id=rr[j].second,end=j+1<rr.size()?rr[j+1].first-1:255;rle.push_back(end);rle.push_back(id&255);rle.push_back(id>>8);}
+  for(size_t j=0;j<rr.size();j++){int id=rr[j].second,end=j+1<rr.size()?rr[j+1].first-1:255;rle.push_back(end);rle.push_back(id&255);rle.push_back((id>>8)&255);rle.push_back((id>>16)&255);}
  }
  cout<<"{\"cells\":"<<q.size()<<",\"directions\":"<<dirs<<",\"profiles\":"<<profs.size()<<",\"states\":"<<states.size()<<",\"runs\":"<<runs<<",\"rle_bytes\":"<<rle.size()<<",\"door_fraction\":"<<double(withdoors)/dirs<<",\"ledge_fraction\":"<<double(withledge)/dirs<<",\"max_runs_per_cell\":"<<maxRuns<<"}\n";
  ofstream af(p+"/profile-rle.bin",ios::binary);af.write((char*)rle.data(),rle.size());

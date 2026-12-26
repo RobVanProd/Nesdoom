@@ -1,9 +1,9 @@
 {
-  "stairs/trial-c/tour.csv": {
+  "art/trial512preserve/tour.csv": {
     "callbacks": 4183,
-    "hardware_nmi": 4176,
-    "sim_ticks": 4176,
-    "scene_publications": 4176,
+    "hardware_nmi": 4180,
+    "sim_ticks": 4180,
+    "scene_publications": 4180,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
@@ -17,74 +17,20 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
+      "scenery_changes": 1696,
+      "wall_changes": 302
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
+      "scenery_changes": 2033,
+      "wall_changes": 2028
     }
   },
-  "blocks/build/tour128.csv": {
-    "callbacks": 4191,
-    "hardware_nmi": 4183,
-    "sim_ticks": 4175,
-    "scene_publications": 4175,
-    "missed_ticks": 8,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
-    }
-  },
-  "blocks/build/fce128.csv": {
-    "callbacks": 4191,
-    "hardware_nmi": 4183,
-    "sim_ticks": 4174,
-    "scene_publications": 4174,
-    "missed_ticks": 9,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
-    }
-  },
-  "blocks/trial256/tour.csv": {
+  "art/trial512preserve/fce.csv": {
     "callbacks": 4183,
-    "hardware_nmi": 4176,
-    "sim_ticks": 4176,
-    "scene_publications": 4176,
+    "hardware_nmi": 4179,
+    "sim_ticks": 4179,
+    "scene_publications": 4179,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
@@ -98,128 +44,20 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
+      "scenery_changes": 1696,
+      "wall_changes": 302
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
+      "scenery_changes": 2033,
+      "wall_changes": 2028
     }
   },
-  "blocks/trial256/fce-stress.csv": {
-    "callbacks": 5472,
-    "hardware_nmi": 5464,
-    "sim_ticks": 5463,
-    "scene_publications": 5463,
-    "missed_ticks": 1,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 83,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 299
-    },
-    "turning": {
-      "ticks": 3398,
-      "scenery_changes": 2859,
-      "wall_changes": 2855
-    }
-  },
-  "blocks/hybrid384/tour.csv": {
-    "callbacks": 4183,
-    "hardware_nmi": 4176,
-    "sim_ticks": 4175,
-    "scene_publications": 4175,
-    "missed_ticks": 1,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
-    }
-  },
-  "blocks/hybrid384/tour2.csv": {
-    "callbacks": 4183,
-    "hardware_nmi": 4176,
-    "sim_ticks": 4176,
-    "scene_publications": 4176,
-    "missed_ticks": 0,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
-    }
-  },
-  "blocks/hybrid384/fce2.csv": {
-    "callbacks": 4183,
-    "hardware_nmi": 4175,
-    "sim_ticks": 4175,
-    "scene_publications": 4175,
-    "missed_ticks": 0,
-    "deferred_restores": 1,
-    "late": 0,
-    "mode": 2,
-    "hp": 91,
-    "ammo": 37,
-    "frags": 3,
-    "doors_mask": 13,
-    "x": 30318,
-    "y": 22150,
-    "yaw": 128,
-    "moving": {
-      "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 300
-    },
-    "turning": {
-      "ticks": 2112,
-      "scenery_changes": 1764,
-      "wall_changes": 1760
-    }
-  },
-  "blocks/hybrid384/stress2.csv": {
+  "art/trial512preserve/stress.csv": {
     "callbacks": 5471,
-    "hardware_nmi": 5464,
-    "sim_ticks": 5464,
-    "scene_publications": 5464,
+    "hardware_nmi": 5468,
+    "sim_ticks": 5468,
+    "scene_publications": 5468,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
@@ -233,20 +71,20 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 299
+      "scenery_changes": 1696,
+      "wall_changes": 301
     },
     "turning": {
       "ticks": 3398,
-      "scenery_changes": 2859,
-      "wall_changes": 2855
+      "scenery_changes": 3264,
+      "wall_changes": 3259
     }
   },
-  "blocks/hybrid384/fce-stress2.csv": {
+  "art/trial512preserve/fce-stress.csv": {
     "callbacks": 5471,
-    "hardware_nmi": 5463,
-    "sim_ticks": 5463,
-    "scene_publications": 5463,
+    "hardware_nmi": 5467,
+    "sim_ticks": 5467,
+    "scene_publications": 5467,
     "missed_ticks": 0,
     "deferred_restores": 1,
     "late": 0,
@@ -260,13 +98,67 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1693,
-      "wall_changes": 299
+      "scenery_changes": 1696,
+      "wall_changes": 301
     },
     "turning": {
       "ticks": 3398,
-      "scenery_changes": 2859,
-      "wall_changes": 2855
+      "scenery_changes": 3264,
+      "wall_changes": 3259
+    }
+  },
+  "art/build/zig-v7.csv": {
+    "callbacks": 3770,
+    "hardware_nmi": 3767,
+    "sim_ticks": 3767,
+    "scene_publications": 3767,
+    "missed_ticks": 0,
+    "deferred_restores": 1,
+    "late": 0,
+    "mode": 1,
+    "hp": 91,
+    "ammo": 37,
+    "frags": 3,
+    "doors_mask": 11,
+    "x": 24198,
+    "y": 9842,
+    "yaw": 128,
+    "moving": {
+      "ticks": 1424,
+      "scenery_changes": 1239,
+      "wall_changes": 241
+    },
+    "turning": {
+      "ticks": 2112,
+      "scenery_changes": 2033,
+      "wall_changes": 2029
+    }
+  },
+  "art/build/zig-v7-fce.csv": {
+    "callbacks": 3770,
+    "hardware_nmi": 3766,
+    "sim_ticks": 3766,
+    "scene_publications": 3766,
+    "missed_ticks": 0,
+    "deferred_restores": 1,
+    "late": 0,
+    "mode": 1,
+    "hp": 91,
+    "ammo": 37,
+    "frags": 3,
+    "doors_mask": 11,
+    "x": 24198,
+    "y": 9842,
+    "yaw": 128,
+    "moving": {
+      "ticks": 1424,
+      "scenery_changes": 1239,
+      "wall_changes": 241
+    },
+    "turning": {
+      "ticks": 2112,
+      "scenery_changes": 2033,
+      "wall_changes": 2029
     }
   }
 }
