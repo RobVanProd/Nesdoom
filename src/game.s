@@ -1766,6 +1766,8 @@ floor:
  lda display+32*(R-2)+2*I
  and #$c0
  ora temps
+ tay
+ lda .ident(.sprintf("exFloorApply%d",R)),y
  sta display+32*(R-2)+2*I
 pair2:
  lda rayMeta+2*I+1
@@ -1774,6 +1776,8 @@ pair2:
  lda display+32*(R-2)+2*I+1
  and #$c0
  ora temps
+ tay
+ lda .ident(.sprintf("exFloorApply%d",R)),y
  sta display+32*(R-2)+2*I+1
 step:
  .if I<>15

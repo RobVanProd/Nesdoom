@@ -110,17 +110,17 @@ for far,near in specs:
 # Actual per-tile decoded floor palette availability (no quadrant alias).
 normalized=[]
 for i,g in enumerate(profs):
- far,near=divmod(chosenPairs[i],3)
+ far,near=divmod(chosenPairs[i],4)
  if not any(216<=t<224 for t in cols[pm[i]][:14]):far=0
  if not any(216<=t<224 for t in cols[pm[i]][14:]):near=0
- normalized.append(far*3+near)
+ normalized.append(far*4+near)
 pairs=collections.Counter()
 for i,weight in profileWeights.items():pairs[normalized[i]]+=weight
-pairCodes=list(range(9))
+pairCodes=list(range(16))
 def compressPair(raw):
  if raw in pairCodes:return pairCodes.index(raw)
- a,b=divmod(raw,3)
- return min(range(8),key=lambda i:(a!=pairCodes[i]//3)+(b!=pairCodes[i]%3))
+ a,b=divmod(raw,4)
+ return min(range(16),key=lambda i:(a!=pairCodes[i]//4)+(b!=pairCodes[i]%4))
 assert len(cols)<=65536,len(cols)
 for i in range(len(pm)):pm[i]|=compressPair(normalized[i])<<16
 # MMC5 standard extended attributes: one byte per displayed tile includes
@@ -131,6 +131,12 @@ for i in range(len(pm)):pm[i]|=compressPair(normalized[i])<<16
 import numpy as np
 atlas=(p/'tiles.chr16').read_bytes()[8192:12288]
 patterns8=[atlas[16*i:16*(i+1)] for i in range(256)]
+# Actual floor textures used only 0..2, so changing the NES palette alone
+# could not make warm brown visible (palette 0 has amber only at index3).
+# Retain the exact neutral/gray pattern. Color variants keep source texture
+# structure and move the previously bright index2 texels to color index3;
+# ordinary CHR banks hold both. Virtual ids >=256 are converter-only.
+patterns8+= [bytes((a|b) for a,b in zip(v[:8],v[8:]))+v[8:] for v in patterns8[:256]]
 weights=[collections.Counter() for _ in range(18)]
 for c in cols:
  for j,t in enumerate(c):weights[j][t]+=1
@@ -138,10 +144,11 @@ for i,n in profileWeights.items():
  for j,tid in enumerate(cols[pm[i]&65535]):weights[j][tid]+=n
 floorKeys=list(range(248,255))+list(range(1,10))
 rowMap=[];bankTiles=[]
-cat=lambda t: 'ceiling' if 208<=t<216 else 'floor' if 216<=t<224 or t in floorKeys else 'wall'
+cat=lambda t: 'ceiling' if 208<=(t&255)<216 else 'floor' if 216<=(t&255)<224 or (t&255) in floorKeys else 'wall'
 # Preserve each plane tile and the live floor LUT by construction;
 # only substitute low-frequency wall patterns within their material.
 def matof(t):
+ t=t&255
  if 64<=t<112:return (t-64)//12
  if 112<=t<208:return (t-112)//24
  if 224<=t<240:return (t%8)//2
@@ -150,7 +157,8 @@ dist=lambda a,b:sum((x^y).bit_count() for x,y in zip(patterns8[a],patterns8[b]))
 allWeight=0;reductions=0
 for r,w in enumerate(weights):
  required=sorted(set(w)&set(range(208,224)))
- if r>=16:required+=floorKeys
+ required += [t+256 for t in required if 216<=t<224]
+ if r>=16:required+=floorKeys+[t+256 for t in floorKeys]
  # At least one valid candidate for each material group.
  for m in range(4):
   z=[t for t in w if matof(t)==m]
@@ -185,19 +193,19 @@ baseCols=cols;baseMeta=meta;cols=[];meta=[];newKeys={};remap={}
 def encoded(old,pairCode):
  k=old,pairCode
  if k in remap:return remap[k]
- far,near=divmod(pairCodes[pairCode],3);mat=(baseMeta[old]>>1)&3
+ far,near=divmod(pairCodes[pairCode],4);mat=(baseMeta[old]>>1)&3
  pp=[]
  for r,t in enumerate(baseCols[old]):
   # MMC5 applies palette per tile, no 16x16 alias at a ledge.
-  palette=3 if 208<=t<216 else [3,2,1][far if r<14 else near] if 216<=t<224 else 0 if 224<=t<232 else 3 if 232<=t<240 else (0,1,1,3)[mat]
-  pp.append(palette*64+rowMap[r][t])
+  palette=3 if 208<=t<216 else [3,2,1,0][far if r<14 else near] if 216<=t<224 else 0 if 224<=t<232 else 3 if 232<=t<240 else (0,1,1,3)[mat]
+  pp.append(palette*64+rowMap[r][t+256 if 216<=t<224 and palette!=3 else t])
  q=tuple(pp),baseMeta[old]
  if q not in newKeys:
   newKeys[q]=len(cols);cols.append(pp);meta.append(baseMeta[old])
  remap[k]=newKeys[q];return remap[k]
 pmOriginal=pm
 pm=[encoded(x&65535,x>>16) for x in pm]
-farPm=[encoded(x,0) for x in farPm]
+farPm=[encoded(x,compressPair(normalized[i])) for i,x in enumerate(farPm)]
 # Exact source geometry produces many more appearance combinations than
 # 12-bit native strip IDs can address. Use a bounded global codebook,
 # retaining the most frequent full category/material signatures first.
@@ -209,7 +217,7 @@ arr=np.asarray(cols,dtype=np.uint8)
 category=np.zeros(arr.shape,dtype=np.uint8)
 for r in range(18):
  for i,t in enumerate(arr[:,r]):
-  k=bankTiles[r][int(t)&63]
+  k=bankTiles[r][int(t)&63]&255
   category[i,r]=2 if 208<=k<216 else 1 if 216<=k<224 else 3
 matgroups=np.asarray(meta,dtype=np.uint8)&6
 weightsAppearance=np.ones(len(cols),dtype=np.int64)
@@ -432,9 +440,13 @@ outer.extend(b'\0'*((-len(outer))%256));bottomBase=len(outer)
 for r in range(3):
     outer.extend(bytes(t[r] for t in bottomTriples).ljust(256,b'\0'))
 assert len(outer)<=8192,len(outer)
-outerBase=addBanks(outer)
-
-metaBase=addBanks(bytes(meta).ljust(8192,b"\xff"))
+# Reclaim the old two physically empty ART PRG banks in the same 1MiB
+# V16 cartridge. Each table occupies a single bank; existing low/high
+# selector routines address these constants without added CPU work.
+outerBase=4
+metaBase=5
+(p/'free-art0.bin').write_bytes(outer)
+(p/'free-art1.bin').write_bytes(bytes(meta).ljust(8192,b"\xff"))
 useBase=addBanks((p/"use-atlas.bin").read_bytes())
 pickupBank=addBanks((p/"pickup-atlas.bin").read_bytes())
 # Each patch group is 256 records × 5 low + 5 high byte pages.
@@ -456,6 +468,7 @@ patchBase=addBanks(patchData or b'\xff')
 
 singleBase=addBanks(bytes(single_soa).ljust(((len(single_soa)+8191)//8192)*8192,b'\xff'))
 multiBank=addBanks(m)
+print('BANK BREAKDOWN',dict(total=len(banks),direct=directBase,dense=densePalBase,comp=compBase,block=blockBase,appearance=appearanceBase,outer=outerBase,meta=metaBase,use=useBase,pickup=pickupBank,patch=patchBase,single=singleBase,multi=multiBank,single_records=len(single),dense_groups=len(denseGroups),bottom=len(bottomTriples),blocks=len(blocks),patch_records=len(patchRecords),holdout=holdPatched),file=sys.stderr)
 assert len(banks)<=112,len(banks)
 # Descriptor for each compact cell: physical bank, bit7 direct vs block
 # representation, and aligned row slot. No palette-group table required.
@@ -479,6 +492,7 @@ print("block geometry",len(blocks),"dense",len(heavy),"raw PRG banks",len(banks)
 with (p/'region.inc').open('w') as f:
  f.write('.segment "INDEXBANK"\nspanIndex: .incbin "region-index.bin"\n.segment "PTRBANK"\n.align 256\ndescBank: .incbin "desc-bank.bin"\n.align 256\ndescSlot: .incbin "desc-slot.bin"\n.align 256\ndenseGroup: .incbin "dense-group.bin"\n.align 256\nlosVisible: .incbin "los-visible.bin"\n')
  f.write(f'LOSHI=losVisible+{((len(rows)+255)//256)*256}\n')
+ f.write('.segment "FREEART0"\n.incbin "free-art0.bin"\n.segment "FREEART1"\n.incbin "free-art1.bin"\n')
  for i in range(112):
   tag=f'ROW{i}' if i<100 else f'PAL{i-100}' if i<106 else f'APPEAR{i-106}' if i<109 else f'DYN{i-109}'
   f.write(f'.segment "{tag}"\n.incbin "raw{i}.bin"\n')
@@ -504,7 +518,10 @@ with (p/'region.inc').open('w') as f:
  assert len(floor_lut)==256
  for r in (16,17):
   f.write('exFloor'+str(r)+':\n')
-  vals=[rowMap[r].get(t,0) for t in floor_lut]
+  vals=[floorKeys.index(t) for t in floor_lut]
+  for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
+  f.write('exFloorApply'+str(r)+':\n')
+  vals=[(i&192)+rowMap[r][floorKeys[i&15]+(0 if i>>6==3 else 256)] for i in range(256)]
   for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')

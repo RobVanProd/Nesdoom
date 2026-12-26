@@ -9,8 +9,13 @@ assert w.doors==g['door_ids'],(w.doors,g['door_ids'])
 def name(t):return t.rstrip(b'\0').decode()
 def mat(t):
  return 0 if t.startswith(('STARTAN','STARG','STARB','GRAY')) else 1 if t.startswith(('BROWN','STONE','BRICK','SLAD')) else 2 if t.startswith(('COMP','TEK','METAL')) else 3
+# Fit source flat color classes to the four existing hardware palettes,
+# separating actual warm earth/wood from actual green nukage.
+from functools import lru_cache
+@lru_cache(None)
 def surf(n):
- return 1 if n in ('FLAT14','FLOOR1_1') else 2 if n in ('NUKAGE1','NUKAGE2','NUKAGE3','FLOOR5_1','FLOOR5_2','FLOOR7_1','FLAT5_5') else 0
+ R,G,B=map(float,w.flat(n.encode()).mean((0,1)))
+ return 1 if B>max(R,G)+12 else 2 if G>R+10 and G>B+10 else 3 if R>B+16 and R>G+5 else 0
 q=[]
 for i,s in enumerate(w.secs):
  floor,ceil,ft,ct,*_=s

@@ -1,88 +1,117 @@
-# Nesdoom V16 — native, state-driven source Doom HUD
+# Nesdoom V17 — native source-floor colors
 
-Reduced E1M1 engine on an actual NTSC NES cartridge model, **standard MMC5,
-1 MiB PRG ROM, 256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**.
-V15's 256×144 first-person scene, actual sampled source-linedef geometry,
-source WAD textures, 23 reachable pickups, continuous local monster
-movement and actual multi-hit combat remain unchanged. Native hardware
-emulation only; no host renderer, extra processor, prerecorded frames or
-music/audio. This is not the complete original Doom engine or a tested
-physical cartridge.
+**Visual research candidate**, compared with V16 (the robust fallback).
+Reduced playable E1M1 engine running entirely on an NTSC NES cartridge
+model: real 6502/PPU, standard MMC5, 1 MiB PRG ROM, 256 KiB CHR ROM and
+built-in 1 KiB ExRAM extended attributes; no extra processor, host
+renderer, prerecorded views or audio. The scene is 256×144 with a live
+24px source Doom HUD, and the lower black border is still required for
+timed blank publication. This is not the full original Doom engine and
+has not been verified on a physical cartridge.
 
-## A real Doom HUD
+## What changed
 
-The top three 8px rows are now source metal status panels, AMMO/HEALTH/FRAG,
-original STTNUM numeric glyphs, original source STFST00/STFST20/STFST40/
-STFDEAD0 faces and STCFN lettering, all converted from the owner's supplied
-WAD directly into **146 real 8×8 CHR-ROM patterns**. The existing warm and
-gray NES palettes are unchanged. Source characters are quantized to the
-actual four-color PPU palette. Health state selects a real face: healthy
-(≥75), hurt (35–74), critical (1–34), dead (0). Mode updates the level/
-controls/CLEARED/YOU DIED/START lettering; live numeric counters update
-only when the real ammo, HP or frags change. Start from death restores
-actual game state and healthy face; not a prerecorded image or fake UI.
+Floor color follows the actual source WAD sector and the original flat
+mean RGB class (warm, green, blue, neutral), including far floor spans
+when an opened source gate changes the selected geometry. The former
+heuristic treated several brown flats as green. The first candidate
+corrected palette selectors but the floor tiles didn't use the amber ink,
+so the real gate floor stayed gray. We rejected that visual-only result.
+V17 adds color-conditioned real CHR floor pattern variants and a single
+additional row-bank selector lookup on each affected live floor tile.
+Neutral floor variants remain intact. Source art is quantized to actual
+NES palettes: warm floor transitions now really appear amber; neither
+core is claimed to reproduce the original DOS RGB.
 
-The previously unused slice of ordinary CHR bank61 below tile 160 holds
-2,336 bytes of these patterns, with 1,993 actual changed CHR bytes.
-All existing source scene row patterns160–177 in every bank, sprite CHR,
-title CHR and overall cartridge ROM sizes remain unchanged. The top area
-uses real MMC5 per-tile palette/bank selectors and ordinary PPU tile writes.
-The black lower border is still the real timed forced-blank publication
-interval: using it as visible HUD or playfield would require a separate
-new timing architecture, not free screen real estate.
+The higher material variety initially needed 114 raw banks, beyond the
+available 112. Two existing wholly unused all-FF ART banks 4 and 5 now
+hold the outer bottom attributes and metadata. Existing ordinary MMC5
+banking addresses them; no additional hardware, PRG or CHR capacity.
+6144 appearance columns, 1024 phase patches, 320 dense rows and 7296
+live descriptor states fit in 112 raw banks, zero spare raw banks. The
+held-out static geometry patch error count changes 44113→44114 out of
+1,271,700; independently observed live geometry accuracy is unchanged.
+No accepted collision, pursuit, item, combat or HUD behavior changes.
 
-## Verified native qualification
+## Verified result
 
-- Clean independent build reproduces exact 1,310,736-byte ROM SHA-256
-  `007b0577f0e1ed24cc4893a30b4d02636a6af566d9866f5eaf01d51b9c54fcdf`.
-- **146,824 callbacks**, 23 ordinary pad streams each in unmodified
-  Nestopia UE d071ee07... and FCEUmm b931a1e3..., actual NTSC
-  60.09881390 Hz. Every non-title NMI, simulation and publication counter
-  agrees; zero late ticks in the tested panel. Each of 70,412 corresponding
-  non-title callbacks agrees exactly with V15 gameplay, underlying source
-  scene IDs, dynamic display bytes and all 256 OAM bytes, including a new
-  low-health/death/Start reset path; no world/physics change for the HUD.
-- The extended source checks observe 50,568 player movement segments,
-  576 legal pursuit edges and 6,912 fractional actor substeps across the
-  cores, zero tested source impassable/gate crossings, illegal/nonunit or
-  dead movement, clearance violations, actor overlaps, marker corruption,
-  OAM overrun or >8 sprites per scanline. 350 actual shots, 60 confirmed
-  hits, no tested source-wall/gate hit, correct multi-hit health, misses,
-  original pickups, persistence and reset. All existing V15 test controls
-  are retained. The source collision field, geometry sampling and local
-  actor behavior remain reduced; tests are not proof of every possible
-  player trajectory.
-- Actual read-only native death/reset route reaches HP99 face0, HP71
-  face1, HP31 face2, HP0 face3 with YOU DIED, then Start produces HP99
-  face0 again. The same actual controller route reproduces on both cores.
-  The live native combat and tour exit also exercise real ammo, frag,
-  health and mode-dependent label changes.
-- **18,327,552 exact held-out actual native HUD pixels per core** across
-  independent death/reset, combat and exit-tour captures, by decoding
-  actual final ROM CHR and selecting the expected tiles from independently
-  observed live HP/ammo/frags/mode. A single measured one-callback
-  presentation lag, no per-frame alignment fitting. The source scene
-  separately matches 14,570,496 held-out actual background pixels per core
-  with actor/item/muzzle/live floor regions omitted. Private visual proof
-  comes from native emulator RGB, not rendered design preview.
-- Separate Nestopia observer across stress, tour, both harder enemy paths
-  and death/reset: minimum observed prepublication margin **448 CPU
-  cycles** (same as V15), maximum publication span 7,094 cycles (+8 versus
-  V15). No universal execution deadline or physical cartridge guarantee.
-  60Hz means actual live simulation/publication on tested inputs; not
-  distinct image changes on stationary frames.
+- Clean independent build produces the exact 1,310,736-byte ROM SHA-256:
+  `ab7362e3340566dafb6fa172a9785091c6af060761656c526bd622c8dffbe556`.
+- **146,824 native callbacks**, 23 actual pad streams each on independent
+  stock Nestopia UE d071ee07c39b5501bb7de5122beae05e11649fc6
+  and FCEUmm b931a1e327064cd62df9f46ef9263172b8f58ef5.
+  All active-play NMI, simulation and publication counters agree; zero
+  missed ticks in the observed panel at NTSC 60.09881390 Hz.
+  140,872 corresponding non-title callbacks across both cores reproduce
+  V16's underlying world, OAM, actual item, actor, combat and HUD state.
+  The actual image is not identical on every camera tick: measured
+  distinct scenery hashes on 53,903/61,941 movement or turning callbacks
+  per core (~87%), by actual native RGB, not publication counts.
+- Source verification of 1,167 independently sampled unsnapped player
+  poses across ten routes: 649,976/672,192 source ray/tile-center geometry
+  samples correct in both V16 and V17. Common correctly classified
+  floor material selectors improve 71,634→116,929/122,168 (labels only).
+- **Actual unobscured source-common floor tile RGB hue class**, independent
+  stock-core captures at 307 matched poses and 24,421 floor tiles:
+  Nestopia 11,469→23,647 correct (46.96→96.83%);
+  FCEUmm 18,569→23,336 (76.04→95.56%). Opened gate-conditioned
+  floor 1,702→6,339/6,339 correct on Nestopia; 1,829→6,339 on
+  FCEUmm. Both cores classify all 4,637 warm gate tiles correctly after
+  the change. Native palette calibrations differ; for example FCEUmm
+  still classifies the small green sample differently, and this measurement
+  is coarse source hue class, not original-pixel identity.
+- Independent actual RGB wall color checks do not regress on average:
+  common source wall tile mean RGB MSE 1486.39→1472.23 (Nestopia),
+  1636.94→1618.64 (FCEUmm), using a source ray/tile vertical average
+  reference, not exact texture reconstruction. 14,570,496 held-out
+  static scene pixels per core exactly match the expected real selected
+  cartridge patterns, excluding live floor and sprite regions.
+  A new death/reset HUD audit matches 7,643,136 held-out actual
+  HUD pixels per core; HP99→71→31→0→99 selects the four actual source faces.
+- Native qualification again observes 50,568 movement segments,
+  576 legal pursuit edges and 6,912 fractional actor substeps across
+  the cores, zero tested source-wall/closed-gate crossings, illegal or
+  dead movement, actor overlap, clearance, marker or OAM violations;
+  all the 23 routes pass, 350 shots, 60 actual hits, 676 corpse-display
+  callbacks. OAM never exceeds eight sprites on a scanline. All previous
+  pickup, no-clip, miss, blocked pursuit, continuous actor motion,
+  multi-hit/health, corpse persistence and reset controls remain.
+- **Timing caveat**: a separate instrumented Nestopia observer on five
+  stress/tour/combat/death streams found a minimum remaining prepublish
+  margin of just **63 CPU cycles** (~35 microseconds), compared with
+  V16's 448 cycles, and maximum publication span 7,094 cycles.
+  This is a tightly timed visual candidate, not a universal 60 fps
+  guarantee. V16 remains the recommended robustness fallback. Physical
+  console/cart tests and unrestricted player input are not qualified.
 
-## Build
+## Scope, controls, build
+
+A conservative source-derived collision field and portal/phase-selected
+geometric perspective strips supply live rendering instead of tracing
+every ray at runtime. E1M1 Hangar uses the user's supplied source geometry,
+textures, floor material, selected actors and pickups. There are 12
+selected local pursuing monsters, 23 reachable pickups, multi-hit health
+and one most-recent visible corpse. Combat and AI are reduced, not the
+original full engine. No original full WAD-engine compatibility, all
+levels/weapons/monster behaviors, exact source pixels, or physical NES
+qualification. No music or sound included.
+
+Start begins/restarts, D-pad up/down forward/back, left/right turn,
+A fires, B uses/opens source doors.
 
 Bring your own legal DOOM1.WAD or the owner's original supplied zip.
-Used WAD SHA-256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
-`make WAD=/path/to/DOOM1.WAD` builds the 1,310,736-byte iNES ROM with
-cc65 (ca65/ld65), C++ compiler and Python NumPy/SciPy/Pillow. The original
-WAD, generated CHR or map data, ROM and images/video are not in the source
-repo. `src/hud.py` generates the bounded source HUD in the ordinary
-unused CHR space and static map/selector IDs. See verify/README.md and
-private proof archive for actual inputs, full native captures, cycle
-observer and pixel audit.
+Source WAD SHA-256:
+`1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771`.
+`make WAD=/path/to/DOOM1.WAD` with cc65 (ca65/ld65), C++ compiler and
+Python NumPy/SciPy/Pillow generates the mapper-specific cartridge.
+The source repository contains only original code and test/evidence
+summaries; no supplied WAD, generated cartridge data, ROM or reference
+art/videos. Private proof contains native traces, ROM/visual evidence
+and owner-specific material generated from the supplied WAD. See
+verify/README.md and evidence/README-v16.md.
 
-Controller: Start begins/restarts, D-pad up/down forward/backward,
-left/right turn, A fires and B uses/open source doors. Silent footage.
+V1 original NROM proof of concept was not source-geometrically qualified;
+V2 corrected geometry at ~22Hz. V4–V7 used live mapper-bank selection of
+precomputed geometric strips and V8–V17 use standard MMC5 extended
+attributes. All subsequent architecture, evidence and limitations are
+preserved on the private research branches; V16 is the verified fallback.

@@ -14,7 +14,7 @@ def decode_table(path,tiles,base,outer,bottom):
   pg,k=divmod(j,256);ix=rom[16+outer*8192+j]
   for r in range(18):
    b=rom[16+(base+pg//2)*8192+pg%2*4096+r*256+k] if r<15 else rom[16+outer*8192+bottom+(r-15)*256+ix]
-   tid=tiles[r][b&63];table[j,r]=2 if 208<=tid<216 else 1 if 216<=tid<224 else 3;palette[j,r]=b>>6
+   tid=tiles[r][b&63]&255;table[j,r]=2 if 208<=tid<216 else 1 if 216<=tid<224 else 3;palette[j,r]=b>>6
  return table,palette
 B=decode_table(a.baseline,a.base_tiles,a.base_appearance,a.base_outer,a.base_bottom);C=decode_table(a.candidate,a.candidate_tiles,a.appearance,a.outer,a.bottom)
 wall=[];gates=[];portals=[]

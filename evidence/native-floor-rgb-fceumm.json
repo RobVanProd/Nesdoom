@@ -1,0 +1,51 @@
+{
+  "note": "Actual RGB mean hue classification of common floor tiles, not palette labels. Same original WAD floor source texture classes, source vertical interval all-floor, both actual selected geometry floor, native OAM rectangles excluded. Two-frame tuple uses actual preceding-publication state. Samples fixed every other pose of the prior independent source panel. Wall scores compare mean actual unobscured tile RGB with source ray center vertical average as a broad source color proxy, not detailed texture MSE.",
+  "aggregate": {
+    "all": {
+      "poses": 307,
+      "source_common_wall_tiles": 108968,
+      "baseline_wall_mean_rgb_sqerr": 178373639.62011728,
+      "candidate_wall_mean_rgb_sqerr": 176379512.6651205,
+      "compared_floor_tiles": 24421,
+      "baseline_hue_correct": 18569,
+      "candidate_hue_correct": 23336,
+      "warm_tiles": 12079,
+      "warm_baseline_correct": 7487,
+      "warm_candidate_correct": 11932,
+      "green_tiles": 338,
+      "green_baseline_correct": 0,
+      "green_candidate_correct": 0,
+      "blue_tiles": 1106,
+      "blue_baseline_correct": 948,
+      "blue_candidate_correct": 965,
+      "gray_tiles": 10898,
+      "gray_baseline_correct": 10134,
+      "gray_candidate_correct": 10439,
+      "baseline_wall_mean_rgb_mse": 1636.9359777193054,
+      "candidate_wall_mean_rgb_mse": 1618.6358625020237
+    },
+    "actual_gate_columns": {
+      "poses": 307,
+      "source_common_wall_tiles": 18723,
+      "baseline_wall_mean_rgb_sqerr": 43595629.47558597,
+      "candidate_wall_mean_rgb_sqerr": 42058213.885335304,
+      "compared_floor_tiles": 6339,
+      "baseline_hue_correct": 1829,
+      "candidate_hue_correct": 6339,
+      "warm_tiles": 4637,
+      "warm_baseline_correct": 127,
+      "warm_candidate_correct": 4637,
+      "green_tiles": 0,
+      "green_baseline_correct": 0,
+      "green_candidate_correct": 0,
+      "blue_tiles": 0,
+      "blue_baseline_correct": 0,
+      "blue_candidate_correct": 0,
+      "gray_tiles": 1702,
+      "gray_baseline_correct": 1702,
+      "gray_candidate_correct": 1702,
+      "baseline_wall_mean_rgb_mse": 2328.453211322222,
+      "candidate_wall_mean_rgb_mse": 2246.3394693871337
+    }
+  }
+}

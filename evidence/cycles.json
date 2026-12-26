@@ -1,37 +1,37 @@
 {
   "hud-death-reset": {
     "callbacks": 4192,
-    "logic_max_cycles": 18633,
+    "logic_max_cycles": 18970,
     "publication_max_cycles": 7094,
-    "min_to_publish_cycles": 3192,
-    "floor_median_cycles": 2975.0
+    "min_to_publish_cycles": 2856,
+    "floor_median_cycles": 3312.0
   },
   "combat-type1-11": {
     "callbacks": 3074,
-    "logic_max_cycles": 21300,
+    "logic_max_cycles": 21553,
     "publication_max_cycles": 7094,
-    "min_to_publish_cycles": 525,
-    "floor_median_cycles": 2582.0
+    "min_to_publish_cycles": 266,
+    "floor_median_cycles": 2835.0
   },
   "stress": {
     "callbacks": 5351,
-    "logic_max_cycles": 20647,
+    "logic_max_cycles": 21031,
     "publication_max_cycles": 7094,
-    "min_to_publish_cycles": 1176,
-    "floor_median_cycles": 2586
+    "min_to_publish_cycles": 791,
+    "floor_median_cycles": 2836
   },
   "tour": {
     "callbacks": 4063,
-    "logic_max_cycles": 20640,
+    "logic_max_cycles": 21026,
     "publication_max_cycles": 7094,
-    "min_to_publish_cycles": 1183,
-    "floor_median_cycles": 2602
+    "min_to_publish_cycles": 791,
+    "floor_median_cycles": 2864
   },
   "combat-type1-9": {
     "callbacks": 1885,
-    "logic_max_cycles": 21380,
+    "logic_max_cycles": 21764,
     "publication_max_cycles": 7094,
-    "min_to_publish_cycles": 448,
-    "floor_median_cycles": 2451
+    "min_to_publish_cycles": 63,
+    "floor_median_cycles": 2678
   }
 }
