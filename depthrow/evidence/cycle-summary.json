@@ -1,0 +1,11 @@
+{
+  "callbacks": 2266,
+  "max_logic_cycles": 1116,
+  "min_logic_to_safe_blank_cycles": 20795,
+  "min_safe_blank_cycle": 22555,
+  "max_safe_blank_cycle": 22562,
+  "min_attr_upload_cycles": 4643,
+  "max_attr_upload_cycles": 4670,
+  "max_completion_cycle": 27232,
+  "late": 0
+}

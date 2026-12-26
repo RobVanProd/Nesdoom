@@ -1,0 +1,56 @@
+{
+  "base_views": 1440,
+  "spare_native_slots": 324,
+  "additional_exact_source_views": 324,
+  "primary_geometry_extra_states": 220,
+  "added_free_original_base_anchors": 144,
+  "total_anchor_records": 468,
+  "lookup_ROM_bytes": 3560,
+  "coverage": {
+    "0": {
+      "physical_positions": 1700,
+      "anchor_selected": 579,
+      "exact_spatial_position": 143,
+      "base_exact_position": 36,
+      "base_mean_position_error": 6.1574455167636994,
+      "new_mean_position_error": 5.068578135950101,
+      "base_mean_longitudinal_error": 3.867058823529412,
+      "new_mean_longitudinal_error": 2.7211764705882353,
+      "new_zero_longitudinal_error": 694
+    },
+    "64": {
+      "physical_positions": 1700,
+      "anchor_selected": 257,
+      "exact_spatial_position": 109,
+      "base_exact_position": 36,
+      "base_mean_position_error": 6.1574455167636994,
+      "new_mean_position_error": 5.714821728859963,
+      "base_mean_longitudinal_error": 3.7929411764705883,
+      "new_mean_longitudinal_error": 3.3023529411764705,
+      "new_zero_longitudinal_error": 458
+    },
+    "128": {
+      "physical_positions": 1700,
+      "anchor_selected": 374,
+      "exact_spatial_position": 107,
+      "base_exact_position": 36,
+      "base_mean_position_error": 6.1574455167636994,
+      "new_mean_position_error": 5.50698177429599,
+      "base_mean_longitudinal_error": 3.867058823529412,
+      "new_mean_longitudinal_error": 3.3188235294117647,
+      "new_zero_longitudinal_error": 473
+    },
+    "192": {
+      "physical_positions": 1700,
+      "anchor_selected": 310,
+      "exact_spatial_position": 109,
+      "base_exact_position": 36,
+      "base_mean_position_error": 6.1574455167636994,
+      "new_mean_position_error": 5.60370739539902,
+      "base_mean_longitudinal_error": 3.7929411764705883,
+      "new_mean_longitudinal_error": 3.22,
+      "new_zero_longitudinal_error": 502
+    }
+  },
+  "note": "Four cardinal source headings only; legal geometry cross-section sampling not based on any recorded route. Original V23 medoid states and artwork preserved; choose extra anchor if same true source sector, same longitudinal depth, lateral residual <= depth-sensitive tolerance and no worse than base Chebyshev pose error. Native fallback V23 for other headings/uncovered positions. Actual radial source view from original WAD; not arbitrary camera film. Source projection metadata generated locally."
+}

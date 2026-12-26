@@ -1,0 +1,13 @@
+{
+  "rom_sha256": "bde106845f39fcc6915ad386adc9be1e0a6bb42804cd571eb547be64245e727a",
+  "repeat_ROM_exact": true,
+  "previous_independent_base_attrs_exact": true,
+  "previous_independent_base_CHR_exact": true,
+  "new_base_selector_prefix_exact": true,
+  "new_CHR_unchanged": true,
+  "CHR_sha256": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa",
+  "pose_map_unchanged": true,
+  "anchor_map_repeat_exact": true,
+  "additional_attrs_repeat_exact": true,
+  "ROM_header": "4e45531a402050000000000000000000"
+}

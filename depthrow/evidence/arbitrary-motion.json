@@ -1,0 +1,722 @@
+{
+  "versions": [
+    "v23",
+    "v24"
+  ],
+  "independent_exact_source_poses": 412,
+  "selected_callbacks": {
+    "room": {
+      "switch": [
+        120,
+        211,
+        212,
+        223,
+        284,
+        289,
+        294,
+        296,
+        297,
+        301,
+        302,
+        303,
+        496,
+        499,
+        500,
+        501,
+        502,
+        504,
+        506,
+        509,
+        510,
+        512,
+        513,
+        514,
+        515,
+        518
+      ],
+      "inside": [
+        121,
+        123,
+        125,
+        127,
+        129,
+        131,
+        133,
+        135,
+        137,
+        139,
+        141,
+        143,
+        189,
+        191,
+        193,
+        195,
+        197,
+        199,
+        201,
+        203,
+        205,
+        207,
+        209,
+        213,
+        215,
+        217,
+        219,
+        221,
+        285,
+        287,
+        295,
+        299,
+        497,
+        503,
+        508,
+        517
+      ],
+      "fallback": [
+        224,
+        229,
+        235,
+        241,
+        247,
+        253,
+        259,
+        265,
+        271,
+        277,
+        283,
+        305,
+        329,
+        335,
+        341,
+        347,
+        353,
+        359,
+        364,
+        370,
+        376,
+        382,
+        388,
+        394,
+        400,
+        406,
+        412,
+        418,
+        424,
+        430,
+        466,
+        472,
+        478,
+        484,
+        490,
+        505
+      ]
+    },
+    "spin": {
+      "switch": [],
+      "inside": [],
+      "fallback": [
+        136,
+        143,
+        150,
+        157,
+        165,
+        172,
+        179,
+        187,
+        194,
+        213,
+        220,
+        228,
+        235,
+        242,
+        250,
+        257,
+        264,
+        271,
+        279,
+        286,
+        293,
+        301,
+        308,
+        315,
+        322,
+        330,
+        337,
+        356,
+        364,
+        371,
+        378,
+        385,
+        393,
+        400,
+        407,
+        415
+      ]
+    },
+    "wallface": {
+      "switch": [
+        188,
+        283,
+        284,
+        295,
+        416,
+        422,
+        423,
+        453
+      ],
+      "inside": [
+        189,
+        190,
+        192,
+        194,
+        196,
+        198,
+        200,
+        202,
+        204,
+        206,
+        208,
+        210,
+        211,
+        261,
+        263,
+        265,
+        267,
+        269,
+        271,
+        273,
+        275,
+        277,
+        279,
+        281,
+        282,
+        286,
+        288,
+        290,
+        292,
+        294,
+        418,
+        420,
+        424,
+        426,
+        450,
+        452
+      ],
+      "fallback": [
+        60,
+        71,
+        82,
+        94,
+        105,
+        116,
+        128,
+        139,
+        150,
+        162,
+        173,
+        185,
+        304,
+        315,
+        327,
+        338,
+        349,
+        361,
+        372,
+        384,
+        395,
+        406,
+        456,
+        467,
+        478,
+        490,
+        501,
+        513,
+        524,
+        535,
+        565,
+        576,
+        587,
+        599,
+        610,
+        622
+      ]
+    },
+    "approach-offset": {
+      "switch": [
+        205,
+        214
+      ],
+      "inside": [
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213
+      ],
+      "fallback": [
+        141,
+        153,
+        165,
+        178,
+        190,
+        203,
+        225,
+        238,
+        250,
+        262,
+        283,
+        295,
+        349,
+        361,
+        374,
+        403,
+        415,
+        428,
+        440,
+        453,
+        465,
+        478,
+        490,
+        502,
+        515,
+        527,
+        540,
+        552,
+        565,
+        577,
+        589,
+        602,
+        614,
+        627,
+        639,
+        652
+      ]
+    }
+  },
+  "metrics": {
+    "nestopia": {
+      "room": {
+        "switch": {
+          "samples": 26,
+          "native_graded_RGB_MSE": [
+            137.53234892625076,
+            127.10179460965671
+          ],
+          "native_MSE_improved": 13,
+          "native_source_delta_MAE": [
+            3.0337616984660807,
+            5.691361968333904
+          ],
+          "native_source_delta_corr": [
+            0.1810559298162659,
+            0.2282889313403405
+          ],
+          "native_luma_delta_magnitude": [
+            0.9076286462637094,
+            4.933934615208552
+          ]
+        },
+        "inside": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            195.7849472893609,
+            98.4884770711263
+          ],
+          "native_MSE_improved": 36,
+          "native_source_delta_MAE": [
+            4.945633755789863,
+            3.835650477144453
+          ],
+          "native_source_delta_corr": [
+            0.3552300353205324,
+            0.7018270647977397
+          ],
+          "native_luma_delta_magnitude": [
+            3.281541201803419,
+            3.794095469845666
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            141.1991435156928,
+            141.1991435156928
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            7.30496440993415,
+            7.30496440993415
+          ],
+          "native_source_delta_corr": [
+            0.41826418763328166,
+            0.41826418763328166
+          ],
+          "native_luma_delta_magnitude": [
+            6.104830556445652,
+            6.104830556445652
+          ]
+        }
+      },
+      "spin": {
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            98.61987686157227,
+            98.61987686157227
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            6.542773048082988,
+            6.542773048082988
+          ],
+          "native_source_delta_corr": [
+            0.5387831742738911,
+            0.5387831742738911
+          ],
+          "native_luma_delta_magnitude": [
+            6.08967759874132,
+            6.08967759874132
+          ]
+        }
+      },
+      "wallface": {
+        "switch": {
+          "samples": 8,
+          "native_graded_RGB_MSE": [
+            305.56722831726074,
+            280.4481363296509
+          ],
+          "native_MSE_improved": 4,
+          "native_source_delta_MAE": [
+            6.862173944711685,
+            7.105871021747589
+          ],
+          "native_source_delta_corr": [
+            0.2487783870204867,
+            0.5485891774032428
+          ],
+          "native_luma_delta_magnitude": [
+            3.865355968475342,
+            6.750868111848831
+          ]
+        },
+        "inside": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            252.62500360276965,
+            114.80437978108723
+          ],
+          "native_MSE_improved": 36,
+          "native_source_delta_MAE": [
+            6.635531663894653,
+            5.11278557115131
+          ],
+          "native_source_delta_corr": [
+            0.1372659291637529,
+            0.6049153856293762
+          ],
+          "native_luma_delta_magnitude": [
+            3.3491723802354603,
+            4.250149097707537
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            228.7093302408854,
+            228.7093302408854
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            7.910133421421051,
+            7.910133421421051
+          ],
+          "native_source_delta_corr": [
+            0.4732600978184119,
+            0.4732600978184119
+          ],
+          "native_luma_delta_magnitude": [
+            6.609976742002699,
+            6.609976742002699
+          ]
+        }
+      },
+      "approach-offset": {
+        "switch": {
+          "samples": 2,
+          "native_graded_RGB_MSE": [
+            253.04169845581055,
+            248.98322677612305
+          ],
+          "native_MSE_improved": 1,
+          "native_source_delta_MAE": [
+            7.249350428581238,
+            8.583373427391052
+          ],
+          "native_source_delta_corr": [
+            0.03524021817401521,
+            0.0633336849283616
+          ],
+          "native_luma_delta_magnitude": [
+            4.68910551071167,
+            6.887271881103516
+          ]
+        },
+        "inside": {
+          "samples": 8,
+          "native_graded_RGB_MSE": [
+            303.6641216278076,
+            118.09154605865479
+          ],
+          "native_MSE_improved": 8,
+          "native_source_delta_MAE": [
+            6.861818462610245,
+            5.181267023086548
+          ],
+          "native_source_delta_corr": [
+            0.048240245692410866,
+            0.45288254675814227
+          ],
+          "native_luma_delta_magnitude": [
+            4.0922611355781555,
+            4.183240175247192
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            805.0712191263834,
+            805.0712191263834
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            7.333673593070772,
+            7.333673593070772
+          ],
+          "native_source_delta_corr": [
+            0.16301685828571635,
+            0.16301685828571635
+          ],
+          "native_luma_delta_magnitude": [
+            5.089918891588847,
+            5.089918891588847
+          ]
+        }
+      }
+    },
+    "fceumm": {
+      "room": {
+        "switch": {
+          "samples": 26,
+          "native_graded_RGB_MSE": [
+            148.04958813007062,
+            139.54653989351712
+          ],
+          "native_MSE_improved": 10,
+          "native_source_delta_MAE": [
+            2.976256622717931,
+            5.367949733367333
+          ],
+          "native_source_delta_corr": [
+            0.18888573935264055,
+            0.23585234295122778
+          ],
+          "native_luma_delta_magnitude": [
+            0.852338222356943,
+            4.595975646605859
+          ]
+        },
+        "inside": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            225.0215532514784,
+            114.75951470269098
+          ],
+          "native_MSE_improved": 36,
+          "native_source_delta_MAE": [
+            4.70716557237837,
+            3.574030485418108
+          ],
+          "native_source_delta_corr": [
+            0.35391149457193455,
+            0.7029804747670126
+          ],
+          "native_luma_delta_magnitude": [
+            2.9847829076978893,
+            3.4014929400549994
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            148.1907787322998,
+            148.1907787322998
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            6.97428027788798,
+            6.97428027788798
+          ],
+          "native_source_delta_corr": [
+            0.4255939246895088,
+            0.4255939246895088
+          ],
+          "native_luma_delta_magnitude": [
+            5.711112366782294,
+            5.711112366782294
+          ]
+        }
+      },
+      "spin": {
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            109.71996476915147,
+            109.71996476915147
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            6.2066737280951605,
+            6.2066737280951605
+          ],
+          "native_source_delta_corr": [
+            0.5547268176734553,
+            0.5547268176734553
+          ],
+          "native_luma_delta_magnitude": [
+            5.710808648003472,
+            5.710808648003472
+          ]
+        }
+      },
+      "wallface": {
+        "switch": {
+          "samples": 8,
+          "native_graded_RGB_MSE": [
+            305.98204803466797,
+            276.3147039413452
+          ],
+          "native_MSE_improved": 4,
+          "native_source_delta_MAE": [
+            6.835610777139664,
+            7.094669491052628
+          ],
+          "native_source_delta_corr": [
+            0.24566569042027206,
+            0.5544901426586974
+          ],
+          "native_luma_delta_magnitude": [
+            3.880193769931793,
+            6.83947628736496
+          ]
+        },
+        "inside": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            351.3815960354275,
+            207.73365932040744
+          ],
+          "native_MSE_improved": 36,
+          "native_source_delta_MAE": [
+            6.855833848317464,
+            5.294248203436534
+          ],
+          "native_source_delta_corr": [
+            0.13556930934253822,
+            0.6063883482624205
+          ],
+          "native_luma_delta_magnitude": [
+            3.590820060835944,
+            4.513129373391469
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            216.83835728963217,
+            216.83835728963217
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            7.708204872078365,
+            7.708204872078365
+          ],
+          "native_source_delta_corr": [
+            0.4835288886512315,
+            0.4835288886512315
+          ],
+          "native_luma_delta_magnitude": [
+            6.441467351383633,
+            6.441467351383633
+          ]
+        }
+      },
+      "approach-offset": {
+        "switch": {
+          "samples": 2,
+          "native_graded_RGB_MSE": [
+            270.5455207824707,
+            263.14120864868164
+          ],
+          "native_MSE_improved": 1,
+          "native_source_delta_MAE": [
+            7.081194281578064,
+            8.527219772338867
+          ],
+          "native_source_delta_corr": [
+            0.03112690267203723,
+            0.05913550746338416
+          ],
+          "native_luma_delta_magnitude": [
+            4.480498790740967,
+            6.824097156524658
+          ]
+        },
+        "inside": {
+          "samples": 8,
+          "native_graded_RGB_MSE": [
+            324.6429443359375,
+            124.63344955444336
+          ],
+          "native_MSE_improved": 8,
+          "native_source_delta_MAE": [
+            6.7903551161289215,
+            4.994055241346359
+          ],
+          "native_source_delta_corr": [
+            0.04703536688809335,
+            0.47252279865907165
+          ],
+          "native_luma_delta_magnitude": [
+            4.004255175590515,
+            4.014848709106445
+          ]
+        },
+        "fallback": {
+          "samples": 36,
+          "native_graded_RGB_MSE": [
+            764.2674079471165,
+            764.2674079471165
+          ],
+          "native_MSE_improved": 0,
+          "native_source_delta_MAE": [
+            7.28688504629665,
+            7.28688504629665
+          ],
+          "native_source_delta_corr": [
+            0.15202867343996213,
+            0.15202867343996213
+          ],
+          "native_luma_delta_magnitude": [
+            5.029307126998901,
+            5.029307126998901
+          ]
+        }
+      }
+    }
+  },
+  "note": "Native mixed-input control paths, equally spaced deterministic sample within each category. Source renderer reruns at exact actual physical camera. Anchor switch requires extra state entering/leaving; inside means both callbacks select extra depth state; fallback includes original free anchors. Compare RGB and ground-truth temporal source deltas; no promotion based on screen novelty alone."
+}

@@ -1,0 +1,10 @@
+{
+  "base_views": 1440,
+  "additional_views": 324,
+  "all_views": 1764,
+  "all_selector_bytes": 1016064,
+  "raw_PRG_view_banks": 126,
+  "CHR_sha256": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa",
+  "heldout_additional_view_graded_RGB_MSE": 971.2444213231405,
+  "base_selector_bytes_exact": true
+}
