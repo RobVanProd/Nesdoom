@@ -16,10 +16,10 @@ writes in the acceptance and capture builds.
     cc -O2 -I"$INC" verify/headless.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-check
     python verify/waypoints.py build --tour
     : > build/unused.pad
-    build/nestopia-check build/Nesdoom-v8-wide.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
-    build/nestopia-check build/Nesdoom-v8-wide.nes build/tour.pad build/replay.csv no
+    build/nestopia-check build/Nesdoom-v9-materials.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
+    build/nestopia-check build/Nesdoom-v9-materials.nes build/tour.pad build/replay.csv no
     cmp build/tour.csv build/replay.csv
-    build/fceumm-check build/Nesdoom-v8-wide.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
+    build/fceumm-check build/Nesdoom-v9-materials.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
 
 The optional waypoint pilot reads current position/orientation and emits normal
 controller bytes; it cannot write game memory. Each core independently
@@ -31,12 +31,12 @@ Alternative source-space route to sector 13's nukage/bridge area (generated
 from source geometry, never packed into the ROM):
 
     python verify/zigzag_way.py /path/to/DOOM1.WAD build build/zigzag-way.txt
-    PARK_YAW=128 build/nestopia-check build/Nesdoom-v8-wide.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
-    PARK_YAW=128 build/fceumm-check build/Nesdoom-v8-wide.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
+    PARK_YAW=128 build/nestopia-check build/Nesdoom-v9-materials.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
+    PARK_YAW=128 build/fceumm-check build/Nesdoom-v9-materials.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
 
 Record actual pixels without the pilot:
 
-    build/nestopia-check build/Nesdoom-v8-wide.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
+    build/nestopia-check build/Nesdoom-v9-materials.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
 
 Actual NMI/simulation/publication counts are the cadence measure. The older
 headless view/scenery hash rectangle remains fixed for cross-version trace
@@ -50,13 +50,13 @@ Build a separate read-only ray dump executable:
 
     cc -O2 -I"$INC" verify/headless-raydump.c "$PWD/deps/nestopia/libretro/nestopia_libretro.so" -o build/nestopia-rays
     cc -O2 -I"$INC" verify/headless-raydump.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-rays
-    RAYDUMP=build/rays.bin build/nestopia-rays build/Nesdoom-v8-wide.nes build/tour.pad build/ray-trace.csv no
-    RAYDUMP=build/fce-rays.bin build/fceumm-rays build/Nesdoom-v8-wide.nes build/fce.pad build/fce-raytrace.csv no
+    RAYDUMP=build/rays.bin build/nestopia-rays build/Nesdoom-v9-materials.nes build/tour.pad build/ray-trace.csv no
+    RAYDUMP=build/fce-rays.bin build/fceumm-rays build/Nesdoom-v9-materials.nes build/fce.pad build/fce-raytrace.csv no
     BASE=$(sed -n 's/^APPEARBASE=//p' build/region.inc)
     OUTER=$(sed -n 's/^OUTERBASE=//p' build/region.inc)
-    python verify/compare_extended.py /path/to/DOOM1.WAD build/layout.json /path/V7.nes /path/V7.csv /path/V7-rays.bin build/Nesdoom-v8-wide.nes build/tour.csv build/rays.bin build/exram-row-tiles.json --base "$BASE" --outer "$OUTER"
-    python verify/raster_audit.py build/nestopia-check build/Nesdoom-v8-wide.nes build/tour.pad build/tour.csv build/rays.bin --base "$BASE" --outer "$OUTER" --height 18
-    python verify/raster_audit.py build/fceumm-check build/Nesdoom-v8-wide.nes build/fce.pad build/fce.csv build/fce-rays.bin --base "$BASE" --outer "$OUTER" --height 18
+    python verify/compare_extended.py /path/to/DOOM1.WAD build/layout.json /path/V7.nes /path/V7.csv /path/V7-rays.bin build/Nesdoom-v9-materials.nes build/tour.csv build/rays.bin build/exram-row-tiles.json --base "$BASE" --outer "$OUTER"
+    python verify/raster_audit.py build/nestopia-check build/Nesdoom-v9-materials.nes build/tour.pad build/tour.csv build/rays.bin --base "$BASE" --outer "$OUTER" --height 18
+    python verify/raster_audit.py build/fceumm-check build/Nesdoom-v9-materials.nes build/fce.pad build/fce.csv build/fce-rays.bin --base "$BASE" --outer "$OUTER" --height 18
 
 The actual CHR bytes, selected live strip IDs, row-bank selector and palette
 are independent of the source-linedef reference. The reference is not an
@@ -71,3 +71,19 @@ core with CYCLES=1. RAM $004A phases 1 logic entry, 2 render start, 7 spatial/ga
 resolution complete, 8 strip dirty update, 9 floor complete, 3 sprite entry,
 4 pre-publish complete, 5 publish start, 6 upload complete, 10 deferred restore
 complete. No observer in the accepted ROM capture cores.
+
+Material fit is automatically rebuilt by make using src/tune_art.py --rich.
+The generated appearance-training.npz is strictly an offline list of reusable
+column appearance selections at reachable cell-centres; no training frame
+is entered into cartridge data. The fitter modifies only CHR tile bits, and
+the signed-off gameplay palette accent is ordinary PPU palette color $17.
+
+To compare actual source-wall RGB between prior V8 and V9, use
+landmark_art_comparison.py with the original V8 trace/pad/dump plus V9's
+trace/pad and build/exram-row-tiles.json. See --help. It computes original
+source-linedef reference views at the preceding published controller pose
+(the measured raster presentation lag), only compares overlapping wall
+regions, and separately includes 48 fresh poses outside every fitting cell.
+Use --alternate for the separate sector13 route. The original source and
+actual NES RGB galleries are visibly distinguished. Running source/render
+comparison requires numpy and Pillow.

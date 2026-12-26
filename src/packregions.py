@@ -265,6 +265,11 @@ for index,off in enumerate(ptr):
     row[a]=0x4000|patchRecordIds[patch]
  rows.append(row);cellidx.append(index)
 
+# Offline material study: all reachable cell-centre open-gate geometry.
+# This manifest is for training only and never linked into cartridge ROM.
+# Every entry is a reusable strip ID; it contains no player trajectory.
+training=np.asarray([[patchRecords[x&255][1][4] if x&0x4000 else statevec[x][0] for x in row] for row in rows],dtype=np.uint16)
+np.savez_compressed(p/'appearance-training.npz',cells=np.asarray(cellidx,dtype=np.uint16),angle_apps=training,columns=np.asarray(cols,dtype=np.uint8))
 # Encoded global state IDs are shared across all cells. Four-angle
 # blocks store eight bytes (no local palette). Dense direct rows are
 # retained for the intrinsically most expensive geometry neighborhoods.

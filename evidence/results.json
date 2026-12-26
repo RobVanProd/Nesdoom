@@ -1,5 +1,5 @@
 {
-  "wide/trial2/tour.csv": {
+  "texturelab/final/tour.csv": {
     "callbacks": 4183,
     "hardware_nmi": 4179,
     "sim_ticks": 4179,
@@ -26,7 +26,7 @@
       "wall_changes": 2015
     }
   },
-  "wide/trial2/fce.csv": {
+  "texturelab/final/fce.csv": {
     "callbacks": 4183,
     "hardware_nmi": 4178,
     "sim_ticks": 4178,
@@ -53,7 +53,7 @@
       "wall_changes": 2015
     }
   },
-  "wide/trial2/stress.csv": {
+  "texturelab/final/stress.csv": {
     "callbacks": 5471,
     "hardware_nmi": 5467,
     "sim_ticks": 5467,
@@ -80,7 +80,7 @@
       "wall_changes": 3244
     }
   },
-  "wide/trial2/fce-stress.csv": {
+  "texturelab/final/fce-stress.csv": {
     "callbacks": 5471,
     "hardware_nmi": 5466,
     "sim_ticks": 5466,
@@ -107,7 +107,7 @@
       "wall_changes": 3244
     }
   },
-  "wide/trial2/zig.csv": {
+  "texturelab/final/zig.csv": {
     "callbacks": 3770,
     "hardware_nmi": 3766,
     "sim_ticks": 3766,
@@ -134,7 +134,7 @@
       "wall_changes": 2019
     }
   },
-  "wide/trial2/zig-fce.csv": {
+  "texturelab/final/zig-fce.csv": {
     "callbacks": 3770,
     "hardware_nmi": 3765,
     "sim_ticks": 3765,

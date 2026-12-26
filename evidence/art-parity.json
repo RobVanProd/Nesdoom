@@ -1,0 +1,21 @@
+{
+  "base_sha256": "a1f3026c8378ecef3f39b03ca8544e09b1398ca27940699d0c8f80f6a806b6b9",
+  "candidate_sha256": "2698f80e6bc6af837e2919e1d8f9999bed33718d80d5c0ef2c23ab62734f09a5",
+  "header_and_prg_changed_bytes": 1,
+  "changed_rom_offset": 65586,
+  "old": 39,
+  "new": 23,
+  "description": "gameplay palette0 accent from PPU color $27 to $17; all geometry/logic bytes and title/sprite CHR banks otherwise identical. Other changes only selected 8x8 scene row-bank patterns.",
+  "read_only_ordinary_route_ray_dump_exact_v8": true,
+  "matched_poses_visible_wall_pattern_count_baseline": 97,
+  "matched_poses_visible_wall_pattern_count_candidate": 481,
+  "adjacent_wall_pair_repeats_before": 45113,
+  "adjacent_wall_pair_repeats_after": 45105,
+  "adjacent_pairs": 57827,
+  "moving_ticks": 1830,
+  "moving_scenery_change_ticks_both": 1742,
+  "moving_upper_wall_change_ticks_both": 305,
+  "turn_ticks": 2112,
+  "turn_scenery_change_ticks_both": 2020,
+  "turn_upper_wall_change_ticks_both": 2015
+}

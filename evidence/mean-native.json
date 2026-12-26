@@ -1,0 +1,62 @@
+{
+  "landmark": [
+    {
+      "wall_pixels": 128668,
+      "rgb_sq_error": 360800729.5,
+      "tone_sq_error": 319543783.0,
+      "edge_samples": 254056,
+      "gradient_sq_error": 390523745.0,
+      "edge_abs": 5479135.8125,
+      "source_edge_abs": 937556.50390625,
+      "raw_rgb_mse": 2804.1216891534805,
+      "tone_rgb_mse": 2483.475168651102,
+      "gradient_mse": 1537.1561584847436,
+      "edge_abs_mean": 21.566645985530748,
+      "source_edge_abs_mean": 3.690353716921663
+    },
+    {
+      "wall_pixels": 128668,
+      "rgb_sq_error": 163592043.0,
+      "tone_sq_error": 140151211.0,
+      "edge_samples": 254056,
+      "gradient_sq_error": 81551852.25,
+      "edge_abs": 1136482.263671875,
+      "source_edge_abs": 937556.50390625,
+      "raw_rgb_mse": 1271.427573289396,
+      "tone_rgb_mse": 1089.2468290484037,
+      "gradient_mse": 320.9995129026671,
+      "edge_abs_mean": 4.473353369618804,
+      "source_edge_abs_mean": 3.690353716921663
+    }
+  ],
+  "fresh": [
+    {
+      "wall_pixels": 962444,
+      "rgb_sq_error": 3787665494.0,
+      "tone_sq_error": 3594124838.0,
+      "edge_samples": 1902910,
+      "gradient_sq_error": 2807218463.0,
+      "edge_abs": 33953641.734375,
+      "source_edge_abs": 7041560.51953125,
+      "raw_rgb_mse": 3935.46584944163,
+      "tone_rgb_mse": 3734.372948452066,
+      "gradient_mse": 1475.2239795891555,
+      "edge_abs_mean": 17.843009776802372,
+      "source_edge_abs_mean": 3.7004170031852532
+    },
+    {
+      "wall_pixels": 962444,
+      "rgb_sq_error": 2978611957.0,
+      "tone_sq_error": 3182086827.5,
+      "edge_samples": 1902910,
+      "gradient_sq_error": 948344975.75,
+      "edge_abs": 11549264.76953125,
+      "source_edge_abs": 7041560.51953125,
+      "raw_rgb_mse": 3094.841837031557,
+      "tone_rgb_mse": 3306.2566003840225,
+      "gradient_mse": 498.36564827028076,
+      "edge_abs_mean": 6.06926484675116,
+      "source_edge_abs_mean": 3.7004170031852532
+    }
+  ]
+}
