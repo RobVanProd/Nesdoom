@@ -120,8 +120,16 @@ botIndex=$76
 physX=$77
 physY=$78
 camEye=$79
-stepScale=$0640
-stepHeight=$0660
+patchCols=$0640
+patchIds=$0660
+patchCount=$0680
+patchCursor=$0681
+patchPhaseX=$0682
+patchPhaseY=$0683
+prevPhaseX=$0684
+prevPhaseY=$0685
+lastPatch=$0686
+patchPtr=$93
 stepSeen=$7b
 stepRayX=$7c
 stepRayY=$7d
@@ -494,6 +502,11 @@ fresh:
  sta lastViewY
  sta lastViewYaw
  sta lastViewDoors
+ sta prevPhaseX
+ sta prevPhaseY
+ lda #0
+ sta patchCount
+ lda #$ff
  sta losCX
  sta losCY
  sta losDoors
@@ -878,7 +891,9 @@ loadSpan:
  ldy px
  lda (rowptr),y
  cmp #$ff
- beq @return
+ bne :+
+ jmp @return
+:
  clc
  adc atlasRowLo,x
  sta aiLo
@@ -939,9 +954,13 @@ loadSpan:
  lsr a
  lsr a
  lsr a
- clc
+ cmp #6
+ bne :+
+ lda #113
+ bne :++
+: clc
  adc #114
- sta palBank
+: sta palBank
  pla
  and #15
  asl a
@@ -990,8 +1009,102 @@ prepareSets:
  cpx #32
  bne @next
  rts
+; Patch a static, phase-certified nearest-plane span. Its material, nearest
+; wall identity and front-to-back visibility are constant for ALL 256 phases.
+; Only the row bounds change with actual normal-axis origin bin (4 units).
+; Y=patch ID; returns faceid0:faceid1 and preserves Y; X untouched.
+resolvePatch:
+ lda patchAxis,y
+ beq @phaseX
+ lda patchPhaseY
+ jmp @axis
+@phaseX:lda patchPhaseX
+@axis:
+ clc
+ adc #>patchLo
+ sta patchPtr+1
+ lda #0
+ sta patchPtr
+ lda (patchPtr),y
+ sta faceid0
+ lda patchPtr+1
+ clc
+ adc #(>patchHi)-(>patchLo)
+ sta patchPtr+1
+ lda (patchPtr),y
+ sta faceid1
+ rts
+; Appending columns once per newly resolved spatial/angle state avoids
+; scanning all 32 rays during subcell-only camera motion.
+appendPatch:
+ ldy patchCount
+ txa
+ sta patchCols,y
+ lda lastStateLo
+ sta patchIds,y
+ inc patchCount
+ rts
+refreshPatches:
+ lda patchPhaseX
+ cmp prevPhaseX
+ bne @check
+ lda patchPhaseY
+ cmp prevPhaseY
+ bne @check
+ rts
+@check:
+ ldx #0
+ stx patchCursor
+@loop:
+ ldx patchCursor
+ cpx patchCount
+ bcc :+
+ rts
+: ldy patchIds,x
+ jsr resolvePatch
+ ldx patchCursor
+ lda patchCols,x
+ tax
+ lda faceid0
+ cmp raySpan,x
+ bne @update
+ lda faceid1
+ cmp stepKey,x
+ beq @next
+@update:
+ lda #0
+ sta viewReuse
+ lda faceid0
+ sta raySpan,x
+ tay
+ lda faceid1
+ sta stepKey,x
+ clc
+ adc #>appearanceMeta
+ sta crossPtr+1
+ lda #0
+ sta crossPtr
+ lda (crossPtr),y
+ sta rayMeta,x
+@next:
+ inc patchCursor
+ jmp @loop
 render:
  jsr getfloor
+ lda fx
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ sta patchPhaseX
+ lda fy
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ sta patchPhaseY
  lda #4
  sta vx8
  sta vy8
@@ -1019,8 +1132,17 @@ render:
  lda #32
  sta cacheHits
  sta cachedRays
+ jsr refreshPatches
+ lda patchPhaseX
+ sta prevPhaseX
+ lda patchPhaseY
+ sta prevPhaseY
  rts
 @new:
+ lda patchPhaseX
+ sta prevPhaseX
+ lda patchPhaseY
+ sta prevPhaseY
  lda px
  sta lastViewX
  lda py
@@ -1033,6 +1155,7 @@ render:
  lda #0
  sta col
  sta rays
+ sta patchCount
  lda #$ff
  sta crossBank
  sta lastStateHi
@@ -1052,8 +1175,13 @@ render:
  sta rayMeta,x
  lda lastWall
  sta hitwall,x
- jmp @colDone
+ lda lastPatch
+ beq :+
+ jsr appendPatch
+: jmp @colDone
 @resolve:
+ lda #0
+ sta lastPatch
  lda setsLo,x
  sta lastStateLo
  lda setsHi,x
@@ -1064,53 +1192,48 @@ render:
  sta faceid0
  lda setsHi,x
  sta faceid1
+ cmp #$40
+ bne @normalState
+ inc lastPatch
+ jsr appendPatch
+ lda lastStateLo
+ tay
+ jsr resolvePatch
+ jmp @profile
+@normalState:
+ lda faceid1
  bmi :+
  jmp @profile
 : and #$40
  bne @multiGate
- ; Single gate: fixed eight-byte record, no pointer-table or list overhead.
+ ; Single gate: 256-aligned fields. No per-ray multiply/address carry.
  lda faceid1
- and #$3f
- lsr a
- lsr a
- clc
- adc #123
+ and #7
  tax
- jsr lowbank
- lda faceid0
- asl a
- asl a
- asl a
- sta candPtr
- lda faceid0
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
- sta crossIdx
- lda faceid1
- and #3
- asl a
- asl a
- asl a
- ora crossIdx
- ora #$80
+ lda singleBank,x
+ sta $5114
+ lda singlePage,x
  sta candPtr+1
- ldy #0
+ lda #0
+ sta candPtr
+ ldy faceid0
  lda (candPtr),y
  and doors
  bne @openOne
- iny
+ inc candPtr+1
  lda (candPtr),y
  sta fdir
- ldy #4
- jmp @getOne
-@openOne:ldy #2
+ inc candPtr+1
+ bne @getOne
+@openOne:
+ lda candPtr+1
+ clc
+ adc #4
+ sta candPtr+1
 @getOne:
  lda (candPtr),y
  sta faceid0
- iny
+ inc candPtr+1
  lda (candPtr),y
  sta faceid1
  jmp @profile

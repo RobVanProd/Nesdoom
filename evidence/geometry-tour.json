@@ -1,0 +1,79 @@
+{
+  "old": {
+    "moving_segments": 1560,
+    "strict_crossings": 6,
+    "unique_impassable_lines_crossed": [
+      27,
+      36,
+      119,
+      275,
+      276
+    ],
+    "minimum_distance_to_source_wall_units": 0.25,
+    "crossings": [
+      {
+        "transition": 398,
+        "line": 119,
+        "interior_impassable": true,
+        "position": [
+          -159.5,
+          -3135.75
+        ]
+      },
+      {
+        "transition": 475,
+        "line": 119,
+        "interior_impassable": true,
+        "position": [
+          -159.5,
+          -3140.0
+        ]
+      },
+      {
+        "transition": 851,
+        "line": 27,
+        "interior_impassable": false,
+        "position": [
+          1345.0,
+          -3233.5
+        ]
+      },
+      {
+        "transition": 859,
+        "line": 36,
+        "interior_impassable": false,
+        "position": [
+          1379.0,
+          -3233.5
+        ]
+      },
+      {
+        "transition": 1179,
+        "line": 276,
+        "interior_impassable": true,
+        "position": [
+          2739.0,
+          -3233.5
+        ]
+      },
+      {
+        "transition": 1183,
+        "line": 275,
+        "interior_impassable": true,
+        "position": [
+          2756.0,
+          -3233.5
+        ]
+      }
+    ]
+  },
+  "new": {
+    "moving_segments": 1830,
+    "strict_crossings": 0,
+    "unique_impassable_lines_crossed": [],
+    "minimum_distance_to_source_wall_units": 13.75,
+    "crossings": []
+  },
+  "source_one_sided": 302,
+  "source_two_sided_impassable": 13
+}
