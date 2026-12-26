@@ -4,10 +4,10 @@
   "results": [
     {
       "callback_offset": -1,
-      "training_frames": 185,
-      "test_frames": 552,
-      "tested_background_pixels": 15261696,
-      "matching_pixels": 15261696,
+      "training_frames": 176,
+      "test_frames": 527,
+      "tested_background_pixels": 14570496,
+      "matching_pixels": 14570496,
       "fraction": 1.0,
       "worst_frames": [
         [
@@ -82,17 +82,12 @@
     },
     {
       "callback_offset": 0,
-      "training_frames": 185,
-      "test_frames": 552,
-      "tested_background_pixels": 15261696,
-      "matching_pixels": 14851471,
-      "fraction": 0.9731206151662305,
+      "training_frames": 176,
+      "test_frames": 527,
+      "tested_background_pixels": 14570496,
+      "matching_pixels": 14226929,
+      "fraction": 0.9764203634522806,
       "worst_frames": [
-        [
-          16228,
-          27648,
-          2640
-        ],
         [
           16313,
           27648,
@@ -109,24 +104,9 @@
           820
         ],
         [
-          18920,
-          27648,
-          1150
-        ],
-        [
           19133,
           27648,
           3590
-        ],
-        [
-          19486,
-          27648,
-          2780
-        ],
-        [
-          19767,
-          27648,
-          1420
         ],
         [
           20344,
@@ -137,6 +117,26 @@
           20885,
           27648,
           2470
+        ],
+        [
+          21732,
+          27648,
+          3605
+        ],
+        [
+          22032,
+          27648,
+          2795
+        ],
+        [
+          22124,
+          27648,
+          2395
+        ],
+        [
+          23450,
+          27648,
+          3620
         ]
       ],
       "palette_RGB": [
@@ -160,21 +160,21 @@
     },
     {
       "callback_offset": 1,
-      "training_frames": 185,
-      "test_frames": 552,
-      "tested_background_pixels": 15261696,
-      "matching_pixels": 14400749,
-      "fraction": 0.9435877244573604,
+      "training_frames": 176,
+      "test_frames": 527,
+      "tested_background_pixels": 14570496,
+      "matching_pixels": 13774329,
+      "fraction": 0.9453575911211258,
       "worst_frames": [
-        [
-          16228,
-          27648,
-          2640
-        ],
         [
           16313,
           27648,
           2765
+        ],
+        [
+          16587,
+          27648,
+          1820
         ],
         [
           16793,
@@ -202,11 +202,6 @@
           3710
         ],
         [
-          18920,
-          27648,
-          1150
-        ],
-        [
           18999,
           27648,
           1590
@@ -215,6 +210,11 @@
           19133,
           27648,
           3590
+        ],
+        [
+          19655,
+          27648,
+          3650
         ]
       ],
       "palette_RGB": [

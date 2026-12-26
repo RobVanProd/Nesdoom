@@ -1,37 +1,30 @@
 {
+  "combat-type1-11": {
+    "callbacks": 3074,
+    "logic_max_cycles": 21299,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 525,
+    "floor_median_cycles": 2582.0
+  },
   "stress": {
-    "samples": 5260,
-    "logic_max_cycles": 21275,
+    "callbacks": 5260,
+    "logic_max_cycles": 20645,
     "publication_max_cycles": 7086,
-    "min_to_publish_cycles": 546,
-    "logic_p95_cycles": 15064
+    "min_to_publish_cycles": 1183,
+    "floor_median_cycles": 2597.0
   },
-  "random-51": {
-    "samples": 3447,
-    "logic_max_cycles": 19529,
+  "combat-type1-9": {
+    "callbacks": 1885,
+    "logic_max_cycles": 21378,
     "publication_max_cycles": 7086,
-    "min_to_publish_cycles": 2296,
-    "logic_p95_cycles": 16180
+    "min_to_publish_cycles": 448,
+    "floor_median_cycles": 2451
   },
-  "health-hit": {
-    "samples": 3442,
-    "logic_max_cycles": 20676,
+  "combat-hit": {
+    "callbacks": 1891,
+    "logic_max_cycles": 18632,
     "publication_max_cycles": 7086,
-    "min_to_publish_cycles": 1148,
-    "logic_p95_cycles": 16106
-  },
-  "stationary-peek": {
-    "samples": 1571,
-    "logic_max_cycles": 19046,
-    "publication_max_cycles": 7086,
-    "min_to_publish_cycles": 2779,
-    "logic_p95_cycles": 13320
-  },
-  "tour": {
-    "samples": 3972,
-    "logic_max_cycles": 20405,
-    "publication_max_cycles": 7086,
-    "min_to_publish_cycles": 1421,
-    "logic_p95_cycles": 15774
+    "min_to_publish_cycles": 3192,
+    "floor_median_cycles": 2270
   }
 }

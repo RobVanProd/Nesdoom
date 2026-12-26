@@ -270,6 +270,14 @@ pickupBudget=$063e
 wideStart=$06e0
 wideTop=$06e1
 wideSkip=$06e2
+hurtIndex=$06e3
+hurtTimer=$06e4
+corpseIndex=$06e5
+corpsePass=$06e6
+targetDist=$06e7
+prevCrowd=$06e8
+currentCrowd=$06e9
+crowdFirst=$06ea
 deferredNMI=$0630
 overlapLo=$0631
 overlapHi=$0632
@@ -640,8 +648,14 @@ fresh:
  bpl :-
  lda #0
  sta enemyCursor
+ sta hurtTimer
+ sta currentCrowd
+ sta prevCrowd
+ lda #$ff
+ sta hurtIndex
+ sta corpseIndex
  ldx #ENCOUNT-1
-: lda #1
+: lda enSpawnHP,x
  sta alive,x
  lda enemyOrigin,x
  sta enemyNode,x
@@ -699,7 +713,10 @@ logic:
  beq @fire
  jsr use
 @fire:
- lda cool
+ lda hurtTimer
+ beq :+
+ dec hurtTimer
+: lda cool
  beq :+
  dec cool
  bne @done
@@ -716,8 +733,23 @@ logic:
  bmi @done
  lda alive,x
  beq @done
+ ; Fixed ten damage per valid displayed-view shot. Source-type
+ ; initial health, deliberately reduced deterministic pistol model.
+ inc hits
+ sec
+ sbc #10
+ bcs :+
  lda #0
- sta alive,x
+: sta alive,x
+ beq @killed
+ stx hurtIndex
+ lda #7
+ sta hurtTimer
+ rts
+@killed:
+ stx corpseIndex
+ lda #0
+ sta hurtTimer
  inc frags
 @done:rts
 ; Cell read with per-door persistent state. Only four real source door groups.
@@ -1709,8 +1741,49 @@ floor:
  sta camU
  lda fy
  sta camV
+.macro floorSample R,I
+.local pair2,step
+ ; Constant column indices: no loop counter or indexed stores. The
+ ; composed source-floor microtile table is the exact prior two lookups.
+ lda rayMeta+2*I
+ ora rayMeta+2*I+1
+ and #(1<<(R-12))
+ beq step
+ lda floV
+ and #$f0
+ ldy floU
+ ora shiftr4,y
+ tay
+ lda .ident(.sprintf("exFloor%d",R)),y
+ sta temps
+ lda rayMeta+2*I
+ and #(1<<(R-12))
+ beq pair2
+ lda display+32*(R-2)+2*I
+ and #$c0
+ ora temps
+ sta display+32*(R-2)+2*I
+pair2:
+ lda rayMeta+2*I+1
+ and #(1<<(R-12))
+ beq step
+ lda display+32*(R-2)+2*I+1
+ and #$c0
+ ora temps
+ sta display+32*(R-2)+2*I+1
+step:
+ .if I<>15
+ clc
+ lda floU
+ adc floD
+ sta floU
+ clc
+ lda floV
+ adc floE
+ sta floV
+ .endif
+.endmacro
 .macro floorrow R,U,V,D,E
-.local loop,next,pair2,skipAll,step
  ldy yaw
  clc
  lda U,y
@@ -1726,52 +1799,13 @@ floor:
  lda E,y
  asl a
  sta floE
- ldx #0
-loop:
- lda rayMeta,x
- ora rayMeta+1,x
- and #(1<<(R-12))
- beq step
- lda floV
- and #$f0
- ldy floU
- ora shiftr4,y
- tay
- lda floorlut,y
- tay
- lda .ident(.sprintf("exFloor%d",R)),y
- sta temps
- lda rayMeta,x
- and #(1<<(R-12))
- beq pair2
- lda display+32*(R-2),x
- and #$c0
- ora temps
- sta display+32*(R-2),x
-pair2:
- lda rayMeta+1,x
- and #(1<<(R-12))
- beq step
- lda display+32*(R-2)+1,x
- and #$c0
- ora temps
- sta display+32*(R-2)+1,x
-step:
- clc
- lda floU
- adc floD
- sta floU
- clc
- lda floV
- adc floE
- sta floV
- inx
- inx
- cpx #32
- bne loop
+ .repeat 16,I
+  floorSample R,I
+ .endrepeat
 .endmacro
  floorrow 16,floor1U,floor1V,floor1D,floor1E
  floorrow 17,floor2U,floor2V,floor2D,floor2E
+ ldx #32
  rts
 ; One static pickup visibility-mask ID and one original item ID per
 ; cell in a dedicated bank, followed by the compact dictionary.
@@ -2304,6 +2338,14 @@ aiVertical:
  rts
 
 sprites:
+ ; A sustained two-actor lower-band crowd keeps its previous
+ ; exact narrow representation, instead of drawing wide then erasing
+ ; and re-emitting the same first actor every frame. A newly absent
+ ; second actor may leave the first narrow for one callback.
+ lda currentCrowd
+ sta prevCrowd
+ lda #0
+ sta currentCrowd
  ; Keep marker in slot zero; remaining slots get only live, projected content.
  lda #$ff
 .repeat 24,I
@@ -2321,7 +2363,9 @@ sprites:
  sta oamidx
  lda #$ff
  sta target
+ sta targetDist
  lda #0
+ sta corpsePass
  sta viscount
  sta actorWidth
  sta actorWidth+1
@@ -2384,6 +2428,8 @@ sprites:
 mobloop:
  stx mob
  lda alive,x
+ bne :+
+ lda corpsePass
  bne :+
  jmp mobnext
 : ; The immutable per-cell sight mask includes the exact earlier
@@ -2549,12 +2595,17 @@ mobloop:
  clc
  adc #124
  sta screenx
- lda bearing
+ lda corpsePass
+ beq :+
+ jmp @draw
+: lda bearing
  jsr absacc
  cmp #4
  bcs :+
- lda target
- bpl :+
+ lda dist
+ cmp targetDist
+ bcs :+
+ sta targetDist
  lda mob
  sta target
 : lda dist
@@ -2628,7 +2679,22 @@ mobloop:
  bcs :+
  lda #40
 : sta actorBottom
- ; Use the true vertical foot anchor. Constrain sprite width when the
+ lda corpsePass
+ beq :+
+ ; Corpse shares the selected world position and source floor,
+ ; remains static, and cannot be aimed at or attack.
+ lda #2
+ sta mwidth
+ lda #1
+ sta mheight
+ ldx mob
+ lda enType,x
+ and #1
+ asl a
+ clc
+ adc #188
+ jmp @placedBase
+: ; Use the true vertical foot anchor. Constrain sprite width when the
  ; six-sprite gun band would otherwise exceed the native scanline limit.
  lda dist
  cmp #18
@@ -2698,6 +2764,22 @@ mobloop:
  lda actorNearUsed
  bne @nearSmall
 @storeNear:
+ lda prevCrowd
+ beq @saveNear
+ lda mob
+ cmp crowdFirst
+ bne @saveNear
+ lda #1
+ sta mwidth
+ lda #4
+ sta mheight
+ ldx mob
+ lda enType,x
+ beq :+
+ dec mheight
+: lda #3
+ sta basetile
+@saveNear:
  lda mwidth
  sta actorNearUsed
  sta nearFirstWidth
@@ -2711,6 +2793,10 @@ mobloop:
  sta nearFirstBottom
  jmp @base
 @nearSmall:
+ lda #1
+ sta currentCrowd
+ lda nearFirstMob
+ sta crowdFirst
  ; Two lower actors must share the two scanline slots left by the
  ; six-sprite gun. Rebuild the previous 2-wide actor at a one-tile
  ; LOD, retaining its real position and walking pose.
@@ -2771,8 +2857,7 @@ mobloop:
  bcs :+
  lda #24
 : sta my
- lda #1
- sta mflags
+ jsr actorFlags
  ; Actual current OAM rectangle for the pickup scanline budget.
  ldy viscount
  dey
@@ -2802,13 +2887,34 @@ mobloop:
 @normalActor:
  jsr meta
 mobnext:
+ lda corpsePass
+ bne @endActors
  ldx mob
  inx
  cpx #ENCOUNT
- bne :+
- jmp gunDraw
-:
+ bcc @more
+ ; Render the last killed enemy at its frozen physical position if
+ ; live visible actors do not need the finite OAM budget.
+ lda viscount
+ bne @endActors
+ ldx corpseIndex
+ bmi @endActors
+ inc corpsePass
+@more:
  jmp mobloop
+@endActors:
+ jmp gunDraw
+actorFlags:
+ lda hurtTimer
+ beq @normal
+ ldx mob
+ cpx hurtIndex
+ bne @normal
+ lda #0 ; brighter source sprite palette for a brief confirmed hit
+ beq @set
+@normal: lda #1
+@set: sta mflags
+ rts
 clipWideBehindGun:
  ; Real foreground gun uses six hardware sprites/row. In the lower
  ; overlap band omit one back-actor column nearest the pistol center.
@@ -2890,7 +2996,13 @@ shrinkFirstNear:
  sta mwidth
  sta mflags
  ldx nearFirstMob
- lda enType,x
+ lda hurtTimer
+ beq :+
+ cpx hurtIndex
+ bne :+
+ lda #0
+ sta mflags
+: lda enType,x
  bne :+
  lda #4
  bne @narrowHeight

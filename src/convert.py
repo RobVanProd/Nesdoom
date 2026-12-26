@@ -297,6 +297,8 @@ for k,name_ in enumerate(('BON1A0','STIMA0','MEDIA0','CLIPA0','AMMOA0')):
 for name_,bases in [('SPOSA1',(40,58,70,78,81)),('POSSA1',(85,103,115,123,0))]:
  for base,(ww,hh) in zip(bases,((24,48),(16,48),(16,32),(8,24),(8,32))):
   if base:metasprite(name_,base,ww,hh)
+# Original final death art in four otherwise unused sprite patterns.
+metasprite('SPOSL0',188,16,8);metasprite('POSSL0',190,16,8)
 for name_,base in [('SPOSB1',217),('POSSB1',235)]:
  metasprite(name_,base,24,48)
 # Source pistol/crosshair never shares those actor tile slots.
@@ -382,6 +384,7 @@ with (out/'tables.inc').open('w') as f:
  emitarr(f,'shiftr4',[v>>4 for v in range(256)])
  f.write('.segment "RODATA"\n')
  emitarr(f,'rayoff',[round(math.atan((i+.5-16)/24)*256/(2*math.pi)) for i in range(32)])
+ emitarr(f,'enSpawnHP',[{9:30,3004:20,3001:60}[t[3]] for t in enemies])
  f.write('.segment "GFXBANK"\n')
  emitarr(f,'enX',[x[0] for x in enemypos]);emitarr(f,'enY',[x[2] for x in enemypos]);emitarr(f,'enQX',[(x[0]*2+x[1]//128)%256 for x in enemypos]);emitarr(f,'enQY',[(x[2]*2+x[3]//128)%256 for x in enemypos]);emitarr(f,'enType',[0 if t[3]==9 else 1 if t[3]==3004 else 2 for t in enemies])
  f.write('.align 256\npolar:\n')

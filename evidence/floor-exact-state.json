@@ -1,0 +1,20 @@
+{
+  "stress": {
+    "callbacks": 5471,
+    "exact_OAM": true,
+    "exact_display": true,
+    "exact_ray_IDs_and_metadata": true
+  },
+  "tour": {
+    "callbacks": 4183,
+    "exact_OAM": true,
+    "exact_display": true,
+    "exact_ray_IDs_and_metadata": true
+  },
+  "combat-hit": {
+    "callbacks": 2011,
+    "exact_OAM": true,
+    "exact_display": true,
+    "exact_ray_IDs_and_metadata": true
+  }
+}

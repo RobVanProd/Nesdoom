@@ -1,0 +1,12 @@
+{
+  "samples": 5260,
+  "display_state_mismatches": 0,
+  "old_floor_median_cycles": 3108.0,
+  "new_floor_median_cycles": 2597.0,
+  "median_paired_saved_cycles": 511.0,
+  "old_floor_max_cycles": 3846,
+  "new_floor_max_cycles": 3248,
+  "all_floor_spans_improved": 5260,
+  "old_min_margin_cycles": 602,
+  "new_min_margin_cycles": 1183
+}

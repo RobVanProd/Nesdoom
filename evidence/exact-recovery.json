@@ -1,0 +1,17 @@
+{
+  "v14_sha256": "c223726f3d12f92670e71e6425e8be297a8075a166a2af0674ad3a6d3f075dcb",
+  "recovered_v15_sha256": "4f0035201c223d097f303fd9d5d90a297d16bd4795de6d25cc09fc590f23df76",
+  "exact_match_to_pre_reset_verified_sha256": true,
+  "nestopia_commit": "d071ee07c39b5501bb7de5122beae05e11649fc6",
+  "fceumm_commit": "b931a1e327064cd62df9f46ef9263172b8f58ef5",
+  "cc65_commit": "568b49d4794efd9e65b376452a2ea2883dde4363",
+  "nestopia_unmodified_core_sha256": "c2d06efe01de24d5ac9a2072ba91d90bedd41d3abf01c04c5574887c52e2d137",
+  "fceumm_unmodified_core_sha256": "c82f2aaee9eaf8c4e825bf227993d1ac49445e747942d47ac05e7fde9305c559",
+  "nested_cycle_core_separately_instrumented": true,
+  "visual_control_state_exact": {
+    "selected_scene_geometry": true,
+    "enemy_health": true,
+    "physical_phase": true,
+    "enemy_target_node": true
+  }
+}

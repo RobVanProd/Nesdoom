@@ -498,9 +498,13 @@ with (p/'region.inc').open('w') as f:
  f.write('patchBank: .byte '+','.join(str(128+patchBase+i//3) for i in range(max(1,groups)))+'\n')
  f.write('patchPage: .byte '+','.join(str(128+10*(i%3)) for i in range(max(1,groups)))+'\n')
  f.write('.segment "GFXBANK"\n')
+ # Compose immutable floor texture class lookup and row-bank selection.
+ import re
+ floor_lut=[int(x) for x in re.findall(r'\d+', (p/'tables.inc').read_text().split('floorlut:\n',1)[1].split('shiftr4:',1)[0].replace('.byte',''))]
+ assert len(floor_lut)==256
  for r in (16,17):
   f.write('exFloor'+str(r)+':\n')
-  vals=[rowMap[r].get(t,0) for t in range(256)]
+  vals=[rowMap[r].get(t,0) for t in floor_lut]
   for i in range(0,256,16):f.write('.byte '+','.join(map(str,vals[i:i+16]))+'\n')
  f.write('.segment "RODATA"\n')
  f.write('atlasRowLo: .byte '+','.join(str(v%256) for v in rowstarts)+'\natlasRowHi: .byte '+','.join(str(v//256) for v in rowstarts)+'\n')
