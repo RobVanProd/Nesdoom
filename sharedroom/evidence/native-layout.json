@@ -1,0 +1,48 @@
+{
+  "axis_map_banks": [
+    {
+      "axis": 0,
+      "count": 564,
+      "bytes": 7632,
+      "cam_x": 46336,
+      "cam_y": 46900,
+      "gain_fwd": 47464,
+      "gain_reverse": 48028
+    },
+    {
+      "axis": 1,
+      "count": 429,
+      "bytes": 7092,
+      "cam_x": 46336,
+      "cam_y": 46765,
+      "gain_fwd": 47194,
+      "gain_reverse": 47623
+    },
+    {
+      "axis": 2,
+      "count": 569,
+      "bytes": 7652,
+      "cam_x": 46336,
+      "cam_y": 46905,
+      "gain_fwd": 47474,
+      "gain_reverse": 48043
+    },
+    {
+      "axis": 3,
+      "count": 430,
+      "bytes": 7096,
+      "cam_x": 46336,
+      "cam_y": 46766,
+      "gain_fwd": 47196,
+      "gain_reverse": 47626
+    }
+  ],
+  "medoid_map_bytes": 4966,
+  "medoid_x": 43648,
+  "medoid_y": 43715,
+  "medoid_gain": 43782,
+  "decoder_bank": 125,
+  "region_bank_count": 120,
+  "state_count": 6128,
+  "selector_table_limit": 6144
+}

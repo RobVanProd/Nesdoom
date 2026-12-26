@@ -1,0 +1,50 @@
+{
+  "core": "nestopia",
+  "total_native_frames": 882,
+  "native_hz": 60.098814,
+  "muted": true,
+  "segments": [
+    {
+      "route": "approach-offset",
+      "start": 201,
+      "end": 393,
+      "frames": 193,
+      "same_physical_pose": true
+    },
+    {
+      "route": "approach-odd",
+      "start": 201,
+      "end": 392,
+      "frames": 192,
+      "same_physical_pose": true
+    },
+    {
+      "route": "diag-ne",
+      "start": 177,
+      "end": 289,
+      "frames": 113,
+      "same_physical_pose": true
+    },
+    {
+      "route": "diag-se",
+      "start": 241,
+      "end": 353,
+      "frames": 113,
+      "same_physical_pose": true
+    },
+    {
+      "route": "diag-offset",
+      "start": 201,
+      "end": 358,
+      "frames": 158,
+      "same_physical_pose": true
+    },
+    {
+      "route": "approach-oblique",
+      "start": 154,
+      "end": 266,
+      "frames": 113,
+      "same_physical_pose": true
+    }
+  ]
+}

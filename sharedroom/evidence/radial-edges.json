@@ -1,0 +1,542 @@
+{
+  "versions": [
+    "v24",
+    "v25"
+  ],
+  "scalar_reference_poses": 324,
+  "results": {
+    "nestopia": {
+      "approach": [
+        {
+          "source_qualified_patches": 78,
+          "source_displacement_MAE_px": 3.5344533176915607,
+          "source_expected_motion_mean_px": 2.8112918686997066,
+          "native_projection_mean_px": 1.4316734203077368,
+          "native_confident": 78,
+          "confident_within2px": 15,
+          "confident_same_direction": 35,
+          "native_match_corr_mean": 0.7974260533467318
+        },
+        {
+          "source_qualified_patches": 78,
+          "source_displacement_MAE_px": 3.4303580891797063,
+          "source_expected_motion_mean_px": 2.8112918686997066,
+          "native_projection_mean_px": 1.1003354140214607,
+          "native_confident": 78,
+          "confident_within2px": 16,
+          "confident_same_direction": 24,
+          "native_match_corr_mean": 0.8463940983399366
+        }
+      ],
+      "approach-north": [
+        {
+          "source_qualified_patches": 32,
+          "source_displacement_MAE_px": 1.8168454392779343,
+          "source_expected_motion_mean_px": 1.0653870228939348,
+          "native_projection_mean_px": 0.6206261586000756,
+          "native_confident": 32,
+          "confident_within2px": 24,
+          "confident_same_direction": 7,
+          "native_match_corr_mean": 0.8443880584090948
+        },
+        {
+          "source_qualified_patches": 32,
+          "source_displacement_MAE_px": 2.210855001321997,
+          "source_expected_motion_mean_px": 1.0653870228939348,
+          "native_projection_mean_px": -0.4219584804639931,
+          "native_confident": 32,
+          "confident_within2px": 26,
+          "confident_same_direction": 4,
+          "native_match_corr_mean": 0.8041504118591547
+        }
+      ],
+      "approach-east": [
+        {
+          "source_qualified_patches": 127,
+          "source_displacement_MAE_px": 2.4681505885517883,
+          "source_expected_motion_mean_px": 1.7081914003894627,
+          "native_projection_mean_px": 0.4797591104969709,
+          "native_confident": 127,
+          "confident_within2px": 75,
+          "confident_same_direction": 45,
+          "native_match_corr_mean": 0.8241865799182982
+        },
+        {
+          "source_qualified_patches": 127,
+          "source_displacement_MAE_px": 2.6553215838347457,
+          "source_expected_motion_mean_px": 1.7081914003894627,
+          "native_projection_mean_px": 0.6653481845559202,
+          "native_confident": 127,
+          "confident_within2px": 72,
+          "confident_same_direction": 34,
+          "native_match_corr_mean": 0.8758566574318203
+        }
+      ],
+      "approach-west": [
+        {
+          "source_qualified_patches": 128,
+          "source_displacement_MAE_px": 2.9091103512740553,
+          "source_expected_motion_mean_px": 1.8511173957980365,
+          "native_projection_mean_px": 0.5311405122251887,
+          "native_confident": 128,
+          "confident_within2px": 68,
+          "confident_same_direction": 48,
+          "native_match_corr_mean": 0.8239044568035752
+        },
+        {
+          "source_qualified_patches": 128,
+          "source_displacement_MAE_px": 2.8931242678902636,
+          "source_expected_motion_mean_px": 1.8511173957980365,
+          "native_projection_mean_px": 0.3207473341616458,
+          "native_confident": 128,
+          "confident_within2px": 60,
+          "confident_same_direction": 29,
+          "native_match_corr_mean": 0.8794356272555888
+        }
+      ],
+      "approach-offset": [
+        {
+          "source_qualified_patches": 38,
+          "source_displacement_MAE_px": 1.7414105392199137,
+          "source_expected_motion_mean_px": 1.333584502303384,
+          "native_projection_mean_px": 0.5584416964103359,
+          "native_confident": 38,
+          "confident_within2px": 31,
+          "confident_same_direction": 7,
+          "native_match_corr_mean": 0.9364656194260246
+        },
+        {
+          "source_qualified_patches": 38,
+          "source_displacement_MAE_px": 3.123828971731561,
+          "source_expected_motion_mean_px": 1.333584502303384,
+          "native_projection_mean_px": 0.5458906412827013,
+          "native_confident": 38,
+          "confident_within2px": 20,
+          "confident_same_direction": 11,
+          "native_match_corr_mean": 0.8632841298454687
+        }
+      ],
+      "approach-odd": [
+        {
+          "source_qualified_patches": 37,
+          "source_displacement_MAE_px": 1.9326159140054886,
+          "source_expected_motion_mean_px": 1.334116597888443,
+          "native_projection_mean_px": 0.5794212245235837,
+          "native_confident": 37,
+          "confident_within2px": 29,
+          "confident_same_direction": 7,
+          "native_match_corr_mean": 0.924073446441341
+        },
+        {
+          "source_qualified_patches": 37,
+          "source_displacement_MAE_px": 2.6818994794546525,
+          "source_expected_motion_mean_px": 1.334116597888443,
+          "native_projection_mean_px": 0.3702426667091098,
+          "native_confident": 37,
+          "confident_within2px": 22,
+          "confident_same_direction": 8,
+          "native_match_corr_mean": 0.8766137289034354
+        }
+      ],
+      "diag-ne": [
+        {
+          "source_qualified_patches": 100,
+          "source_displacement_MAE_px": 1.6164009124717424,
+          "source_expected_motion_mean_px": 1.2365105843482151,
+          "native_projection_mean_px": -0.10842041884964872,
+          "native_confident": 100,
+          "confident_within2px": 93,
+          "confident_same_direction": 2,
+          "native_match_corr_mean": 0.9703213906288147
+        },
+        {
+          "source_qualified_patches": 100,
+          "source_displacement_MAE_px": 2.1840305998492546,
+          "source_expected_motion_mean_px": 1.2365105843482151,
+          "native_projection_mean_px": 0.32067921192512855,
+          "native_confident": 100,
+          "confident_within2px": 77,
+          "confident_same_direction": 26,
+          "native_match_corr_mean": 0.8852264747023583
+        }
+      ],
+      "diag-se": [
+        {
+          "source_qualified_patches": 124,
+          "source_displacement_MAE_px": 3.5006988167980606,
+          "source_expected_motion_mean_px": 2.9498469214927034,
+          "native_projection_mean_px": -0.2325137115151803,
+          "native_confident": 114,
+          "confident_within2px": 38,
+          "confident_same_direction": 4,
+          "native_match_corr_mean": 0.8847970990163665
+        },
+        {
+          "source_qualified_patches": 124,
+          "source_displacement_MAE_px": 3.4202969804193777,
+          "source_expected_motion_mean_px": 2.9498469214927034,
+          "native_projection_mean_px": 2.249749859463202,
+          "native_confident": 120,
+          "confident_within2px": 32,
+          "confident_same_direction": 76,
+          "native_match_corr_mean": 0.822614241511591
+        }
+      ],
+      "diag-nw": [
+        {
+          "source_qualified_patches": 98,
+          "source_displacement_MAE_px": 1.2619019824302047,
+          "source_expected_motion_mean_px": 1.2619019824302047,
+          "native_projection_mean_px": 0.0,
+          "native_confident": 98,
+          "confident_within2px": 98,
+          "confident_same_direction": 0,
+          "native_match_corr_mean": 1.0000000206791624
+        },
+        {
+          "source_qualified_patches": 98,
+          "source_displacement_MAE_px": 2.24228210731275,
+          "source_expected_motion_mean_px": 1.2619019824302047,
+          "native_projection_mean_px": 0.47587940076478363,
+          "native_confident": 98,
+          "confident_within2px": 76,
+          "confident_same_direction": 33,
+          "native_match_corr_mean": 0.8495882244742646
+        }
+      ],
+      "diag-sw": [
+        {
+          "source_qualified_patches": 126,
+          "source_displacement_MAE_px": 4.010258331575483,
+          "source_expected_motion_mean_px": 2.9954773809417294,
+          "native_projection_mean_px": 0.10158329537434493,
+          "native_confident": 116,
+          "confident_within2px": 38,
+          "confident_same_direction": 9,
+          "native_match_corr_mean": 0.8547436393028687
+        },
+        {
+          "source_qualified_patches": 126,
+          "source_displacement_MAE_px": 3.3432269148847853,
+          "source_expected_motion_mean_px": 2.9954773809417294,
+          "native_projection_mean_px": 2.0128512609065567,
+          "native_confident": 123,
+          "confident_within2px": 40,
+          "confident_same_direction": 75,
+          "native_match_corr_mean": 0.8502018617259132
+        }
+      ],
+      "diag-offset": [
+        {
+          "source_qualified_patches": 118,
+          "source_displacement_MAE_px": 1.9098218307670136,
+          "source_expected_motion_mean_px": 1.2788514327532134,
+          "native_projection_mean_px": 0.5259035216486032,
+          "native_confident": 118,
+          "confident_within2px": 101,
+          "confident_same_direction": 19,
+          "native_match_corr_mean": 0.9427176355305364
+        },
+        {
+          "source_qualified_patches": 118,
+          "source_displacement_MAE_px": 2.317285364242976,
+          "source_expected_motion_mean_px": 1.2788514327532134,
+          "native_projection_mean_px": 0.39161630597455627,
+          "native_confident": 118,
+          "confident_within2px": 90,
+          "confident_same_direction": 39,
+          "native_match_corr_mean": 0.8747720748691236
+        }
+      ],
+      "approach-oblique": [
+        {
+          "source_qualified_patches": 67,
+          "source_displacement_MAE_px": 1.9276399604824095,
+          "source_expected_motion_mean_px": 1.2027517183812415,
+          "native_projection_mean_px": 0.07786517233387268,
+          "native_confident": 67,
+          "confident_within2px": 59,
+          "confident_same_direction": 6,
+          "native_match_corr_mean": 0.9433147586993317
+        },
+        {
+          "source_qualified_patches": 67,
+          "source_displacement_MAE_px": 2.4143251648904664,
+          "source_expected_motion_mean_px": 1.2027517183812415,
+          "native_projection_mean_px": 0.3858125412186522,
+          "native_confident": 66,
+          "confident_within2px": 49,
+          "confident_same_direction": 12,
+          "native_match_corr_mean": 0.9014507216304096
+        }
+      ]
+    },
+    "fceumm": {
+      "approach": [
+        {
+          "source_qualified_patches": 78,
+          "source_displacement_MAE_px": 3.55774661421549,
+          "source_expected_motion_mean_px": 2.8112918686997066,
+          "native_projection_mean_px": 1.4319037933078895,
+          "native_confident": 78,
+          "confident_within2px": 15,
+          "confident_same_direction": 35,
+          "native_match_corr_mean": 0.7978470019805126
+        },
+        {
+          "source_qualified_patches": 78,
+          "source_displacement_MAE_px": 3.3659434725885298,
+          "source_expected_motion_mean_px": 2.8112918686997066,
+          "native_projection_mean_px": 1.1100385479757178,
+          "native_confident": 78,
+          "confident_within2px": 17,
+          "confident_same_direction": 24,
+          "native_match_corr_mean": 0.8467392367430222
+        }
+      ],
+      "approach-north": [
+        {
+          "source_qualified_patches": 32,
+          "source_displacement_MAE_px": 1.8461831618829274,
+          "source_expected_motion_mean_px": 1.0653870228939348,
+          "native_projection_mean_px": 0.6405145990066208,
+          "native_confident": 32,
+          "confident_within2px": 24,
+          "confident_same_direction": 7,
+          "native_match_corr_mean": 0.8361600786447525
+        },
+        {
+          "source_qualified_patches": 32,
+          "source_displacement_MAE_px": 2.0483510772659077,
+          "source_expected_motion_mean_px": 1.0653870228939348,
+          "native_projection_mean_px": -0.15583869386392737,
+          "native_confident": 32,
+          "confident_within2px": 26,
+          "confident_same_direction": 5,
+          "native_match_corr_mean": 0.8004286456853151
+        }
+      ],
+      "approach-east": [
+        {
+          "source_qualified_patches": 127,
+          "source_displacement_MAE_px": 2.466248788548049,
+          "source_expected_motion_mean_px": 1.7081914003894627,
+          "native_projection_mean_px": 0.3721650908553068,
+          "native_confident": 127,
+          "confident_within2px": 75,
+          "confident_same_direction": 47,
+          "native_match_corr_mean": 0.8335165517536673
+        },
+        {
+          "source_qualified_patches": 127,
+          "source_displacement_MAE_px": 2.6792986257573057,
+          "source_expected_motion_mean_px": 1.7081914003894627,
+          "native_projection_mean_px": 0.5013514459081517,
+          "native_confident": 127,
+          "confident_within2px": 71,
+          "confident_same_direction": 30,
+          "native_match_corr_mean": 0.8778920422388813
+        }
+      ],
+      "approach-west": [
+        {
+          "source_qualified_patches": 128,
+          "source_displacement_MAE_px": 2.660343996639406,
+          "source_expected_motion_mean_px": 1.8511173957980365,
+          "native_projection_mean_px": 0.8154137324725774,
+          "native_confident": 128,
+          "confident_within2px": 69,
+          "confident_same_direction": 51,
+          "native_match_corr_mean": 0.8310111165046692
+        },
+        {
+          "source_qualified_patches": 128,
+          "source_displacement_MAE_px": 2.8582107660727587,
+          "source_expected_motion_mean_px": 1.8511173957980365,
+          "native_projection_mean_px": 0.3103871881782153,
+          "native_confident": 128,
+          "confident_within2px": 60,
+          "confident_same_direction": 27,
+          "native_match_corr_mean": 0.8813279715832323
+        }
+      ],
+      "approach-offset": [
+        {
+          "source_qualified_patches": 38,
+          "source_displacement_MAE_px": 1.698800021006754,
+          "source_expected_motion_mean_px": 1.333584502303384,
+          "native_projection_mean_px": 0.20748929176523484,
+          "native_confident": 38,
+          "confident_within2px": 32,
+          "confident_same_direction": 6,
+          "native_match_corr_mean": 0.9343562157530534
+        },
+        {
+          "source_qualified_patches": 38,
+          "source_displacement_MAE_px": 3.078374861177862,
+          "source_expected_motion_mean_px": 1.333584502303384,
+          "native_projection_mean_px": 0.6121886098219878,
+          "native_confident": 38,
+          "confident_within2px": 22,
+          "confident_same_direction": 12,
+          "native_match_corr_mean": 0.8687350499002557
+        }
+      ],
+      "approach-odd": [
+        {
+          "source_qualified_patches": 37,
+          "source_displacement_MAE_px": 1.8888537601649462,
+          "source_expected_motion_mean_px": 1.334116597888443,
+          "native_projection_mean_px": 0.21898361975293942,
+          "native_confident": 37,
+          "confident_within2px": 30,
+          "confident_same_direction": 6,
+          "native_match_corr_mean": 0.9226196972099511
+        },
+        {
+          "source_qualified_patches": 37,
+          "source_displacement_MAE_px": 2.4700456559158552,
+          "source_expected_motion_mean_px": 1.334116597888443,
+          "native_projection_mean_px": 0.23261915954871198,
+          "native_confident": 37,
+          "confident_within2px": 25,
+          "confident_same_direction": 9,
+          "native_match_corr_mean": 0.8801229016200917
+        }
+      ],
+      "diag-ne": [
+        {
+          "source_qualified_patches": 100,
+          "source_displacement_MAE_px": 1.6341886891466717,
+          "source_expected_motion_mean_px": 1.2365105843482151,
+          "native_projection_mean_px": -0.12582260223770678,
+          "native_confident": 100,
+          "confident_within2px": 93,
+          "confident_same_direction": 2,
+          "native_match_corr_mean": 0.9694337731599808
+        },
+        {
+          "source_qualified_patches": 100,
+          "source_displacement_MAE_px": 2.063060711871395,
+          "source_expected_motion_mean_px": 1.2365105843482151,
+          "native_projection_mean_px": 0.6273045199996792,
+          "native_confident": 100,
+          "confident_within2px": 78,
+          "confident_same_direction": 28,
+          "native_match_corr_mean": 0.880423532128334
+        }
+      ],
+      "diag-se": [
+        {
+          "source_qualified_patches": 124,
+          "source_displacement_MAE_px": 3.5006988167980606,
+          "source_expected_motion_mean_px": 2.9498469214927034,
+          "native_projection_mean_px": -0.2325137115151803,
+          "native_confident": 114,
+          "confident_within2px": 38,
+          "confident_same_direction": 4,
+          "native_match_corr_mean": 0.8842542235168719
+        },
+        {
+          "source_qualified_patches": 124,
+          "source_displacement_MAE_px": 3.409153543933721,
+          "source_expected_motion_mean_px": 2.9498469214927034,
+          "native_projection_mean_px": 2.2468074549209973,
+          "native_confident": 120,
+          "confident_within2px": 32,
+          "confident_same_direction": 76,
+          "native_match_corr_mean": 0.8232457296502206
+        }
+      ],
+      "diag-nw": [
+        {
+          "source_qualified_patches": 98,
+          "source_displacement_MAE_px": 1.2619019824302047,
+          "source_expected_motion_mean_px": 1.2619019824302047,
+          "native_projection_mean_px": 0.0,
+          "native_confident": 98,
+          "confident_within2px": 98,
+          "confident_same_direction": 0,
+          "native_match_corr_mean": 1.0000000212873732
+        },
+        {
+          "source_qualified_patches": 98,
+          "source_displacement_MAE_px": 2.285237879247505,
+          "source_expected_motion_mean_px": 1.2619019824302047,
+          "native_projection_mean_px": 0.16782716286876373,
+          "native_confident": 98,
+          "confident_within2px": 74,
+          "confident_same_direction": 30,
+          "native_match_corr_mean": 0.8443107045426661
+        }
+      ],
+      "diag-sw": [
+        {
+          "source_qualified_patches": 126,
+          "source_displacement_MAE_px": 3.9250089543727498,
+          "source_expected_motion_mean_px": 2.9954773809417294,
+          "native_projection_mean_px": 0.1531098538162268,
+          "native_confident": 110,
+          "confident_within2px": 38,
+          "confident_same_direction": 8,
+          "native_match_corr_mean": 0.8154883680066892
+        },
+        {
+          "source_qualified_patches": 126,
+          "source_displacement_MAE_px": 3.3904966687353655,
+          "source_expected_motion_mean_px": 2.9954773809417294,
+          "native_projection_mean_px": 1.9693228180967624,
+          "native_confident": 123,
+          "confident_within2px": 40,
+          "confident_same_direction": 75,
+          "native_match_corr_mean": 0.8512941215719495
+        }
+      ],
+      "diag-offset": [
+        {
+          "source_qualified_patches": 118,
+          "source_displacement_MAE_px": 1.915509869951824,
+          "source_expected_motion_mean_px": 1.2788514327532134,
+          "native_projection_mean_px": 0.4793899080050328,
+          "native_confident": 118,
+          "confident_within2px": 101,
+          "confident_same_direction": 20,
+          "native_match_corr_mean": 0.9431720401270914
+        },
+        {
+          "source_qualified_patches": 118,
+          "source_displacement_MAE_px": 2.3436521554613594,
+          "source_expected_motion_mean_px": 1.2788514327532134,
+          "native_projection_mean_px": 0.42540879940252985,
+          "native_confident": 118,
+          "confident_within2px": 91,
+          "confident_same_direction": 38,
+          "native_match_corr_mean": 0.8723396944292521
+        }
+      ],
+      "approach-oblique": [
+        {
+          "source_qualified_patches": 67,
+          "source_displacement_MAE_px": 1.8420409833086964,
+          "source_expected_motion_mean_px": 1.2027517183812415,
+          "native_projection_mean_px": -0.04563019974701661,
+          "native_confident": 66,
+          "confident_within2px": 59,
+          "confident_same_direction": 4,
+          "native_match_corr_mean": 0.9440827703298028
+        },
+        {
+          "source_qualified_patches": 67,
+          "source_displacement_MAE_px": 2.311802294531051,
+          "source_expected_motion_mean_px": 1.2027517183812415,
+          "native_projection_mean_px": 0.6048381836335427,
+          "native_confident": 66,
+          "confident_within2px": 49,
+          "confident_same_direction": 13,
+          "native_match_corr_mean": 0.9041339697232887
+        }
+      ]
+    }
+  },
+  "note": "Actual source 3-D point displacement from depth and camera translation; source mask/depth consistency and independently correlated source-gradient patch. Real native RGB at known callback lag. Match confidence >=.35, positive projection progress and wrong/missing detections counted. Native art is low resolution and tracking may remain imperfect."
+}

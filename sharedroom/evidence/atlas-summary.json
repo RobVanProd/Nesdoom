@@ -1,0 +1,148 @@
+{
+  "state_count": 6128,
+  "base_state_count": 2144,
+  "base_medoid_count": 67,
+  "nonaxis_keys": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39
+  ],
+  "axis_offsets": [
+    [
+      0,
+      2144,
+      564
+    ],
+    [
+      1,
+      3272,
+      429
+    ],
+    [
+      2,
+      4130,
+      569
+    ],
+    [
+      3,
+      5268,
+      430
+    ],
+    [
+      4,
+      2708,
+      564
+    ],
+    [
+      5,
+      3701,
+      429
+    ],
+    [
+      6,
+      4699,
+      569
+    ],
+    [
+      7,
+      5698,
+      430
+    ]
+  ],
+  "coverage": [
+    {
+      "axis": 0,
+      "orientation_yaw": [
+        0,
+        128
+      ],
+      "position_count": 564,
+      "legal": 1700,
+      "exact_source_position_count": 564,
+      "mean_lateral_world_error": 1.3929411764705881,
+      "max_lateral_world_error": 4.0,
+      "max_longitudinal_error": 0,
+      "regular_lattice_spacing": 3
+    },
+    {
+      "axis": 1,
+      "orientation_yaw": [
+        32,
+        160
+      ],
+      "position_count": 429,
+      "legal": 1700,
+      "exact_source_position_count": 429,
+      "mean_lateral_world_error": 2.9798311649531923,
+      "max_lateral_world_error": 8.48528137423857,
+      "max_longitudinal_error": 0,
+      "regular_lattice_spacing": 4
+    },
+    {
+      "axis": 2,
+      "orientation_yaw": [
+        64,
+        192
+      ],
+      "position_count": 569,
+      "legal": 1700,
+      "exact_source_position_count": 569,
+      "mean_lateral_world_error": 1.3588235294117648,
+      "max_lateral_world_error": 4.0,
+      "max_longitudinal_error": 0,
+      "regular_lattice_spacing": 3
+    },
+    {
+      "axis": 3,
+      "orientation_yaw": [
+        96,
+        224
+      ],
+      "position_count": 430,
+      "legal": 1700,
+      "exact_source_position_count": 430,
+      "mean_lateral_world_error": 2.9798311649531923,
+      "max_lateral_world_error": 8.48528137423857,
+      "max_longitudinal_error": 0,
+      "regular_lattice_spacing": 4
+    }
+  ],
+  "base_mean_error_old": 6.1574455167636994,
+  "base_mean_error_new": 4.1790959572500395,
+  "base_max_error_old": 12.0,
+  "base_max_error_new": 10.0,
+  "note": "Every legal lattice cell chooses true same-sector source longitudinal depth for eight key movement axes. Regular lateral lane phase from true source spawn and independent geometric runs; no route-specific inputs. Original collision/physical map and all original medoid locations preserved.",
+  "newly_projected_views": 4652,
+  "reused_exact_old_source_views": 1476,
+  "frame_RGB_bytes": 677707776,
+  "source_geometry_depths_preserved": true
+}

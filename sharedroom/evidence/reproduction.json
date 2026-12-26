@@ -1,0 +1,54 @@
+{
+  "ROM_sha256": "62b511bb614029f390326208efd50d97dcfcedcfa722d327b5902ae3e82cb7f0",
+  "fresh_ROM_sha256": "62b511bb614029f390326208efd50d97dcfcedcfa722d327b5902ae3e82cb7f0",
+  "byte_identical": true,
+  "base_CHR_unchanged": true,
+  "base_physical_map_unchanged": true,
+  "fresh_pipeline_file_hashes": {
+    "source-views.npy": {
+      "first": "398dc38e29d3897652fb33e422403df328b970c2bb57f0102dbf84b66a30e813",
+      "fresh": "398dc38e29d3897652fb33e422403df328b970c2bb57f0102dbf84b66a30e813"
+    },
+    "source-depth.npy": {
+      "first": "ce82296540dda9066b717d468ca6ea558cac61c8da1395906f46b476fe3b16db",
+      "fresh": "ce82296540dda9066b717d468ca6ea558cac61c8da1395906f46b476fe3b16db"
+    },
+    "direct-attrs.npy": {
+      "first": "e93ed792ffb0c9ba81fa46e7f9bb1ccc42ea496688d1fd9f525846192b58dfd9",
+      "fresh": "e93ed792ffb0c9ba81fa46e7f9bb1ccc42ea496688d1fd9f525846192b58dfd9"
+    },
+    "shared-attrs.npy": {
+      "first": "57c786e1235bf7fe200efcc9aa93541201362ba962d95529c7fa357a0c4c1606",
+      "fresh": "57c786e1235bf7fe200efcc9aa93541201362ba962d95529c7fa357a0c4c1606"
+    },
+    "atlas-map.json": {
+      "first": "9fa6b95bb3e6cd79b799eb2f3e8518658871f7e4462b7d0307a955862aa21cc5",
+      "fresh": "9fa6b95bb3e6cd79b799eb2f3e8518658871f7e4462b7d0307a955862aa21cc5"
+    },
+    "decoder.inc": {
+      "first": "311542ad6b6e3554b9f143f72f2f4a312efa05a408b524b94271a514661fb312",
+      "fresh": "311542ad6b6e3554b9f143f72f2f4a312efa05a408b524b94271a514661fb312"
+    },
+    "blocks.json": {
+      "first": "8df532edfc0aefc9584e83f8e189bfbbabf15c96f54b58578dc21564b21b1eee",
+      "fresh": "8df532edfc0aefc9584e83f8e189bfbbabf15c96f54b58578dc21564b21b1eee"
+    },
+    "tiles.chr": {
+      "first": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa",
+      "fresh": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa"
+    },
+    "axis-map.npy": {
+      "first": "5a6e57b2ed4823acf60e3313b36c7984c36d3946e6a12de762057379b0aaa1d1",
+      "fresh": "5a6e57b2ed4823acf60e3313b36c7984c36d3946e6a12de762057379b0aaa1d1"
+    },
+    "medoid-map.npy": {
+      "first": "2c5f2476be80e0e1c2e87fc579bcf98641a8a512dcd39427d99af2bde87cc1a3",
+      "fresh": "2c5f2476be80e0e1c2e87fc579bcf98641a8a512dcd39427d99af2bde87cc1a3"
+    },
+    "gain.npy": {
+      "first": "4cac592bbb3f3cd800367848a9bae1f62d40689516e7330cbc16e925195f575b",
+      "fresh": "4cac592bbb3f3cd800367848a9bae1f62d40689516e7330cbc16e925195f575b"
+    }
+  },
+  "note": "Fresh whole V25 atlas/encode/fitting/assembly; V23/V24 previously independently reproduced source data (reused exact world pose only)."
+}
