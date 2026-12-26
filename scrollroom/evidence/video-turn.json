@@ -1,0 +1,10 @@
+{
+  "route": "fullturn",
+  "native_frames": 257,
+  "start": 131,
+  "end": 387,
+  "actual_pose_same_all": true,
+  "muted": true,
+  "native_hz": 60.098814,
+  "note": "All video frames genuine unmodified native RGB except nearest-neighbor display enlargement and labels outside captured raster."
+}

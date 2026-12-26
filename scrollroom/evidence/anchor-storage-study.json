@@ -1,0 +1,74 @@
+{
+  "current_native_explicit_views": 1440,
+  "direct_selector_bytes": 829440,
+  "stored_view_banks": 103,
+  "effective_yaw_pose_states": 9216,
+  "effective_direct_bytes_per_yaw_pose": 90.0,
+  "full_hangar_raw_3146_positions_40_keys": 72483840,
+  "anchor_mask_deltas": [
+    {
+      "anchors_per_heading": 1,
+      "total_exact_packet_bytes": 784849,
+      "avg_bytes_per_view": 545.0340277777777,
+      "median_delta_bytes": 572.0,
+      "fallback_direct_views": 683,
+      "ratio_to_direct": 0.946239631558642,
+      "min_banks": 96
+    },
+    {
+      "anchors_per_heading": 2,
+      "total_exact_packet_bytes": 770468,
+      "avg_bytes_per_view": 535.0472222222222,
+      "median_delta_bytes": 546.0,
+      "fallback_direct_views": 490,
+      "ratio_to_direct": 0.9289014274691358,
+      "min_banks": 95
+    },
+    {
+      "anchors_per_heading": 3,
+      "total_exact_packet_bytes": 762268,
+      "avg_bytes_per_view": 529.3527777777778,
+      "median_delta_bytes": 535.0,
+      "fallback_direct_views": 377,
+      "ratio_to_direct": 0.9190152391975308,
+      "min_banks": 94
+    },
+    {
+      "anchors_per_heading": 4,
+      "total_exact_packet_bytes": 757060,
+      "avg_bytes_per_view": 525.7361111111111,
+      "median_delta_bytes": 527.0,
+      "fallback_direct_views": 294,
+      "ratio_to_direct": 0.9127363040123457,
+      "min_banks": 93
+    },
+    {
+      "anchors_per_heading": 6,
+      "total_exact_packet_bytes": 750883,
+      "avg_bytes_per_view": 521.4465277777778,
+      "median_delta_bytes": 515.0,
+      "fallback_direct_views": 185,
+      "ratio_to_direct": 0.9052891107253086,
+      "min_banks": 92
+    },
+    {
+      "anchors_per_heading": 8,
+      "total_exact_packet_bytes": 749333,
+      "avg_bytes_per_view": 520.3701388888888,
+      "median_delta_bytes": 509.0,
+      "fallback_direct_views": 127,
+      "ratio_to_direct": 0.9034203800154321,
+      "min_banks": 92
+    },
+    {
+      "anchors_per_heading": 12,
+      "total_exact_packet_bytes": 751831,
+      "avg_bytes_per_view": 522.1048611111111,
+      "median_delta_bytes": 497.0,
+      "fallback_direct_views": 42,
+      "ratio_to_direct": 0.9064320505401234,
+      "min_banks": 92
+    }
+  ],
+  "note": "Offline exact same-yaw positional anchors + 72-byte change mask and changed attr bytes, no chains, direct fallback. Includes 3-byte random-access pointer per view and2-byte delta anchor overhead; actual bank packing/6502 decoder not qualified. Not executed as native renderer."
+}

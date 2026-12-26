@@ -1,0 +1,12 @@
+{
+  "fresh_source_views_exact": true,
+  "source_views_sha256": "d459c27a889f2b52a89835eb17965ca825aa9e0e79d5f69e1ece0852ac989fcf",
+  "depth_stats_sha256": "12142b73f8bcf4b27e86be7c1329ea6566b6fe3e34ffcc562a674373bb59ccaa",
+  "all_three_fresh_ROMs_exact": true,
+  "rom_sha256": {
+    "yaw": "4dedcb01d9f238405b58a5df4a57165cf77da38c5a2409c84255918dae8c1a3e",
+    "lateral": "47aa90fae265698c3d04478ec4b960e422bcb03a3015f77a38f2d6df8e4176c4",
+    "snap": "dbb818587df807296f668cd3be797e099bf8bac3bf74d2bd511589be5fc06f52"
+  },
+  "note": "Independent complete original supplied WAD source-view projection, depth statistics, native tile fit, full bank packing and 6502 assembly/link. Fresh rebuild produced all three final ROMs exactly."
+}

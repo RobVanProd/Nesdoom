@@ -1,0 +1,15 @@
+{
+  "headings": 40,
+  "yaw_pan_max": 15,
+  "visible_center_width": 224,
+  "source_depth_gain_enabled_views": 203,
+  "source_depth_gain_histogram": [
+    1237,
+    16,
+    9,
+    36,
+    110,
+    32
+  ],
+  "note": "Pan shift from actual angular residual. Optional lateral correction uses wall depth median only where depth coherent (p75/p25<=1.8, wall coverage>=35%, median>=80u), never claim exact parallax."
+}

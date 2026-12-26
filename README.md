@@ -124,3 +124,5 @@ not more palette fits on coarse strips.
 
 ## Standalone bounded view codec research
 See roomlab/README.md for a separate native V22 view-atlas control. It does not replace full-Hangar V21.
+
+See scrollroom/README.md for V23 native camera reprojection control.

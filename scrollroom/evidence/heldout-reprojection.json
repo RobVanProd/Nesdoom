@@ -1,0 +1,91 @@
+{
+  "samples": {
+    "yaw": 160,
+    "yaw_lat_changes": 0,
+    "lateral-disabled": 110,
+    "lateral-disabled_lat_changes": 0,
+    "lateral-enabled": 110,
+    "lateral-enabled_lat_changes": 98
+  },
+  "results": {
+    "yaw": {
+      "snap": {
+        "raw_RGB_MSE": 516.858203279972,
+        "luma_corr": 0.6905160490423441,
+        "gradient_MSE": 156.47583889663218,
+        "geometry_category_mismatch_fraction": 0.022584170386904745
+      },
+      "yaw": {
+        "raw_RGB_MSE": 110.37668293118477,
+        "luma_corr": 0.9178123753517866,
+        "gradient_MSE": 94.56783991083503,
+        "geometry_category_mismatch_fraction": 0.004954504588293653
+      },
+      "wrong_sign": {
+        "raw_RGB_MSE": 847.7375461101532,
+        "luma_corr": 0.5337424015626311,
+        "gradient_MSE": 172.81892628371716,
+        "geometry_category_mismatch_fraction": 0.03939208984374999
+      },
+      "lateral": {
+        "raw_RGB_MSE": 110.37668293118477,
+        "luma_corr": 0.9178123753517866,
+        "gradient_MSE": 94.56783991083503,
+        "geometry_category_mismatch_fraction": 0.004954504588293653
+      }
+    },
+    "lateral-disabled": {
+      "snap": {
+        "raw_RGB_MSE": 709.1814969843084,
+        "luma_corr": 0.6065008585087278,
+        "gradient_MSE": 150.52815957502887,
+        "geometry_category_mismatch_fraction": 0.026160037878787876
+      },
+      "yaw": {
+        "raw_RGB_MSE": 622.0051053827459,
+        "luma_corr": 0.7014562861485915,
+        "gradient_MSE": 139.85913561040704,
+        "geometry_category_mismatch_fraction": 0.01580734803391053
+      },
+      "wrong_sign": {
+        "raw_RGB_MSE": 835.9917325106534,
+        "luma_corr": 0.5148209592517974,
+        "gradient_MSE": 160.5629618211226,
+        "geometry_category_mismatch_fraction": 0.039962403048340554
+      },
+      "lateral": {
+        "raw_RGB_MSE": 622.0051053827459,
+        "luma_corr": 0.7014562861485915,
+        "gradient_MSE": 139.85913561040704,
+        "geometry_category_mismatch_fraction": 0.01580734803391053
+      }
+    },
+    "lateral-enabled": {
+      "snap": {
+        "raw_RGB_MSE": 890.1942843350497,
+        "luma_corr": 0.600027527727864,
+        "gradient_MSE": 192.55423500754617,
+        "geometry_category_mismatch_fraction": 0.03036954365079365
+      },
+      "yaw": {
+        "raw_RGB_MSE": 825.6382551019842,
+        "luma_corr": 0.6631866857409477,
+        "gradient_MSE": 185.96132614829324,
+        "geometry_category_mismatch_fraction": 0.020033200306637796
+      },
+      "wrong_sign": {
+        "raw_RGB_MSE": 1187.9611135309392,
+        "luma_corr": 0.48525001386349853,
+        "gradient_MSE": 201.95823343450374,
+        "geometry_category_mismatch_fraction": 0.04414654356060604
+      },
+      "lateral": {
+        "raw_RGB_MSE": 531.229510567405,
+        "luma_corr": 0.7591685311360793,
+        "gradient_MSE": 173.7217452656139,
+        "geometry_category_mismatch_fraction": 0.01863275613275614
+      }
+    }
+  },
+  "note": "Independent actual full source-linedef projections (not native output). Source true intermediate yaw/current legal off-center physical pose compared against sampled source key plus native geometric pan. Wrong sign control. Lateral enabled/disabled balanced intentionally and not weighted to whole room prevalence."
+}

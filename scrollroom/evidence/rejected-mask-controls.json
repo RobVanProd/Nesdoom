@@ -1,0 +1,165 @@
+{
+  "native_controls": {
+    "yaw": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 346434,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "yaw-dma": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 122228,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "yaw-mask": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 19380,
+        "right_bad": 44339,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "yaw-safe": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "yaw-final": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "lateral": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 343033,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "lateral-dma": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 129060,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "lateral-mask": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 20138,
+        "right_bad": 43380,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "lateral-safe": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    },
+    "lateral-final": {
+      "nestopia": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      },
+      "fceumm": {
+        "native_active_test_frames": 591,
+        "pixels_per_border": 1361664,
+        "left_bad": 0,
+        "right_bad": 0,
+        "actual_publication_misses": 0
+      }
+    }
+  },
+  "note": "8x16 and 8x8 mask controls disabled PPU midline, triggering observed right or left sprite loss in Nestopia while FCE retained mask. Per-frame OAM DMA alone did not solve. Native safe delay to sprite-free scanline177 and opaque marker guards fixed both cores. Final blank font initialization also removes dark unmasked lower scanline before safe forced blank."
+}

@@ -1,0 +1,10 @@
+{
+  "route": "approach",
+  "native_frames": 109,
+  "start": 269,
+  "end": 377,
+  "actual_pose_same_all": true,
+  "muted": true,
+  "native_hz": 60.098814,
+  "note": "All video frames genuine unmodified native RGB except nearest-neighbor display enlargement and labels outside captured raster."
+}
