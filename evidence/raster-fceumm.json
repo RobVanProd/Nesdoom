@@ -4,10 +4,10 @@
   "results": [
     {
       "callback_offset": -1,
-      "training_frames": 191,
-      "test_frames": 570,
-      "tested_background_pixels": 15759360,
-      "matching_pixels": 15759360,
+      "training_frames": 185,
+      "test_frames": 552,
+      "tested_background_pixels": 15261696,
+      "matching_pixels": 15261696,
       "fraction": 1.0,
       "worst_frames": [
         [
@@ -82,11 +82,11 @@
     },
     {
       "callback_offset": 0,
-      "training_frames": 191,
-      "test_frames": 570,
-      "tested_background_pixels": 15759360,
-      "matching_pixels": 15352503,
-      "fraction": 0.9741831521076998,
+      "training_frames": 185,
+      "test_frames": 552,
+      "tested_background_pixels": 15261696,
+      "matching_pixels": 14859558,
+      "fraction": 0.9736505038496377,
       "worst_frames": [
         [
           16228,
@@ -114,6 +114,11 @@
           1150
         ],
         [
+          19133,
+          27648,
+          3590
+        ],
+        [
           19486,
           27648,
           2780
@@ -124,19 +129,14 @@
           1420
         ],
         [
+          20344,
+          27648,
+          2950
+        ],
+        [
           20885,
           27648,
           2470
-        ],
-        [
-          21732,
-          27648,
-          3605
-        ],
-        [
-          21819,
-          27648,
-          2485
         ]
       ],
       "palette_RGB": [
@@ -160,17 +160,12 @@
     },
     {
       "callback_offset": 1,
-      "training_frames": 191,
-      "test_frames": 570,
-      "tested_background_pixels": 15759360,
-      "matching_pixels": 14881408,
-      "fraction": 0.9442901234567901,
+      "training_frames": 185,
+      "test_frames": 552,
+      "tested_background_pixels": 15261696,
+      "matching_pixels": 14398175,
+      "fraction": 0.9434190669241479,
       "worst_frames": [
-        [
-          15187,
-          27648,
-          1095
-        ],
         [
           16228,
           27648,
@@ -197,6 +192,11 @@
           820
         ],
         [
+          18884,
+          27648,
+          3710
+        ],
+        [
           18920,
           27648,
           1150
@@ -207,14 +207,14 @@
           1590
         ],
         [
+          19133,
+          27648,
+          3590
+        ],
+        [
           19486,
           27648,
           2780
-        ],
-        [
-          19742,
-          27648,
-          3815
         ]
       ],
       "palette_RGB": [

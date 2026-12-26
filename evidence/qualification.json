@@ -1,312 +1,834 @@
 {
-  "sha256": "43ae1decf3458aaad86f6dc9baa152c48966de2ca9f2978a652a8267c58110d6",
-  "core_callbacks": 47672,
+  "rom_sha256": "645fb81059d07e719efab7bd8e4218027f2366721d2a6860fed1e058897cc691",
   "routes": {
     "tour": {
-      "cores": [
+      "callbacks": 4183,
+      "cadence": [
         {
-          "active": 3972,
-          "callbacks": 4183,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "4179",
-            "sim": "4179",
-            "pub": "4179",
-            "late": "0",
-            "mode": "2",
-            "x": "30318",
-            "y": "22150",
-            "yaw": "128",
-            "doors": "13",
-            "hp": "91",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 3972,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 4179,
+            "sim": 4179,
+            "pub": 4179,
+            "late": 0
           }
         },
         {
-          "active": 3972,
-          "callbacks": 4183,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "4178",
-            "sim": "4178",
-            "pub": "4178",
-            "late": "0",
-            "mode": "2",
-            "x": "30318",
-            "y": "22150",
-            "yaw": "128",
-            "doors": "13",
-            "hp": "91",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 3972,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 4178,
+            "sim": 4178,
+            "pub": 4178,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1830,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 13.75
+      },
+      "events": [],
+      "visible_pickup_callbacks": 113,
+      "moving_ticks": 1830,
+      "moving_scenery_changes": 1753,
+      "turning_ticks": 2112,
+      "turning_scenery_changes": 1791,
+      "endpoint": {
+        "mode": "2",
+        "x": "30318",
+        "y": "22150",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "37",
+        "frags": "3",
+        "doors": "13",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
     },
     "stress": {
-      "cores": [
+      "callbacks": 5471,
+      "cadence": [
         {
-          "active": 5260,
-          "callbacks": 5471,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "5467",
-            "sim": "5467",
-            "pub": "5467",
-            "late": "0",
-            "mode": "2",
-            "x": "30318",
-            "y": "22150",
-            "yaw": "128",
-            "doors": "13",
-            "hp": "83",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 5260,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 5467,
+            "sim": 5467,
+            "pub": 5467,
+            "late": 0
           }
         },
         {
-          "active": 5260,
-          "callbacks": 5471,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "5466",
-            "sim": "5466",
-            "pub": "5466",
-            "late": "0",
-            "mode": "2",
-            "x": "30318",
-            "y": "22150",
-            "yaw": "128",
-            "doors": "13",
-            "hp": "83",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 5260,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 5466,
+            "sim": 5466,
+            "pub": 5466,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1830,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 13.75
+      },
+      "events": [],
+      "visible_pickup_callbacks": 252,
+      "moving_ticks": 1830,
+      "moving_scenery_changes": 1753,
+      "turning_ticks": 3398,
+      "turning_scenery_changes": 2875,
+      "endpoint": {
+        "mode": "2",
+        "x": "30318",
+        "y": "22150",
+        "yaw": "128",
+        "hp": "83",
+        "ammo": "37",
+        "frags": "3",
+        "doors": "13",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
     },
     "zig": {
-      "cores": [
+      "callbacks": 3770,
+      "cadence": [
         {
-          "active": 3650,
-          "callbacks": 3770,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3766",
-            "sim": "3766",
-            "pub": "3766",
-            "late": "0",
-            "mode": "1",
-            "x": "24198",
-            "y": "9842",
-            "yaw": "128",
-            "doors": "11",
-            "hp": "91",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 3650,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3766,
+            "sim": 3766,
+            "pub": 3766,
+            "late": 0
           }
         },
         {
-          "active": 3650,
-          "callbacks": 3770,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3765",
-            "sim": "3765",
-            "pub": "3765",
-            "late": "0",
-            "mode": "1",
-            "x": "24198",
-            "y": "9842",
-            "yaw": "128",
-            "doors": "11",
-            "hp": "91",
-            "ammo": "37",
-            "frags": "3",
-            "shots": "3",
-            "blocks": "0",
-            "visible": "0"
+          "active_frames": 3650,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3765,
+            "sim": 3765,
+            "pub": 3765,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1424,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 355,
+      "moving_ticks": 1424,
+      "moving_scenery_changes": 1312,
+      "turning_ticks": 2112,
+      "turning_scenery_changes": 1838,
+      "endpoint": {
+        "mode": "1",
+        "x": "24198",
+        "y": "9842",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "87",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "ammo-hit": {
+      "callbacks": 2949,
+      "cadence": [
+        {
+          "active_frames": 2829,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 2945,
+            "sim": 2945,
+            "pub": 2945,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 2829,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 2944,
+            "sim": 2944,
+            "pub": 2944,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1121,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 233,
+      "moving_ticks": 1121,
+      "moving_scenery_changes": 1044,
+      "turning_ticks": 1600,
+      "turning_scenery_changes": 1349,
+      "endpoint": {
+        "mode": "1",
+        "x": "27020",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "87",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "ammo-miss": {
+      "callbacks": 2941,
+      "cadence": [
+        {
+          "active_frames": 2821,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 2937,
+            "sim": 2937,
+            "pub": 2937,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 2821,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 2936,
+            "sim": 2936,
+            "pub": 2936,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1114,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [],
+      "visible_pickup_callbacks": 225,
+      "moving_ticks": 1114,
+      "moving_scenery_changes": 1037,
+      "turning_ticks": 1600,
+      "turning_scenery_changes": 1349,
+      "endpoint": {
+        "mode": "1",
+        "x": "27258",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "37",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "health-hit": {
+      "callbacks": 3562,
+      "cadence": [
+        {
+          "active_frames": 3442,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3558,
+            "sim": 3558,
+            "pub": 3558,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 3442,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3557,
+            "sim": 3557,
+            "pub": 3557,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1213,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 3466,
+          "ids": [
+            17
+          ],
+          "hp": [
+            91,
+            99
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 492,
+      "moving_ticks": 1213,
+      "moving_scenery_changes": 1122,
+      "turning_ticks": 2112,
+      "turning_scenery_changes": 1825,
+      "endpoint": {
+        "mode": "1",
+        "x": "24946",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "99",
+        "ammo": "99",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "health-miss": {
+      "callbacks": 3554,
+      "cadence": [
+        {
+          "active_frames": 3434,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3550,
+            "sim": 3550,
+            "pub": 3550,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 3434,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3549,
+            "sim": 3549,
+            "pub": 3549,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1205,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 580,
+      "moving_ticks": 1205,
+      "moving_scenery_changes": 1114,
+      "turning_ticks": 2112,
+      "turning_scenery_changes": 1825,
+      "endpoint": {
+        "mode": "1",
+        "x": "25218",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "99",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "reenter-ammo": {
+      "callbacks": 3067,
+      "cadence": [
+        {
+          "active_frames": 2947,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3063,
+            "sim": 3063,
+            "pub": 3063,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 2947,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3062,
+            "sim": 3062,
+            "pub": 3062,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1137,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 342,
+      "moving_ticks": 1137,
+      "moving_scenery_changes": 1059,
+      "turning_ticks": 1600,
+      "turning_scenery_changes": 1349,
+      "endpoint": {
+        "mode": "1",
+        "x": "27020",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "86",
+        "frags": "3",
+        "doors": "11",
+        "shots": "4",
+        "blocks": "0",
+        "visible": "0"
+      }
+    },
+    "reset-pickup": {
+      "callbacks": 7125,
+      "cadence": [
+        {
+          "active_frames": 6885,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3559,
+            "sim": 3559,
+            "pub": 3559,
+            "late": 0
+          }
+        },
+        {
+          "active_frames": 6886,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3558,
+            "sim": 3558,
+            "pub": 3558,
+            "late": 0
+          }
+        }
+      ],
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 2426,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 14.75
+      },
+      "events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 3466,
+          "ids": [
+            17
+          ],
+          "hp": [
+            91,
+            99
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        },
+        {
+          "callback": 6417,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 6796,
+          "ids": [
+            18
+          ],
+          "hp": [
+            91,
+            91
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 7029,
+          "ids": [
+            17
+          ],
+          "hp": [
+            91,
+            99
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        }
+      ],
+      "visible_pickup_callbacks": 984,
+      "moving_ticks": 2426,
+      "moving_scenery_changes": 2244,
+      "turning_ticks": 4224,
+      "turning_scenery_changes": 3650,
+      "endpoint": {
+        "mode": "1",
+        "x": "24946",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "99",
+        "ammo": "99",
+        "frags": "3",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0"
+      }
     },
     "random-17": {
-      "cores": [
+      "callbacks": 3438,
+      "cadence": [
         {
-          "active": 3318,
-          "callbacks": 3438,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3434",
-            "sim": "3434",
-            "pub": "3434",
-            "late": "0",
-            "mode": "1",
-            "x": "15074",
-            "y": "7905",
-            "yaw": "97",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "148",
-            "visible": "0"
+          "active_frames": 3318,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3434,
+            "sim": 3434,
+            "pub": 3434,
+            "late": 0
           }
         },
         {
-          "active": 3318,
-          "callbacks": 3438,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3433",
-            "sim": "3433",
-            "pub": "3433",
-            "late": "0",
-            "mode": "1",
-            "x": "15074",
-            "y": "7905",
-            "yaw": "97",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "148",
-            "visible": "0"
+          "active_frames": 3318,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3433,
+            "sim": 3433,
+            "pub": 3433,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1767,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 12.0
+      },
+      "events": [],
+      "visible_pickup_callbacks": 0,
+      "moving_ticks": 1767,
+      "moving_scenery_changes": 1548,
+      "turning_ticks": 1651,
+      "turning_scenery_changes": 1328,
+      "endpoint": {
+        "mode": "1",
+        "x": "15074",
+        "y": "7905",
+        "yaw": "97",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "148",
+        "visible": "0"
+      }
     },
     "random-51": {
-      "cores": [
+      "callbacks": 3567,
+      "cadence": [
         {
-          "active": 3447,
-          "callbacks": 3567,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3563",
-            "sim": "3563",
-            "pub": "3563",
-            "late": "0",
-            "mode": "1",
-            "x": "15443",
-            "y": "11087",
-            "yaw": "6",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "253",
-            "visible": "0"
+          "active_frames": 3447,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3563,
+            "sim": 3563,
+            "pub": 3563,
+            "late": 0
           }
         },
         {
-          "active": 3447,
-          "callbacks": 3567,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3562",
-            "sim": "3562",
-            "pub": "3562",
-            "late": "0",
-            "mode": "1",
-            "x": "15443",
-            "y": "11087",
-            "yaw": "6",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "253",
-            "visible": "0"
+          "active_frames": 3447,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3562,
+            "sim": 3562,
+            "pub": 3562,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1695,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 12.125
+      },
+      "events": [],
+      "visible_pickup_callbacks": 159,
+      "moving_ticks": 1695,
+      "moving_scenery_changes": 1475,
+      "turning_ticks": 1654,
+      "turning_scenery_changes": 1470,
+      "endpoint": {
+        "mode": "1",
+        "x": "15443",
+        "y": "11087",
+        "yaw": "6",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "253",
+        "visible": "0"
+      }
     },
     "random-93": {
-      "cores": [
+      "callbacks": 3407,
+      "cadence": [
         {
-          "active": 3287,
-          "callbacks": 3407,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3403",
-            "sim": "3403",
-            "pub": "3403",
-            "late": "0",
-            "mode": "1",
-            "x": "15890",
-            "y": "11775",
-            "yaw": "227",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "93",
-            "visible": "0"
+          "active_frames": 3287,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3403,
+            "sim": 3403,
+            "pub": 3403,
+            "late": 0
           }
         },
         {
-          "active": 3287,
-          "callbacks": 3407,
-          "bad_active": 0,
-          "endpoint": {
-            "nmi": "3402",
-            "sim": "3402",
-            "pub": "3402",
-            "late": "0",
-            "mode": "1",
-            "x": "15890",
-            "y": "11775",
-            "yaw": "227",
-            "doors": "0",
-            "hp": "99",
-            "ammo": "0",
-            "frags": "0",
-            "shots": "40",
-            "blocks": "93",
-            "visible": "0"
+          "active_frames": 3287,
+          "active_disagreement": 0,
+          "final": {
+            "nmi": 3402,
+            "sim": 3402,
+            "pub": 3402,
+            "late": 0
           }
         }
       ],
-      "active_core_state_mismatches": 0,
-      "active_ray_id_mismatches": 0,
-      "V10_gameplay_mismatches_excluding_new_ammo": 0
+      "active_state_mismatches": 0,
+      "active_item_state_mismatches": 0,
+      "geometry": {
+        "moving_segments": 1481,
+        "source_wall_crossings": 0,
+        "closed_source_gate_crossings": 0,
+        "minimum_source_wall_distance": 12.125
+      },
+      "events": [],
+      "visible_pickup_callbacks": 357,
+      "moving_ticks": 1481,
+      "moving_scenery_changes": 1236,
+      "turning_ticks": 1599,
+      "turning_scenery_changes": 1235,
+      "endpoint": {
+        "mode": "1",
+        "x": "15890",
+        "y": "11775",
+        "yaw": "227",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "93",
+        "visible": "0"
+      }
     }
-  }
+  },
+  "core_callbacks": 94068,
+  "total_moving_segments_two_cores": 36486,
+  "source_map_note": "Strict crossings are tested against every one-sided or flagged impassable source linedef; closed gate crossings against actual source gate-sector boundaries. Exact build/collision remains conservative rasterized 32-source-unit field; not full Doom radius/step physics. Core state comparison uses corresponding gameplay callbacks, not boot-dependent absolute NMI offset."
 }

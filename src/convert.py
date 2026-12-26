@@ -290,6 +290,11 @@ for m,typ in enumerate(('SPOS','POSS','TROO')):
  for sz,(w,h) in enumerate(((8,16),(16,24),(24,32))):
   metasprite(typ+'A1',40+m*24+(0,2,8)[sz],w,h)
 metasprite('PISGA0',128,48,40);metasprite('PISGB0',158,48,40)
+# Original supplied-WAD pickup billboards, bounded four-sprite allocation
+# at native 16x16 or single 8x8 distance LOD. Unused actor CHR slots.
+for k,name_ in enumerate(('BON1A0','STIMA0','MEDIA0','CLIPA0','AMMOA0')):
+ metasprite(name_,192+4*k,16,16)
+ metasprite(name_,212+k,8,8)
 sp[120]=[[0]*8 for _ in range(8)]
 for a,b in ((3,0),(3,1),(3,5),(3,6),(0,3),(1,3),(5,3),(6,3)):sp[120][b][a]=2
 # A separate ordinary 8KiB CHR-ROM bank for the live view allows

@@ -436,6 +436,7 @@ outerBase=addBanks(outer)
 
 metaBase=addBanks(bytes(meta).ljust(8192,b"\xff"))
 useBase=addBanks((p/"use-atlas.bin").read_bytes())
+pickupBank=addBanks((p/"pickup-atlas.bin").read_bytes())
 # Each patch group is 256 records × 5 low + 5 high byte pages.
 # Three groups per 8KiB bank. Ordinary passive ROM banks; no runtime
 # host data or stored camera movie.
@@ -485,7 +486,7 @@ with (p/'region.inc').open('w') as f:
  raw=(p/'physics.bin').read_bytes()
  f.write('doorCX: .byte '+','.join(str(round(sum(i%S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
  f.write('doorCY: .byte '+','.join(str(round(sum(i//S for i,v in enumerate(raw) if v==192+d)/sum(v==192+d for v in raw))) for d in range(4))+'\n')
- f.write(f'APPEARBASE={appearanceBase}\nOUTERBASE={outerBase}\nBOTTOMBASE={bottomBase}\nMETABASE={metaBase}\nUSEBANK={useBase}\nMULTIBANK={multiBank}\nDIRECTBASE={directBase}\n')
+ f.write(f'APPEARBASE={appearanceBase}\nOUTERBASE={outerBase}\nBOTTOMBASE={bottomBase}\nMETABASE={metaBase}\nUSEBANK={useBase}\nPICKUPBANK={pickupBank}\nMULTIBANK={multiBank}\nDIRECTBASE={directBase}\n')
  f.write('denseBanks: .byte '+','.join(str(densePalBase+i//16) for i in range(max(1,len(denseGroups))))+'\n')
  f.write('densePages: .byte '+','.join(str(0xa0+2*(i%16)) for i in range(max(1,len(denseGroups))))+'\n')
  f.write('blockBank: .byte '+','.join(str(128+blockBase+i//4 if blockBase+i//4<128 else 255) for i in range(256))+'\n')

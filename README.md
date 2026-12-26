@@ -1,11 +1,11 @@
-# Nesdoom V11 — source-linedef projection, independent gate interaction
+# Nesdoom V12 — integrated source-linedef rendering and original pickups
 
 Native NTSC NES reduced E1M1 port: **standard MMC5, 1 MiB PRG ROM,
 256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**. No new
 coprocessor, host renderer, prerecorded camera frames or soundtrack.
 Physical cartridge testing remains unperformed. Not the full original Doom.
-This checkpoint isolates visual geometry; V10's pickups are intentionally
-not added until the subsequent separately verified integration.
+This checkpoint independently verifies integration of V11 exact source
+geometry and V10 source-derived health/ammo pickups.
 
 ## Architecture
 
@@ -41,60 +41,63 @@ per query. Preserve previous view yaw, gate ordering, actual current
 position reach, and the original conservative collision field.
 The exact lower-row dictionary (161 triples) avoids repeated bank
 switching. It also made the geometry-only candidate fit in 111 data banks,
-leaving one bank for future verified gameplay integration.
+leaving one bank for verified gameplay integration; V12 uses that bank for the item dictionary.
 
-## Qualification
+## Integration and qualification
 
-- Six actual controller streams on two independent unmodified cores
-  (Nestopia UE d071ee07... and FCEUmm b931a1e3...): 47,672 callbacks,
-  zero NMI/simulation/publication disagreements among active callbacks,
-  zero core gameplay/selected-ray-ID differences. All tested trajectories
-  and door changes match V10's prior independently certified collision
-  path, excluding ammo effects from V10's intentionally absent pickups.
-  The six routes comprise the original tour, five-spin stress, independent
-  source pool/zigzag route and three fresh random-controller streams.
-- 20,054 movement segments across those two-core paths. Source impassable
-  line crossings and closed source gate crossings were zero in the
-  corresponding V10 paths, which match this checkpoint frame-for-frame.
-  This is not a universal no-clipping proof or full polygonal Doom physics.
-- Actual live ROM strip geometry compared to an independent WAD reference
-  at exact unsnapped controller positions (not reconstructed cell centres):
-  775 poses, 446,400 projected sample centers. **89.95%→96.49%** agreement.
-  Source-wall-near40 (335 poses) 91.42→96.19%; source-gate-near96
-  (205 poses) 88.73→94.37%; height-portal-near32 (250 poses) 88.27→94.35%;
-  offsets ≥8 units (339 poses) 88.66→94.82%; offsets ≥12 units
-  (196 poses) 88.79→94.69%. False openings 24,258→9,720 and false
-  walls 20,621→5,931. This is geometric category error, not pixel-perfect
-  DOS rendering or a promise of exact viewpoints.
-- Source palette blue-floor false positives 3,813→1,453 on that panel.
-  Ground-material classification remains a limited far/near representation.
-- Same contrast-preserving source-material fitter as V9, disjoint
-  training/holdout cells. 208 reusable CHR patterns changed. Fresh actual
-  native source-wall RGB MSE 3,059→2,382 versus V9; gradient MSE
-  781→789 (slightly worse). Eight named landmarks' RGB MSE 1,451→1,566,
-  gradient 665→675 (worse). The new geometry is the principal improvement;
-  art is not uniformly better. Matched source vs authentic-V9/V11 frames
-  and synchronized real-ROM video are delivered privately.
-- Independent static pixel audit exactly matched 15,759,360 held-out
-  background pixels per core, excluding visible actor frames, gun/crosshair
-  area and dynamic floor rows. Actual selected CHR/ExRAM bytes, not source
-  screenshot resemblance. Instrumented Nestopia measured a minimum
-  sprite-zero margin 1,848 CPU cycles across tour/stress/random-51 and
-  a worst publish span 7,085 cycles. Actual scene publication remains
-  60.10Hz in these tested streams, with quantised view changes.
+V10's 23 reachable original source THINGS are imported: health bonuses,
+stims and medkits, clips and ammo boxes. The 99 HP/ammo cap is deliberately
+simplified. At most one billboard is shown, chosen from up to four
+conservatively source-visible candidates. Collection state persists until
+explicit restart/reset. The unrelated full Doom weapons/monster simulation
+is still not implemented.
 
-See evidence/pose-geometry-dense.json, qualification.json, cycles.json,
-packing-useatlas.json, profile-study.json and native-art-metrics.json.
-No WAD, generated proprietary map/art files, ROM or media in this
-source-only repository.
+- Twelve actual controller streams per core, two independent unmodified
+  Nestopia UE (d071ee07...) and FCEUmm (b931a1e3...) cores, 94,068 callbacks.
+  Zero active NMI/simulation/publication disagreements on either core,
+  exact active gameplay/item state parity. The prior geometric 60Hz result
+  survives the real gameplay additions.
+- Same 36,486 moving segments (two cores), independently checked against
+  the owner's actual WAD source linedefs, zero strict impassable wall
+  crossings or closed original gate-sector crossings. Collision remains
+  conservative 32-source-unit grid, not full original Doom physics.
+- Original ammo box hit 37→87, matched adjacent miss stays37; after firing,
+  leave/re-enter at86 without replenishment. Original medkit hit91→99,
+  matched miss91. Full reset repeats all three item collections and
+  preserves no stale state.
+- The six original, alternate, turn-stress and arbitrary input streams
+  matched V11's selected live geometry strip IDs on every active callback.
+  Therefore the earlier 775 unsnapped source comparison remains applicable:
+  89.95→96.49% geometry category accuracy, 205 near-gate poses 88.73→94.37%,
+  ≥8-source-unit offset poses 88.66→94.82%, false openings24,258→9,720.
+  Source art fit remains byte-identical; actual fresh RGB error3,059→2,382
+  versus V9, but named landmarks were slightly worse. Geometry is the main
+  advancement, not universally superior texture art.
+- Actual independent RGB/CHR/ExRAM raster audit exactly matched
+  **15,261,696 / 15,261,696 static background pixels per core**. Masks
+  exclude visible monster or pickup callbacks, gun/crosshair area and
+  the two dynamic floor rows. Instrumented core minimum actual
+  sprite-zero margin **1,302 CPU cycles** across health-hit, turn stress
+  and random-51; maximum publication span 7,109 cycles. These are tested
+  input bounds, not a proof of all possible input paths or real cartridges.
+- Same 60.10Hz native scene *publication*, not guaranteed unique scene
+  pixels on each tiny subcell movement. The entire game scene is always
+  determined by native player/door state, not stored camera frames or
+  scripted video.
+
+Full data-bank budget: 112/112 useable 8KiB banks. No changes to
+MMC5 hardware assumptions. See evidence/qualification.json,
+geometry-preservation.json, cycles.json, raster-*.json and inherited V11
+pose-geometry-dense.json / native-art-metrics.json. The WAD, generated
+proprietary map/art files, ROM and videos are not in the source-only branch.
 
 ## Rebuild
 
 Install cc65, C++ compiler and Python 3 with numpy/Pillow.
 Run make WAD=/path/to/DOOM1.WAD (or supply the owner's doom-box.zip).
-Output build/Nesdoom-v11-source-geometry.nes; exact clean reproduction:
+Output build/Nesdoom-v12-merged.nes; exact clean reproduction:
 
-    SHA-256 43ae1decf3458aaad86f6dc9baa152c48966de2ca9f2978a652a8267c58110d6
+    SHA-256 645fb81059d07e719efab7bd8e4218027f2366721d2a6860fed1e058897cc691
 
 Source conversion, offline geometry, prior interaction atlas, actual native
 code and all reusable art generation are in src/. Native validation

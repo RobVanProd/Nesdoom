@@ -1,0 +1,71 @@
+{
+  "random-17": {
+    "prototype": {
+      "callbacks": 3438,
+      "nmi": 3433,
+      "sim": 3432,
+      "pub": 3432,
+      "missed": 1
+    },
+    "candidate-cache": {
+      "callbacks": 3438,
+      "nmi": 3433,
+      "sim": 3433,
+      "pub": 3433,
+      "missed": 0
+    },
+    "final": {
+      "callbacks": 3438,
+      "nmi": 3434,
+      "sim": 3434,
+      "pub": 3434,
+      "missed": 0
+    }
+  },
+  "random-51": {
+    "prototype": {
+      "callbacks": 3567,
+      "nmi": 3563,
+      "sim": 3561,
+      "pub": 3561,
+      "missed": 2
+    },
+    "candidate-cache": {
+      "callbacks": 3567,
+      "nmi": 3562,
+      "sim": 3561,
+      "pub": 3561,
+      "missed": 1
+    },
+    "final": {
+      "callbacks": 3567,
+      "nmi": 3563,
+      "sim": 3563,
+      "pub": 3563,
+      "missed": 0
+    }
+  },
+  "random-93": {
+    "prototype": {
+      "callbacks": 3407,
+      "nmi": 3403,
+      "sim": 3402,
+      "pub": 3402,
+      "missed": 1
+    },
+    "candidate-cache": {
+      "callbacks": 3407,
+      "nmi": 3403,
+      "sim": 3403,
+      "pub": 3403,
+      "missed": 0
+    },
+    "final": {
+      "callbacks": 3407,
+      "nmi": 3403,
+      "sim": 3403,
+      "pub": 3403,
+      "missed": 0
+    }
+  }
+}
