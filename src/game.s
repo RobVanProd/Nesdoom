@@ -1,7 +1,7 @@
 ; E1M1 / NES. Native 2A03 raycasting engine, stock NROM-256. No music or host code.
 .setcpu "6502"
 .segment "HEADER"
-.byte $4e,$45,$53,$1a,2,1,0,0,0,0,0,0,0,0,0,0
+.byte $4e,$45,$53,$1a,8,0,$20,0,0,0,0,0,0,0,0,0
 ; Public telemetry in internal NES RAM for reproducible, frame-by-frame validation.
 nmic=$00
 simtick=$01
@@ -82,6 +82,57 @@ floE=$51
 camU=$52
 camV=$53
 titlepainted=$54
+mapbank=$55
+jumpL=$56
+jumpH=$57
+tmpY=$58
+tmpX=$59
+skipY=$5a
+currentFloor=$5b
+xc=$5c
+xf=$5d
+yc=$5e
+yf=$5f
+cornerX0=$60
+cornerX1=$61
+cornerY0=$62
+cornerY1=$63
+rayfloor=$64
+rayclass=$65
+locceil=$66
+eye=$67
+calcs=$68
+lastAxis=$7a
+skipN=$69
+skipLo=$6a
+skipHi=$6b
+sched=$6c
+commitOAM=$6d
+drawDepth=$6e
+projKey=$6f
+wallTop=$70
+wallBot=$71
+oldcol=$72
+floor0=$73
+ceil0=$74
+topIndex=$75
+botIndex=$76
+physX=$77
+physY=$78
+camEye=$79
+stepScale=$0640
+stepHeight=$0660
+stepSeen=$7b
+stepRayX=$7c
+stepRayY=$7d
+stepTmpX=$7e
+stepTmpY=$7f
+raySpan=$05a0
+raySector=$05c0
+attrs=$0700
+distances=$06a0
+raymats=$06c0
+rayclasses=$06e0
 oam=$0200
 display=$0300
 zbuf=$0500
@@ -144,11 +195,36 @@ reset:
  bne :-
  dex
  bne :-
+ ; Standard UxROM CHR-RAM load (ordinary $2007 writes, screen disabled).
+ ldx #2
+ jsr switch
+ lda #0
+ sta $2006
+ sta $2006
+ sta rowptr
+ lda #$80
+ sta rowptr+1
+ ldy #0
+: lda (rowptr),y
+ sta $2007
+ iny
+ bne :-
+ inc rowptr+1
+ lda rowptr+1
+ cmp #$a0
+ bne :-
+ ldx #0
+ jsr switch
  jsr fresh
  lda #0
  sta mode
+ inc commitOAM
  jsr titleview
+ ldx #1
+ jsr switch
  jsr sprites
+ ldx #4
+ jsr switch
  jsr vwrite
  jsr vstatic
  lda #$88 ; NMI on, sprites second pattern table, BG first
@@ -160,31 +236,54 @@ reset:
  sta $2001
 loop:
  lda nmic
- cmp prevnmi
- beq loop
+ sec
+ sbc prevnmi
+ cmp #2
+ bcc loop
+ lda nmic
  sta prevnmi
  lda #1
  sta proof
  inc simtick
  bne :+
  inc sim_hi
-: jsr joy
+: ldx #3
+ jsr switch
+ jsr joy
  jsr logic
  lda #2
  sta proof
  lda mode
  bne :+
  jsr titleview
+ ldx #1
+ jsr switch
  jmp :++
 : jsr render
+ ldx #1
+ jsr switch
+ jsr expand
  jsr floor
+ jsr colors
 : lda #3
  sta proof
  jsr sprites
  lda #4
  sta proof
+ lda prevnmi
+ clc
+ adc #1
+ sta sched
+@waitsecond:
+ lda nmic
+ sec
+ sbc sched
+ bmi @waitsecond
+ ; Avoid a stale sprite-zero hit from the prior retrace.
+: bit $2002
+ bvs :-
  ; Sprite zero pins the bottom of the picture. Wait only if render completed early.
- ; No forced blank covers the first-person playfield; the lower 56 scanlines are border.
+ ; No forced blank covers the first-person playfield; the lower 48 scanlines are border.
 : bit $2002
  bvc :-
  lda #0
@@ -192,10 +291,13 @@ loop:
  inc publishing
  lda #5
  sta proof
+ ldx #4
+ jsr switch
  jsr vwrite
  lda #6
  sta proof
  dec publishing
+ inc commitOAM
  inc pubtick
  bne :+
  inc pub_hi
@@ -213,11 +315,14 @@ nmi:
  beq :+
  inc late
  jmp n_done
-: lda #0
+: lda commitOAM
+ beq :+
+ lda #0
+ sta commitOAM
  sta $2003
  lda #2
  sta $4014
- bit $2002
+: bit $2002
  lda #0
  sta $2005
  sta $2005
@@ -232,6 +337,10 @@ n_done:
  tax
  pla
 irq: rti
+switch:
+ txa
+ sta bank_select,x
+ rts
 joy:
  lda keys
  sta lastkeys
@@ -352,55 +461,154 @@ getcell:
  sta rowptr+1
  ldy tx
  lda (rowptr),y
- cmp #$c0
- bcc :+
+ bmi @solid
+ and #$3f
+ tax
+ lda ceilH,x
+ sec
+ sbc floorH,x
+ cmp #7
+ bcc @wall
+ lda floorH,x
+ cmp currentFloor
+ bcc @pass
+ sec
+ sbc currentFloor
+ cmp #4
+ bcs @wall
+@pass: lda #0
+ rts
+@solid:cmp #$c0
+ bcc @wall
  and #7
  tax
  lda bits,x
  and doors
- beq @door
- lda #0
-: rts
-@door:lda #$83
+ bne @pass
+@wall:lda #$80
+ rts
+; Current exact rasterized floor, used for movement and the camera eye.
+getfloor:
+ ldx py
+ lda rowl,x
+ sta rowptr
+ lda rowh,x
+ sta rowptr+1
+ ldy px
+ lda (rowptr),y
+ bmi @door
+ and #$3f
+ tax
+ lda floorH,x
+ sta currentFloor
+ lda ceilH,x
+ sta locceil
+ rts
+@door:and #7
+ tax
+ lda doorH,x
+ sta currentFloor
+ lda #26
+ sta locceil
  rts
 move:
  stx ang
+ jsr getfloor
+ ldx ang
  lda py
- sta ty
+ sta yc
+ lda fy
+ sta yf
  clc
  lda fx
  adc mvx,x
- sta tf
+ sta xf
  lda px
  adc sgx,x
- sta tx
- jsr getcell
+ sta xc
+ jsr boxcheck
  bmi @bx
- lda tx
+ lda xc
  sta px
- lda tf
+ lda xf
  sta fx
  jmp @y
 @bx:inc blocks
 @y:ldx ang
+ lda px
+ sta xc
+ lda fx
+ sta xf
  clc
  lda fy
  adc mvy,x
- sta tf
+ sta yf
  lda py
  adc sgy,x
- sta ty
- lda px
- sta tx
- jsr getcell
+ sta yc
+ jsr boxcheck
  bmi @by
- lda ty
+ lda yc
  sta py
- lda tf
+ lda yf
  sta fy
  rts
 @by:inc blocks
  rts
+; 12-world-unit radius box (96/256 of a 32-unit cell).
+; Every corner must pass the exact same grid/door/step tests.
+boxcheck:
+ lda xf
+ sec
+ sbc #96
+ lda xc
+ sbc #0
+ sta cornerX0
+ lda xf
+ clc
+ adc #96
+ lda xc
+ adc #0
+ sta cornerX1
+ lda yf
+ sec
+ sbc #96
+ lda yc
+ sbc #0
+ sta cornerY0
+ lda yf
+ clc
+ adc #96
+ lda yc
+ adc #0
+ sta cornerY1
+ lda cornerX0
+ sta tx
+ lda cornerY0
+ sta ty
+ jsr getcell
+ bmi @blocked
+ lda cornerX1
+ cmp cornerX0
+ beq @next
+ sta tx
+ jsr getcell
+ bmi @blocked
+@next:
+ lda cornerY1
+ cmp cornerY0
+ beq @accept
+ sta ty
+ jsr getcell
+ bmi @blocked
+ lda cornerX0
+ cmp cornerX1
+ beq @accept
+ sta tx
+ jsr getcell
+ bmi @blocked
+@accept:lda #0
+@blocked:rts
 use:
  ; Only reachable door if a central ray hit it within two tile widths.
  ldx #16
@@ -428,7 +636,13 @@ use:
  sec
  sbc #EXITY
  jsr absacc
- cmp #3
+ cmp #2
+ bcs @end
+ lda yaw
+ sec
+ sbc #128
+ jsr absacc
+ cmp #32
  bcs @end
  lda #2
  sta mode
@@ -475,6 +689,13 @@ titleview:
 : rts
 ; 16 live rays every frame. Four octants collapsed to four signed DDA kernels.
 render:
+ jsr getfloor
+ lda currentFloor
+ clc
+ adc #5
+ sta camEye
+ ldx #0
+ jsr switch
  lda fx
  lsr a
  lsr a
@@ -482,7 +703,6 @@ render:
  lsr a
  lsr a
  sta vx8
- lsr a
  clc
  adc #>phasex0
  sta xphase+1
@@ -493,10 +713,11 @@ render:
  lsr a
  lsr a
  sta vy8
- lsr a
  clc
  adc #>phasey0
  sta yphase+1
+ lda #$ff
+ sta rayclass
  lda #0
  sta xphase
  sta yphase
@@ -512,6 +733,10 @@ rendercolumn:
  tay
  lda slope,y
  sta sl
+ lda jumpLo,y
+ sta jumpL
+ lda jumpHi,y
+ sta jumpH
  lda (xphase),y
  clc
  adc (yphase),y
@@ -522,8 +747,15 @@ rendercolumn:
  sta rowptr
  lda rowh,x
  sta rowptr+1
- ldx #32  ; max Manhattan crossings; beyond 32 cells becomes fog
+ ldx #38
  ldy px
+ lda #0
+ sta stepSeen
+ ldx col
+ sta stepScale,x
+ ldx #38
+ lda #$ff
+ sta rayclass
  lda rdir
  bmi @north
  cmp #64
@@ -538,7 +770,7 @@ rendercolumn:
 ; Per step: carry chooses a Y grid crossing vs X. Both axes sampled separately,
 ; avoiding diagonal tunnel-through. Actual cartridge reads merged E1M1 cell grid.
 .macro dda label,inxdir,inyrow
-.local loop,yy,xhit,yhit,same,doorx,doory,advance,far
+.local loop,yy,xhit,yhit,same,doorx,doory,advance,far,checkx,checky,skip,skipdone,yjump,xjump,testjump,stepdone,unsafe,checkraise,floorok,raisedx,raisedy,raisehit
 label:
 loop:
  lda err
@@ -552,38 +784,158 @@ loop:
  dey
  .endif
  lda (rowptr),y
- bmi xhit
-advance:
- dex
- bne loop
- jmp far
+ bpl :+
+ jmp xhit
+:
+checkx:
+ pha
+ lda #0
+ sta lastAxis
+ pla
+ jmp checky
 yy:
  .if inyrow=1
  inc ry
- .else
- dec ry
- .endif
+ clc
  lda rowptr
- eor #$80
+ adc #160
  sta rowptr
- .if inyrow=1
- bmi same
+ bcc same
  inc rowptr+1
  .else
- bpl same
+ dec ry
+ sec
+ lda rowptr
+ sbc #160
+ sta rowptr
+ bcs same
  dec rowptr+1
  .endif
 same:
+ lda #1
+ sta lastAxis
  lda (rowptr),y
- bmi yhit
+ bpl :+
+ jmp yhit
+:
+checky:
+ ; A too-high step cannot be walked through. Its near face is a visible ledge.
+ sta calcs
+ and #$1f
+ cmp rayclass
+ beq floorok
+ sta rayclass
+ stx tmpX
+ tax
+ lda rayFloorH,x
+ sec
+ sbc currentFloor
+ bcc :+
+ cmp #4
+ bcc :+
+ ; A solid raised face occupies the same horizontal barrier as movement.
+ lda stepSeen
+ bne :+
+ inc stepSeen
+ lda rayFloorH,x
+ ldx col
+ sta stepHeight,x
+ ldx tmpX
+ jsr recordStep
+: ldx tmpX
+floorok:
+ lda calcs
+ ; safe4 bit applies to the current open cell only; skip exactly four
+ ; crossings in the same height class, then resume from the destination.
+ sta calcs
+ and #$40
+ bne :+
+ jmp advance
+: cpx #5
+ bcs :+
+ jmp advance
+:
+ lda #4
+ sta skipN
+ lda jumpL
+ sta skipLo
+ lda jumpH
+ sta skipHi
+ lda calcs
+ and #$20
+ beq skip
+ cpx #9
+ bcc skip
+ asl skipN
+ asl skipLo
+ rol skipHi
+skip:
+ stx tmpX
+ lda err
+ clc
+ adc skipLo
+ sta err
+ lda skipHi
+ adc #0
+ sta skipY
+ .if inyrow=1
+ clc
+ adc ry
+ .else
+ lda ry
+ sec
+ sbc skipY
+ .endif
+ sta ry
+ tax
+ lda rowl,x
+ sta rowptr
+ lda rowh,x
+ sta rowptr+1
+ sty tmpY
+ lda skipN
+ sec
+ sbc skipY
+ .if inxdir=1
+ clc
+ adc tmpY
+ .else
+ sta skipY
+ lda tmpY
+ sec
+ sbc skipY
+ .endif
+ tay
+ lda tmpX
+ sec
+ sbc skipN
+ tax
+ ; safe4 requires distance at least five (all skipped endpoints free).
+ lda (rowptr),y
+ bmi unsafe
+ jmp checky
+raisehit:
+ pha
+ lda lastAxis
+ bne raisedy
+ pla
+ jmp xhit
+raisedy:
+ pla
+ jmp yhit
+unsafe:
+ ; Converter promises impossible; treat unexpected endpoint conservatively.
+ jmp xhit
+advance:
  dex
- bne loop
+ beq :+
+ jmp loop
+:
 far:
  lda #0
  sta mat
- lda #31
- sta wid
  ldx col
+ lda #96
  sta zbuf,x
  lda #$80
  sta hitwall,x
@@ -605,7 +957,10 @@ xhit:
  stx rayleft
  ldx col
  sta hitwall,x
- and #3
+ cmp #$c0
+ bcc :+
+ lda #3
+: and #3
  asl a
  asl a
  asl a
@@ -655,7 +1010,10 @@ yhit:
  stx rayleft
  ldx col
  sta hitwall,x
- and #3
+ cmp #$c0
+ bcc :+
+ lda #3
+: and #3
  asl a
  asl a
  asl a
@@ -694,6 +1052,81 @@ dda dqSE,1,1
 dda dqSW,0,1
 dda dqNW,0,0
 dda dqNE,1,0
+recordStep:
+ stx stepTmpX
+ sty stepTmpY
+ lda lastAxis
+ bne @sy
+ lda rdir
+ clc
+ adc #64
+ bmi @xminus
+ tya
+ sec
+ sbc px
+ asl a
+ asl a
+ asl a
+ sec
+ sbc vx8
+ jmp @xdone
+@xminus:
+ lda px
+ sec
+ sbc stepTmpY
+ sec
+ sbc #1
+ asl a
+ asl a
+ asl a
+ clc
+ adc vx8
+@xdone:
+ tax
+ ldy rdir
+ lda absx,y
+ jmp @proj
+@sy:
+ lda rdir
+ bmi @yminus
+ lda ry
+ sec
+ sbc py
+ asl a
+ asl a
+ asl a
+ sec
+ sbc vy8
+ jmp @ydone
+@yminus:
+ lda py
+ sec
+ sbc ry
+ sec
+ sbc #1
+ asl a
+ asl a
+ asl a
+ clc
+ adc vy8
+@ydone:
+ tax
+ ldy rdir
+ lda absy,y
+@proj:
+ clc
+ adc #>height
+ sta htptr+1
+ lda #0
+ sta htptr
+ txa
+ tay
+ lda (htptr),y
+ ldx col
+ sta stepScale,x
+ ldx stepTmpX
+ ldy stepTmpY
+ rts
 depth:
  clc
  adc #>height
@@ -715,9 +1148,8 @@ depth:
  bcs :+
  lda dx
 : asl a
- asl a
  sta zbuf,x
- lda #32
+ lda #38
  sec
  sbc rayleft
  cmp maxsteps
@@ -726,22 +1158,201 @@ depth:
 : ldy wid
  lda (htptr),y
 drawcol:
- ora mat
- tax
- lda col
- lsr a
- tay
-.repeat 16,I
- lda profiles+I*256,x
- sta viewh+I*16,y
-.endrepeat
+ ldx col
+ sta distances,x
+ lda mat
+ sta raymats,x
  inc rays
- inc col
  inc col
  lda col
  cmp #32
  beq :+
  jmp rendercolumn
+: rts
+; Read the sector on the visible side of each hit. This uses the exact
+; BSP-rasterized floor/ceiling pair, from the same map as collision.
+expand:
+ lda #0
+ sta col
+@loop:
+ ldx col
+ lda distances,x
+ bne :+
+ lda #$87
+ sta raySpan,x
+ jmp @fill
+:
+ lda hitx,x
+ sta physX
+ lda hity,x
+ sta physY
+ lda yaw
+ clc
+ adc rayoff,x
+ sta ang
+ lda raymats,x
+ and #$20
+ bne @yface
+ lda ang
+ clc
+ adc #64
+ bmi @minusX
+ dec physX
+ jmp @sect
+@minusX:inc physX
+ jmp @sect
+@yface:lda ang
+ bmi @minusY
+ dec physY
+ jmp @sect
+@minusY:inc physY
+@sect:
+ ldx #3
+ jsr switch
+ ldx physY
+ lda rowl,x
+ sta rowptr
+ lda rowh,x
+ sta rowptr+1
+ ldy physX
+ lda (rowptr),y
+ bmi @default
+ and #$3f
+ tax
+ lda floorH,x
+ sta floor0
+ lda ceilH,x
+ sta ceil0
+ jmp @got
+@default:
+ lda currentFloor
+ sta floor0
+ lda locceil
+ sta ceil0
+@got:
+ ldx #1
+ jsr switch
+@project:
+ ldx col
+ ldy distances,x
+ lda projLo,y
+ sta htptr
+ lda projHi,y
+ sta htptr+1
+ lda camEye
+ sec
+ sbc ceil0
+ and #$7f
+ tay
+ lda (htptr),y
+ cmp #16
+ bcc :+
+ lda #15
+: asl a
+ asl a
+ asl a
+ asl a
+ sta wallTop
+ lda camEye
+ sec
+ sbc floor0
+ and #$7f
+ tay
+ lda (htptr),y
+ bne :+
+ lda #1
+: sec
+ sbc #1
+ ora wallTop
+ ldx col
+ sta raySpan,x
+@fill:
+ ; Material palette + phase selected at the actual surface, not a screen overlay.
+ ldx col
+ lda raymats,x
+ and #$c0
+ lsr a
+ lsr a
+ ora #64
+ sta mat
+ lda hitx,x
+ eor hity,x
+ and #1
+ asl a
+ asl a
+ asl a
+ ora mat
+ sta mat
+ lda raySpan,x
+ tax
+ ldy col
+.repeat 16,I
+ lda profiles+I*256,x
+ ora mat
+ sta display+I*32,y
+.endrepeat
+ ldx col
+ lda stepScale,x
+ beq @noStep
+ tay
+ lda projLo,y
+ sta htptr
+ lda projHi,y
+ sta htptr+1
+ lda camEye
+ sec
+ sbc stepHeight,x
+ and #$7f
+ tay
+ lda (htptr),y
+ cmp #16
+ bcs @noStep
+ sta wallTop
+ lda camEye
+ sec
+ sbc currentFloor
+ and #$7f
+ tay
+ lda (htptr),y
+ sta wallBot
+ lda wallTop
+ cmp wallBot
+ bcs @noStep
+ ; Clear vertical row inside nearest step's projected extent, not above.
+ asl a
+ asl a
+ asl a
+ asl a
+ asl a
+ sta rowptr
+ lda wallTop
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc #>display
+ sta rowptr+1
+ ldy col
+@stepDraw:
+ lda #90
+ sta (rowptr),y
+ inc wallTop
+ lda wallTop
+ cmp wallBot
+ bcs @noStep
+ clc
+ lda rowptr
+ adc #32
+ sta rowptr
+ bcc @stepDraw
+ inc rowptr+1
+ jmp @stepDraw
+@noStep:
+ inc col
+ lda col
+ cmp #32
+ beq :+
+ jmp @loop
 : rts
 floor:
  lda fx
@@ -765,16 +1376,17 @@ floor:
  sta floE
  ldx #0
 loop:
- lda viewh+16*R,x
- cmp #152
- bcc next
+ lda display+32*R,x
+ and #7
+ cmp #1
+ bne next
  lda floV
  and #$f0
  ldy floU
  ora shiftr4,y
  tay
  lda floorlut,y
- sta viewh+16*R,x
+ sta display+32*R,x
 next:
  clc
  lda floU
@@ -785,12 +1397,47 @@ next:
  adc floE
  sta floV
  inx
- cpx #16
+ cpx #32
  bne loop
 .endmacro
  floorrow 13,floor0U,floor0V,floor0D,floor0E
  floorrow 14,floor1U,floor1V,floor1D,floor1E
  floorrow 15,floor2U,floor2V,floor2D,floor2E
+ rts
+colors:
+ ldx #0
+ ldy #0
+@ac:
+ lda raymats+1,x
+ and #$c0
+ rol a
+ rol a
+ rol a
+ and #3
+ sta mat
+ lda raymats+3,x
+ and #$c0
+ rol a
+ rol a
+ rol a
+ and #3
+ asl a
+ asl a
+ ora mat
+ sta mat
+ asl a
+ asl a
+ asl a
+ asl a
+ ora mat
+ sta attrs,y
+ inx
+ inx
+ inx
+ inx
+ iny
+ cpy #8
+ bne @ac
  rts
 sprites:
  ; Keep marker in slot zero; remaining slots get only live, projected content.
@@ -829,21 +1476,21 @@ mobloop:
  lda enX,x
  sbc px
  jsr absacc
- cmp #9
+ cmp #17
  bcc :+
  jmp mobnext
 : sec
  lda enY,x
  sbc py
  jsr absacc
- cmp #9
+ cmp #17
  bcc :+
  jmp mobnext
 : lda px
  asl a
- asl a
  sta temps
  lda vx8
+ lsr a
  lsr a
  ora temps
  sta temps
@@ -858,9 +1505,9 @@ mobloop:
 : sta mdx
  lda py
  asl a
- asl a
  sta temps
  lda vy8
+ lsr a
  lsr a
  ora temps
  sta temps
@@ -924,7 +1571,6 @@ mobloop:
  lsr a
  lsr a
  lsr a
- and #$fe
  tax
  lda zbuf,x
  clc
@@ -1011,19 +1657,20 @@ mobnext:
  jmp mobloop
 @gun:
  ; A single four-wide gun row respects eight sprites/scanline in ordinary encounters.
- lda #4
+ lda #6
  sta mwidth
+ lda #5
  sta mheight
- lda #112
+ lda #104
  sta mx
- lda #134
+ lda #126
  sta my
  lda #2
  sta mflags
  lda cool
  cmp #8
  bcc @idle
- lda #17
+ lda #158
  sta basetile
  jsr meta
  lda #2
@@ -1036,7 +1683,7 @@ mobnext:
  sta mflags
  lda #33
  jmp @g
-@idle:lda #1
+@idle:lda #128
 @g:sta basetile
  jsr meta
  ldx oamidx
@@ -1081,7 +1728,8 @@ meta:ldx oamidx
  stx oamidx
  rts
 ; Outside the playfield below the marker, while rendering is disabled:
-; 512 bytes for the independently computed 16 live rays expanded into a 32 x 16 tile projection.
+; 512 bytes for the independently computed 32 x 16 tile projection.
+.segment "UPLOADBANK"
 vwrite:
  bit $2002
  lda #$3f
@@ -1090,9 +1738,9 @@ vwrite:
  sta $2006
  ldx mode
  beq @logo
- lda #$0b
- sta $2007
  lda #$00
+ sta $2007
+ lda #$17
  sta $2007
  lda #$27
  sta $2007
@@ -1112,11 +1760,22 @@ vwrite:
  lda mode
  bne :+
  jmp @drawtitle
-: .repeat 256,I
- lda viewh+I
- sta $2007
+:
+ .repeat 512,I
+ lda display+I
  sta $2007
  .endrepeat
+ ; rows 1..5 of attribute table are the actual room colors.
+ lda #$23
+ sta $2006
+ lda #$c8
+ sta $2006
+.repeat 5,R
+.repeat 8,I
+ lda attrs+I
+ sta $2007
+.endrepeat
+.endrepeat
  jmp @status
 @drawtitle:
  lda titlepainted
@@ -1191,6 +1850,7 @@ vwrite:
  cpy #32
  bne :-
  rts
+.segment "CODE"
 vstatic:
  ; Original status header bands. Codes = ASCII - $20.
  lda #$20
@@ -1205,7 +1865,7 @@ vstatic:
  sta $2007
  inx
  bne :-
-: ; Sprite-zero anchor at x=248, y=184. OAM marker uses nontransparent tile 0 on SPR table.
+: ; Sprite-zero anchor at x=248, y=192. OAM marker uses nontransparent tile 0 on SPR table.
  lda #$22
  sta $2006
  lda #$ff
@@ -1230,9 +1890,11 @@ number:lda tens,x
  rts
 .segment "RODATA"
 .include "tables.inc"
+.segment "RODATA"
 palettes:
-.byte $0f,$07,$16,$28, $0f,$01,$10,$28, $0f,$0b,$00,$27, $0f,$0b,$00,$27
+.byte $0f,$07,$16,$28, $0f,$00,$07,$27, $0f,$00,$0c,$2c, $0f,$00,$10,$30
 .byte $0f,$10,$20,$30, $0f,$06,$25,$37, $0f,$00,$10,$30, $0f,$17,$28,$30
+bank_select:.byte 0,1,2,3,4,5,6,7
 bits:.byte 1,2,4,8,16,32,64,128
 mbases:.byte 40,64,88
 subline:.byte "EPISODE 1 - E1M1",0

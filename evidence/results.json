@@ -1,100 +1,170 @@
 {
-  "rom_sha256": "d97157c40204d4772c80a89213c274f822a03a86eee540407d8f7220d850d2bd",
-  "tour_controller_sha256": "c894594a25faa1af5f3e535631c040304195d83b0bac7381520a910831aba329",
-  "tour": {
-    "frames": 2268,
-    "last_counters": {
-      "nmi": 2265,
-      "sim": 2265,
-      "pub": 2265,
-      "late": 0
+  "rom_sha256": "8dd74d4f97593054816f2adb0349ddbc35b2abbc5930e89845f43e59aaf9a68b",
+  "source_rebuild_byte_identical": true,
+  "Mapper": 2,
+  "PRG_bytes": 131072,
+  "CHR_RAM_bytes": 8192,
+  "CPU_RAM_bytes": 2048,
+  "nestopia": {
+    "frames": 11025,
+    "mode_started": 120,
+    "mode_cleared": 10934,
+    "total_sim": 4045,
+    "total_pub": 4044,
+    "late_uploads": 0,
+    "play_scene_intervals": {
+      "4": 593,
+      "3": 1657,
+      "2": 1691
     },
-    "start_frame": 90,
-    "exit_frame": 2050,
-    "last_game_state": {
-      "x": 15236,
-      "y": 10523,
-      "yaw": 64,
-      "hp": 83,
-      "ammo": 0,
-      "frags": 1,
-      "doors": 14,
-      "shots": 40
+    "mean_scene_rate_hz": 22.083862524932403,
+    "final_state": {
+      "x": 30318,
+      "y": 22150,
+      "yaw": 128,
+      "hp": 87,
+      "ammo": 36,
+      "frags": 4,
+      "doors": 13,
+      "shots": 4,
+      "blocks": 0
     },
-    "state_hashes_match_all_frames": 2268,
-    "camera_moving_ticks": 1944,
-    "view_hash_changed_during_motion": 1933,
-    "view_hash_longest_consecutive_changed_transitions": 1185,
-    "scenery_hash_changed_during_motion": 1924,
-    "scenery_hash_longest_consecutive_changed_transitions": 1185
+    "ray_count": 32,
+    "successful_scene_transitions": 3941,
+    "changed_sceneries_between_publications": 3766
   },
-  "stress": {
-    "frames": 7378,
-    "last_counters": {
-      "nmi": 7375,
-      "sim": 7375,
-      "pub": 7375,
-      "late": 0
+  "fceumm": {
+    "frames": 11031,
+    "mode_started": 121,
+    "mode_cleared": 10940,
+    "total_sim": 4047,
+    "total_pub": 4046,
+    "late_uploads": 0,
+    "play_scene_intervals": {
+      "4": 631,
+      "3": 1666,
+      "2": 1646
     },
-    "start_frame": 90,
-    "exit_frame": 7159,
-    "last_game_state": {
-      "x": 15236,
-      "y": 10506,
-      "yaw": 64,
-      "hp": 59,
-      "ammo": 0,
+    "mean_scene_rate_hz": 21.91322574511744,
+    "final_state": {
+      "x": 30318,
+      "y": 22150,
+      "yaw": 128,
+      "hp": 87,
+      "ammo": 36,
+      "frags": 4,
+      "doors": 13,
+      "shots": 4,
+      "blocks": 0
+    },
+    "ray_count": 32,
+    "successful_scene_transitions": 3943,
+    "changed_sceneries_between_publications": 3626
+  },
+  "direct_video": {
+    "frames": 7679,
+    "mode_started": 120,
+    "mode_cleared": 7588,
+    "total_sim": 2946,
+    "total_pub": 2945,
+    "late_uploads": 0,
+    "play_scene_intervals": {
+      "4": 286,
+      "3": 1162,
+      "2": 1394
+    },
+    "mean_scene_rate_hz": 23.025185913157188,
+    "final_state": {
+      "x": 30318,
+      "y": 22150,
+      "yaw": 128,
+      "hp": 95,
+      "ammo": 39,
       "frags": 1,
       "doors": 13,
-      "shots": 40
+      "shots": 1,
+      "blocks": 0
     },
-    "state_hashes_match_all_frames": null,
-    "camera_moving_ticks": 7053,
-    "view_hash_changed_during_motion": 6773,
-    "view_hash_longest_consecutive_changed_transitions": 1758,
-    "scenery_hash_changed_during_motion": 6555,
-    "scenery_hash_longest_consecutive_changed_transitions": 1758
+    "ray_count": 32,
+    "successful_scene_transitions": 2842,
+    "changed_sceneries_between_publications": 2670
   },
-  "headless_two_cold_boot_replays_identical": true,
-  "controls": {
-    "no_input_end": [
-      7552,
-      6528
-    ],
-    "backward_wall_end": [
-      7552,
-      6902
-    ],
-    "blocked_attempts": 158,
-    "last_100_frames_motionless_against_wall": true,
-    "console_reset_restores_title_spawn": true
-  },
-  "second_core": {
-    "frames": 2268,
-    "last_counters": {
-      "nmi": 2264,
-      "sim": 2264,
-      "pub": 2264,
-      "late": 0
+  "two_core_final_state_exact": true,
+  "repeat_all_trace_rows_identical": true,
+  "failed_optimization_attempts": [
+    {
+      "candidate": "FAST 16 rays, 24-cell depth, simplified far-sector vertical projection",
+      "outcome": "30 upload straddles; sprite-zero wait hung; rejected"
     },
-    "start_frame": 90,
-    "exit_frame": 2050,
-    "last_game_state": {
-      "x": 15236,
-      "y": 10523,
-      "yaw": 64,
-      "hp": 83,
-      "ammo": 0,
-      "frags": 1,
-      "doors": 14,
-      "shots": 40
+    {
+      "candidate": "FAST 16 rays, 18-cell depth, fewer floor samples, early marker, reduced HUD writes",
+      "outcome": "13 upload straddles; sprite-zero wait hung; rejected"
+    }
+  ],
+  "balanced_experiment": {
+    "rays": 16,
+    "mean_scene_rate_hz": 38.36323302853948,
+    "intervals": {
+      "1": 1237,
+      "2": 1617
     },
-    "state_hashes_match_all_frames": null,
-    "camera_moving_ticks": 1944,
-    "view_hash_changed_during_motion": 1924,
-    "view_hash_longest_consecutive_changed_transitions": 1185,
-    "scenery_hash_changed_during_motion": 1924,
-    "scenery_hash_longest_consecutive_changed_transitions": 1185
+    "late_uploads": 0,
+    "completed_direct_route": true,
+    "promoted": false,
+    "reason": "Does not meet 60 Hz and simplifies distant wall heights/range."
   },
-  "second_core_same_final_game_state": true
+  "wall_controls": {
+    "straight": {
+      "frames": 1318,
+      "blocked_attmpts_observed": 225,
+      "final_position": [
+        14848,
+        13208
+      ],
+      "yaw": 192,
+      "door_mask": 0,
+      "mode": 1,
+      "late": 0,
+      "last_100_frames_distinct_positions": 1
+    },
+    "diagonal": {
+      "frames": 1418,
+      "blocked_attmpts_observed": 455,
+      "final_position": [
+        14688,
+        13205
+      ],
+      "yaw": 218,
+      "door_mask": 0,
+      "mode": 1,
+      "late": 0,
+      "last_100_frames_distinct_positions": 1
+    },
+    "diagonal2": {
+      "frames": 1418,
+      "blocked_attmpts_observed": 453,
+      "final_position": [
+        14988,
+        13192
+      ],
+      "yaw": 167,
+      "door_mask": 0,
+      "mode": 1,
+      "late": 0,
+      "last_100_frames_distinct_positions": 1
+    },
+    "closed-door": {
+      "frames": 6500,
+      "blocked_attmpts_observed": 1786,
+      "final_position": [
+        18316,
+        4232
+      ],
+      "yaw": 0,
+      "door_mask": 0,
+      "mode": 1,
+      "late": 0,
+      "last_100_frames_distinct_positions": 1
+    }
+  }
 }

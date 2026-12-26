@@ -13,58 +13,126 @@ names=[name(i) for i in range(n)]
 start=names.index('E1M1');assert names[start+1]=='THINGS'
 def records(key,fmt):return list(struct.iter_unpack(fmt,lump(names.index(key,start,start+11))))
 vertices=records('VERTEXES','<hh'); lines=records('LINEDEFS','<7H'); things=records('THINGS','<5h'); sides=records('SIDEDEFS','<hh8s8s8sH'); secs=records('SECTORS','<hh8s8shhh')
-# Inside/outside of original footprint via even-odd intersections with one-sided boundary.
-# WAD units per cell: 64. Single-cell grid cannot resolve some thin geometry.
-cell=64;x0=min(x for x,y in vertices)//cell*cell-cell;ytop=math.ceil(max(y for x,y in vertices)/cell)*cell+cell
-W=math.ceil((max(x for x,y in vertices)-x0)/cell)+2;H=math.ceil((ytop-min(y for x,y in vertices))/cell)+2
-walls=[];doors=[];exitpos=None
+# Analyze actual Doom BSP sectors, interior blockers and one-sided boundaries.
+# Fine rasterization at 32 source units. Original room topology remains the
+# authority. Hardware cartridge loads the dense map in one passive UxROM bank.
+cell=32; x0=min(x for x,y in vertices)//cell*cell-cell
+ytop=math.ceil(max(y for x,y in vertices)/cell)*cell+cell
+W=math.ceil((max(x for x,y in vertices)-x0)/cell)+2
+H=math.ceil((ytop-min(y for x,y in vertices))/cell)+2
+STRIDE=160;assert W<STRIDE and H*STRIDE<16384
+walls=[];doornodes={};exitpos=None;sectormats={}
+def mat(tex):
+ return 0 if tex.startswith(('STARTAN','STARG','STARB','GRAY')) else 1 if tex.startswith(('BROWN','STONE','BRICK','SLAD')) else 2 if tex.startswith(('COMP','TEK','METAL')) else 3
+def texname(t):return t.rstrip(b'\0').decode('ascii')
 for v,w,flags,special,tag,sd1,sd2 in lines:
  a,b=vertices[v],vertices[w]
- if sd2==65535:
-  tex=sides[sd1][4].rstrip(b'\0').decode('ascii');walls.append((a,b,tex))
- if special==1: doors.append((a,b))
+ if sd2==65535 or flags&1:
+  tex=texname(sides[sd1][4]);tex=tex if tex!='-' else texname(sides[sd1][3]);walls.append((a,b,tex,bool(sd2!=65535)))
+ if special==1 and sd2!=65535:
+  k=next(i for i in (sides[sd1][-1],sides[sd2][-1]) if secs[i][0]==secs[i][1])
+  doornodes.setdefault(k,[]).append((a,b))
  if special==11: exitpos=((a[0]+b[0])*.5,(a[1]+b[1])*.5)
+# Doom uses the plane and child side in its BSP to locate the containing sector.
+nodes=records('NODES','<hhhhhhhhhhhhHH')
+subsectors=records('SSECTORS','<HH')
+segments=records('SEGS','<6H')
+def sector(x,y):
+ q=len(nodes)-1
+ while not(q&32768):
+  nx,ny,dx,dy,*bb,a,b=nodes[q]
+  q=a if (x-nx)*dy>(y-ny)*dx else b
+ _,seg=subsectors[q&32767]
+ _,_,_,lid,side,_=segments[seg]
+ return sides[lines[lid][5+side]][-1]
 def distseg(px,py,a,b):
  ax,ay=a;u=b[0]-ax;v=b[1]-ay;t=max(0,min(1,((px-ax)*u+(py-ay)*v)/max(1,u*u+v*v)))
  return (px-ax-t*u)**2+(py-ay-t*v)**2
+def intersects_cell(a,b,x,y):
+ # Test the segment against the OPEN 32-unit cell, leaving a tiny epsilon
+ # for exact grid-aligned walls; those are handled by the inside test.
+ eps=1e-5;lo=[x-cell/2+eps,y-cell/2+eps];hi=[x+cell/2-eps,y+cell/2-eps]
+ t0,t1=0.0,1.0
+ for k in (0,1):
+  dd=b[k]-a[k]
+  if dd==0:
+   if not lo[k]<=a[k]<=hi[k]:return False
+  else:
+   u=(lo[k]-a[k])/dd;v=(hi[k]-a[k])/dd
+   t0=max(t0,min(u,v));t1=min(t1,max(u,v))
+   if t0>t1:return False
+ return True
 def inside(x,y):
  hit=False
- for (a,b,t) in walls:
-  if ((a[1]>y)!=(b[1]>y)) and x < a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]): hit=not hit
+ for a,b,t,inner in walls:
+  if inner:continue
+  if ((a[1]>y)!=(b[1]>y)) and x < a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]):hit=not hit
  return hit
-def getcell(x,y):return int((x-x0)//cell), int((ytop-y)//cell)
+def getcell(x,y):return int((x-x0)//cell),int((ytop-y)//cell)
+def center(i,j):return x0+(i+.5)*cell,ytop-(j+.5)*cell
 def pos(x,y):
  u=(x-x0)/cell;v=(ytop-y)/cell;return (int(u),int(u*256)%256,int(v),int(v*256)%256)
-grid=bytearray([128]*(128*H))
+# Encode empty height classes in low six bits; bit 6 says at least four
+# Manhattan crossings cannot hit a solid/door or a different height class.
+# Sector floor values are exactly represented in the lookup, not baked away.
+heightclasses=sorted(set((c[0],c[1]) for c in secs if c[1]>c[0]))
+assert len(heightclasses)<64
+grid=bytearray([128]*(STRIDE*H));smap={};doors=list(doornodes)
 for j in range(H):
  for i in range(W):
-  x=x0+(i+.5)*cell;y=ytop-(j+.5)*cell
-  if inside(x,y):grid[j*128+i]=0
-  else:
-   t=min(walls,key=lambda a:distseg(x,y,*a[:2]))[2]
-   mt=0 if t.startswith(('STARTAN','STARG','STARB')) else 1 if t.startswith(('BROWN','STONE','BRICK')) else 2 if t.startswith(('COMP','TEK','METAL')) else 3
-   grid[j*128+i]=128+mt
-# Merge opposite faces of each thin Doom door into a single grid strip.
-doorcenters=[]
-for a,b in doors:
- cx=(a[0]+b[0])/2;cy=(a[1]+b[1])/2
- if any(math.hypot(cx-xx,cy-yy)<48 for xx,yy in doorcenters):continue
- doorcenters.append((cx,cy)); di=len(doorcenters)-1
- for s in range(1,10):
-  x=a[0]+s*(b[0]-a[0])/10;y=a[1]+s*(b[1]-a[1])/10;i,j=getcell(x,y)
-  if grid[j*128+i]==0:grid[j*128+i]=0xc0+di
-p0=next(t for t in things if t[3]==1);px,fx,py,fy=pos(*p0[:2]); yaw=round((-p0[2])%360/360*256)%256
-# Exit use is near either side of the original type-11 line; only allowed from walkable cells.
+  x,y=center(i,j)
+  k=sector(x,y);c=secs[k]
+  smap[i,j]=k
+  if inside(x,y):
+   # Mark source interior impassables even when there is floor on both sides.
+   near=[(distseg(x,y,a,b),t) for a,b,t,inner in walls if (intersects_cell(a,b,x,y) or (inner and distseg(x,y,a,b)<(cell*.5+1)**2))]
+   if near:
+    grid[j*STRIDE+i]=128+mat(min(near)[1]);continue
+   if k in doors:grid[j*STRIDE+i]=192+doors.index(k);continue
+   if c[1]>c[0]:
+    grid[j*STRIDE+i]=heightclasses.index(c[:2]);continue
+  t=min(walls,key=lambda a:distseg(x,y,*a[:2]))[2]
+  grid[j*STRIDE+i]=128+mat(t)
+# Some doors are 16 units thick: stamp a straight strip through their
+# original paired linedefs with at most 16 unit quantization each side.
+for di,k in enumerate(doors):
+ for a,b in doornodes[k]:
+  for ly in range(1,16):
+   for off in (-8,0,8):
+    x=a[0]+ly*(b[0]-a[0])/16;y=a[1]+ly*(b[1]-a[1])/16
+    if a[0]==b[0]:x+=off
+    else:y+=off
+    i,j=getcell(x,y)
+    if grid[j*STRIDE+i]<128:grid[j*STRIDE+i]=192+di
+raw=bytes(grid)
+floors=sorted({a for a,b in heightclasses})
+assert len(floors)<=32
+# Multi-crossing accelerator uses the true Manhattan distance to the nearest
+# solid or closed-door cell. Distance is conservative regardless of door state.
+for j in range(H):
+ for i in range(W):
+  p=j*STRIDE+i;v=raw[p]
+  if v>=128:continue
+  nd=next((d for d in range(1,17) if any((raw[(j+dy)*STRIDE+i+dx]>=128 or heightclasses[raw[(j+dy)*STRIDE+i+dx]][0]!=heightclasses[v][0]) for dx,dy in ((dx,sgn*(d-abs(dx))) for dx in range(-d,d+1) for sgn in (-1,1)) if 0<=j+dy<H and 0<=i+dx<W)),17)
+  grid[p]=floors.index(heightclasses[v][0])|(64 if nd>4 else 0)|(32 if nd>8 else 0)
+(out/'physics.bin').write_bytes(raw)
+p0=next(t for t in things if t[3]==1);px,fx,py,fy=pos(*p0[:2]);yaw=round((-p0[2])%360/360*256)%256
 ex,ey=getcell(*exitpos)
 enemies=sorted([t for t in things if t[3] in (9,3004,3001) and t[4]&4],key=lambda t:(t[0]-p0[0])**2+(t[1]-p0[1])**2)[:12]
 enemypos=[pos(*t[:2]) for t in enemies]
-# Ensure the fine-grid converter did not make the start/exit unreachable.
+def walkable(i,j):return raw[j*STRIDE+i]<128 or raw[j*STRIDE+i]>=192
+def floorval(i,j):
+ v=raw[j*STRIDE+i]
+ return heightclasses[v][0] if v<128 else secs[doors[v-192]][0] if v>=192 else None
 q=[(px,py)];seen=set(q)
 for i,j in q:
  for u,v in ((i+1,j),(i-1,j),(i,j+1),(i,j-1)):
-  if 0<=u<W and 0<=v<H and (grid[v*128+u]==0 or grid[v*128+u]>=192) and (u,v) not in seen:seen.add((u,v));q.append((u,v))
-reachable=min(abs(i-ex)+abs(j-ey) for i,j in seen);assert reachable<=2
+  if 0<=u<W and 0<=v<H and walkable(u,v) and floorval(u,v)-floorval(i,j)<=24 and (u,v) not in seen:seen.add((u,v));q.append((u,v))
+reachable=min(abs(i-ex)+abs(j-ey) for i,j in seen)
+assert reachable<=2,(reachable,len(seen))
 (out/'map.bin').write_bytes(grid)
+(out/'layout.json').write_text(json.dumps({'origin':[x0,ytop],'cell':cell,'stride':STRIDE,'width':W,'height':H,'heights':heightclasses,'door_floors':[secs[k][0] for k in doors],'player':[px,fx,py,fy,yaw],'exit':[ex,ey],'reachable':len(seen),'door_ids':doors}))
+(out/'floor.txt').write_text('\n'.join(' '.join(str(floorval(i,j) if walkable(i,j) else 1000) for i in range(W)) for j in range(H)))
 # Generate two 4K pattern tables. UI glyphs are tiny hand-authored bitmaps.
 glyph={
 'A':['01110','10001','10001','11111','10001','10001','10001'],'B':['11110','10001','10001','11110','10001','10001','11110'],'C':['01111','10000','10000','10000','10000','10000','01111'],'D':['11110','10001','10001','10001','10001','10001','11110'],'E':['11111','10000','10000','11110','10000','10000','11111'],'F':['11111','10000','10000','11110','10000','10000','10000'],'G':['01111','10000','10000','10111','10001','10001','01111'],'H':['10001','10001','10001','11111','10001','10001','10001'],'I':['11111','00100','00100','00100','00100','00100','11111'],'J':['00111','00010','00010','00010','00010','10010','01100'],'K':['10001','10010','10100','11000','10100','10010','10001'],'L':['10000','10000','10000','10000','10000','10000','11111'],'M':['10001','11011','10101','10101','10001','10001','10001'],'N':['10001','11001','11001','10101','10011','10011','10001'],'O':['01110','10001','10001','10001','10001','10001','01110'],'P':['11110','10001','10001','11110','10000','10000','10000'],'Q':['01110','10001','10001','10001','10101','10010','01101'],'R':['11110','10001','10001','11110','10100','10010','10001'],'S':['01111','10000','10000','01110','00001','00001','11110'],'T':['11111','00100','00100','00100','00100','00100','00100'],'U':['10001','10001','10001','10001','10001','10001','01110'],'V':['10001','10001','10001','10001','10001','01010','00100'],'W':['10001','10001','10001','10101','10101','11011','10001'],'X':['10001','10001','01010','00100','01010','10001','10001'],'Y':['10001','10001','01010','00100','00100','00100','00100'],'Z':['11111','00001','00010','00100','01000','10000','11111'],
@@ -122,19 +190,20 @@ def compositetexture(want):
    im.alpha_composite(patch(pk),(x,y))
   return im.convert('RGB')
  raise ValueError(want)
-for m in range(8):
- im=compositetexture(('STARTAN3','BROWN1','COMPSTA1','BIGDOOR2')[m//2]).resize((8,40),Image.Resampling.LANCZOS).convert('L')
- l=sorted(im.getdata()); lo,hi=l[len(l)*24//100],l[len(l)*78//100];lo,hi=min(lo,hi-2),max(lo+2,hi)
- def tex(x,y):
-  vv=im.getpixel((x,y));q=round(max(0,min(2,(vv-lo)*2/(hi-lo))))
-  return min(3,q+1) if m%2 else min(2,q+int((x+y)%4 in (1,2)))
- for d in range(11):
+for m in range(4):
+ im=compositetexture(('STARTAN3','BROWN1','COMPSTA1','BIGDOOR2')[m]).resize((16,48),Image.Resampling.LANCZOS).convert('L')
+ l=sorted(im.getdata());lo,hi=l[len(l)*12//100],l[len(l)*90//100];lo,hi=min(lo,hi-2),max(lo+2,hi)
+ # six texture-height bands; palette selection uses the material of each 16px column.
+ for phase in range(2):
+  for band in range(6):
+   for y in range(8):
+    for x in range(8):
+     vv=im.getpixel((8*phase+x,8*band+y));q=max(0,min(3,int(round((vv-lo)*2.6/(hi-lo)))))
+     bg[64+m*16+phase*8+2+band][y][x]=max(1,q)
   for y in range(8):
    for x in range(8):
-    if d<5: c=tex(x,8*d+y)
-    elif d<8:c=tex(x,y) if y>=2*(d-4) else 0
-    else:c=tex(x,32+y) if y<2*(d-7) else 0
-    bg[64+11*m+d][y][x]=c
+    bg[64+m*16+phase*8][y][x]=int((x*13+y*7)%29==0)
+    bg[65+m*16+phase*8][y][x]=int((x*7+y*13)%17<4)
 # Menu artwork, not the WAD soundtrack. Converted to eighty 8x8 tiles.
 logo=patch('M_DOOM').resize((128,40),Image.Resampling.LANCZOS)
 lum=sorted(p[0]*.3+p[1]*.59+p[2]*.11 for p in logo.getdata() if p[3]>128)
@@ -170,6 +239,7 @@ metasprite('PISGA0',1,32,32);metasprite('PISGB0',17,32,32);metasprite('PISFA0',3
 for m,typ in enumerate(('SPOS','POSS','TROO')):
  for sz,(w,h) in enumerate(((8,16),(16,24),(24,32))):
   metasprite(typ+'A1',40+m*24+(0,2,8)[sz],w,h)
+metasprite('PISGA0',128,48,40);metasprite('PISGB0',158,48,40)
 sp[120]=[[0]*8 for _ in range(8)]
 for a,b in ((3,0),(3,1),(3,5),(3,6),(0,3),(1,3),(5,3),(6,3)):sp[120][b][a]=2
 def planar(tile):
@@ -177,17 +247,14 @@ def planar(tile):
 (out/'tiles.chr').write_bytes(b''.join(map(planar,bg+sp)))
 # Projection: for each column, 5-bit half-height, 3-bit material/light -> sixteen tile IDs.
 profiles=bytearray()
-for ty in range(16):
+for row in range(16):
  for key in range(256):
-  h=(1+(key&31))*2;m=key>>5;a=64-h;b=64+h;y=ty*8
-  if y+8<=a: tile=160+(7-ty)
-  elif y>=b:tile=152+min(7,ty-8)
-  elif a>y:tile=64+m*11+4+(a-y)//2
-  elif b<y+8:tile=64+m*11+7+(b-y)//2
-  else:
-   v=(y+4-a)/(2*h);d=0 if v<.13 else 4 if v>.84 else 3 if .69<v<.77 else 2 if .38<v<.49 else 1
-   tile=64+11*m+d
-  profiles.append(tile)
+  top=key>>4;bot=(key&15)+1
+  if row<top:shape=0
+  elif row>=bot:shape=1
+  elif bot<=top:shape=0
+  else:shape=2+min(5,(6*(2*(row-top)+1))//(2*(bot-top)))
+  profiles.append(shape)
 (out/'profiles.bin').write_bytes(profiles)
 def emitarr(f,label,arr):
  f.write(label+':\n');arr=list(arr)
@@ -195,41 +262,55 @@ def emitarr(f,label,arr):
 angles=[t*2*math.pi/256 for t in range(256)]
 with (out/'tables.inc').open('w') as f:
  f.write('SPAWNX=%d\nSPAWNFX=%d\nSPAWNY=%d\nSPAWNFY=%d\nSPAWNYAW=%d\nEXITX=%d\nEXITY=%d\nENCOUNT=%d\n'%(px,fx,py,fy,yaw,ex,ey,len(enemies)))
- f.write('.align 256\nworld: .incbin "map.bin"\n')
- f.write('rowl: .repeat %d,I\n.byte <(world+I*128)\n.endrepeat\nrowh: .repeat %d,I\n.byte >(world+I*128)\n.endrepeat\n'%(H,H))
+ f.write('.segment "MAPBANK"\n.align 256\nworld: .incbin "map.bin"\n')
+ f.write('.segment "PHYSBANK"\nphysics: .incbin "physics.bin"\n')
+ f.write('.segment "RODATA"\nrowl: .repeat %d,I\n.byte <(world+I*160)\n.endrepeat\nrowh: .repeat %d,I\n.byte >(world+I*160)\n.endrepeat\n'%(H,H))
  for axis,func in [('x',math.cos),('y',math.sin)]:
-  emitarr(f,'mv'+axis,[round(17*func(a)) for a in angles]);emitarr(f,'sg'+axis,[-1 if round(17*func(a))<0 else 0 for a in angles])
+  emitarr(f,'mv'+axis,[round(34*func(a)) for a in angles]);emitarr(f,'sg'+axis,[-1 if round(34*func(a))<0 else 0 for a in angles])
   emitarr(f,'abs'+axis,[round(16*abs(func(a))) for a in angles])
  f.write('.align 256\n')
  emitarr(f,'slope',[min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a))))) for a in angles])
- # initial DDA errors. Use 4 subdivisions, center sampled. Direction signs embedded.
+ # initial DDA errors. Use 8 subdivisions, center sampled. Direction signs embedded.
+ emitarr(f,'jumpLo',[4*min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a)))))%256 for a in angles])
+ emitarr(f,'jumpHi',[4*min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a)))))//256 for a in angles])
+ emitarr(f,'rayFloorH',[(a+136)//8 for a in floors]+[0]*(32-len(floors)))
+ emitarr(f,'floorH',[int((a+136)//8) for a,b in heightclasses]+[0]*(64-len(heightclasses)))
+ emitarr(f,'ceilH',[int((b+136)//8) for a,b in heightclasses]+[0]*(64-len(heightclasses)))
+ emitarr(f,'doorH',[(secs[k][0]+136)//8 for k in doors])
  for axis in (0,1):
-  for frac in range(4):
+  for frac in range(8):
    def comp(a):
-    s=abs(math.sin(a))/(abs(math.sin(a))+abs(math.cos(a))); v=(frac+.5)/4
+    s=abs(math.sin(a))/(abs(math.sin(a))+abs(math.cos(a))); v=(frac+.5)/8
     if axis==0:return int(255*s*((1-v) if math.cos(a)>=0 else v))
     return int(255*(1-s)*(v if math.sin(a)>=0 else (1-v)))
    emitarr(f,('phasex' if axis==0 else 'phasey')+str(frac),[comp(a) for a in angles])
  # 1/8-cell normal distance; index table by absolute directional component.
  f.write('.align 256\nheight:\n')
- for factor in range(17):emitarr(f,'ht'+str(factor),[max(0,min(31,round((173*(factor/16)/(max(1,d)/8))/2)-1)) for d in range(256)])
+ for factor in range(17):emitarr(f,'ht'+str(factor),[max(0,min(31,round(24*(factor/16)/(max(1,d)/8)))) for d in range(256)])
+ f.write('.segment "GFXBANK"\n')
  for ri,row in enumerate((13,14,15)):
   # Normalized screen-space y to floor intersection with eye height=1 grid unit.
   # Pixel focal length ~192, one 64-WAD-unit repeat per grid cell.
   depth=104.0/((row+.5)*8-64)
   ft='floor'+str(ri)
   for nm,vals in (
-    ('U',[256*depth*(math.cos(a)+(15/16)*0.67*math.sin(a)) for a in angles]),
-    ('V',[256*depth*(math.sin(a)-(15/16)*0.67*math.cos(a)) for a in angles]),
-    ('D',[256*depth*(-2*.67/16)*math.sin(a) for a in angles]),
-    ('E',[256*depth*(2*.67/16)*math.cos(a) for a in angles])):
+    ('U',[128*depth*(math.cos(a)+(31/32)*0.67*math.sin(a)) for a in angles]),
+    ('V',[128*depth*(math.sin(a)-(31/32)*0.67*math.cos(a)) for a in angles]),
+    ('D',[128*depth*(-2*.67/16)*math.sin(a) for a in angles]),
+    ('E',[128*depth*(2*.67/16)*math.cos(a) for a in angles])):
    emitarr(f,ft+nm,[round(v) for v in vals])
+ f.write('.align 256\nprojection:\n')
+ for sc in range(32):emitarr(f,'project'+str(sc),[max(0,min(16,round(8+(v if v<64 else v-128)*sc/4))) for v in range(128)])
+ emitarr(f,'projLo',[(i*128)%256 for i in range(32)])
+ f.write('projHi: .repeat 32,I\n.byte >(projection+I*128)\n.endrepeat\n')
  emitarr(f,'floorlut',floor_lut)
  emitarr(f,'shiftr4',[v>>4 for v in range(256)])
+ f.write('.segment "RODATA"\n')
  emitarr(f,'rayoff',[round(math.atan((i+.5-16)/24)*256/(2*math.pi)) for i in range(32)])
- emitarr(f,'enX',[x[0] for x in enemypos]);emitarr(f,'enY',[x[2] for x in enemypos]);emitarr(f,'enQX',[(x[0]*4+x[1]//64)%256 for x in enemypos]);emitarr(f,'enQY',[(x[2]*4+x[3]//64)%256 for x in enemypos]);emitarr(f,'enType',[0 if t[3]==9 else 1 if t[3]==3004 else 2 for t in enemies])
+ f.write('.segment "GFXBANK"\n')
+ emitarr(f,'enX',[x[0] for x in enemypos]);emitarr(f,'enY',[x[2] for x in enemypos]);emitarr(f,'enQX',[(x[0]*2+x[1]//128)%256 for x in enemypos]);emitarr(f,'enQY',[(x[2]*2+x[3]//128)%256 for x in enemypos]);emitarr(f,'enType',[0 if t[3]==9 else 1 if t[3]==3004 else 2 for t in enemies])
  f.write('.align 256\npolar:\n')
  for y in range(32):emitarr(f,'at'+str(y),[round(math.atan2(y,x)*128/math.pi) for x in range(32)])
  f.write('.align 256\nprofiles: .incbin "profiles.bin"\n')
-(out/'map.txt').write_text('\n'.join(''.join('S' if (i,j)==(px,py) else 'X' if (i,j)==(ex,ey) else 'M' if (i,j) in [(x[0],x[2]) for x in enemypos] else '.' if grid[j*128+i]==0 else '+' if grid[j*128+i]>=192 else '#' for i in range(W)) for j in range(H)))
-print(json.dumps(dict(stage='E1M1',map_records=dict(vertices=len(vertices),lines=len(lines),things=len(things),sectors=len(secs)),gx=W,gy=H,open=len(seen),exit_nearest=reachable,monsters=len(enemies),doors=len(doorcenters),spawn=[px,fx,py,fy,yaw],exit=[ex,ey],wad_sha256=hashlib.sha256(data).hexdigest())))
+(out/'map.txt').write_text('\n'.join(''.join('S' if (i,j)==(px,py) else 'X' if (i,j)==(ex,ey) else 'M' if (i,j) in [(x[0],x[2]) for x in enemypos] else '.' if raw[j*STRIDE+i]<128 else '+' if grid[j*STRIDE+i]>=192 else '#' for i in range(W)) for j in range(H)))
+print(json.dumps(dict(stage='E1M1',map_records=dict(vertices=len(vertices),lines=len(lines),things=len(things),sectors=len(secs)),gx=W,gy=H,open=len(seen),exit_nearest=reachable,monsters=len(enemies),doors=len(doors),spawn=[px,fx,py,fy,yaw],exit=[ex,ey],wad_sha256=hashlib.sha256(data).hexdigest())))
