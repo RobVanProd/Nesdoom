@@ -1,170 +1,113 @@
 {
-  "rom_sha256": "8dd74d4f97593054816f2adb0349ddbc35b2abbc5930e89845f43e59aaf9a68b",
-  "source_rebuild_byte_identical": true,
-  "Mapper": 2,
-  "PRG_bytes": 131072,
-  "CHR_RAM_bytes": 8192,
-  "CPU_RAM_bytes": 2048,
+  "rom_sha256": "87e35b2fb71d083f3f4694917f362328200629cc3021cf3564a7f70c8c71ae72",
+  "source_rebuild_exact": true,
   "nestopia": {
-    "frames": 11025,
-    "mode_started": 120,
-    "mode_cleared": 10934,
-    "total_sim": 4045,
-    "total_pub": 4044,
-    "late_uploads": 0,
-    "play_scene_intervals": {
-      "4": 593,
-      "3": 1657,
-      "2": 1691
+    "frames": 4183,
+    "nmi": 4175,
+    "sim": 4175,
+    "pub": 4175,
+    "late": 0,
+    "deferred_vblank": 1,
+    "active_nmi_minus_sim_delta": 0,
+    "motion": {
+      "translation": {
+        "ticks": 1830,
+        "scene_pixel_changes": 1684,
+        "upper_wall_pixel_changes": 272
+      },
+      "turn": {
+        "ticks": 2112,
+        "scene_pixel_changes": 1764,
+        "upper_wall_pixel_changes": 1760
+      }
     },
-    "mean_scene_rate_hz": 22.083862524932403,
     "final_state": {
       "x": 30318,
       "y": 22150,
       "yaw": 128,
-      "hp": 87,
-      "ammo": 36,
-      "frags": 4,
+      "hp": 91,
+      "ammo": 37,
+      "frags": 3,
       "doors": 13,
-      "shots": 4,
-      "blocks": 0
-    },
-    "ray_count": 32,
-    "successful_scene_transitions": 3941,
-    "changed_sceneries_between_publications": 3766
+      "shots": 3,
+      "blocks": 0,
+      "mode": 2
+    }
   },
   "fceumm": {
-    "frames": 11031,
-    "mode_started": 121,
-    "mode_cleared": 10940,
-    "total_sim": 4047,
-    "total_pub": 4046,
-    "late_uploads": 0,
-    "play_scene_intervals": {
-      "4": 631,
-      "3": 1666,
-      "2": 1646
+    "frames": 4183,
+    "nmi": 4175,
+    "sim": 4174,
+    "pub": 4174,
+    "late": 0,
+    "deferred_vblank": 1,
+    "active_nmi_minus_sim_delta": 1,
+    "motion": {
+      "translation": {
+        "ticks": 1830,
+        "scene_pixel_changes": 1684,
+        "upper_wall_pixel_changes": 272
+      },
+      "turn": {
+        "ticks": 2112,
+        "scene_pixel_changes": 1764,
+        "upper_wall_pixel_changes": 1760
+      }
     },
-    "mean_scene_rate_hz": 21.91322574511744,
     "final_state": {
       "x": 30318,
       "y": 22150,
       "yaw": 128,
-      "hp": 87,
-      "ammo": 36,
-      "frags": 4,
+      "hp": 91,
+      "ammo": 37,
+      "frags": 3,
       "doors": 13,
-      "shots": 4,
-      "blocks": 0
-    },
-    "ray_count": 32,
-    "successful_scene_transitions": 3943,
-    "changed_sceneries_between_publications": 3626
+      "shots": 3,
+      "blocks": 0,
+      "mode": 2
+    }
   },
-  "direct_video": {
-    "frames": 7679,
-    "mode_started": 120,
-    "mode_cleared": 7588,
-    "total_sim": 2946,
-    "total_pub": 2945,
-    "late_uploads": 0,
-    "play_scene_intervals": {
-      "4": 286,
-      "3": 1162,
-      "2": 1394
+  "stress_five_360_sweeps": {
+    "frames": 5472,
+    "nmi": 5465,
+    "sim": 5464,
+    "pub": 5464,
+    "late": 0,
+    "deferred_vblank": 1,
+    "active_nmi_minus_sim_delta": 1,
+    "motion": {
+      "translation": {
+        "ticks": 1830,
+        "scene_pixel_changes": 1684,
+        "upper_wall_pixel_changes": 271
+      },
+      "turn": {
+        "ticks": 3398,
+        "scene_pixel_changes": 2859,
+        "upper_wall_pixel_changes": 2855
+      }
     },
-    "mean_scene_rate_hz": 23.025185913157188,
     "final_state": {
       "x": 30318,
       "y": 22150,
       "yaw": 128,
-      "hp": 95,
-      "ammo": 39,
-      "frags": 1,
+      "hp": 83,
+      "ammo": 37,
+      "frags": 3,
       "doors": 13,
-      "shots": 1,
-      "blocks": 0
-    },
-    "ray_count": 32,
-    "successful_scene_transitions": 2842,
-    "changed_sceneries_between_publications": 2670
-  },
-  "two_core_final_state_exact": true,
-  "repeat_all_trace_rows_identical": true,
-  "failed_optimization_attempts": [
-    {
-      "candidate": "FAST 16 rays, 24-cell depth, simplified far-sector vertical projection",
-      "outcome": "30 upload straddles; sprite-zero wait hung; rejected"
-    },
-    {
-      "candidate": "FAST 16 rays, 18-cell depth, fewer floor samples, early marker, reduced HUD writes",
-      "outcome": "13 upload straddles; sprite-zero wait hung; rejected"
+      "shots": 3,
+      "blocks": 0,
+      "mode": 2
     }
-  ],
-  "balanced_experiment": {
-    "rays": 16,
-    "mean_scene_rate_hz": 38.36323302853948,
-    "intervals": {
-      "1": 1237,
-      "2": 1617
-    },
-    "late_uploads": 0,
-    "completed_direct_route": true,
-    "promoted": false,
-    "reason": "Does not meet 60 Hz and simplifies distant wall heights/range."
   },
-  "wall_controls": {
-    "straight": {
-      "frames": 1318,
-      "blocked_attmpts_observed": 225,
-      "final_position": [
-        14848,
-        13208
-      ],
-      "yaw": 192,
-      "door_mask": 0,
-      "mode": 1,
-      "late": 0,
-      "last_100_frames_distinct_positions": 1
-    },
-    "diagonal": {
-      "frames": 1418,
-      "blocked_attmpts_observed": 455,
-      "final_position": [
-        14688,
-        13205
-      ],
-      "yaw": 218,
-      "door_mask": 0,
-      "mode": 1,
-      "late": 0,
-      "last_100_frames_distinct_positions": 1
-    },
-    "diagonal2": {
-      "frames": 1418,
-      "blocked_attmpts_observed": 453,
-      "final_position": [
-        14988,
-        13192
-      ],
-      "yaw": 167,
-      "door_mask": 0,
-      "mode": 1,
-      "late": 0,
-      "last_100_frames_distinct_positions": 1
-    },
-    "closed-door": {
-      "frames": 6500,
-      "blocked_attmpts_observed": 1786,
-      "final_position": [
-        18316,
-        4232
-      ],
-      "yaw": 0,
-      "door_mask": 0,
-      "mode": 1,
-      "late": 0,
-      "last_100_frames_distinct_positions": 1
-    }
-  }
+  "identical_core_replay": true,
+  "hardware": {
+    "mapper": 5,
+    "PRG": 1048576,
+    "CHR_RAM": 8192,
+    "CPU_RAM": 2048,
+    "physical_console_tested": false,
+    "NTSC_hz_nestopia": 60.0988139
+  },
+  "stationary_last_80_same_masked_pixels": true
 }

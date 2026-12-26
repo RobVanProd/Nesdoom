@@ -1,0 +1,15 @@
+{
+  "cells": 3146,
+  "directions_per_cell": 256,
+  "local_palettes": 73,
+  "appearance_columns": 1315,
+  "state_count": 3144,
+  "row_bytes": 805376,
+  "palette_bytes": 37376,
+  "dynamic_sets": 1935,
+  "single_gate_records": 1427,
+  "multi_gate_records": 508,
+  "dynamic_banks8k": 3,
+  "dynamic_bytes": 18180,
+  "appearance_bytes": 21040
+}

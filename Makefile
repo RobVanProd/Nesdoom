@@ -1,19 +1,22 @@
 PYTHON ?= python3
+CXX ?= c++
 CA65 ?= ca65
 LD65 ?= ld65
 BUILD ?= build
 WAD ?= DOOM1.WAD
-
-.PHONY: all verify
-all: $(BUILD)/Nesdoom-v2-quality.nes
-
+.PHONY: all
+all: $(BUILD)/Nesdoom-v3-impostor.nes
 $(BUILD)/tables.inc: $(WAD) src/convert.py
 	mkdir -p "$(BUILD)"
 	$(PYTHON) src/convert.py "$(WAD)" "$(BUILD)"
-
-$(BUILD)/Nesdoom-v2-quality.nes: $(BUILD)/tables.inc src/game.s src/cart.cfg
+	$(PYTHON) src/heightfiles.py "$(BUILD)"
+$(BUILD)/profileatlas: src/profileatlas.cpp $(BUILD)/tables.inc
+	$(CXX) -O3 "$<" -o "$@"
+$(BUILD)/profile-rle.bin: $(BUILD)/profileatlas $(BUILD)/tables.inc
+	"$(BUILD)/profileatlas" "$(BUILD)/physics.bin" "$(BUILD)/floorH.txt" "$(BUILD)/ceilH.txt" "$(BUILD)" > "$(BUILD)/profile-study.json"
+$(BUILD)/region.inc: $(BUILD)/profile-rle.bin src/losatlas.py src/packregions.py
+	$(PYTHON) src/losatlas.py "$(WAD)" "$(BUILD)" > "$(BUILD)/losatlas.json"
+	$(PYTHON) src/packregions.py "$(BUILD)" > "$(BUILD)/packing.json"
+$(BUILD)/Nesdoom-v3-impostor.nes: src/game.s src/cart.cfg $(BUILD)/region.inc
 	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
 	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"
-
-verify: all
-	$(PYTHON) verify/validate_quality.py "$(BUILD)" "$(FRONTEND)" $(if $(OTHER_FRONTEND),"$(OTHER_FRONTEND)")

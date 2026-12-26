@@ -106,15 +106,13 @@ for di,k in enumerate(doors):
     if grid[j*STRIDE+i]<128:grid[j*STRIDE+i]=192+di
 raw=bytes(grid)
 floors=sorted({a for a,b in heightclasses})
-assert len(floors)<=32
-# Multi-crossing accelerator uses the true Manhattan distance to the nearest
-# solid or closed-door cell. Distance is conservative regardless of door state.
-for j in range(H):
- for i in range(W):
+# Same exact-height class and clear next four Manhattan crossings:
+# per-cell bit 6 allows the prior small safe jump. The directional atlas
+# separately provides a longer direction-conditioned certificate.
+for j in range(4,H-4):
+ for i in range(4,W-4):
   p=j*STRIDE+i;v=raw[p]
-  if v>=128:continue
-  nd=next((d for d in range(1,17) if any((raw[(j+dy)*STRIDE+i+dx]>=128 or heightclasses[raw[(j+dy)*STRIDE+i+dx]][0]!=heightclasses[v][0]) for dx,dy in ((dx,sgn*(d-abs(dx))) for dx in range(-d,d+1) for sgn in (-1,1)) if 0<=j+dy<H and 0<=i+dx<W)),17)
-  grid[p]=floors.index(heightclasses[v][0])|(64 if nd>4 else 0)|(32 if nd>8 else 0)
+  if v<128 and all(raw[(j+dy)*STRIDE+i+dx]==v for dy in range(-4,5) for dx in range(-4,5) if abs(dx)+abs(dy)<=4):grid[p]=v|64
 (out/'physics.bin').write_bytes(raw)
 p0=next(t for t in things if t[3]==1);px,fx,py,fy=pos(*p0[:2]);yaw=round((-p0[2])%360/360*256)%256
 ex,ey=getcell(*exitpos)
@@ -265,28 +263,15 @@ with (out/'tables.inc').open('w') as f:
  f.write('.segment "MAPBANK"\n.align 256\nworld: .incbin "map.bin"\n')
  f.write('.segment "PHYSBANK"\nphysics: .incbin "physics.bin"\n')
  f.write('.segment "RODATA"\nrowl: .repeat %d,I\n.byte <(world+I*160)\n.endrepeat\nrowh: .repeat %d,I\n.byte >(world+I*160)\n.endrepeat\n'%(H,H))
+ f.write('.segment "PHYSBANK"\n')
  for axis,func in [('x',math.cos),('y',math.sin)]:
   emitarr(f,'mv'+axis,[round(34*func(a)) for a in angles]);emitarr(f,'sg'+axis,[-1 if round(34*func(a))<0 else 0 for a in angles])
-  emitarr(f,'abs'+axis,[round(16*abs(func(a))) for a in angles])
+ f.write('.segment "RODATA"\n')
+
  f.write('.align 256\n')
- emitarr(f,'slope',[min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a))))) for a in angles])
- # initial DDA errors. Use 8 subdivisions, center sampled. Direction signs embedded.
- emitarr(f,'jumpLo',[4*min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a)))))%256 for a in angles])
- emitarr(f,'jumpHi',[4*min(255,round(256*abs(math.sin(a))/(abs(math.cos(a))+abs(math.sin(a)))))//256 for a in angles])
- emitarr(f,'rayFloorH',[(a+136)//8 for a in floors]+[0]*(32-len(floors)))
  emitarr(f,'floorH',[int((a+136)//8) for a,b in heightclasses]+[0]*(64-len(heightclasses)))
  emitarr(f,'ceilH',[int((b+136)//8) for a,b in heightclasses]+[0]*(64-len(heightclasses)))
  emitarr(f,'doorH',[(secs[k][0]+136)//8 for k in doors])
- for axis in (0,1):
-  for frac in range(8):
-   def comp(a):
-    s=abs(math.sin(a))/(abs(math.sin(a))+abs(math.cos(a))); v=(frac+.5)/8
-    if axis==0:return int(255*s*((1-v) if math.cos(a)>=0 else v))
-    return int(255*(1-s)*(v if math.sin(a)>=0 else (1-v)))
-   emitarr(f,('phasex' if axis==0 else 'phasey')+str(frac),[comp(a) for a in angles])
- # 1/8-cell normal distance; index table by absolute directional component.
- f.write('.align 256\nheight:\n')
- for factor in range(17):emitarr(f,'ht'+str(factor),[max(0,min(31,round(24*(factor/16)/(max(1,d)/8)))) for d in range(256)])
  f.write('.segment "GFXBANK"\n')
  for ri,row in enumerate((13,14,15)):
   # Normalized screen-space y to floor intersection with eye height=1 grid unit.

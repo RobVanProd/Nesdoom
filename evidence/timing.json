@@ -1,0 +1,54 @@
+{
+  "marker_samples": 4175,
+  "phase_cycles": {
+    "logic": {
+      "median": 369.0,
+      "p99": 1166.0,
+      "max": 1390.0
+    },
+    "spatial_row_and_gate_selection": {
+      "median": 4954.0,
+      "p99": 7387.0,
+      "max": 10758.0
+    },
+    "span_dirty_update": {
+      "median": 2031.0,
+      "p99": 3556.0,
+      "max": 3961.0
+    },
+    "floor": {
+      "median": 2456.0,
+      "p99": 3175.0,
+      "max": 3176.0
+    },
+    "attributes": {
+      "median": 568.0,
+      "p99": 598.0,
+      "max": 648.0
+    },
+    "sprites": {
+      "median": 3020.0,
+      "p99": 4737.0,
+      "max": 5291.0
+    },
+    "ppu_upload": {
+      "median": 2075.0,
+      "p99": 6128.0,
+      "max": 8070.5
+    },
+    "work_before_publish": {
+      "median": 12420.5,
+      "p99": 18780.0,
+      "max": 22077.0
+    }
+  },
+  "overlap_restore": [
+    {
+      "host_frame": 121,
+      "restore_cycle_after_vblank": 1401
+    }
+  ],
+  "budget_cpu_cycles_nominal": 29780.5,
+  "vblank_budget_cycles_approx": 2273,
+  "max_measured_deferred_restore_margin_cycles": 872
+}

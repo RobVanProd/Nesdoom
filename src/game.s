@@ -1,7 +1,7 @@
-; E1M1 / NES. Native 2A03 raycasting engine, stock NROM-256. No music or host code.
+; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, passive MMC5 PRG banking only.
 .setcpu "6502"
 .segment "HEADER"
-.byte $4e,$45,$53,$1a,8,0,$20,0,0,0,0,0,0,0,0,0
+.byte $4e,$45,$53,$1a,64,0,$50,0,0,0,0,0,0,0,0,0
 ; Public telemetry in internal NES RAM for reproducible, frame-by-frame validation.
 nmic=$00
 simtick=$01
@@ -127,22 +127,110 @@ stepRayX=$7c
 stepRayY=$7d
 stepTmpX=$7e
 stepTmpY=$7f
-raySpan=$05a0
-raySector=$05c0
-attrs=$0700
-distances=$06a0
-raymats=$06c0
-rayclasses=$06e0
+atlasPX=$80
+atlasPY=$81
+aiLo=$82
+aiHi=$83
+spanBank=$84
+spanStart=$85
+spanRead=$87
+runEnd=$89
+runLo=$8a
+runHi=$8b
+prevGroup=$8c
+cellClass=$8d
+dirtyCount=$8e
+cacheHits=$8f
+crossBank=$90
+crossPtr=$91
+rayAX=$93
+rayAY=$94
+faceid0=$95
+faceid1=$96
+bestK=$97
+bestDir=$98
+bestX=$99
+bestY=$9a
+bestMat=$9b
+bestSector=$9c
+candPtr=$9d
+candN=$9f
+setsLo=$a0
+setsHi=$c0
+fdir=$e0
+fnorm=$e1
+ftanlo=$e2
+ftanhi=$e3
+fmat=$e4
+fsector=$e5
+normalD=$e6
+ck=$e7
+ce=$e8
+cc=$e9
+crossIdx=$ea
+txc=$eb
+tyc=$ec
+farPossible=$ed
+cachedRays=$ee
+fallbackRays=$ef
+setValid=$f0
+lastViewX=$f1
+lastViewY=$f2
+lastViewYaw=$f3
+lastViewDoors=$f4
+viewReuse=$f5
+prevStatus=$f6
+oldHP=$f7
+oldAmmo=$f8
+oldFrags=$f9
+secMask=$fa
+secId=$fb
+secEnd=$fc
+secStart=$fd
+rowBank=$0619
+rowPage=$061a
+palBank=$061b
+palPage=$061c
+losCache=$0600
+losCX=$060c
+losCY=$060d
+losDoors=$060e
+losTX=$060f
+losTY=$0610
+losX=$0611
+losY=$0612
+losE=$0613
+losDX=$0614
+losDY=$0615
+losSX=$0616
+losSY=$0617
+losResult=$0618
+visibleLo=$061d
+visibleHi=$061e
+lastStateLo=$061f
+lastStateHi=$0620
+lastAppLo=$0621
+lastAppHi=$0622
+lastAppMeta=$0623
+lastWall=$0624
+attrDirty=$0625
+prevAttrs=$0628
+deferredNMI=$0630
+overlapLo=$0631
+overlapHi=$0632
+angularLo=$0600
+angularHi=$0700
 oam=$0200
 display=$0300
 zbuf=$0500
-alive=$0520
-hitwall=$0540
-hity=$0560
-hitx=$0580
-fullness=$05a0
-viewh=$0600
-hudtxt=$05c0
+hitwall=$0520
+raySpan=$0540
+rayMeta=$0560 ; low3 mat phase, bits3..5 floor masks, bit7 ledge
+stepKey=$0580
+prevShape=$05a0
+prevMeta=$05c0 ; same low3/ledge, bit6 dirty
+attrs=$05e0
+alive=$05e8
 .segment "CODE"
 reset:
  sei
@@ -235,10 +323,12 @@ reset:
  lda #$1e
  sta $2001
 loop:
+ lda commitOAM
+ bne loop
  lda nmic
  sec
  sbc prevnmi
- cmp #2
+ cmp #1
  bcc loop
  lda nmic
  sta prevnmi
@@ -260,26 +350,26 @@ loop:
  jsr switch
  jmp :++
 : jsr render
+ lda #7
+ sta proof
  ldx #1
  jsr switch
  jsr expand
+ lda #8
+ sta proof
+ ldx #1
+ jsr switch
  jsr floor
+ lda #9
+ sta proof
  jsr colors
 : lda #3
  sta proof
  jsr sprites
  lda #4
  sta proof
- lda prevnmi
- clc
- adc #1
- sta sched
-@waitsecond:
- lda nmic
- sec
- sbc sched
- bmi @waitsecond
- ; Avoid a stale sprite-zero hit from the prior retrace.
+ ; Only publish on a fresh hit. If work overruns, wait for next frame;
+ ; never write into active display or use a stale hit.
 : bit $2002
  bvs :-
  ; Sprite zero pins the bottom of the picture. Wait only if render completed early.
@@ -301,7 +391,21 @@ loop:
  inc pubtick
  bne :+
  inc pub_hi
-: jmp loop
+:
+ lda deferredNMI
+ beq @nextframe
+ lda #0
+ sta deferredNMI
+ bit $2002
+ bpl @missed
+ jsr ppuCommit
+ lda #10
+ sta proof
+ jmp @nextframe
+@missed:
+ inc late
+@nextframe:
+ jmp loop
 nmi:
  pha
  txa
@@ -312,10 +416,23 @@ nmi:
  bne :+
  inc nmi_hi
 : lda publishing
- beq :+
- inc late
- jmp n_done
-: lda commitOAM
+ beq @commit
+ inc deferredNMI
+ inc overlapLo
+ bne @done
+ inc overlapHi
+ jmp @done
+@commit:
+ jsr ppuCommit
+@done:
+ pla
+ tay
+ pla
+ tax
+ pla
+irq:rti
+ppuCommit:
+ lda commitOAM
  beq :+
  lda #0
  sta commitOAM
@@ -330,16 +447,27 @@ nmi:
  sta $2000
  lda #$1e
  sta $2001
-n_done:
- pla
- tay
- pla
- tax
- pla
-irq: rti
+ rts
 switch:
  txa
- sta bank_select,x
+ asl a
+ ora #$80
+ sta $5114
+ ora #1
+ sta $5115
+ lda #$ff
+ sta crossBank
+ rts
+lowbank:
+ txa
+ ora #$80
+ sta $5114
+ rts
+crossbank:
+ txa
+ ora #$80
+ sta $5115
+ stx crossBank
  rts
 joy:
  lda keys
@@ -359,6 +487,29 @@ joy:
  sta pressed
  rts
 fresh:
+ lda #$ff
+ sta atlasPX
+ sta atlasPY
+ sta lastViewX
+ sta lastViewY
+ sta lastViewYaw
+ sta lastViewDoors
+ sta losCX
+ sta losCY
+ sta losDoors
+ sta prevStatus
+ sta oldHP
+ sta oldAmmo
+ sta oldFrags
+ ldx #7
+: sta prevAttrs,x
+ dex
+ bpl :-
+ ldx #31
+: sta prevShape,x
+ sta prevMeta,x
+ dex
+ bpl :-
  lda #SPAWNX
  sta px
  lda #SPAWNFX
@@ -498,13 +649,18 @@ getfloor:
  lda (rowptr),y
  bmi @door
  and #$3f
+ sta cellClass
  tax
  lda floorH,x
  sta currentFloor
  lda ceilH,x
  sta locceil
  rts
-@door:and #7
+@door:pha
+ lda #$ff
+ sta cellClass
+ pla
+ and #7
  tax
  lda doorH,x
  sta currentFloor
@@ -615,12 +771,21 @@ use:
  lda hitwall,x
  cmp #$c0
  bcc @ex
- lda zbuf,x
- cmp #11
- bcs @ex
  lda hitwall,x
  and #7
  tax
+ lda px
+ sec
+ sbc doorCX,x
+ jsr absacc
+ cmp #6
+ bcs @ex
+ lda py
+ sec
+ sbc doorCY,x
+ jsr absacc
+ cmp #6
+ bcs @ex
  lda bits,x
  ora doors
  sta doors
@@ -688,666 +853,420 @@ titleview:
  bne :-
 : rts
 ; 16 live rays every frame. Four octants collapsed to four signed DDA kernels.
+loadSpan:
+ lda px
+ cmp atlasPX
+ bne @load
+ lda py
+ cmp atlasPY
+ bne @load
+ rts
+@load:
+ lda px
+ sta atlasPX
+ lda py
+ sta atlasPY
+ lda #0
+ sta setValid
+ ldx #5
+ jsr switch
+ ldx py
+ lda rowl,x
+ sta rowptr
+ lda rowh,x
+ sta rowptr+1
+ ldy px
+ lda (rowptr),y
+ cmp #$ff
+ beq @return
+ clc
+ adc atlasRowLo,x
+ sta aiLo
+ lda atlasRowHi,x
+ adc #0
+ sta aiHi
+ ; 32 256-byte angular rows per independently switched 8KiB bank.
+ lda aiHi
+ asl a
+ asl a
+ asl a
+ sta rowBank
+ lda aiLo
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc rowBank
+ adc #14
+ sta rowBank
+ lda aiLo
+ and #31
+ ora #$80
+ sta rowPage
+ ; Index of the exact 256-entry regional visibility palette.
+ ldx #6
+ jsr switch
+ lda #<regionGroup
+ sta rowptr
+ lda #>regionGroup
+ clc
+ adc aiHi
+ sta rowptr+1
+ ldy aiLo
+ lda (rowptr),y
+ pha
+ lda #<losVisible
+ sta rowptr
+ lda #>losVisible
+ clc
+ adc aiHi
+ sta rowptr+1
+ lda (rowptr),y
+ sta visibleLo
+ lda #<LOSHI
+ sta rowptr
+ lda #>LOSHI
+ clc
+ adc aiHi
+ sta rowptr+1
+ lda (rowptr),y
+ sta visibleHi
+ pla
+ pha
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc #114
+ sta palBank
+ pla
+ and #15
+ asl a
+ ora #$a0
+ sta palPage
+ inc setValid
+@return:rts
+prepareSets:
+ jsr loadSpan
+ lda setValid
+ bne @valid
+ ldx #31
+ lda #0
+: sta setsLo,x
+ sta setsHi,x
+ dex
+ bpl :-
+ rts
+@valid:
+ ldx rowBank
+ jsr lowbank
+ ldx palBank
+ jsr crossbank
+ lda #0
+ sta spanRead
+ sta crossPtr
+ lda rowPage
+ sta spanRead+1
+ lda palPage
+ sta crossPtr+1
+ ldx #0
+@next:
+ lda yaw
+ clc
+ adc rayoff,x
+ tay
+ lda (spanRead),y
+ tay
+ lda (crossPtr),y
+ sta setsLo,x
+ inc crossPtr+1
+ lda (crossPtr),y
+ sta setsHi,x
+ dec crossPtr+1
+ inx
+ cpx #32
+ bne @next
+ rts
 render:
  jsr getfloor
- lda currentFloor
- clc
- adc #5
- sta camEye
- ldx #0
- jsr switch
- lda fx
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
+ lda #4
  sta vx8
- clc
- adc #>phasex0
- sta xphase+1
- lda fy
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
  sta vy8
- clc
- adc #>phasey0
- sta yphase+1
- lda #$ff
- sta rayclass
  lda #0
- sta xphase
- sta yphase
- sta htptr
+ sta cacheHits
+ sta dirtyCount
+ sta cachedRays
+ sta fallbackRays
+ sta viewReuse
+ lda #32
+ sta rays
+ lda px
+ cmp lastViewX
+ bne @new
+ lda py
+ cmp lastViewY
+ bne @new
+ lda yaw
+ cmp lastViewYaw
+ bne @new
+ lda doors
+ cmp lastViewDoors
+ bne @new
+ inc viewReuse
+ lda #32
+ sta cacheHits
+ sta cachedRays
+ rts
+@new:
+ lda px
+ sta lastViewX
+ lda py
+ sta lastViewY
+ lda yaw
+ sta lastViewYaw
+ lda doors
+ sta lastViewDoors
+ jsr prepareSets
+ lda #0
  sta col
  sta rays
-rendercolumn:
- ldx col
- clc
- lda yaw
- adc rayoff,x
- sta rdir
- tay
- lda slope,y
- sta sl
- lda jumpLo,y
- sta jumpL
- lda jumpHi,y
- sta jumpH
- lda (xphase),y
- clc
- adc (yphase),y
- sta err
- ldx py
- stx ry
- lda rowl,x
- sta rowptr
- lda rowh,x
- sta rowptr+1
- ldx #38
- ldy px
- lda #0
- sta stepSeen
- ldx col
- sta stepScale,x
- ldx #38
  lda #$ff
- sta rayclass
- lda rdir
- bmi @north
- cmp #64
- bcs @sw
- jmp dqSE
-@sw:jmp dqSW
-@north:cmp #192
- bcs @ne
- jmp dqNW
-@ne:jmp dqNE
-
-; Per step: carry chooses a Y grid crossing vs X. Both axes sampled separately,
-; avoiding diagonal tunnel-through. Actual cartridge reads merged E1M1 cell grid.
-.macro dda label,inxdir,inyrow
-.local loop,yy,xhit,yhit,same,doorx,doory,advance,far,checkx,checky,skip,skipdone,yjump,xjump,testjump,stepdone,unsafe,checkraise,floorok,raisedx,raisedy,raisehit
-label:
-loop:
- lda err
+ sta crossBank
+ sta lastStateHi
+@column:
+ ldx col
+ lda setsLo,x
+ cmp lastStateLo
+ bne @resolve
+ lda setsHi,x
+ cmp lastStateHi
+ bne @resolve
+ lda lastAppLo
+ sta raySpan,x
+ lda lastAppHi
+ sta stepKey,x
+ lda lastAppMeta
+ sta rayMeta,x
+ lda lastWall
+ sta hitwall,x
+ jmp @colDone
+@resolve:
+ lda setsLo,x
+ sta lastStateLo
+ lda setsHi,x
+ sta lastStateHi
+ lda #$ff
+ sta fdir ; selected gate ID (or 255)
+ lda setsLo,x
+ sta faceid0
+ lda setsHi,x
+ sta faceid1
+ bmi :+
+ jmp @profile
+: and #$40
+ bne @multiGate
+ ; Single gate: fixed eight-byte record, no pointer-table or list overhead.
+ lda faceid1
+ and #$3f
+ lsr a
+ lsr a
  clc
- adc sl
- sta err
- bcs yy
- .if inxdir=1
+ adc #123
+ tax
+ jsr lowbank
+ lda faceid0
+ asl a
+ asl a
+ asl a
+ sta candPtr
+ lda faceid0
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ sta crossIdx
+ lda faceid1
+ and #3
+ asl a
+ asl a
+ asl a
+ ora crossIdx
+ ora #$80
+ sta candPtr+1
+ ldy #0
+ lda (candPtr),y
+ and doors
+ bne @openOne
  iny
- .else
- dey
- .endif
- lda (rowptr),y
- bpl :+
- jmp xhit
-:
-checkx:
+ lda (candPtr),y
+ sta fdir
+ ldy #4
+ jmp @getOne
+@openOne:ldy #2
+@getOne:
+ lda (candPtr),y
+ sta faceid0
+ iny
+ lda (candPtr),y
+ sta faceid1
+ jmp @profile
+@multiGate:
+ ; Rare multi-door rays retain exact ordered gate selection.
+ lda faceid0
+ sta candPtr
+ lda faceid1
+ and #3
+ ora #$80
+ sta candPtr+1
+ ldx #125
+ jsr lowbank
+ ldy #0
+ lda (candPtr),y
  pha
- lda #0
- sta lastAxis
+ inc candPtr+1
+ inc candPtr+1
+ inc candPtr+1
+ inc candPtr+1
+ lda (candPtr),y
+ sta candPtr+1
  pla
- jmp checky
-yy:
- .if inyrow=1
- inc ry
- clc
- lda rowptr
- adc #160
- sta rowptr
- bcc same
- inc rowptr+1
- .else
- dec ry
- sec
- lda rowptr
- sbc #160
- sta rowptr
- bcs same
- dec rowptr+1
- .endif
-same:
- lda #1
- sta lastAxis
- lda (rowptr),y
- bpl :+
- jmp yhit
-:
-checky:
- ; A too-high step cannot be walked through. Its near face is a visible ledge.
- sta calcs
- and #$1f
- cmp rayclass
- beq floorok
- sta rayclass
- stx tmpX
- tax
- lda rayFloorH,x
- sec
- sbc currentFloor
- bcc :+
- cmp #4
- bcc :+
- ; A solid raised face occupies the same horizontal barrier as movement.
- lda stepSeen
- bne :+
- inc stepSeen
- lda rayFloorH,x
- ldx col
- sta stepHeight,x
- ldx tmpX
- jsr recordStep
-: ldx tmpX
-floorok:
- lda calcs
- ; safe4 bit applies to the current open cell only; skip exactly four
- ; crossings in the same height class, then resume from the destination.
- sta calcs
- and #$40
- bne :+
- jmp advance
-: cpx #5
- bcs :+
- jmp advance
-:
- lda #4
- sta skipN
- lda jumpL
- sta skipLo
- lda jumpH
- sta skipHi
- lda calcs
- and #$20
- beq skip
- cpx #9
- bcc skip
- asl skipN
- asl skipLo
- rol skipHi
-skip:
- stx tmpX
- lda err
- clc
- adc skipLo
- sta err
- lda skipHi
- adc #0
- sta skipY
- .if inyrow=1
- clc
- adc ry
- .else
- lda ry
- sec
- sbc skipY
- .endif
- sta ry
- tax
- lda rowl,x
- sta rowptr
- lda rowh,x
- sta rowptr+1
- sty tmpY
- lda skipN
- sec
- sbc skipY
- .if inxdir=1
- clc
- adc tmpY
- .else
- sta skipY
- lda tmpY
- sec
- sbc skipY
- .endif
- tay
- lda tmpX
- sec
- sbc skipN
- tax
- ; safe4 requires distance at least five (all skipped endpoints free).
- lda (rowptr),y
- bmi unsafe
- jmp checky
-raisehit:
- pha
- lda lastAxis
- bne raisedy
- pla
- jmp xhit
-raisedy:
- pla
- jmp yhit
-unsafe:
- ; Converter promises impossible; treat unexpected endpoint conservatively.
- jmp xhit
-advance:
- dex
- beq :+
- jmp loop
-:
-far:
- lda #0
- sta mat
- ldx col
- lda #96
- sta zbuf,x
- lda #$80
- sta hitwall,x
- lda #0
- jmp drawcol
-xhit:
- cmp #$c0
- bcc :+
- stx rayleft
- and #7
- tax
- lda bits,x
+ sta candPtr
+ ldy #0
+ lda (candPtr),y
+ sta faceid0
+ iny
+ lda (candPtr),y
+ sta faceid1
+ iny
+ lda (candPtr),y
+ sta candN
+ iny
+@gate:
+ lda candN
+ beq @profile
+ lda (candPtr),y
+ sta cc
  and doors
- ldx rayleft
- cmp #0
- beq :+
- jmp advance
-: lda (rowptr),y
- stx rayleft
- ldx col
- sta hitwall,x
- cmp #$c0
- bcc :+
- lda #3
-: and #3
- asl a
- asl a
- asl a
- asl a
- asl a
- asl a
- sta mat
- tya
- .if inxdir=1
- sec
- sbc px
- asl a
- asl a
- asl a
- sec
- sbc vx8
- .else
- sta temps
- sec
- lda px
- sbc temps
- sec
- sbc #1
- asl a
- asl a
- asl a
- clc
- adc vx8
- .endif
- sta wid
- ldx rdir
- lda absx,x
- jmp depth
-yhit:
- cmp #$c0
- bcc :+
- stx rayleft
- and #7
- tax
- lda bits,x
- and doors
- ldx rayleft
- cmp #0
- beq :+
- jmp advance
-: lda (rowptr),y
- stx rayleft
- ldx col
- sta hitwall,x
- cmp #$c0
- bcc :+
- lda #3
-: and #3
- asl a
- asl a
- asl a
- asl a
- asl a
- asl a
- ora #32
- sta mat
- .if inyrow=1
- sec
- lda ry
- sbc py
- asl a
- asl a
- asl a
- sec
- sbc vy8
- .else
- sec
- lda py
- sbc ry
- sec
- sbc #1
- asl a
- asl a
- asl a
- clc
- adc vy8
- .endif
- sta wid
- ldx rdir
- lda absy,x
- jmp depth
-.endmacro
-dda dqSE,1,1
-dda dqSW,0,1
-dda dqNW,0,0
-dda dqNE,1,0
-recordStep:
- stx stepTmpX
- sty stepTmpY
- lda lastAxis
- bne @sy
- lda rdir
- clc
- adc #64
- bmi @xminus
- tya
- sec
- sbc px
- asl a
- asl a
- asl a
- sec
- sbc vx8
- jmp @xdone
-@xminus:
- lda px
- sec
- sbc stepTmpY
- sec
- sbc #1
- asl a
- asl a
- asl a
- clc
- adc vx8
-@xdone:
- tax
- ldy rdir
- lda absx,y
- jmp @proj
-@sy:
- lda rdir
- bmi @yminus
- lda ry
- sec
- sbc py
- asl a
- asl a
- asl a
- sec
- sbc vy8
- jmp @ydone
-@yminus:
- lda py
- sec
- sbc ry
- sec
- sbc #1
- asl a
- asl a
- asl a
- clc
- adc vy8
-@ydone:
- tax
- ldy rdir
- lda absy,y
-@proj:
- clc
- adc #>height
- sta htptr+1
- lda #0
- sta htptr
- txa
- tay
- lda (htptr),y
- ldx col
- sta stepScale,x
- ldx stepTmpX
- ldy stepTmpY
- rts
-depth:
- clc
- adc #>height
- sta htptr+1
- ; Wall occlusion range in quarter-cell Chebyshev distance, including fractional position.
- ldx col
- tya
- sta hitx,x
- sec
- sbc px
- jsr absacc
- sta dx
- lda ry
- sta hity,x
- sec
- sbc py
- jsr absacc
- cmp dx
+ beq @closed
+ iny
+ iny
+ iny
+ dec candN
+ jmp @gate
+@closed:
+ lda cc
+ ldx #0
+: lsr a
  bcs :+
- lda dx
-: asl a
- sta zbuf,x
- lda #38
- sec
- sbc rayleft
- cmp maxsteps
- bcc :+
- sta maxsteps
-: ldy wid
- lda (htptr),y
-drawcol:
+ inx
+ jmp :-
+: stx fdir
+ iny
+ lda (candPtr),y
+ sta faceid0
+ iny
+ lda (candPtr),y
+ sta faceid1
+@profile:
  ldx col
- sta distances,x
- lda mat
- sta raymats,x
+ lda faceid0
+ sta raySpan,x
+ tay
+ lda faceid1
+ sta stepKey,x
+ clc
+ adc #>appearanceMeta
+ sta crossPtr+1
+ lda #0
+ sta crossPtr
+ lda (crossPtr),y
+ sta rayMeta,x
+ lda fdir
+ cmp #$ff
+ bne @isDoor
+ lda rayMeta,x
+ and #7
+ lsr a
+ ora #$80
+ jmp @wall
+@isDoor:ora #$c0
+@wall:sta hitwall,x
+ sta lastWall
+ lda raySpan,x
+ sta lastAppLo
+ lda stepKey,x
+ sta lastAppHi
+ lda rayMeta,x
+ sta lastAppMeta
+@colDone:
  inc rays
+ inc cachedRays
  inc col
  lda col
  cmp #32
  beq :+
- jmp rendercolumn
+ jmp @column
 : rts
-; Read the sector on the visible side of each hit. This uses the exact
-; BSP-rasterized floor/ceiling pair, from the same map as collision.
+; Draw a column's discrete tile-span identity only when needed. Near ledge
+; overlay is a stored geometric row interval, not a prerecorded picture.
 expand:
- lda #0
+ lda viewReuse
+ beq :+
+ rts
+: lda #0
  sta col
 @loop:
  ldx col
- lda distances,x
- bne :+
- lda #$87
- sta raySpan,x
- jmp @fill
-:
- lda hitx,x
- sta physX
- lda hity,x
- sta physY
- lda yaw
- clc
- adc rayoff,x
- sta ang
- lda raymats,x
- and #$20
- bne @yface
- lda ang
- clc
- adc #64
- bmi @minusX
- dec physX
- jmp @sect
-@minusX:inc physX
- jmp @sect
-@yface:lda ang
- bmi @minusY
- dec physY
- jmp @sect
-@minusY:inc physY
-@sect:
- ldx #3
- jsr switch
- ldx physY
- lda rowl,x
- sta rowptr
- lda rowh,x
- sta rowptr+1
- ldy physX
- lda (rowptr),y
- bmi @default
+ lda prevShape,x
+ cmp raySpan,x
+ bne @refill
+ lda prevMeta,x
  and #$3f
- tax
- lda floorH,x
- sta floor0
- lda ceilH,x
- sta ceil0
- jmp @got
-@default:
- lda currentFloor
- sta floor0
- lda locceil
- sta ceil0
-@got:
- ldx #1
- jsr switch
-@project:
- ldx col
- ldy distances,x
- lda projLo,y
- sta htptr
- lda projHi,y
- sta htptr+1
- lda camEye
- sec
- sbc ceil0
- and #$7f
- tay
- lda (htptr),y
- cmp #16
- bcc :+
- lda #15
-: asl a
- asl a
- asl a
- asl a
- sta wallTop
- lda camEye
- sec
- sbc floor0
- and #$7f
- tay
- lda (htptr),y
- bne :+
- lda #1
-: sec
- sbc #1
- ora wallTop
- ldx col
- sta raySpan,x
-@fill:
- ; Material palette + phase selected at the actual surface, not a screen overlay.
- ldx col
- lda raymats,x
- and #$c0
- lsr a
- lsr a
- ora #64
- sta mat
- lda hitx,x
- eor hity,x
- and #1
- asl a
- asl a
- asl a
- ora mat
- sta mat
+ cmp stepKey,x
+ bne @refill
+ inc cacheHits
+ lda prevMeta,x
+ and #$bf
+ sta prevMeta,x
+ jmp @next
+@refill:
  lda raySpan,x
+ sta prevShape,x
+ lda stepKey,x
+ ora #$40
+ sta prevMeta,x
+ inc dirtyCount
+ lda stepKey,x
+ lsr a
+ clc
+ adc #120
+ cmp crossBank
+ beq :+
  tax
+ jsr crossbank
+: ldx col
+ lda stepKey,x
+ and #1
+ bne @upper
  ldy col
-.repeat 16,I
- lda profiles+I*256,x
- ora mat
- sta display+I*32,y
+ ldx raySpan,y
+.repeat 3,I
+ lda $a000+(I+13)*256,x
+ sta display+(I+13)*32,y
 .endrepeat
- ldx col
- lda stepScale,x
- beq @noStep
- tay
- lda projLo,y
- sta htptr
- lda projHi,y
- sta htptr+1
- lda camEye
- sec
- sbc stepHeight,x
- and #$7f
- tay
- lda (htptr),y
- cmp #16
- bcs @noStep
- sta wallTop
- lda camEye
- sec
- sbc currentFloor
- and #$7f
- tay
- lda (htptr),y
- sta wallBot
- lda wallTop
- cmp wallBot
- bcs @noStep
- ; Clear vertical row inside nearest step's projected extent, not above.
- asl a
- asl a
- asl a
- asl a
- asl a
- sta rowptr
- lda wallTop
- lsr a
- lsr a
- lsr a
- clc
- adc #>display
- sta rowptr+1
+ jmp @next
+@upper:
  ldy col
-@stepDraw:
- lda #90
- sta (rowptr),y
- inc wallTop
- lda wallTop
- cmp wallBot
- bcs @noStep
- clc
- lda rowptr
- adc #32
- sta rowptr
- bcc @stepDraw
- inc rowptr+1
- jmp @stepDraw
-@noStep:
+ ldx raySpan,y
+.repeat 3,I
+ lda $b000+(I+13)*256,x
+ sta display+(I+13)*32,y
+.endrepeat
+@next:
  inc col
  lda col
  cmp #32
@@ -1360,7 +1279,7 @@ floor:
  lda fy
  sta camV
 .macro floorrow R,U,V,D,E
-.local loop,next
+.local loop,next,pair2,skipAll,step
  ldy yaw
  clc
  lda U,y
@@ -1371,23 +1290,36 @@ floor:
  adc camV
  sta floV
  lda D,y
+ asl a
  sta floD
  lda E,y
+ asl a
  sta floE
  ldx #0
 loop:
- lda display+32*R,x
- and #7
- cmp #1
- bne next
+ lda rayMeta,x
+ ora rayMeta+1,x
+ and #(1<<(R-10))
+ beq step
  lda floV
  and #$f0
  ldy floU
  ora shiftr4,y
  tay
  lda floorlut,y
+ tay
+ lda rayMeta,x
+ and #(1<<(R-10))
+ beq pair2
+ tya
  sta display+32*R,x
-next:
+pair2:
+ lda rayMeta+1,x
+ and #(1<<(R-10))
+ beq step
+ tya
+ sta display+32*R+1,x
+step:
  clc
  lda floU
  adc floD
@@ -1397,29 +1329,28 @@ next:
  adc floE
  sta floV
  inx
+ inx
  cpx #32
  bne loop
 .endmacro
- floorrow 13,floor0U,floor0V,floor0D,floor0E
  floorrow 14,floor1U,floor1V,floor1D,floor1E
  floorrow 15,floor2U,floor2V,floor2D,floor2E
  rts
 colors:
- ldx #0
+ lda #0
+ sta attrDirty
+ lda viewReuse
+ beq :+
+ rts
+: ldx #0
  ldy #0
 @ac:
- lda raymats+1,x
- and #$c0
- rol a
- rol a
- rol a
+ lda rayMeta+1,x
+ lsr a
  and #3
  sta mat
- lda raymats+3,x
- and #$c0
- rol a
- rol a
- rol a
+ lda rayMeta+3,x
+ lsr a
  and #3
  asl a
  asl a
@@ -1431,7 +1362,11 @@ colors:
  asl a
  ora mat
  sta attrs,y
- inx
+ cmp prevAttrs,y
+ beq :+
+ sta prevAttrs,y
+ inc attrDirty
+: inx
  inx
  inx
  inx
@@ -1439,13 +1374,37 @@ colors:
  cpy #8
  bne @ac
  rts
+; Source-grid LOS for the 12 fixed enemies, baked at the same
+; snapped cell centre as the view. No visible pair crosses a door
+; in this map; converter asserts that property. Hidden/distant
+; pairs are never displayed, aimed at or allowed to deal damage.
+enemySight:
+ ldx mob
+ cpx #8
+ bcs @upper
+ lda bits,x
+ and visibleLo
+ bne @yes
+ lda #$80
+ rts
+@upper:
+ txa
+ and #7
+ tax
+ lda bits,x
+ and visibleHi
+ bne @yes
+ lda #$80
+ rts
+@yes:lda #1
+ rts
 sprites:
  ; Keep marker in slot zero; remaining slots get only live, projected content.
  lda #$ff
-.repeat 64,I
- sta oam+I*4
+.repeat 63,I
+ sta oam+(I+1)*4
 .endrepeat
- lda #183
+ lda #175
  sta oam
  lda #0
  sta oam+1
@@ -1572,11 +1531,8 @@ mobloop:
  lsr a
  lsr a
  tax
- lda zbuf,x
- clc
- adc #2
- cmp dist
- bcs :+
+ jsr enemySight
+ bpl :+
  jmp mobnext
 : lda bearing
  jsr absacc
@@ -1732,6 +1688,9 @@ meta:ldx oamidx
 .segment "UPLOADBANK"
 vwrite:
  bit $2002
+ lda mode
+ cmp prevStatus
+ beq @scene
  lda #$3f
  sta $2006
  lda #1
@@ -1761,10 +1720,97 @@ vwrite:
  bne :+
  jmp @drawtitle
 :
- .repeat 512,I
- lda display+I
+ ; Write just changed upper spans directly from passive ROM. No CPU tile
+ ; framebuffer copy of the upper 13 rows. PPU increment32 selects columns.
+ lda #$8c
+ sta $2000
+ lda dirtyCount
+ bne :+
+ jmp @floorOnly
+:
+ lda #0
+ sta col
+ lda #$ff
+ sta crossBank
+@dirtyLoop:
+ ldx col
+ lda prevMeta,x
+ and #$40
+ bne :+
+ jmp @nextDirty
+:
+ lda #$20
+ sta $2006
+ txa
+ clc
+ adc #$a0
+ sta $2006
+ lda stepKey,x
+ lsr a
+ clc
+ adc #120
+ cmp crossBank
+ beq :+
+ pha
+ ora #$80
+ sta $5115
+ pla
+ sta crossBank
+: lda stepKey,x
+ and #1
+ bne @upper
+ ldy col
+ ldx raySpan,y
+.repeat 13,I
+ lda $a000+I*256,x
  sta $2007
- .endrepeat
+.endrepeat
+ jmp @nextDirty
+@upper:
+ ldy col
+ ldx raySpan,y
+.repeat 13,I
+ lda $b000+I*256,x
+ sta $2007
+.endrepeat
+@nextDirty:
+ inc col
+ lda col
+ cmp #32
+ bne :+
+ jmp @floorOnly
+:
+ jmp @dirtyLoop
+@floorOnly:
+ lda #$88
+ sta $2000
+ ; Bottom rows retain live world-space floor sampling.
+ lda #$22
+ sta $2006
+ lda viewReuse
+ beq :+
+ jmp @floorNear
+:
+ lda #$40
+ sta $2006
+.repeat 32,I
+ lda display+416+I
+ sta $2007
+.endrepeat
+ jmp @floorData
+@floorNear:
+ lda #$60
+ sta $2006
+@floorData:
+.repeat 64,I
+ lda display+448+I
+ sta $2007
+.endrepeat
+@attributes:
+ lda attrDirty
+ bne :+
+ jmp @statusJump
+:
  ; rows 1..5 of attribute table are the actual room colors.
  lda #$23
  sta $2006
@@ -1776,6 +1822,7 @@ vwrite:
  sta $2007
 .endrepeat
 .endrepeat
+@statusJump:
  jmp @status
 @drawtitle:
  lda titlepainted
@@ -1790,7 +1837,51 @@ vwrite:
  sta $2007
  inx
  bne :-
-@status: 
+@status:
+ lda mode
+ cmp prevStatus
+ bne @newHUD
+ lda hp
+ cmp oldHP
+ beq @ammoHUD
+ sta oldHP
+ lda #$20
+ sta $2006
+ lda #$65
+ sta $2006
+ ldx hp
+ jsr number
+@ammoHUD:
+ lda ammo
+ cmp oldAmmo
+ beq @fragHUD
+ sta oldAmmo
+ lda #$20
+ sta $2006
+ lda #$6d
+ sta $2006
+ ldx ammo
+ jsr number
+@fragHUD:
+ lda frags
+ cmp oldFrags
+ beq @noHUD
+ sta oldFrags
+ lda #$20
+ sta $2006
+ lda #$75
+ sta $2006
+ ldx frags
+ jsr number
+@noHUD:rts
+@newHUD:
+ sta prevStatus
+ lda hp
+ sta oldHP
+ lda ammo
+ sta oldAmmo
+ lda frags
+ sta oldFrags
  lda #$20
  sta $2006
  lda #$62
@@ -1832,9 +1923,9 @@ vwrite:
  sta $2007
  ldx frags
  jsr number
- lda #$22
+ lda #$20
  sta $2006
- lda #$c0 ; row 22
+ lda #$80 ; control line row 4
  sta $2006
  ldx mode
  lda msglo,x
@@ -1868,7 +1959,7 @@ vstatic:
 : ; Sprite-zero anchor at x=248, y=192. OAM marker uses nontransparent tile 0 on SPR table.
  lda #$22
  sta $2006
- lda #$ff
+ lda #$df
  sta $2006
  lda #255
  sta $2007
@@ -1890,11 +1981,12 @@ number:lda tens,x
  rts
 .segment "RODATA"
 .include "tables.inc"
+.include "region.inc"
 .segment "RODATA"
 palettes:
 .byte $0f,$07,$16,$28, $0f,$00,$07,$27, $0f,$00,$0c,$2c, $0f,$00,$10,$30
 .byte $0f,$10,$20,$30, $0f,$06,$25,$37, $0f,$00,$10,$30, $0f,$17,$28,$30
-bank_select:.byte 0,1,2,3,4,5,6,7
+
 bits:.byte 1,2,4,8,16,32,64,128
 mbases:.byte 40,64,88
 subline:.byte "EPISODE 1 - E1M1",0
@@ -1912,7 +2004,24 @@ tens:.repeat 100,I
 units:.repeat 100,I
 .byte 16+I .mod 10
 .endrepeat
+ .segment "BOOTCODE"
+power:
+ sei
+ lda #3
+ sta $5100 ; four independently selected 8 KiB PRG ROM banks
+ lda #$fe
+ sta $5116
+ lda #$ff
+ sta $5117
+ lda #0
+ sta $5101 ; 8 KiB CHR mode, normal pattern tables
+ sta $5127
+ sta $512b
+ sta $5104 ; no extended attribute, ExRAM not used
+ lda #$50
+ sta $5105 ; ordinary horizontal nametable mirroring
+ jmp reset
 .segment "VECTORS"
-.word nmi, reset, irq
+.word nmi, power, irq
 .segment "CHRDATA"
 .incbin "tiles.chr"

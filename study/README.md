@@ -1,0 +1,3 @@
+# Diagnostics retained
+
+directional.py builds conservative angular jump certificates (all possible DDA phases, same open height class). atlasstudy.cpp measures all-phase outcomes and RLE sizes. spanstudy.cpp forms phase-exhaustive local face sets. Inputs come from the private generated physics raster and layout/height tables. Runtime tests showed insufficient throughput: exact candidate evaluation exceeded the budget despite eliminating grid reads. The final renderer uses exact column appearances at a snapped origin, rather than claiming arbitrary physical-origin parity. No research ROMs or generated spatial/appearance tables are included.
