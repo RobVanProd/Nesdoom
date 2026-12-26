@@ -8,19 +8,28 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from source_view import Wad
-p=argparse.ArgumentParser();p.add_argument('wad');p.add_argument('build');p.add_argument('baseline');p.add_argument('candidate');p.add_argument('captures');p.add_argument('pads');p.add_argument('nestopia');p.add_argument('fceumm');p.add_argument('out');p.add_argument('--stride',type=int,default=67);p.add_argument('--routes',nargs='+',default=['tour','zig','stress','combat-type1-11']);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('wad');p.add_argument('build');p.add_argument('baseline');p.add_argument('candidate');p.add_argument('captures');p.add_argument('pads');p.add_argument('nestopia');p.add_argument('fceumm');p.add_argument('out');p.add_argument('--stride',type=int,default=67);p.add_argument('--routes',nargs='+',default=['tour','zig','stress','combat-type1-11']);p.add_argument('--candidate-build');p.add_argument('--candidate-captures');a=p.parse_args()
 out=Path(a.out);out.mkdir(exist_ok=True,parents=True);G=json.load(open(Path(a.build)/'layout.json'));W=Wad(a.wad);D=np.load(Path(a.build)/'appearance-training.npz');tile=json.load(open(Path(a.build)/'exram-row-tiles.json'));cols=D['columns']
 cats=np.zeros(cols.shape,np.uint8)
 for row in range(18):
  for i,b in enumerate(cols[:,row]):
   t=tile[row][int(b)&63]&255;cats[i,row]=2 if 208<=t<216 else 1 if 216<=t<224 else 3
 L=np.array([.2126,.7152,.0722],np.float32);stats={};sample_data=[]
+def categorical(build):
+ d=Path(build);D=np.load(d/'appearance-training.npz');tile=json.load(open(d/'exram-row-tiles.json'));cols=D['columns'];q=np.zeros(cols.shape,np.uint8)
+ for row in range(18):
+  for i,b in enumerate(cols[:,row]):
+   t=tile[row][int(b)&63]&255;q[i,row]=2 if 208<=t<216 else 1 if 216<=t<224 else 3
+ return q
+candidate_cats=categorical(a.candidate_build or a.build)
 def hue(z):
  R,G,B=z[...,0],z[...,1],z[...,2]
  return np.where(B>np.maximum(R,G)+12,2,np.where((G>R+10)&(G>B+10),1,np.where((R>B+16)&(R>G+5),0,3)))
 planehue=np.array([hue(W.flat(s[2]).mean((0,1)))for s in W.secs])
 for route in a.routes:
  trace=list(csv.DictReader(open(Path(a.captures)/(route+'.csv'))));ram=np.fromfile(Path(a.captures)/(route+'-ram.bin'),np.uint8).reshape(-1,2048);assert len(trace)==len(ram)
+ newram=np.fromfile(Path(a.candidate_captures or a.captures)/(route+'-ram.bin'),np.uint8).reshape(-1,2048)
+ assert len(newram)==len(ram)
  # Disjoint from training's exact cell-center directions. Sample a
  # fixed route stride before viewing the output, not winning images.
  frames=[i for i in range(127,len(trace)-1,a.stride)if trace[i]['mode']=='1'and (int(trace[i]['x'])%256!=128 or int(trace[i]['y'])%256!=128)];want=set(frames)
@@ -35,22 +44,22 @@ for route in a.routes:
     if i-1 in want:m[i-1]=np.frombuffer(z,np.uint8).reshape(240,256,3).copy()
    assert q.wait()==0
    C[core].append(m);t=list(csv.DictReader(open(dest)));rs[(core,k)]=t
-   for i in frames:assert all(t[i][key]==expected[i][key]for key in ['mode','x','y','yaw','doors','hp','ammo','frags','target','visible','nmi','sim','pub','late']),(core,route,i)
+   for i in frames:assert all(t[i][key]==expected[i][key]for key in ['mode','x','y','yaw','doors','hp','ammo','frags','target','visible']) and t[i]['late']=='0' and t[i]['nmi']==t[i]['sim']==t[i]['pub'],(core,route,i)
  for i in frames:
   r=trace[i];x=G['origin'][0]+int(r['x'])/8;y=G['origin'][1]-int(r['y'])/8;ref,mask,dep=W.view(x,y,int(r['yaw']),int(r['doors']),width=256,height=144);plane=W.last_plane_sectors.copy()
   ref=ref.astype(np.float32);sourceL=ref@L
-  ids=ram[i,0x540:0x560].astype(int)+256*ram[i,0x580:0x5a0].astype(int);nt=cats[ids].T
+  ids=ram[i,0x540:0x560].astype(int)+256*ram[i,0x580:0x5a0].astype(int);nt=cats[ids].T;newids=newram[i,0x540:0x560].astype(int)+256*newram[i,0x580:0x5a0].astype(int);nc=candidate_cats[newids].T
   occ=np.zeros((144,256),bool)
   for yy,tileid,attr,xx in ram[i,0x200:0x300].reshape(-1,4).astype(int):
    if yy>=239:continue
    lo=max(0,yy+1-24);hi=min(144,yy+9-24)
    if lo<hi:occ[lo:hi,xx:min(256,xx+8)]=True
   uncovered=~occ.reshape(18,8,32,8).any(axis=(1,3));mt=mask.reshape(18,8,32,8)
-  wall=(nt==3)&(np.sum(mt==3,axis=(1,3))>=60)&uncovered
-  ceil=(nt==2)&(np.sum(mt==2,axis=(1,3))>=60)&uncovered
+  wall=(nt==3)&(nc==3)&(np.sum(mt==3,axis=(1,3))>=60)&uncovered
+  ceil=(nt==2)&(nc==2)&(np.sum(mt==2,axis=(1,3))>=60)&uncovered
   # All V17-selected floor tiles that are pure source floor; source
   # sector at actual tile-center controls expected physical hue.
-  floor=(nt==1)&(np.sum(mt==1,axis=(1,3))==64)&uncovered
+  floor=(nt==1)&(nc==1)&(np.sum(mt==1,axis=(1,3))==64)&uncovered
   source_hue=planehue[np.maximum(0,plane[4::8,4::8])]
   patches=ref.reshape(18,8,32,8,3).transpose(0,2,1,3,4)
   for core,c in C.items():
@@ -73,6 +82,9 @@ for route in a.routes:
      # Measure actual unique tile patterns and repetition; not source
      # fidelity by itself. Same physical tile categories in both views.
      R[kind+'_unique_pattern_sum']+=len(np.unique(B.astype(np.uint8).reshape(n,-1),axis=0))
+    source_wall_hue=hue(patches.mean((2,3)));visible_hue=hue(pimg.mean((2,3)))
+    for h,name in enumerate(('warm','green','blue','gray')):
+     mm=wall&(source_wall_hue==h);R['wall_'+name+'_tiles']+=int(mm.sum());R['wall_'+name+'_hue_correct']+=int((mm&(visible_hue==h)).sum())
     R['floor_tiles']+=int(floor.sum());R['floor_hue_correct']+=int((floor&(hue(pimg.mean((2,3)))==source_hue)).sum())
   # Source-only landmark choice: brightest ceiling, blue walls,
   # near detail, and broad room. Keep separate matched visual evidence.
@@ -94,7 +106,7 @@ for k in ['ceiling','blue','amber','broad','detail']:
    chosen.append(r);break
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',18)
 gallery=Image.new('RGB',(1576,340*len(chosen)+62),'#13171d');dr=ImageDraw.Draw(gallery)
-for z,name in enumerate(['Source WAD reference (not NES)','V17 actual NES','V18 actual NES']):dr.text((10+522*z,10),name,font=font,fill='white')
+for z,name in enumerate(['Source WAD reference (not NES)','V18 actual NES','V20 actual NES']):dr.text((10+522*z,10),name,font=font,fill='white')
 for j,r in enumerate(chosen):
  for z,im in enumerate([r['ref'],r['old'][24:168],r['new'][24:168]]):gallery.paste(Image.fromarray(im).resize((512,288),Image.Resampling.NEAREST),(10+522*z,42+j*340))
  dr.text((10,334+j*340),f"{r['route']} callback {r['callback']} • identical actual controller pose",font=font,fill='white')

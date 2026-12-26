@@ -1,0 +1,360 @@
+{
+  "baseline_sha256": "9b68394cb29981db4583cc50dc9ff3720272f4baaf990483f310a7bcc5edac43",
+  "candidate_sha256": "6d9603e9f664d7c073fc36ab34f17817c75f7b0806a5ba2e094b18ab9d797118",
+  "changed_patterns": 34,
+  "changed_bytes": 365,
+  "prg_identical": true,
+  "train": [
+    {
+      "true_blue_pixels": 13479,
+      "false_blue_pixels": 12495,
+      "missed_blue_pixels": 627250,
+      "true_nondisplay_pixels": 689496,
+      "pixels": 1342720,
+      "blue_recall": 0.021036975070583663,
+      "nonblue_specificity": 0.9822006265037586,
+      "balanced_accuracy": 0.5016188007871711
+    },
+    {
+      "true_blue_pixels": 327658,
+      "false_blue_pixels": 331933,
+      "missed_blue_pixels": 313071,
+      "true_nondisplay_pixels": 370058,
+      "pixels": 1342720,
+      "blue_recall": 0.5113831276561541,
+      "nonblue_specificity": 0.5271549065443859,
+      "balanced_accuracy": 0.5192690171002701
+    }
+  ],
+  "heldout": [
+    {
+      "true_blue_pixels": 3895,
+      "false_blue_pixels": 4148,
+      "missed_blue_pixels": 180818,
+      "true_nondisplay_pixels": 207619,
+      "pixels": 396480,
+      "blue_recall": 0.02108676703859501,
+      "nonblue_specificity": 0.9804124344208494,
+      "balanced_accuracy": 0.5007496007297222
+    },
+    {
+      "true_blue_pixels": 93306,
+      "false_blue_pixels": 101365,
+      "missed_blue_pixels": 91407,
+      "true_nondisplay_pixels": 110402,
+      "pixels": 396480,
+      "blue_recall": 0.5051404070097936,
+      "nonblue_specificity": 0.5213371299588699,
+      "balanced_accuracy": 0.5132387684843318
+    }
+  ],
+  "patterns": [
+    {
+      "row": 0,
+      "bank": 33,
+      "training_patches": 584,
+      "heldout_patches": 172,
+      "source_training_blue_fraction": 0.4931751462727479,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 0,
+      "bank": 35,
+      "training_patches": 390,
+      "heldout_patches": 120,
+      "source_training_blue_fraction": 0.47415691415178707,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 1,
+      "bank": 31,
+      "training_patches": 750,
+      "heldout_patches": 202,
+      "source_training_blue_fraction": 0.49581600746560345,
+      "old_visible_blue_fraction": 0.015625,
+      "candidate_visible_blue_fraction": 0.515625
+    },
+    {
+      "row": 1,
+      "bank": 32,
+      "training_patches": 386,
+      "heldout_patches": 115,
+      "source_training_blue_fraction": 0.45796050944815825,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.453125
+    },
+    {
+      "row": 1,
+      "bank": 33,
+      "training_patches": 109,
+      "heldout_patches": 29,
+      "source_training_blue_fraction": 0.6011931949960025,
+      "old_visible_blue_fraction": 0.0625,
+      "candidate_visible_blue_fraction": 0.609375
+    },
+    {
+      "row": 2,
+      "bank": 35,
+      "training_patches": 297,
+      "heldout_patches": 103,
+      "source_training_blue_fraction": 0.45997278766309824,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 2,
+      "bank": 36,
+      "training_patches": 728,
+      "heldout_patches": 190,
+      "source_training_blue_fraction": 0.492641220113992,
+      "old_visible_blue_fraction": 0.015625,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 2,
+      "bank": 37,
+      "training_patches": 445,
+      "heldout_patches": 120,
+      "source_training_blue_fraction": 0.4773456596915462,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 3,
+      "bank": 38,
+      "training_patches": 331,
+      "heldout_patches": 104,
+      "source_training_blue_fraction": 0.5302244043996617,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.578125
+    },
+    {
+      "row": 3,
+      "bank": 39,
+      "training_patches": 776,
+      "heldout_patches": 200,
+      "source_training_blue_fraction": 0.45788522683702154,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 3,
+      "bank": 40,
+      "training_patches": 532,
+      "heldout_patches": 176,
+      "source_training_blue_fraction": 0.4613836739803633,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.4375
+    },
+    {
+      "row": 4,
+      "bank": 41,
+      "training_patches": 899,
+      "heldout_patches": 254,
+      "source_training_blue_fraction": 0.4832953376986413,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 4,
+      "bank": 42,
+      "training_patches": 688,
+      "heldout_patches": 218,
+      "source_training_blue_fraction": 0.5289046914636748,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.546875
+    },
+    {
+      "row": 4,
+      "bank": 43,
+      "training_patches": 277,
+      "heldout_patches": 97,
+      "source_training_blue_fraction": 0.42921155190766563,
+      "old_visible_blue_fraction": 0.0625,
+      "candidate_visible_blue_fraction": 0.4375
+    },
+    {
+      "row": 5,
+      "bank": 44,
+      "training_patches": 954,
+      "heldout_patches": 320,
+      "source_training_blue_fraction": 0.4687905505228238,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 5,
+      "bank": 45,
+      "training_patches": 1249,
+      "heldout_patches": 362,
+      "source_training_blue_fraction": 0.5126434312351552,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.515625
+    },
+    {
+      "row": 6,
+      "bank": 45,
+      "training_patches": 787,
+      "heldout_patches": 219,
+      "source_training_blue_fraction": 0.5243565790287925,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.53125
+    },
+    {
+      "row": 6,
+      "bank": 46,
+      "training_patches": 1683,
+      "heldout_patches": 511,
+      "source_training_blue_fraction": 0.4840898859187038,
+      "old_visible_blue_fraction": 0.015625,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 7,
+      "bank": 46,
+      "training_patches": 822,
+      "heldout_patches": 239,
+      "source_training_blue_fraction": 0.5111014570338893,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 7,
+      "bank": 47,
+      "training_patches": 211,
+      "heldout_patches": 57,
+      "source_training_blue_fraction": 0.6042628814831913,
+      "old_visible_blue_fraction": 0.0625,
+      "candidate_visible_blue_fraction": 0.59375
+    },
+    {
+      "row": 7,
+      "bank": 48,
+      "training_patches": 669,
+      "heldout_patches": 191,
+      "source_training_blue_fraction": 0.5514199942829441,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.5625
+    },
+    {
+      "row": 7,
+      "bank": 49,
+      "training_patches": 923,
+      "heldout_patches": 267,
+      "source_training_blue_fraction": 0.46266226591188037,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.453125
+    },
+    {
+      "row": 8,
+      "bank": 46,
+      "training_patches": 824,
+      "heldout_patches": 237,
+      "source_training_blue_fraction": 0.5261002680490164,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.53125
+    },
+    {
+      "row": 8,
+      "bank": 47,
+      "training_patches": 1196,
+      "heldout_patches": 323,
+      "source_training_blue_fraction": 0.5228901853851049,
+      "old_visible_blue_fraction": 0.015625,
+      "candidate_visible_blue_fraction": 0.5625
+    },
+    {
+      "row": 8,
+      "bank": 48,
+      "training_patches": 605,
+      "heldout_patches": 194,
+      "source_training_blue_fraction": 0.4479670710046756,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.4375
+    },
+    {
+      "row": 9,
+      "bank": 50,
+      "training_patches": 1069,
+      "heldout_patches": 279,
+      "source_training_blue_fraction": 0.4301279677092825,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.375
+    },
+    {
+      "row": 9,
+      "bank": 51,
+      "training_patches": 949,
+      "heldout_patches": 307,
+      "source_training_blue_fraction": 0.5572066683430635,
+      "old_visible_blue_fraction": 0.0625,
+      "candidate_visible_blue_fraction": 0.59375
+    },
+    {
+      "row": 9,
+      "bank": 52,
+      "training_patches": 281,
+      "heldout_patches": 97,
+      "source_training_blue_fraction": 0.4744200376561337,
+      "old_visible_blue_fraction": 0.109375,
+      "candidate_visible_blue_fraction": 0.5
+    },
+    {
+      "row": 10,
+      "bank": 52,
+      "training_patches": 445,
+      "heldout_patches": 123,
+      "source_training_blue_fraction": 0.41468007553434244,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.375
+    },
+    {
+      "row": 10,
+      "bank": 53,
+      "training_patches": 522,
+      "heldout_patches": 157,
+      "source_training_blue_fraction": 0.4287569290219263,
+      "old_visible_blue_fraction": 0.03125,
+      "candidate_visible_blue_fraction": 0.40625
+    },
+    {
+      "row": 11,
+      "bank": 54,
+      "training_patches": 270,
+      "heldout_patches": 90,
+      "source_training_blue_fraction": 0.4149845599600429,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.375
+    },
+    {
+      "row": 12,
+      "bank": 55,
+      "training_patches": 50,
+      "heldout_patches": 19,
+      "source_training_blue_fraction": 0.5295755382341645,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.484375
+    },
+    {
+      "row": 13,
+      "bank": 54,
+      "training_patches": 182,
+      "heldout_patches": 66,
+      "source_training_blue_fraction": 0.4715844126205281,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.46875
+    },
+    {
+      "row": 14,
+      "bank": 55,
+      "training_patches": 97,
+      "heldout_patches": 37,
+      "source_training_blue_fraction": 0.4832221190124041,
+      "old_visible_blue_fraction": 0.0,
+      "candidate_visible_blue_fraction": 0.453125
+    }
+  ],
+  "note": "Source blue occupancy display lift. Existing actual blue-family wall banks only, exact source blue mask medoid, no changes to gray/green/warm/floor/HUD/sprite/geometry/CPU. Dark blue is intentionally lifted to native NES palette, not raw RGB matching."
+}

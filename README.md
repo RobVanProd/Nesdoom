@@ -1,93 +1,140 @@
-# Nesdoom V18 — source-perspective art candidate
+# Nesdoom V20 — source wall families and exact native timing repair
 
-A real interactive, reduced E1M1 Hangar cartridge, not a full Doom engine.
-Standard MMC5, real 6502/PPU, 1 MiB PRG ROM + 256 KiB CHR ROM + built-in
-1 KiB extended attributes. The 256×144 game view and 24px live HUD are
-unchanged; the lower black border is still required for timed blank
-publication. No new processor, rendered movie, per-frame host input
-injection or music/audio. Physical NES cartridge not verified.
+Separate research candidate based on V18 (parent commit
+95371b896cbb381f7f906a3f5138a4cb5be5755d). Same standard MMC5 cartridge:
+1 MiB PRG ROM, 256 KiB CHR ROM, built-in 1 KiB ExRAM extended attributes.
+Real 6502/PPU, 256×144 playable scene plus 24px actual live HUD.
+Physical console not qualified. No additional graphics processor, host
+renderer, pre-recorded gameplay or music/audio. Lower black area is the
+necessary timed blank publication interval, not unused visible pixels.
 
-V18 follows the user's supplied 34.73-second 30fps visual reference. That
-clip shows coherent oblique wall panels, ceiling lights, blue computers,
-green pools and a nearly full-height view. It cannot identify the alleged
-cartridge/mapper or demonstrate actual hardware input and 60Hz. Its visual
-pixels are **not** used in the fit. The original owner-supplied WAD is the
-source of all compatible game geometry and textures.
+## Why source wall identity matters
 
-## Changed representation
+The user's supplied 744×700, 34.733-second video contains 1,042 frames
+at 30fps, with coherent perspective wall panels, bright blue displays,
+floor grids and lights. Video alone does not determine its machine,
+mapper, input path or verified native 60Hz. Benj Edwards explains the
+BX3D scene codec on his project page (https://www.bxfoundry.com/bx3d/):
+River Fork stores 32 precomputed camera directions and reuses 8x8 tiles,
+while actual character position and occlusion are live. That is useful
+architecture precedent, not independent verification of the user's
+third-party Doom footage or full original Doom.
 
-The previous V17 changed floor color but used only four rough wall
-material groups and fixed row-bank medoids. V18 keeps all 6,144 geometric
-appearance IDs, collision, source gate ordering, state records, whole
-controller/physics/actor behavior, live floor selector bytes and lower
-three appearance rows. It learns **both the actual reusable 8x8 pattern
-and which pattern/palette each source perspective strip selects**, for
-top 15 rows. The final offline structured source-medoid fit promotes
-actual visible texture edges, not pixel-error-only averages. Two earlier
-mean-oriented attempts were rejected for excessive smoothing.
+In our V18, 11,519 source center directions use the same appearance 2610
+for COMPTILE, yet the broadly grouped material and palette fitting often
+selects gray or green pixels for a black-and-blue original screen.
+Sixty independent source rays confirmed COMPTILE at all 1,080 sampled
+wall-row centers. Local gray patches are portions of that same source
+texture, not proof that the texture name changes. The V20 offline
+exporter classifies *actual original WAD texture mean colors* into
+warm/green/blue/gray before projection and appearance grouping, replacing
+the old broad filename-based groups and using a true blue-wall palette.
+Physical map.bin and physics.bin reproduce byte-for-byte.
 
-Source fit uses 37,148 actual original-WAD rays in 2,521 disjoint training
-cells and 11,096 rays from 625 held-out cells. 539,672 fitting and 161,459
-held-out geometry-matched 8x8 patches were collected. No recorded gameplay
-route, third-party video reference image or complete image sequence goes
-into ROM. Top 15 immutable appearance-table pages and native CHR patterns
-change; the only runtime instruction bytes changed are three immediate
-palette operands ($07/$17/$27 warm ramp), same instructions and cycles.
-Actual palette values measured with both stock cores.
+New source appearance packing retains 6,144 geometric strips, 320 dense
+rows and 1,024 phase records. Zero weighted geometry-category mismatch in
+offline codebook substitution. Block dictionary 36,581→34,766 entries;
+raw banks 112→110, freeing 16 KiB without expanding the cartridge. Held-
+out subcell geometric row errors 44,114→43,559/1,271,700. The art fit
+retains source family selector for walls, source WAD perspective patches
+and real measured palette values; training uses whole disjoint source
+cells, no recorded route or third-party video pixels.
 
-## Results
+## The performance failure and exact fix
 
-- Original V17 SHA-256
-  ab7362e3340566dafb6fa172a9785091c6af060761656c526bd622c8dffbe556;
-  V18 1,310,736-byte candidate SHA-256
-  9b51339633ad3f70c9ee39f8c3aeb6f4209d3e5a4f08ac796c9106a227b39e6f.
-- **146,824 actual native callbacks** using 23 controller streams twice,
-  unmodified Nestopia UE d071ee07c39b5501bb7de5122beae05e11649fc6 and
-  FCEUmm b931a1e327064cd62df9f46ef9263172b8f58ef5. All active simulation/
-  publication/NMI counters agree, zero observed late ticks. 140,872
-  corresponding non-title callbacks reproduce exact V17 game world,
-  OAM, item/actor/HUD state. 50,568 player movement segments, 576 legal
-  pursuit edges, 6,912 physical actor substeps, 350 actual shots,
-  60 confirmed hits, zero tested source wall/closed gate crossings,
-  source-blocked shots, actor/OAM/marker/clearance violations.
-- Independent native actual RGB audit: 237 unsnapped route poses per
-  core, 89,223 common source-wall tiles per core. Nestopia actual wall
-  raw RGB MSE **2400.85→1620.53**, gradient MSE **797.40→251.39**;
-  FCEUmm **2329.58→1689.96**, gradient **608.65→237.80**.
-  Wall edge energy shifts toward source rather than disappearing:
-  Nestopia 22.04→9.39 vs source 7.30; FCEUmm 17.77→8.80.
-  Common source-floor hue matches are unchanged on both (95.71% and
-  92.94%, separate core RGB decoders). Ceiling RGB and gradient scores
-  improve, but local structure correlation falls; ceiling is not solved.
-- Source-heldout offline wall patch RGB MSE 3029.75→1224.20,
-  gradient MSE 1802.27→400.60, actual edge energy 36.93→10.65 versus
-  source 14.47. Earlier means drove edge energy near 1–2 and were
-  not promoted. V18 is a measured art improvement, **not a claim
-  that the output matches the video's high-quality 3D surfaces**.
-  The matched actual source/native gallery exposes residual blue
-  computer wall identity and large panel perspective differences.
-- Actual selected immutable CHR and RGB raster proof: 14,570,496 exact
-  held-out pixels per independent core, excluding sprites and live
-  floor. One fixed previous-callback presentation lag, no per-frame
-  convenient alignment. Minimum prepublication margin **63 CPU cycles**,
-  five instrumented stress/route runs, max publication 7,094 cycles.
-  V16 remains the broader-margin 448-cycle fallback. Actual distinct
-  scenery on 53,903/61,941 moving/turning callbacks per core (~87%);
-  native 60.09881390 Hz publication is not every RGB frame distinct.
+The first V20 candidate missed the actual publication for one callback
+on combat-type1-9, despite zero reported late flags: native publication
+counter was one behind at callback1725. Logic completed at cycle22,679,
+after the sprite-zero deadline near22,498. That candidate was not
+qualified. The optimized 6502 floor sampler keeps the world-coordinate
+low-byte in X and avoids checking an already-known occupied first floor
+column twice. All actual prior texture/palette selector values are
+computed identically; no change to collision, terrain or floor law.
 
-## Build and controls
+Direct native read-only RAM on stress and the hard route through the
+failed simulation stage: **3,515,392 display bytes**, 659,136 bottom
+floor row bytes and all OAM bytes compared with zero differences.
+17,583 aligned active stage world/display checks also exact. Hard
+callback1725 now finishes by cycle22,255 and publishes on the same
+callback; five observed hardest routes retain a minimum **245-cycle**
+prepublication margin, max publication 7,035 cycles. V18 min63 and V16 min448. No universal deadline
+claim or physical cartridge test.
 
-Bring your own legal source DOOM1.WAD or owner's supplied zip. WAD SHA-256
+## Native qualification
+
+- Final 1,310,736-byte ROM SHA-256
+  9b68394cb29981db4583cc50dc9ff3720272f4baaf990483f310a7bcc5edac43.
+  Full source rebuild of optimized base reproduced
+  f0be6e5b912bee7f46abd5bc0501b9de60c8dc0d84be37071b2e9cba731e220c;
+  deterministic independent complete art refit reproduces final exact SHA.
+- **146,824 native callbacks**, 23 input streams each on stock Nestopia UE
+  d071ee07c39b5501bb7de5122beae05e11649fc6 and FCEUmm
+  b931a1e327064cd62df9f46ef9263172b8f58ef5. All active NMI, simulation
+  and publication counters agree, zero misses. 140,872 corresponding
+  non-title callbacks have exact V18 game world/OAM/actor/item/HUD state.
+  50,568 player movement segments, 576 legal pursuit edges, 6,912
+  actor substeps, 350 shots/60 confirmed hits; zero tested source wall/
+  closed-gate crossings, blocked hits, clearance, illegal/dead motion,
+  actor overlaps, marker or OAM violations.
+- Across 1,167 independently sampled actual unsnapped poses, source
+  wall-family selectors correct 155,476→403,594/458,621
+  (**33.90→88.00%**). Blue source-wall family 166→15,028/17,413;
+  incorrect blue labels on other source wall families 468→589.
+  Common floor selector matches equal at 116,906. These numbers refer to
+  actual source texture family identity, not perfect RGB or per-pixel
+  reconstruction.
+- Independently observed source ray/tile-center geometry accuracy is
+  ~96.69% for both, not strict identical visual geometry: 649,976→649,954
+  of 672,192. New candidate has 123 additional false-open sampled row
+  centers and 101 fewer false-wall centers. Real source collision and
+  movement controls remain exact, not universally pixel-perfect walls.
+- Actual immutable ROM raster prediction matches 14,570,496 held-out
+  scene pixels per stock core; live HUD 7,643,136 held-out pixels per
+  core (HP99→71→31→0→99 face and reset state). One fixed preceding
+  callback presentation lag, no arbitrary frame alignment.
+- Actual RGB comparison of 237 independent unsnapped poses/core and
+  89,223 common unobscured source wall tiles: V20 family labels improve,
+  but raw wall RGB MSE regresses versus V18 (Nestopia 1620.5→2130.8;
+  FCEUmm 1689.96→2134.83); local structure correlation also falls
+  slightly. Ceiling raw MSE improves (2232.91→1650.28 and
+  1814.27→1238.43), wall-edge gradients mixed; actual floor hue
+  accuracy unchanged. Native matched gallery is the honest visual
+  evidence, not just source label gains.
+- Optional blue display lift changed 34 existing CHR patterns and only
+  365 ROM bytes, all CPU/geometry bytes identical. Actual source-blue
+  wall tile hue matches 48→1035/1081 on each core, but false-blue local
+  hue rises 134→1421; only 127 outside source-blue texture family
+  (versus15). Independent within-texture pixel mask specificity falls
+  98.04→52.13%, so not promoted as source-pixel fidelity or as default
+  qualified ROM. The visual study appears in the separate fourth
+  gallery column; no full native qualification claimed for optional.
+  V20 changes room material representation, not the architectural
+  limitation that projected surfaces have coarse 8-pixel strips.
+  V20 is not equivalent to the submitted third-party visual demo.
+- Actual distinct scenery on 53,886/61,941 movement/turn callbacks per
+  core (~87%), native 60.09881390 Hz actual publication versus pixel
+  changes explicitly separate. This is a reduced E1M1 game engine,
+  not all Doom levels/weapons/AI, full original executable or arbitrary
+  WAD support. V16/V17/V18 preserved.
+
+## Build and scope
+
+Bring your own legal DOOM1.WAD or owner's original supplied zip. WAD SHA
 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
-Run make v18 WAD=/path/to/DOOM1.WAD with cc65, C++ compiler, Python
-NumPy/SciPy/Pillow/scikit-learn (tested sklearn 1.8.0). Ordinary
-make still builds V17. The source repo deliberately excludes ROM,
-WAD, art arrays, native private image/video, and copyrighted music.
-The private proof contains reproducible actual pad/trace and observed
-visual evidence. Start begins/restarts, D-pad forward/back or turn,
-A fires, B opens usable doors.
+Run make WAD=/path/to/DOOM1.WAD (or make v20) with cc65, C++ compiler,
+Python NumPy/SciPy/Pillow/scikit-learn (tested sklearn1.8.0).
+Controller: Start begins/restarts; D-pad up/down forward/back and
+left/right turn; A fires; B uses doors. Silent. 12 selected local
+pursuing monsters, 23 reachable pickups, bounded multi-hit health,
+one most recent displayed corpse. Source repository excludes WAD,
+generated ROM/art, private video/images and training arrays.
 
-Reduced engine has E1M1 geometry, 12 selected local pursuing monsters,
-23 reachable pickups, multi-hit combat, one visible most-recent corpse,
-source-linked HUD. No full DOS WAD engine/all maps/weapons/AI, pixel-perfect
-source imagery, unbounded controller or physical-cartridge proof.
+The 1MiB-CHR regional art experiment (V19 using real standard MMC5
+$5130 global upper CHR bits; https://www.nesdev.org/wiki/MMC5) is
+rejected: exact native paged raster on both cores, 49-cycle margin,
+but strict boundary-safe source wall MSE gain only 0.17%; more
+cartridge memory alone did not solve source identity. V20 uses the
+original 256KiB CHR hardware scope. Optional blue display study
+explicitly separate from qualified main; see evidence and final
+comparison. Do not interpret an optional stylized brightening as
+source-pixel fidelity or qualified gameplay.

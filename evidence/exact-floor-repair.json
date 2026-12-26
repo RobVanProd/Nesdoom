@@ -1,0 +1,28 @@
+{
+  "combat-type1-11": {
+    "compared_active_callbacks": 3074,
+    "floor_display_and_world_mismatch": 0,
+    "scope": "whole route"
+  },
+  "combat-type1-9": {
+    "compared_active_callbacks": 1606,
+    "floor_display_and_world_mismatch": 0,
+    "scope": "through failing sim stage"
+  },
+  "hud-death-reset": {
+    "compared_active_callbacks": 3671,
+    "floor_display_and_world_mismatch": 0,
+    "scope": "whole route"
+  },
+  "stress": {
+    "compared_active_callbacks": 5260,
+    "floor_display_and_world_mismatch": 0,
+    "scope": "whole route"
+  },
+  "tour": {
+    "compared_active_callbacks": 3972,
+    "floor_display_and_world_mismatch": 0,
+    "scope": "whole route"
+  },
+  "total": 17583
+}

@@ -206,7 +206,7 @@ def compositetexture(want):
 # rather than arbitrary generic steel/brick/computer textures. Preserve
 # the WAD's shadows and midtones rather than forcing every texel bright.
 for m in range(4):
- im=compositetexture(('STARTAN3','BROWNGRN','COMPUTE2','DOOR3')[m]).resize((16,48),Image.Resampling.LANCZOS).convert('L')
+ im=compositetexture(('STARTAN3','BROWNGRN','COMPTILE','STARGR1')[m]).resize((16,48),Image.Resampling.LANCZOS).convert('L')
  values=sorted(im.getdata())
  levels=[values[len(values)*p//100] for p in (12,49,86)]
  for phase in range(2):
@@ -311,7 +311,7 @@ import copy
 game=copy.deepcopy(bg)
 # Rehome all plane/step/lintel tiles before replacing the wall area.
 for i in range(32):game[208+i]=copy.deepcopy(bg[128+i])
-for m,name_ in enumerate(('STARTAN3','BROWNGRN','COMPUTE2','DOOR3')):
+for m,name_ in enumerate(('STARTAN3','BROWNGRN','COMPTILE','STARGR1')):
  tex=compositetexture(name_).convert('L');tw,th=tex.size
  values=sorted(tex.getdata());levels=[values[len(values)*p//100] for p in (12,49,86)]
  # Far texture tiles preserve larger coverage; near tiles sample small

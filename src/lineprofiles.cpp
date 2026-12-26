@@ -57,7 +57,7 @@ int main(int argc,char**argv){
     int f0=secs[sec].floor,c0=currentCeil(sec);int rt=srow(c0,eye,e.t),rb=srow(f0,eye,e.t),top=clamp(rt),bot=clamp(rb);int lo=max(r.low,min(r.high,top)),hi=max(lo,min(r.high,bot));
     for(int k=hi;k<r.high;k++)r.floorCat[k]=secs[sec].surf;
     r.low=lo;r.high=hi;
-    auto phase=[&](int mat){static int width[]={128,64,256,64};double u=(side?1-e.u:e.u)*L.len+sd.xoff;int ph=(int)std::floor(4*u/width[mat]);return (ph%4+4)%4;};
+    auto phase=[&](int mat){static int width[]={128,64,128,64};double u=(side?1-e.u:e.u)*L.len+sd.xoff;int ph=(int)std::floor(4*u/width[mat]);return (ph%4+4)%4;};
     if(other<0||(L.flags&1)){
      nearDist=min(nearDist,e.t);
      int m=sd.mid;baseId=terminal(r,r.low,r.high,m,phase(m),e.t,rt,rb,255);done=true;break;

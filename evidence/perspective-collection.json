@@ -2,11 +2,11 @@
   "appearances": 6144,
   "train_cells": 2521,
   "heldout_cells": 625,
-  "train_rays": 37148,
-  "heldout_rays": 11096,
-  "train_patches": 539672,
-  "heldout_patches": 161459,
-  "source_train_appearances": 5658,
-  "source_heldout_appearances": 3666,
+  "train_rays": 35291,
+  "heldout_rays": 10530,
+  "train_patches": 512233,
+  "heldout_patches": 153209,
+  "source_train_appearances": 5588,
+  "source_heldout_appearances": 3525,
   "note": "Whole-cell holdout, 8px actual source direction strips, open source doors, same selected geometry category at center, no video/gameplay routes used."
 }

@@ -1,0 +1,42 @@
+{
+  "combat-type1-11": {
+    "callbacks": 3074,
+    "logic_max_cycles": 21553,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 266,
+    "floor_median_cycles": 2835.0,
+    "late": 0
+  },
+  "combat-type1-9": {
+    "callbacks": 1883,
+    "logic_max_cycles": 21586,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 238,
+    "floor_median_cycles": 2678,
+    "late": 0
+  },
+  "hud-death-reset": {
+    "callbacks": 3671,
+    "logic_max_cycles": 19387,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 2436,
+    "floor_median_cycles": 3276,
+    "late": 0
+  },
+  "stress": {
+    "callbacks": 5260,
+    "logic_max_cycles": 20948,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 875,
+    "floor_median_cycles": 2853.5,
+    "late": 0
+  },
+  "tour": {
+    "callbacks": 3972,
+    "logic_max_cycles": 20951,
+    "publication_max_cycles": 7035,
+    "min_to_publish_cycles": 868,
+    "floor_median_cycles": 2929.0,
+    "late": 0
+  }
+}

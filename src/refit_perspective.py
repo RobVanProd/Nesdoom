@@ -9,7 +9,7 @@ import argparse,json,hashlib,collections,re,sys
 from pathlib import Path
 import numpy as np
 from sklearn.cluster import MiniBatchKMeans
-p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('build');p.add_argument('samples');p.add_argument('output');p.add_argument('out');p.add_argument('--ceiling-cap',type=int,default=12);p.add_argument('--style',choices=['balanced','contrast','structured'],default='balanced');p.add_argument('--warm-palette',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('build');p.add_argument('samples');p.add_argument('output');p.add_argument('out');p.add_argument('--ceiling-cap',type=int,default=12);p.add_argument('--style',choices=['balanced','contrast','structured'],default='balanced');p.add_argument('--warm-palette',action='store_true');p.add_argument('--fixed-family',action='store_true');a=p.parse_args()
 out=Path(a.out);out.mkdir(exist_ok=True,parents=True);b=Path(a.build)
 orig=Path(a.baseline).read_bytes();ROM=bytearray(orig)
 assert orig[:4]==b'NES\x1a' and len(orig)==16+1048576+262144
@@ -117,7 +117,7 @@ for r in range(H):
   if a.warm_palette and kind==3:
    color=means[ids].mean((1,2));warm=(color[:,0]>color[:,2]+12)&(color[:,0]>color[:,1]+4)
    Pcost[warm,0]*=.78
-  pref=np.full(len(ids),3) if kind==2 else np.argmin(Pcost,axis=1)
+  pref=np.full(len(ids),3) if kind==2 else (C[ids,r]>>6) if a.fixed_family else np.argmin(Pcost,axis=1)
   kinds=sorted(set(pref.tolist()));mass={i:float(weight[ids[pref==i]].sum()) for i in kinds}
   K=allocate(kinds,mass,budgets[kind])
   pieces=[]
@@ -174,6 +174,10 @@ for r in range(H):
   if a.style=='structured':
    pl=im@L;ee=np.mean(np.abs(np.diff(pl,axis=1)),axis=(1,2))+np.mean(np.abs(np.diff(pl,axis=2)),axis=(1,2))
    e0=energy[ids];d+=F.shape[1]*(6*np.maximum(0,.72*e0[:,None]-ee[None,:])**2 + 2*np.maximum(0,ee[None,:]-1.6*e0[:,None]-3)**2)
+  if a.fixed_family:
+   same=(C[ids,r]>>6)[:,None]==np.array([p for _,p,_ in pieces])[None,:] if kind==3 else np.ones(d.shape,bool)
+   d[~same]=np.inf
+   assert np.all(np.isfinite(d).any(axis=1))
   best=np.argmin(d,axis=1)
   for i,j in zip(ids,best):
    bank,pidx,pat=pieces[j];newC[i,r]=pidx*64+bank
@@ -244,5 +248,5 @@ def evaluate(kind):
   names=['raw_rgb_mse','gradient_mse','candidate_edge_energy','source_edge_energy','luma_structure_corr']
   result[label]={'patches':Npatch,'source_occurrence_weight':float(n0),'old':dict(zip(names,vals[0]/Npatch)),'new':dict(zip(names,vals[1]/Npatch)),'weighted_old':dict(zip(names,weighted[0]/n0)),'weighted_new':dict(zip(names,weighted[1]/n0))}
  return result
-report=dict(baseline_sha256=hashlib.sha256(orig).hexdigest(),candidate_sha256=hashlib.sha256(ROM).hexdigest(),same_capacity=len(orig)==len(ROM),chr_changed_bytes=int(chg[S:].sum()),prg_changed_bytes=int(chg[16:S].sum()),same_geometry=True,floor_and_bottom_exact=True,appearance_ids=N,art_rows=H,style=a.style,warm_palette=a.warm_palette,palette_operand_offset=palette_off,rows=reports,wall=evaluate(3),ceiling=evaluate(2),note='Non-art storage byte-identical; optional three palette immediate operands only, with identical instructions and timing. Whole-cell-heldout owner source perspective strips. Native RGB and input qualification separate.')
+report=dict(baseline_sha256=hashlib.sha256(orig).hexdigest(),candidate_sha256=hashlib.sha256(ROM).hexdigest(),same_capacity=len(orig)==len(ROM),chr_changed_bytes=int(chg[S:].sum()),prg_changed_bytes=int(chg[16:S].sum()),same_geometry=True,floor_and_bottom_exact=True,appearance_ids=N,art_rows=H,style=a.style,fixed_source_family=a.fixed_family,warm_palette=a.warm_palette,palette_operand_offset=palette_off,rows=reports,wall=evaluate(3),ceiling=evaluate(2),note='Non-art storage byte-identical; optional three palette immediate operands only, with identical instructions and timing. Whole-cell-heldout owner source perspective strips. Native RGB and input qualification separate.')
 (out/'art-fit.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items()if k!='rows'},indent=2))

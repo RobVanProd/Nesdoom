@@ -7,8 +7,18 @@ from source_view import Wad
 w=Wad(sys.argv[1]);d=Path(sys.argv[2]);g=json.load(open(d/'layout.json'));S=g['stride'];raw=(d/'physics.bin').read_bytes()
 assert w.doors==g['door_ids'],(w.doors,g['door_ids'])
 def name(t):return t.rstrip(b'\0').decode()
+# Source wall family is assigned from actual WAD texture pixels, not
+# filename prefix. This prevents the old broad COMP/TEK/METAL group
+# from aliasing blue computer surfaces with physically unrelated gray.
+from functools import lru_cache
+@lru_cache(None)
 def mat(t):
- return 0 if t.startswith(('STARTAN','STARG','STARB','GRAY')) else 1 if t.startswith(('BROWN','STONE','BRICK','SLAD')) else 2 if t.startswith(('COMP','TEK','METAL')) else 3
+ if t=='-':return 3
+ R,G,B=map(float,w.texture(t.encode()).mean((0,1)))
+ if B>max(R,G)+10:return 2
+ if G>R+3 and G>B+7:return 1
+ if R>B+12 and R>G+3:return 0
+ return 3
 # Fit source flat color classes to the four existing hardware palettes,
 # separating actual warm earth/wood from actual green nukage.
 from functools import lru_cache

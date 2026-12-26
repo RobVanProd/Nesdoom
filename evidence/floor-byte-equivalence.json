@@ -1,0 +1,18 @@
+{
+  "combat-type1-9": {
+    "callbacks": 1606,
+    "actual_display_bytes_compared": 822272,
+    "display_byte_differences": 0,
+    "floor_row_bytes_compared": 154176,
+    "floor_byte_differences": 0,
+    "OAM_byte_differences": 0
+  },
+  "stress": {
+    "callbacks": 5260,
+    "actual_display_bytes_compared": 2693120,
+    "display_byte_differences": 0,
+    "floor_row_bytes_compared": 504960,
+    "floor_byte_differences": 0,
+    "OAM_byte_differences": 0
+  }
+}

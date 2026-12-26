@@ -5,7 +5,7 @@ LD65 ?= ld65
 BUILD ?= build
 WAD ?= DOOM1.WAD
 .PHONY: all
-all: $(BUILD)/Nesdoom-v17-source-materials.nes
+all: $(BUILD)/Nesdoom-v20-family.nes
 $(BUILD)/tables.inc: $(WAD) src/convert.py
 	mkdir -p "$(BUILD)"
 	$(PYTHON) src/convert.py "$(WAD)" "$(BUILD)"
@@ -34,15 +34,21 @@ $(BUILD)/hud.inc: src/hud.py $(BUILD)/tiles-exram-rich.chr
 	$(PYTHON) src/hud.py "$(WAD)" "$(BUILD)" > "$(BUILD)/hud-generation.json"
 $(BUILD)/tiles-exram-hud.chr: $(BUILD)/hud.inc
 	@test -f "$@" || $(PYTHON) src/hud.py "$(WAD)" "$(BUILD)" > "$(BUILD)/hud-generation.json"
-$(BUILD)/Nesdoom-v17-source-materials.nes: src/game.s src/cart.cfg $(BUILD)/region.inc $(BUILD)/hud.inc $(BUILD)/tiles-exram-hud.chr
+$(BUILD)/Nesdoom-v20-family-base.nes: src/game.s src/cart.cfg $(BUILD)/region.inc $(BUILD)/hud.inc $(BUILD)/tiles-exram-hud.chr
 	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
 	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"
 
-# V18: owner-WAD perspective texture dictionary fitted offline;
-# original V17 source/physics and cartridge build remain intact.
-.PHONY: v18
-v18: $(BUILD)/Nesdoom-v18-structured.nes
-$(BUILD)/perspective-patches.npz: $(BUILD)/Nesdoom-v17-source-materials.nes src/collect_perspective.py verify/source_view.py
+# V20: source-wall-family geometry and fitted texture dictionary;
+# physical source geometry and controller validation remain separate.
+.PHONY: v20
+v20: $(BUILD)/Nesdoom-v20-family.nes
+$(BUILD)/perspective-patches.npz: $(BUILD)/Nesdoom-v20-family-base.nes src/collect_perspective.py verify/source_view.py
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) src/collect_perspective.py "$(WAD)" "$(BUILD)" "$@" --workers 7 --train 10 --held 4 > "$(BUILD)/perspective-collection.json"
-$(BUILD)/Nesdoom-v18-structured.nes: $(BUILD)/Nesdoom-v17-source-materials.nes $(BUILD)/perspective-patches.npz src/refit_perspective.py
-	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) src/refit_perspective.py "$(BUILD)/Nesdoom-v17-source-materials.nes" "$(BUILD)" "$(BUILD)/perspective-patches.npz" "$@" "$(BUILD)/perspective-art" --style structured --warm-palette > "$(BUILD)/perspective-fit.json"
+$(BUILD)/Nesdoom-v20-family.nes: $(BUILD)/Nesdoom-v20-family-base.nes $(BUILD)/perspective-patches.npz src/refit_perspective.py
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PYTHON) src/refit_perspective.py "$(BUILD)/Nesdoom-v20-family-base.nes" "$(BUILD)" "$(BUILD)/perspective-patches.npz" "$@" "$(BUILD)/perspective-art" --style structured --warm-palette --fixed-family > "$(BUILD)/perspective-fit.json"
+
+# Optional visual experiment only: not the default fidelity candidate.
+.PHONY: v20-blue-display-study
+v20-blue-display-study: $(BUILD)/Nesdoom-v20-blue-displays.nes
+$(BUILD)/Nesdoom-v20-blue-displays.nes: $(BUILD)/Nesdoom-v20-family.nes src/blue_display_art.py
+	$(PYTHON) src/blue_display_art.py "$(BUILD)/Nesdoom-v20-family.nes" "$(BUILD)/perspective-art" "$(BUILD)/perspective-patches.npz" "$@" "$(BUILD)/blue-display-study.json"

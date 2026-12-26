@@ -1745,46 +1745,49 @@ floor:
  sta camU
  lda fy
  sta camV
-.macro floorSample R,I
-.local pair2,step
- ; Constant column indices: no loop counter or indexed stores. The
- ; composed source-floor microtile table is the exact prior two lookups.
- lda rayMeta+2*I
- ora rayMeta+2*I+1
- and #(1<<(R-12))
- beq step
+.macro floorTexture R
  lda floV
  and #$f0
- ldy floU
- ora shiftr4,y
+ ora shiftr4,x
  tay
  lda .ident(.sprintf("exFloor%d",R)),y
  sta temps
- lda rayMeta+2*I
- and #(1<<(R-12))
- beq pair2
- lda display+32*(R-2)+2*I
+.endmacro
+.macro floorApply R,I
+ lda display+32*(R-2)+I
  and #$c0
  ora temps
  tay
  lda .ident(.sprintf("exFloorApply%d",R)),y
- sta display+32*(R-2)+2*I
-pair2:
+ sta display+32*(R-2)+I
+.endmacro
+.macro floorSample R,I
+.local first,step
+ ; Exact source selector: the first occupancy test is never repeated.
+ ; X retains floU throughout the entire row; floor texture and palette
+ ; table results are the original exact composition for either column.
+ lda rayMeta+2*I
+ and #(1<<(R-12))
+ bne first
  lda rayMeta+2*I+1
  and #(1<<(R-12))
  beq step
- lda display+32*(R-2)+2*I+1
- and #$c0
- ora temps
- tay
- lda .ident(.sprintf("exFloorApply%d",R)),y
- sta display+32*(R-2)+2*I+1
+ floorTexture R
+ floorApply R,2*I+1
+ jmp step
+first:
+ floorTexture R
+ floorApply R,2*I
+ lda rayMeta+2*I+1
+ and #(1<<(R-12))
+ beq step
+ floorApply R,2*I+1
 step:
  .if I<>15
+ txa
  clc
- lda floU
  adc floD
- sta floU
+ tax
  clc
  lda floV
  adc floE
@@ -1796,7 +1799,7 @@ step:
  clc
  lda U,y
  adc camU
- sta floU
+ tax
  clc
  lda V,y
  adc camV

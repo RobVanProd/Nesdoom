@@ -650,23 +650,23 @@
   "actual_motion_RGB_distinct_hash_counts": {
     "nestopia": {
       "turn_callbacks": 36659,
-      "turn_distinct_scene_hash": 30642,
+      "turn_distinct_scene_hash": 30627,
       "translation_callbacks": 23264,
-      "translation_distinct_scene_hash": 21440,
+      "translation_distinct_scene_hash": 21439,
       "stationary_callbacks": 7721,
       "stationary_distinct_scene_hash": 10,
       "both_callbacks": 2018,
-      "both_distinct_scene_hash": 1821
+      "both_distinct_scene_hash": 1820
     },
     "fceumm": {
       "turn_callbacks": 36659,
-      "turn_distinct_scene_hash": 30642,
+      "turn_distinct_scene_hash": 30627,
       "translation_callbacks": 23264,
-      "translation_distinct_scene_hash": 21440,
+      "translation_distinct_scene_hash": 21439,
       "stationary_callbacks": 7723,
       "stationary_distinct_scene_hash": 10,
       "both_callbacks": 2018,
-      "both_distinct_scene_hash": 1821
+      "both_distinct_scene_hash": 1820
     }
   },
   "note": "Actual native scenery RGB hashes exclude the central gun/HUD portions according to the authentic frontend. One measured callback offset, identical actual input. A changing camera can still map to the same coarse pixels; native 60Hz publication is not a claim of distinct RGB on every tick."

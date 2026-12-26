@@ -187,3 +187,21 @@ hud_qualification.py and raster_audit.py as in V17. The actual new
 palette values are independently learned by RGB audit.
 For cycle data set CYCLES=1 on verifycycle, then
 python verify/cycle_summary.py path/to/cycle/logs.
+
+## V20 wall family + exact timing qualification
+Build using make v20 WAD=owner-provided-input (default make also V20).
+This includes original WAD texture-family export, bounded packed
+geometry, exact native floor assembly, and structured source-family
+art fitting. The separate v20-blue-display-study target is an optional
+appearance-only experiment, not the main ROM.
+
+Run the original 23 ordinary controller files on both pinned cores,
+collect read-only full RAM. Use gameplay_preservation.py and
+hud_qualification.py for physical world, OAM, item/actor/combat parity.
+Use source_family_audit.py with the original material panel and both
+build metadata directories (actual art output rows/appearance arrays +
+original region.inc/layout.json). Native_family_threeway.py compares
+actual RGB across V18, V20 main and optional blue study on fixed
+unsnapped controller poses. Static raster audit now uses
+base 105, outer 4, bottom-base 6144, height 18. Cycle observer
+CYCLES=1; cycle_summary.py reports actual marker deltas.

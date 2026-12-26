@@ -1,0 +1,61 @@
+{
+  "baseline_sha256": "9b51339633ad3f70c9ee39f8c3aeb6f4209d3e5a4f08ac796c9106a227b39e6f",
+  "candidate_sha256": "1138e024b3c5869906e1042f0388029bcb1ae9a0762dafe24f5ca81668145281",
+  "chr_bytes": 1048576,
+  "prg_bytes": 1048576,
+  "thresholds": [
+    68,
+    97,
+    111
+  ],
+  "cells_per_region": [
+    719,
+    1180,
+    464,
+    783
+  ],
+  "boundary_policy": "freeze",
+  "source_boundary_cells": 167,
+  "boundary_locked_patterns": 784,
+  "trampoline_CPU_address": 61696,
+  "restore_CPU_address": 49592,
+  "region_table_CPU_address": 61952,
+  "actual_fixed_PRG_changed_bytes": 311,
+  "heldout": {
+    "2": {
+      "heldout_patches": 25628,
+      "global": {
+        "raw_RGB_MSE": 1874.9008750195098,
+        "gradient_MSE": 326.497001399074,
+        "art_energy": 5.974772852222912,
+        "source_energy": 8.94995742114338,
+        "structure_corr": 0.0727475946186224
+      },
+      "regional": {
+        "raw_RGB_MSE": 1874.2335214413922,
+        "gradient_MSE": 325.3819002401853,
+        "art_energy": 5.963464077091708,
+        "source_energy": 8.94995742114338,
+        "structure_corr": 0.07286891354233682
+      }
+    },
+    "3": {
+      "heldout_patches": 105548,
+      "global": {
+        "raw_RGB_MSE": 1224.1997432447797,
+        "gradient_MSE": 400.60133659567214,
+        "art_energy": 10.650811308895005,
+        "source_energy": 14.465582565219142,
+        "structure_corr": 0.08506869174678115
+      },
+      "regional": {
+        "raw_RGB_MSE": 1222.1588542653578,
+        "gradient_MSE": 400.17529228407926,
+        "art_energy": 10.65268029341508,
+        "source_energy": 14.465582565219142,
+        "structure_corr": 0.08495434783346868
+      }
+    }
+  },
+  "note": "Actual $5130 hardware upper two CHR bank bits. Source regional tile patterns only; no geometry/selector/logic changes except bounded commit and reset mapper writes. Distinct larger cartridge; no physical console qualification."
+}

@@ -20,6 +20,7 @@ class Wad:
   t=self.lumps['TEXTURE1']
   for i in range(struct.unpack_from('<I',t)[0]):
    o=struct.unpack_from('<I',t,4+i*4)[0];k,_,w,h,_,n=struct.unpack_from('<8sIhhIh',t,o);self.texdir[k.rstrip(b'\0')]=(w,h,[struct.unpack_from('<hhhhh',t,o+22+10*j) for j in range(n)])
+  self.wall_texture_names=sorted(self.texdir);self.wall_texture_ids={k:i for i,k in enumerate(self.wall_texture_names)}
   self.palette=np.frombuffer(self.lumps['PLAYPAL'][:768],dtype=np.uint8).reshape(256,3)
   self.doors=[]
   for a,b,flags,sp,tag,s1,s2 in self.lines:
@@ -63,7 +64,7 @@ class Wad:
   return im
  def view(self,x,y,yaw,doors,width=256,height=128,angles=None,center_sample=False):
   start=self.sector(x,y);eye=self.heights(start,doors)[0]+40;focal=192.0;horizon=height/2
-  pix=np.zeros((height,width,3),dtype=np.uint8); mask=np.zeros((height,width),np.uint8); depth=np.full((height,width),np.inf); plane_sectors=np.full((height,width),-1,np.int16)
+  pix=np.zeros((height,width,3),dtype=np.uint8); mask=np.zeros((height,width),np.uint8); depth=np.full((height,width),np.inf); plane_sectors=np.full((height,width),-1,np.int16);wall_tex=np.full((height,width),-1,np.int16)
   ang=-yaw*2*math.pi/256
   def cross(ax,ay,bx,by):return ax*by-ay*bx
   for col in range(width):
@@ -94,7 +95,7 @@ class Wad:
     pix[r,col]=(color*fac).astype(np.uint8);mask[r,col]=plane;depth[r,col]=dist;plane_sectors[r,col]=s
    def put_wall(r,t,v,l,sid,name,topz):
     a,b,*_=l;tex=self.texture(name);sx,sy,*_=self.sides[sid];length=math.dist(self.vertices[a],self.vertices[b]);u=int(v*length+sx)%tex.shape[1]
-    z=eye+(horizon-r-.5)*t/focal;vv=int(topz-z+sy)%tex.shape[0];pix[r,col]=(tex[vv,u]*light(sec,t)).astype(np.uint8);mask[r,col]=3;depth[r,col]=t;plane_sectors[r,col]=-1
+    z=eye+(horizon-r-.5)*t/focal;vv=int(topz-z+sy)%tex.shape[0];pix[r,col]=(tex[vv,u]*light(sec,t)).astype(np.uint8);mask[r,col]=3;depth[r,col]=t;plane_sectors[r,col]=-1;wall_tex[r,col]=self.wall_texture_ids.get(name.rstrip(b'\0'),self.wall_texture_ids.get(b'BROWNGRN',-1))
    for t,v,no in events:
     if low>=high:break
     l=self.lines[no];a,b,flags,sp,tag,s1,s2=l
@@ -123,7 +124,7 @@ class Wad:
     for r in range(h2,high):put_wall(r,t,v,l,sid,self.sides[sid][3],nf)
     low,high=l2,h2;sec=nxt;prev=t
    for r in range(low,high):put_plane(r,sec,1 if r>=horizon else 2)
-  self.last_plane_sectors=plane_sectors
+  self.last_plane_sectors=plane_sectors;self.last_wall_textures=wall_tex
   return pix,mask,depth
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('wad');p.add_argument('layout');p.add_argument('trace');p.add_argument('out');p.add_argument('--frames',nargs='+',type=int,required=True);a=p.parse_args();o=Path(a.out);o.mkdir(exist_ok=True,parents=True);w=Wad(a.wad);g=json.load(open(a.layout));rows=list(csv.DictReader(open(a.trace)))

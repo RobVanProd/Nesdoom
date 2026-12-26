@@ -197,7 +197,7 @@ def encoded(old,pairCode):
  pp=[]
  for r,t in enumerate(baseCols[old]):
   # MMC5 applies palette per tile, no 16x16 alias at a ledge.
-  palette=3 if 208<=t<216 else [3,2,1,0][far if r<14 else near] if 216<=t<224 else 0 if 224<=t<232 else 3 if 232<=t<240 else (0,1,1,3)[mat]
+  palette=3 if 208<=t<216 else [3,2,1,0][far if r<14 else near] if 216<=t<224 else 0 if 224<=t<232 else 3 if 232<=t<240 else (0,1,2,3)[mat]
   pp.append(palette*64+rowMap[r][t+256 if 216<=t<224 and palette!=3 else t])
  q=tuple(pp),baseMeta[old]
  if q not in newKeys:
