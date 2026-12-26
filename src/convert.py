@@ -286,17 +286,22 @@ def metasprite(k,base,w,h):
    r,g,b,a=im.getpixel((x,y));l=.299*r+.587*g+.114*b;c=0 if a<96 else (1 if l<lo else 2 if l<hi else 3)
    sp[base+(y//8)*(w//8)+x//8][y%8][x%8]=c
 metasprite('PISGA0',1,32,32);metasprite('PISGB0',17,32,32);metasprite('PISFA0',33,16,16)
-for m,typ in enumerate(('SPOS','POSS','TROO')):
- for sz,(w,h) in enumerate(((8,16),(16,24),(24,32))):
-  metasprite(typ+'A1',40+m*24+(0,2,8)[sz],w,h)
 metasprite('PISGA0',128,48,40);metasprite('PISGB0',158,48,40)
 # Original supplied-WAD pickup billboards, bounded four-sprite allocation
 # at native 16x16 or single 8x8 distance LOD. Unused actor CHR slots.
 for k,name_ in enumerate(('BON1A0','STIMA0','MEDIA0','CLIPA0','AMMOA0')):
  metasprite(name_,192+4*k,16,16)
  metasprite(name_,212+k,8,8)
-sp[120]=[[0]*8 for _ in range(8)]
-for a,b in ((3,0),(3,1),(3,5),(3,6),(0,3),(1,3),(5,3),(6,3)):sp[120][b][a]=2
+# Source actors with a wider upper-body LOD. Narrower alternatives
+# retain real projected feet when scanline or OAM capacity is limited.
+for name_,bases in [('SPOSA1',(40,58,70,78,81)),('POSSA1',(85,103,115,123,0))]:
+ for base,(ww,hh) in zip(bases,((24,48),(16,48),(16,32),(8,24),(8,32))):
+  if base:metasprite(name_,base,ww,hh)
+for name_,base in [('SPOSB1',217),('POSSB1',235)]:
+ metasprite(name_,base,24,48)
+# Source pistol/crosshair never shares those actor tile slots.
+sp[37]=[[0]*8 for _ in range(8)]
+for a,b in ((3,0),(3,1),(0,3),(3,5),(3,6),(5,3),(6,3)):sp[37][b][a]=2
 # A separate ordinary 8KiB CHR-ROM bank for the live view allows
 # title logo tiles to be reused for more actual texture samples.
 # Same sprite pattern table in both banks.

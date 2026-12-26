@@ -1,10 +1,13 @@
 {
-  "rom_sha256": "285eb08f2181096e6d13e9483fbea1516e53263ba0d608bc683e14db0e3b1801",
+  "rom_sha256": "c223726f3d12f92670e71e6425e8be297a8075a166a2af0674ad3a6d3f075dcb",
   "core_callbacks": 114166,
-  "enemy_steps_two_cores": 382,
+  "enemy_steps_two_cores": 418,
+  "enemy_physical_substeps_two_cores": 4816,
   "player_segments_two_cores": 42978,
-  "stationary_view_actor_OAM_changes": 1,
+  "stationary_peek_actual_sprite_position_changes": 3,
+  "stationary_peek_actual_source_pose_tile_changes": 4,
   "stationary_view_motion_same_when_turning_away": true,
+  "native_scanline_max": 8,
   "occluded_actual_distance": 151.24338828524043,
   "revealed_actual_distance": 143.81085668335336,
   "routes": {
@@ -37,6 +40,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 168,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1115,
@@ -191,12 +203,21 @@
         "player_segments": 1830,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 15,
+        "enemy_steps": 17,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 192,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1367,
@@ -279,6 +300,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 3270,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 3272,
             "enemy": 9,
             "from_node": 105,
@@ -291,6 +320,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3282,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -328,7 +365,7 @@
         "yaw": "128",
         "hp": "83",
         "ammo": "37",
-        "frags": "2",
+        "frags": "1",
         "doors": "13",
         "shots": "3",
         "blocks": "0",
@@ -359,12 +396,21 @@
         "player_segments": 1424,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 19,
+        "enemy_steps": 21,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 241,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -399,6 +445,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -411,6 +465,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -528,7 +590,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -543,7 +605,7 @@
         "yaw": "128",
         "hp": "75",
         "ammo": "87",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -574,12 +636,21 @@
         "player_segments": 1121,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 14,
+        "enemy_steps": 16,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 181,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -614,6 +685,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -626,6 +705,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -703,7 +790,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -718,7 +805,7 @@
         "yaw": "128",
         "hp": "83",
         "ammo": "87",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -749,12 +836,21 @@
         "player_segments": 1114,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 14,
+        "enemy_steps": 16,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 181,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -789,6 +885,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -801,6 +905,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -878,7 +990,7 @@
         "yaw": "128",
         "hp": "91",
         "ammo": "37",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -909,12 +1021,21 @@
         "player_segments": 1213,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 14,
+        "enemy_steps": 16,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 181,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -949,6 +1070,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -961,6 +1090,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -1038,7 +1175,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -1081,7 +1218,7 @@
         "yaw": "128",
         "hp": "92",
         "ammo": "99",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -1112,12 +1249,21 @@
         "player_segments": 1205,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 14,
+        "enemy_steps": 16,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 181,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -1152,6 +1298,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -1164,6 +1318,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -1241,7 +1403,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -1270,7 +1432,7 @@
         "yaw": "128",
         "hp": "63",
         "ammo": "99",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -1301,12 +1463,21 @@
         "player_segments": 1137,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 14,
+        "enemy_steps": 16,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 181,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -1341,6 +1512,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -1353,6 +1532,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -1430,7 +1617,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -1445,7 +1632,7 @@
         "yaw": "128",
         "hp": "79",
         "ammo": "86",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "4",
         "blocks": "0",
@@ -1476,12 +1663,21 @@
         "player_segments": 2426,
         "player_wall_crossings": 0,
         "player_closed_gate_crossings": 0,
-        "enemy_steps": 28,
+        "enemy_steps": 32,
         "illegal_graph_edges": 0,
         "enemy_wall_or_gate_crossings": 0,
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 362,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -1516,6 +1712,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 1388,
             "enemy": 9,
             "from_node": 105,
@@ -1528,6 +1732,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -1628,6 +1840,14 @@
             "stationary_camera": false
           },
           {
+            "callback": 4949,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
             "callback": 4951,
             "enemy": 9,
             "from_node": 105,
@@ -1640,6 +1860,14 @@
             "enemy": 10,
             "from_node": 118,
             "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4961,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
             "improvement_half_cells": 1,
             "stationary_camera": false
           },
@@ -1717,7 +1945,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -1759,7 +1987,7 @@
           ],
           "hp": [
             91,
-            87
+            91
           ],
           "ammo": [
             37,
@@ -1802,7 +2030,7 @@
         "yaw": "128",
         "hp": "92",
         "ammo": "99",
-        "frags": "2",
+        "frags": "1",
         "doors": "11",
         "shots": "3",
         "blocks": "0",
@@ -1839,6 +2067,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 60,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 6,
         "events": [
           {
             "callback": 539,
@@ -1927,6 +2164,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 0,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": []
       },
       "item_events": [],
@@ -1974,6 +2220,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 0,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": []
       },
       "item_events": [],
@@ -2021,6 +2276,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 180,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1115,
@@ -2152,7 +2416,7 @@
         "yaw": "0",
         "hp": "95",
         "ammo": "38",
-        "frags": "2",
+        "frags": "1",
         "doors": "1",
         "shots": "2",
         "blocks": "0",
@@ -2189,6 +2453,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 180,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1115,
@@ -2320,7 +2593,7 @@
         "yaw": "128",
         "hp": "91",
         "ammo": "38",
-        "frags": "2",
+        "frags": "1",
         "doors": "1",
         "shots": "2",
         "blocks": "0",
@@ -2357,6 +2630,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 24,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 6,
         "events": [
           {
             "callback": 1339,
@@ -2421,6 +2703,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -2501,6 +2792,15 @@
         "enemy_move_despite_source_occlusion": 0,
         "nonapproaching_moves": 0,
         "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
         "events": [
           {
             "callback": 1339,
@@ -2549,7 +2849,7 @@
         "shots": "0",
         "blocks": "13",
         "visible": "1",
-        "target": "255"
+        "target": "2"
       }
     }
   }

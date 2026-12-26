@@ -81,8 +81,11 @@ for b in range(N):B+=bytes((v>>(8*b))&255 for v in masks).ljust(256,b'\0')
 with (d/'enemygraph.inc').open('w') as f:
  f.write('enemyOrigin: .byte '+','.join(map(str,orig))+'\n.segment "GFXBANK"\n')
  def arr(k,v):f.write('.align 256\n'+k+': .byte '+','.join(map(str,v))+'\n')
- arr('nodeQX',[q[0] for q in nodes]);arr('nodeQY',[q[1] for q in nodes])
+ arr('nodeQX',[q[0] for q in nodes]);arr('nodeQY',[q[1] for q in nodes]);arr('nodeFloor',[(w.secs[w.sector(*src(q))][0]+136)//8 for q in nodes])
  arr('nodeByte',[j//8 for j in range(len(nodes))]);arr('nodeBit',[1<<(j%8) for j in range(len(nodes))])
  for name,dx,dy in [('nodeEast',1,0),('nodeSouth',0,1),('nodeWest',-1,0),('nodeNorth',0,-1)]:
   arr(name,[next((k for k in edges[j] if nodes[k]==(x+dx,y+dy)),255) for j,(x,y) in enumerate(nodes)])
+ f.write('.align 256\nactorGround: \n')
+ for delta in range(-16,16):
+  f.write('.byte '+','.join(str(max(-72,min(72,round(delta*96/max(2,dist))))&255) for dist in range(32))+'\n')
  f.write('.segment "RODATA"\n')

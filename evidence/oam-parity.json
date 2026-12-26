@@ -1,0 +1,87 @@
+{
+  "tour": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3972
+  },
+  "stress": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 5260
+  },
+  "zig": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3650
+  },
+  "ammo-hit": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 2829
+  },
+  "ammo-miss": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 2821
+  },
+  "health-hit": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3442
+  },
+  "health-miss": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3434
+  },
+  "reenter-ammo": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 2947
+  },
+  "reset-pickup": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 6885
+  },
+  "random-17": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3318
+  },
+  "random-51": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3447
+  },
+  "random-93": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 3287
+  },
+  "wait-visible": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 2553
+  },
+  "wait-visible-away": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 2553
+  },
+  "occluded": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 1378
+  },
+  "revealed": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 1394
+  },
+  "stationary-peek": {
+    "alive_mismatches": 0,
+    "oam_mismatches": 0,
+    "active_callbacks": 1571
+  }
+}

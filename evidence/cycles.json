@@ -1,82 +1,37 @@
 {
-  "tour": {
-    "1-4": {
-      "n": 3972,
-      "median": 9334.0,
-      "p99": 18019,
-      "max": 20033
-    },
-    "5-6": {
-      "n": 3972,
-      "median": 1429.0,
-      "p99": 6083,
-      "max": 7085
-    },
-    "max_prepublication_cycle": 20709,
-    "min_spritezero_margin": 1785
-  },
-  "health-hit": {
-    "1-4": {
-      "n": 3442,
-      "median": 10175.0,
-      "p99": 17776,
-      "max": 20240
-    },
-    "5-6": {
-      "n": 3442,
-      "median": 1593.0,
-      "p99": 5918,
-      "max": 7085
-    },
-    "max_prepublication_cycle": 20916,
-    "min_spritezero_margin": 1582
-  },
   "stress": {
-    "1-4": {
-      "n": 5260,
-      "median": 10184.0,
-      "p99": 17883,
-      "max": 19961
-    },
-    "5-6": {
-      "n": 5260,
-      "median": 1727.0,
-      "p99": 6050,
-      "max": 7085
-    },
-    "max_prepublication_cycle": 20637,
-    "min_spritezero_margin": 1862
+    "samples": 5260,
+    "logic_max_cycles": 21275,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 546,
+    "logic_p95_cycles": 15064
   },
   "random-51": {
-    "1-4": {
-      "n": 3447,
-      "median": 9218,
-      "p99": 18315,
-      "max": 20589
-    },
-    "5-6": {
-      "n": 3447,
-      "median": 910,
-      "p99": 6050,
-      "max": 7085
-    },
-    "max_prepublication_cycle": 21260,
-    "min_spritezero_margin": 1239
+    "samples": 3447,
+    "logic_max_cycles": 19529,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 2296,
+    "logic_p95_cycles": 16180
   },
-  "revealed": {
-    "1-4": {
-      "n": 1394,
-      "median": 9334.0,
-      "p99": 17302,
-      "max": 18555
-    },
-    "5-6": {
-      "n": 1394,
-      "median": 1429.0,
-      "p99": 6050,
-      "max": 7085
-    },
-    "max_prepublication_cycle": 19229,
-    "min_spritezero_margin": 3269
+  "health-hit": {
+    "samples": 3442,
+    "logic_max_cycles": 20676,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 1148,
+    "logic_p95_cycles": 16106
+  },
+  "stationary-peek": {
+    "samples": 1571,
+    "logic_max_cycles": 19046,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 2779,
+    "logic_p95_cycles": 13320
+  },
+  "tour": {
+    "samples": 3972,
+    "logic_max_cycles": 20405,
+    "publication_max_cycles": 7086,
+    "min_to_publish_cycles": 1421,
+    "logic_p95_cycles": 15774
   }
 }

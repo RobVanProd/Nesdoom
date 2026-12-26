@@ -1,105 +1,102 @@
-# Nesdoom V13 — source-local monster pursuit
+# Nesdoom V14 — physically interpolated, grounded source actors
 
 Native NTSC NES reduced E1M1 port using **standard MMC5, 1 MiB PRG ROM,
 256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**. Same
-256×144 native scene and exact source-linedef geometry as V12, with
-23 original reachable health/ammo pickups. No host renderer, extra
-processor, stored movie or music/audio. All tests are authentic emulator
-runs, not a demonstration on a physical cartridge. This is still not
-the complete Doom engine or its original enemy AI.
+256×144 native scene and sampled exact source-linedef background geometry
+as V12/V13, 23 original reachable health/ammo pickups and original source
+textures. No host renderer, extra processor, frame movie or audio. All
+results are authentic emulator tests, not physical cartridge qualification.
+This remains a reduced engine/one level and not original complete Doom AI.
 
-## Genuine local monster movement
+## What changed
 
-The supplied WAD's twelve selected original monster placements become
-the initial nodes in a small independent source-collision graph.
-Generate 144 local half-cell nodes and 360 directed legal edges in the
-existing conservative collision field. Eleven enemies have 13 available
-nodes; one has only its source spawn because no safe local step exists.
-Each validated axis-aligned edge moves 16 source units, sampled every
-4 source units for a conservative 8-unit radius, step/ceiling and source
-linedef checks. Doors are deliberately impassable to local enemies.
+V13's local graph had real 16-unit steps, but a monster visually jumped
+at each decision. V14 advances a physical fractional position along each
+already legal edge in twelve native ticks (1.333 source units/tick).
+Each live actor stores previous node, target node and phase in real 6502
+RAM. A dead actor stops. Destination occupancy checks consider both ends
+of another live actor's active segment. New decisions still depend on
+live player position, source visibility and decreasing distance, not
+camera direction or a prerecorded sequence.
 
-A compact dictionary of source-grid visibility at every reachable player
-cell to every enemy graph node has 245 distinct masks (18 bytes per
-mask), plus a one-byte index per player cell. Total 7,936 bytes; fits the
-existing pointer bank using 1,280 more bytes than the earlier stationary
-enemy LOS. The 6502 stores each enemy's current node. Each simulation
-tick schedules one actual live enemy: if its current node is visible to
-the live player, try a legal neighboring node reducing Manhattan
-distance by one half-cell, remaining in the current conservative LOS.
-Do not enter another live monster's local footprint; when the current
-distance is below four half-cells, stop taking approach steps. The source nodes are not a
-recorded path, camera animation or scripted encounter. The player can
-look away or wait, and the monsters' choices still depend on their
-current position and the player's position. The original enemy attack
-model (limited by in-view projection and cooldown) remains simplified.
-This is bounded local pursuit, not freely navigating Doom monsters;
-movement updates occur in genuine 16-unit steps, up to 5Hz per enemy,
-while the native scene publishes each 60.10Hz frame.
+Near-actor projection uses actual player fixed-point position and
+4-source-unit relative samples. Far actors keep coarser half-cell
+projection. Source WAD sector floor anchors approximate projected foot
+height with a low-cost table. The same owner WAD's SPOS/POSS A/B sprite
+frames supply wider 24×48 source poses with gait selected during physical
+travel. Medium and crowded actors reduce width, height and pose variety.
+This is not perfectly continuous screen-space animation: fine physical
+positions are sampled into finite display positions and a few source poses.
 
-The previous geometry row packing uses the original static enemy sight
-masks as a deterministic packing heuristic. The build deliberately runs
-that packer first, then substitutes the compact dynamic LOS dictionary
-in the existing pointer bank. This preserves the qualified appearance
-data exactly rather than changing a rendering performance path.
+The native PPU permits only eight sprites per scanline and 64 OAM entries.
+The gun must remain foreground. Sprite composition reserves slots for gun,
+marker, actors and pickups, conservatively narrows crowded bodies, omits
+actor tiles entirely behind the opaque gun, and budget-checks pickup rows.
+No pickup state is lost when its display is suppressed. The early wide
+candidate passed a superficial scanline count but overran its available
+OAM entries, corrupted sprite zero 28 callbacks and missed 4–5 scene
+publications on four routes. A hard actor-slot capacity guard removes the
+actual corruption. An exact unrolled OAM metasprite writer reduces cost;
+final accepted ROM shows at most eight native sprites per visible line.
+See evidence/rejected-comparison.json. These are genuine constraints, not
+an emulator removal of sprite limits.
 
-## Measured native qualification
+## Native evidence
 
-- 17 actual controller streams per authentic, unmodified core:
-  Nestopia UE d071ee07... and FCEUmm b931a1e3...
-  **114,166 total callbacks**. Original tour, turn stress, independent
-  source pool route, hit/miss/re-entry/reset and three random streams,
-  stationary-view and turning-away controls, adjacent source wall
-  occluded/revealed controls, and separate stationary-camera peek.
-  Zero active NMI/simulation/publication disagreements and zero active
-  gameplay/item/enemy-node state differences across cores.
-- **42,978 player movement segments**, zero strict crossings of original
-  source impassable lines and closed source gates. **382 actual enemy
-  steps**, zero illegal edges, dead-enemy moves, impassable/closed-gate
-  crossings, non-approaching moves or source-wall-occluded pursuits.
-  These are actual tested interactions, not proof of every possible
-  input; the source grid is a conservative approximation.
-- Matched obstruction controls selected independently from actual source
-  geometry, not a desired animation. Comparable distances to the same
-  source monster, 151.24 versus 143.81 source units. Wall-occluded
-  control retains source node and HP99; one-cell reveal advances that
-  monster by two real half-cell steps and HP99→91, all from real inputs.
-- A separate peek then idle control: player stops at the same fixed
-  world position and yaw, enemy takes two real legal 16-unit pursuit
-  steps; actual sprite OAM changes, background strip data remains
-  identical, and health then falls to87. The same position with the
-  camera turning away produces identical independent monster node
-  motion. Actual matched V12/V13 emulator clip and obstruction control
-  delivered privately.
-- Original pickup semantics remain: ammo37→87 vs adjacent miss37;
-  leave and re-enter after firing stays86 without duplicate item.
-  Changed enemy combat leaves medkit health67→92 (+25), matched miss
-  collects no medkit. Reset repeats the same three collections.
-- On the twelve original V12 replay paths every corresponding active
-  player pose and background geometry selection matches V12 exactly:
-  geometry is not sacrificed for the new AI. The V11/V12 dense sampled
-  source geometry evidence (775 unsnapped actual poses, 89.95→96.49%
-  accuracy) still applies.
-- Independent static background raster audit matches all
-  15,234,048 held-out pixels per core (excluding visible actor/item
-  callbacks, dynamic floor and gun/crosshair areas). Actual cycle
-  observer's minimum measured prepublication margin **1,239 CPU
-  cycles** (random-51); maximum publish span 7,085 across tour,
-  health-hit, stress, random-51, and reveal. No universal deadline or
-  physical hardware guarantee is claimed.
+- **114,166 callbacks**, 17 exact controller streams on each of the
+  authentic unmodified Nestopia UE d071ee07... and FCEUmm b931a1e3...
+  cores, actual 60.09881390 Hz NTSC. The tour reaches exit (mode 2),
+  demonstrates actual player movement, damage, shooting and pickups.
+  No active simulation/publication deadline misses. Across 54,741
+  corresponding active callbacks, full 256-byte sprite OAM and live
+  enemy/item/player/node/phase states agree exactly between cores.
+- **418 real pursuit graph edges and 4,816 observed fractional physical
+  substeps** across the two cores, with no >1 phase-increment jumps,
+  dead actor motion, source impassable/closed-gate crossings, conservative
+  radius-eight grid clearance violations or live actor pair overlaps
+  in tested traces (center separation at least 16 source units).
+  **42,978 player movement segments** show zero strict impassable or
+  closed gate crossings against the original WAD lines. These are
+  tested routes, not proof of every possible route/corner interaction.
+- The matched stationary camera observes two real pursuits, three native
+  sprite position changes, and four source pose tile transitions. The
+  background remains identical throughout. Turning away produces the
+  same actual physical actor phases, not a camera-triggered effect.
+  The clamped independent projected floor reference at 31 actual
+  callbacks reduces median OAM foot error **44.64→2.24 pixels** against
+  V13, with mean **40.74→2.00 px**. This is one deliberately matched
+  scene, not a universal sprite projection guarantee. Actual V13/V14
+  captures show the difference separately from analytical reference.
+- Matched occluded/revealed source-wall controls remain: 151.24 vs
+  143.81 units from monster 2; blocked monster stays put and HP99;
+  exposed monster takes two real steps and HP99→91. Ammo37→87 versus
+  miss37, no duplicated pickup after reentry (ammo86), medkit +25 and
+  reset identity pass. Original combat is still simplified.
+- Static background raster audit exactly matches **15,261,696** held-out
+  native RGB pixels per core (visible actors, items, live bottom two
+  floor rows and HUD/crosshair excluded). It checks actual ROM CHR and
+  selected live row/tile IDs, not a host-generated scene.
+- Separate cycle observer across tour, stress, health-hit, random-51 and
+  stationary-peek: minimum observed prepublication margin **546 CPU
+  cycles** (stress), max logic span 21,275 and max publication span
+  7,086 cycles. No universal worst frame or physical-hardware guarantee.
+  Do not interpret 60 Hz physical state as 60 distinct image changes
+  when the camera and actors remain stationary.
 
-## Rebuild and reproduce
+## Build and reproduce
 
-Use Python 3 with numpy/Pillow, C++ compiler and cc65. The original
-owner DOOM1.WAD or supplied doom-box.zip is required locally.
-Run make WAD=/path/to/DOOM1.WAD. Output build/Nesdoom-v13-local-pursuit.nes.
-Expected exact ROM hash:
+Bring your own legal DOOM1.WAD or the owner's original supplied zip.
+The WAD SHA-256 used is 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771.
+No generated map/art/WAD/ROM is in this source tree. Requires C++ compiler,
+Python with NumPy/SciPy/Pillow, cc65 (ca65/ld65). `make WAD=/path/to/DOOM1.WAD`
+rebuilds the 1,310,736-byte iNES file. Independently rebuilt exact ROM
+SHA-256 `c223726f3d12f92670e71e6425e8be297a8075a166a2af0674ad3a6d3f075dcb`.
+See verify/README.md for authentic emulator checks and private proof
+archive for exact controller streams, traces and clean reproduction.
 
-    SHA-256 285eb08f2181096e6d13e9483fbea1516e53263ba0d608bc683e14db0e3b1801
-
-Source only: no original WAD, generated map/art data, ROM or footage
-in this repository. Source data generation remains in src; independent
-native proof tools are in verify. See evidence/qualification.json,
-cycles.json, enemygraph.json, geometry-preservation.json and raster
-reports. Earlier V10/V11/V12 sources and results remain separate
-checkpoints; comparative evidence retained in the earlier branches.
+Controller: Start begins/resets; D-pad up/down move forward/backward,
+left/right turn; A shoots, B uses/open doors. Original level's source
+geometry is subject to finite reusable strip representation, conservative
+collision grid, source actor visibility dictionary and 8-pixel row/column
+sampling. In particular, sprite ground anchor and local mid-edge
+projection are approximate; do not conflate this with exact source Doom.

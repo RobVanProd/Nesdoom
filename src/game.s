@@ -251,7 +251,25 @@ lastAppHi=$0622
 lastAppMeta=$0623
 lastWall=$0624
 attrDirty=$0625
-prevAttrs=$06d8
+nearFirstStart=$06d0
+nearFirstMob=$06d1
+nearFirstX=$06d2
+nearFirstBottom=$06d3
+nearFirstWidth=$06d4
+nearSavedOam=$06d5
+nearSavedMob=$06d6
+nearSavedX=$06d7
+nearSavedBottom=$06d8
+actorWidth=$06d9
+actorTop=$06db
+actorEnd=$06dd
+pickLastBudget=$06df
+pickupNearAvail=$063c
+pickupFarAvail=$063d
+pickupBudget=$063e
+wideStart=$06e0
+wideTop=$06e1
+wideSkip=$06e2
 deferredNMI=$0630
 overlapLo=$0631
 overlapHi=$0632
@@ -274,7 +292,16 @@ bestPickup=$051c
 bestPickupDist=$051d
 itemCursor=$051e
 bestPickupScreen=$051f
-hitwall=$0520
+enemyPrev=$0520
+enemyPhase=$052c
+actorQX=$0538
+actorQY=$0539
+actorFX=$053a
+actorFY=$053b
+actorFineX=$053c
+actorFineY=$053d
+actorBottom=$053e
+actorNearUsed=$053f
 raySpan=$0540
 rayMeta=$0560 ; low3 mat phase, bits3..5 floor masks, bit7 ledge
 stepKey=$0580
@@ -618,6 +645,9 @@ fresh:
  sta alive,x
  lda enemyOrigin,x
  sta enemyNode,x
+ sta enemyPrev,x
+ lda #12
+ sta enemyPhase,x
  dex
  bpl :-
  rts
@@ -1468,8 +1498,6 @@ render:
  sta stepKey,x
  lda lastAppMeta
  sta rayMeta,x
- lda lastWall
- sta hitwall,x
  lda lastPatch
  beq :+
  jsr appendPatch
@@ -1609,17 +1637,6 @@ render:
  sta crossPtr
  lda (crossPtr),y
  sta rayMeta,x
- lda fdir
- cmp #$ff
- bne @isDoor
- lda rayMeta,x
- and #7
- lsr a
- ora #$80
- jmp @wall
-@isDoor:ora #$c0
-@wall:sta hitwall,x
- sta lastWall
  lda raySpan,x
  sta lastAppLo
  lda stepKey,x
@@ -1829,6 +1846,57 @@ pickupCollect:
 ; At most four precomputed source-visible candidate items in a cell.
 ; Project nearest alive candidate actually within current yaw FOV.
 ; OAM slots60..63 are independent of gun and enemy metasprites.
+pickupSpriteBudget:
+ ; Near item spans scanlines145..160: maximum 6 gun sprites.
+ ; Far item spans121..128: maximum 3 gun sprites, plus 2 if firing.
+ lda #2
+ sta pickupNearAvail
+ lda #5
+ ldx cool
+ cpx #8
+ bcc :+
+ lda #3
+: sta pickupFarAvail
+ ldx #0
+@actor:
+ lda actorWidth,x
+ beq @next
+ lda actorTop,x
+ cmp #161
+ bcs @far
+ lda actorEnd,x
+ cmp #146
+ bcc @far
+ lda pickupNearAvail
+ sec
+ sbc actorWidth,x
+ bcs :+
+ lda #0
+: sta pickupNearAvail
+@far:
+ lda actorTop,x
+ cmp #129
+ bcs @next
+ lda actorEnd,x
+ cmp #122
+ bcc @next
+ lda pickupFarAvail
+ sec
+ sbc actorWidth,x
+ bcs :+
+ lda #0
+: sta pickupFarAvail
+@next:
+ inx
+ cpx #2
+ bne @actor
+ lda pickupFarAvail
+ asl a
+ asl a
+ asl a
+ ora pickupNearAvail
+ sta pickupBudget
+ rts
 pickupSprites:
  lda mode
  cmp #1
@@ -1841,6 +1909,7 @@ pickupSprites:
  sta oam+252
  rts
 @active:
+ jsr pickupSpriteBudget
  ; The previous sprite is exact for the unchanged snapped origin, yaw
  ; and item-state revision. Keep its OAM bytes without reprojection.
  lda px
@@ -1855,8 +1924,13 @@ pickupSprites:
  lda pickupCount
  cmp pickLastCount
  bne @redraw
+ lda pickupBudget
+ cmp pickLastBudget
+ bne @redraw
  rts
 @redraw:
+ lda pickupBudget
+ sta pickLastBudget
  lda px
  sta pickLastX
  lda py
@@ -1999,6 +2073,10 @@ pickupSprites:
  lda bestPickupDist
  cmp #10
  bcs @smallPickup
+ lda pickupNearAvail
+ beq @noPickup
+ cmp #2
+ bcc @nearSingle
  lda #2
  sta mwidth
  sta mheight
@@ -2015,12 +2093,18 @@ pickupSprites:
  adc #192
  sta basetile
  jmp meta
+@nearSingle:
+ lda #152
+ jmp @oneTile
 @smallPickup:
+ lda pickupFarAvail
+ beq @noPickup
+ lda #120
+@oneTile:
+ sta my
  lda #1
  sta mwidth
  sta mheight
- lda #120
- sta my
  lda bestPickupScreen
  sec
  sbc #4
@@ -2030,6 +2114,7 @@ pickupSprites:
  adc #212
  sta basetile
  jmp meta
+@noPickup: rts
 
 ; Source-grid LOS for the 12 fixed enemies, baked at the same
 ; snapped cell centre as the view. No visible pair crosses a door
@@ -2038,6 +2123,16 @@ pickupSprites:
 enemySight:
  ldx mob
  ldy enemyNode,x
+ jsr nodeVisible
+ bmi @hidden
+ ldx mob
+ lda enemyPhase,x
+ cmp #12
+ bcs @shown
+ ldy enemyPrev,x
+ jmp nodeVisible
+@shown: lda #1
+@hidden: rts
 nodeVisible:
  ldx nodeByte,y
  lda enemyVis,x
@@ -2053,6 +2148,16 @@ nodeVisible:
 ; No prerecorded path; select a legal neighboring node that reduces
 ; live Manhattan distance and remains in conservative current LOS.
 enemyAI:
+ ldx #ENCOUNT-1
+@advance:
+ lda alive,x
+ beq :+
+ lda enemyPhase,x
+ cmp #12
+ bcs :+
+ inc enemyPhase,x
+: dex
+ bpl @advance
  inc enemyCursor
  lda enemyCursor
  cmp #ENCOUNT
@@ -2134,26 +2239,44 @@ enemyAI:
  lda alive,x
  beq @other
  ldy enemyNode,x
- lda nodeQX,y
- sec
- sbc mdx
- jsr absacc
- cmp #2
+ jsr occupiedNode
+ bcs @rejectMove
+ lda enemyPhase,x
+ cmp #12
  bcs @other
- lda nodeQY,y
- sec
- sbc mdy
- jsr absacc
- cmp #2
- bcs @other
+ ldy enemyPrev,x
+ jsr occupiedNode
+ bcc @other
+@rejectMove:
  rts
 @other:
  inx
  cpx #ENCOUNT
  bne @occupied
  ldx enemyCursor
+ lda enemyNode,x
+ sta enemyPrev,x
  lda nextEnemyNode
  sta enemyNode,x
+ lda #0
+ sta enemyPhase,x
+ rts
+occupiedNode:
+ lda nodeQX,y
+ sec
+ sbc mdx
+ jsr absacc
+ cmp #2
+ bcs @clear
+ lda nodeQY,y
+ sec
+ sbc mdy
+ jsr absacc
+ cmp #2
+ bcs @clear
+ sec
+ rts
+@clear: clc
  rts
 aiHorizontal:
  ldx enemyCursor
@@ -2184,7 +2307,7 @@ sprites:
  ; Keep marker in slot zero; remaining slots get only live, projected content.
  lda #$ff
 .repeat 24,I
- sta oam+(I+1)*4
+ sta oam+(I+36)*4
 .endrepeat
  lda #175
  sta oam
@@ -2194,12 +2317,14 @@ sprites:
  sta oam+2
  lda #248
  sta oam+3
- lda #4
+ lda #144
  sta oamidx
  lda #$ff
  sta target
  lda #0
  sta viscount
+ sta actorWidth
+ sta actorWidth+1
  lda mode
  cmp #1
  bne :+
@@ -2211,7 +2336,7 @@ sprites:
  beq :+
  lda #$ff
 .repeat 39,I
- sta oam+(25+I)*4
+ sta oam+(1+I)*4
 .endrepeat
  lda #2
  sta gunCached
@@ -2224,7 +2349,38 @@ sprites:
  ora visibleHi
  bne :+
  jmp gunDraw
-: ldx #0
+: lda px
+ asl a
+ sta actorQX
+ lda fx
+ bpl :+
+ inc actorQX
+: lda fx
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ and #3
+ sta actorFX
+ lda py
+ asl a
+ sta actorQY
+ lda fy
+ bpl :+
+ inc actorQY
+: lda fy
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ lsr a
+ and #3
+ sta actorFY
+ lda #0
+ sta actorNearUsed
+ sta nearFirstWidth
+ ldx #0
 mobloop:
  stx mob
  lda alive,x
@@ -2236,46 +2392,119 @@ mobloop:
  bpl :+
  jmp mobnext
 : ldx mob
- lda px
- asl a
- sta temps
- lda vx8
- lsr a
- lsr a
- ora temps
- sta temps
  ldy enemyNode,x
  lda nodeQX,y
  sec
- sbc temps
+ sbc actorQX
  sta sxsign
  jsr absacc
  cmp #32
  bcc :+
  jmp mobnext
 : sta mdx
- lda py
- asl a
- sta temps
- lda vy8
- lsr a
- lsr a
- ora temps
- sta temps
- ldy enemyNode,x
  lda nodeQY,y
  sec
- sbc temps
+ sbc actorQY
  sta sysign
  jsr absacc
  cmp #32
  bcc :+
  jmp mobnext
 : sta mdy
+ ; Very far actors retain the old half-cell angular accuracy to avoid
+ ; signed-byte overflow. Nearby physical interpolation is sampled at
+ ; four-source-unit precision, then normalized into the polar table.
+ lda mdx
+ ora mdy
+ cmp #30
+ bcc :+
+ jmp @farActor
+:
+ lda sxsign
+ asl a
+ asl a
+ sec
+ sbc actorFX
+ sta actorFineX
+ lda sysign
+ asl a
+ asl a
+ sec
+ sbc actorFY
+ sta actorFineY
+ ldx mob
+ ldy enemyPrev,x
+ lda nodeQX,y
+ ldy enemyNode,x
+ sec
+ sbc nodeQX,y
+ beq @fineY
+ bmi @minusX
+ ldy enemyPhase,x
+ lda actorFineX
+ clc
+ adc phaseRemain4,y
+ jmp @setX
+@minusX:
+ ldy enemyPhase,x
+ lda actorFineX
+ sec
+ sbc phaseRemain4,y
+@setX:
+ sta actorFineX
+@fineY:
+ ldx mob
+ ldy enemyPrev,x
+ lda nodeQY,y
+ ldy enemyNode,x
+ sec
+ sbc nodeQY,y
+ beq @fineDone
+ bmi @minusY
+ ldy enemyPhase,x
+ lda actorFineY
+ clc
+ adc phaseRemain4,y
+ jmp @setY
+@minusY:
+ ldy enemyPhase,x
+ lda actorFineY
+ sec
+ sbc phaseRemain4,y
+@setY:
+ sta actorFineY
+@fineDone:
+ lda actorFineX
+ sta sxsign
+ jsr absacc
+ sta mdx
+ lda actorFineY
+ sta sysign
+ jsr absacc
+ sta mdy
+ cmp mdx
+ bcs :+
+ lda mdx
+: clc
+ adc #2
+ lsr a
+ lsr a
+ sta dist
+@normalize:
+ lda mdx
+ ora mdy
+ cmp #32
+ bcc @project
+ lsr mdx
+ lsr mdy
+ jmp @normalize
+@farActor:
+ lda mdy
  cmp mdx
  bcs :+
  lda mdx
 : sta dist
+@project:
  lda mdy
  lsr a
  lsr a
@@ -2347,36 +2576,180 @@ mobloop:
 @draw:
  lda viscount
  cmp #2
- bcs mobnext
+ bcc :+
+ jmp mobnext
+:
  inc viscount
  ldx mob
- ldy enType,x
- lda mbases,y
- sta basetile
+ ldy enemyNode,x
+ lda enemyPhase,x
+ cmp #6
+ bcs :+
+ ldy enemyPrev,x
+: lda nodeFloor,y
+ sta temps
+ lda currentFloor
+ clc
+ adc #5
+ sec
+ sbc temps
+ clc
+ adc #16
+ bpl :+
+ lda #0
+: cmp #32
+ bcc :+
+ lda #31
+: sta temps
+ lsr a
+ lsr a
+ lsr a
+ clc
+ adc #>actorGround
+ sta htptr+1
+ lda #0
+ sta htptr
+ lda temps
+ and #7
+ asl a
+ asl a
+ asl a
+ asl a
+ asl a
+ ora dist
+ tay
+ lda (htptr),y
+ clc
+ adc #96
+ cmp #168
+ bcc :+
+ lda #167
+: cmp #40
+ bcs :+
+ lda #40
+: sta actorBottom
+ ; Use the true vertical foot anchor. Constrain sprite width when the
+ ; six-sprite gun band would otherwise exceed the native scanline limit.
  lda dist
- cmp #12
+ cmp #18
  bcs @med
+ lda oamidx
+ cmp #169 ; room for an 18-tile body
+ bcs @narrowNear
+ lda actorBottom
+ cmp #124
+ bcc @wideNear
+ lda screenx
+ cmp #112
+ bcc @narrowNear
+ cmp #145
+ bcs @narrowNear
+@wideNear:
  lda #3
+ sta mwidth
+ lda #6
+ sta mheight
+ lda #4
+ bne @sizeSelected
+@narrowNear:
+ lda oamidx
+ cmp #193 ; 12 tiles must fit entirely before pickup slots
+ bcs @capacityNarrow
+ lda #2
+ sta mwidth
+ lda #6
+ sta mheight
+ lda #2
+ bne @sizeSelected
+@capacityNarrow:
+ lda #1
  sta mwidth
  lda #4
  sta mheight
- lda #8
- jmp @place
-@med:cmp #23
+ ldx mob
+ lda enType,x
+ beq :+
+ dec mheight
+: lda #3
+ bne @sizeSelected
+@med:
+ lda oamidx
+ cmp #209 ; reserve remaining capacity if first body wide
+ bcs @small
+ lda dist
+ cmp #28
  bcs @small
  lda #2
  sta mwidth
- lda #3
+ lda #4
  sta mheight
- lda #2
- jmp @place
+ lda #1
+ bne @sizeSelected
 @small:lda #1
  sta mwidth
- lda #2
+ lda #3
  sta mheight
  lda #0
-@place:clc
+@sizeSelected:
+ sta basetile ; size key 0/1/2
+ lda actorBottom
+ cmp #124
+ bcc @base
+ lda actorNearUsed
+ bne @nearSmall
+@storeNear:
+ lda mwidth
+ sta actorNearUsed
+ sta nearFirstWidth
+ lda oamidx
+ sta nearFirstStart
+ lda mob
+ sta nearFirstMob
+ lda screenx
+ sta nearFirstX
+ lda actorBottom
+ sta nearFirstBottom
+ jmp @base
+@nearSmall:
+ ; Two lower actors must share the two scanline slots left by the
+ ; six-sprite gun. Rebuild the previous 2-wide actor at a one-tile
+ ; LOD, retaining its real position and walking pose.
+ lda nearFirstWidth
+ cmp #2
+ bcc :+
+ jsr shrinkFirstNear
+: lda #2
+ sta actorNearUsed
+ lda #1
+ sta mwidth
+ lda #4
+ sta mheight
+ ldx mob
+ lda enType,x
+ beq :+
+ dec mheight ; type1 narrow falls back to 8x24 original source sprite
+: lda #3
+ sta basetile
+@base:
+ ldx mob
+ lda enType,x
+ asl a
+ asl a
+ clc
+ adc enType,x
+ clc
  adc basetile
+ tay
+ lda enemyPhase,x
+ cmp #12
+ bcs @idlePose
+ cmp #6
+ bcc @idlePose
+ lda walkBases,y
+ bne @placedBase
+@idlePose:
+ lda idleBases,y
+@placedBase:
  sta basetile
  lda mwidth
  asl a
@@ -2386,17 +2759,177 @@ mobloop:
  sec
  sbc temps
  sta mx
- lda #86
- sta my
+ lda mheight
+ asl a
+ asl a
+ asl a
+ sta temps
+ lda actorBottom
+ sec
+ sbc temps
+ cmp #24
+ bcs :+
+ lda #24
+: sta my
  lda #1
  sta mflags
+ ; Actual current OAM rectangle for the pickup scanline budget.
+ ldy viscount
+ dey
+ lda mwidth
+ sta actorWidth,y
+ lda my
+ clc
+ adc #1
+ sta actorTop,y
+ lda mheight
+ asl a
+ asl a
+ asl a
+ clc
+ adc actorTop,y
+ sta actorEnd,y
+ lda mwidth
+ cmp #3
+ bne @normalActor
+ lda oamidx
+ sta wideStart
+ lda my
+ sta wideTop
+ jsr meta
+ jsr clipWideBehindGun
+ jmp mobnext
+@normalActor:
  jsr meta
 mobnext:
  ldx mob
  inx
  cpx #ENCOUNT
- beq gunDraw
+ bne :+
+ jmp gunDraw
+:
  jmp mobloop
+clipWideBehindGun:
+ ; Real foreground gun uses six hardware sprites/row. In the lower
+ ; overlap band omit one back-actor column nearest the pistol center.
+ ; Wide actor upper rows keep the authentic 24-pixel-width source pose.
+ lda screenx
+ cmp #120
+ bcc @right
+ cmp #136
+ bcs @left
+ lda #4
+ bne @skipColumn
+@right: lda #8
+ bne @skipColumn
+@left: lda #0
+@skipColumn:
+ sta wideSkip
+ clc
+ adc wideStart
+ tax
+ ldy #6
+@row:
+ lda wideTop
+ cmp #167
+ bcs @next
+ clc
+ adc #8
+ cmp #127
+ bcc @next
+ lda #$ff
+ sta oam,x
+@next:
+ txa
+ clc
+ adc #12
+ tax
+ lda wideTop
+ clc
+ adc #8
+ sta wideTop
+ dey
+ bne @row
+ rts
+shrinkFirstNear:
+ lda oamidx
+ sta nearSavedOam
+ lda mob
+ sta nearSavedMob
+ lda screenx
+ sta nearSavedX
+ lda actorBottom
+ sta nearSavedBottom
+ ldx nearFirstStart
+ lda #$ff
+.repeat 18,I
+ sta oam+I*4,x
+.endrepeat
+ stx oamidx
+ ldx nearFirstMob
+ lda enType,x
+ asl a
+ asl a
+ clc
+ adc enType,x
+ clc
+ adc #3
+ tay
+ lda enemyPhase,x
+ cmp #12
+ bcs @idle
+ cmp #6
+ bcc @idle
+ lda walkBases,y
+ bne @tile
+@idle:
+ lda idleBases,y
+@tile:
+ sta basetile
+ lda #1
+ sta mwidth
+ sta mflags
+ ldx nearFirstMob
+ lda enType,x
+ bne :+
+ lda #4
+ bne @narrowHeight
+: lda #3
+@narrowHeight:
+ sta mheight
+ asl a
+ asl a
+ asl a
+ sta temps
+ lda nearFirstX
+ sec
+ sbc #4
+ sta mx
+ lda nearFirstBottom
+ sec
+ sbc temps
+ sta my
+ lda #1
+ sta actorWidth
+ lda my
+ clc
+ adc #1
+ sta actorTop
+ clc
+ adc temps
+ sta actorEnd
+ jsr meta
+ lda nearSavedOam
+ sta oamidx
+ lda nearSavedMob
+ sta mob
+ lda nearSavedX
+ sta screenx
+ lda nearSavedBottom
+ sta actorBottom
+ lda #1
+ sta nearFirstWidth
+ rts
 gunDraw:
  ; Fixed gun/muzzle/crosshair OAM slots preserve order after all possible
  ; 24 enemy sprites. The static metasprite is recomputed only when its
@@ -2412,11 +2945,11 @@ gunDraw:
  bne :+
  rts
 : sta gunCached
- lda #100
+ lda #4
  sta oamidx
  lda #$ff
 .repeat 4,I
- sta oam+(55+I)*4
+ sta oam+(31+I)*4
 .endrepeat
  lda #6
  sta mwidth
@@ -2434,6 +2967,15 @@ gunDraw:
  lda #158
  sta basetile
  jsr meta
+ lda #$ff
+.repeat 3,I
+ sta oam+(1+I)*4
+.endrepeat
+ sta oam+7*4
+ sta oam+8*4
+ sta oam+13*4
+ sta oam+14*4
+ sta oam+19*4
  lda #2
  sta mwidth
  sta mheight
@@ -2447,49 +2989,87 @@ gunDraw:
 @idle:lda #128
 @g:sta basetile
  jsr meta
- ldx #236
+ lda cool
+ cmp #8
+ bcs :+
+ lda #$ff
+ sta oam+1*4
+ sta oam+2*4
+ sta oam+6*4
+ sta oam+7*4
+ sta oam+8*4
+: ldx #140
  lda #91
  sta oam,x
- lda #120
+ lda #37
  sta oam+1,x
  lda #3
  sta oam+2,x
  lda #124
  sta oam+3,x
  rts
-meta:ldx oamidx
-@mr:ldy #0
- lda mx
- sta temps
-@mc:lda my
- sta oam,x
+ ; Exact same native OAM bytes as the former per-tile loop. Select
+ ; a width once and emit the complete row with unrolled attribute/Y/X
+ ; writes. Save capacity for actor motion and wide source art.
+meta:
+ ldx oamidx
+ lda mwidth
+ cmp #1
+ bne :+
+ jmp meta1
+: cmp #2
+ bne :+
+ jmp meta2
+: cmp #3
+ bne :+
+ jmp meta3
+: jmp meta6
+
+.macro nativeMeta NAME,W
+.local row,done
+NAME:
+row:
+ lda my
+ .repeat W,I
+ sta oam+4*I,x
+ .endrepeat
  lda basetile
- sta oam+1,x
- inc basetile
+ .repeat W,I
+ sta oam+4*I+1,x
+ clc
+ adc #1
+ .endrepeat
+ sta basetile
  lda mflags
- sta oam+2,x
- lda temps
- sta oam+3,x
+ .repeat W,I
+ sta oam+4*I+2,x
+ .endrepeat
+ lda mx
+ .repeat W,I
+ sta oam+4*I+3,x
  clc
  adc #8
- sta temps
- inx
- inx
- inx
- inx
- iny
- cpy mwidth
- bne @mc
+ .endrepeat
+ txa
+ clc
+ adc #(4*W)
+ tax
  lda my
  clc
  adc #8
  sta my
  dec mheight
- bne @mr
+ beq done
+ jmp row
+done:
  stx oamidx
  rts
-; Outside the playfield below the marker, while rendering is disabled:
-; 512 bytes for the independently computed 32 x 16 tile projection.
+.endmacro
+ nativeMeta meta1,1
+ nativeMeta meta2,2
+ nativeMeta meta3,3
+ nativeMeta meta6,6
+
 .segment "UPLOADBANK"
 vwrite:
  bit $2002
@@ -2834,6 +3414,9 @@ palettes:
 
 bits:.byte 1,2,4,8,16,32,64,128
 mbases:.byte 40,64,88
+idleBases:.byte 78,70,58,81,40,123,115,103,123,85,78,70,58,81,40
+walkBases:.byte 78,70,58,81,217,123,115,103,123,235,78,70,58,81,217
+phaseRemain4:.byte 4,4,3,3,3,2,2,2,1,1,1,0,0
 subline:.byte "EPISODE 1 - E1M1",0
 subline2:.byte "  THE HANGAR",0
 title:.byte "DOOM   /   E1M1   /   HANGAR",0

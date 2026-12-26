@@ -1,0 +1,98 @@
+{
+  "tour-wide": {
+    "marker_corrupt_callbacks": 28,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 1638,
+    "max_missed_publications": 4
+  },
+  "tour-cap": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "tour-opt": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "stress-wide": {
+    "marker_corrupt_callbacks": 28,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 2151,
+    "max_missed_publications": 5
+  },
+  "stress-cap": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "stress-opt": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "zig-wide": {
+    "marker_corrupt_callbacks": 28,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 2335,
+    "max_missed_publications": 4
+  },
+  "zig-cap": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "zig-opt": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "health-hit-wide": {
+    "marker_corrupt_callbacks": 28,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 2127,
+    "max_missed_publications": 4
+  },
+  "health-hit-cap": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  },
+  "health-hit-opt": {
+    "marker_corrupt_callbacks": 0,
+    "cumulative_late": 0,
+    "max_scanline_sprites": 8,
+    "overflow_callbacks": 0,
+    "cadence_bad_callbacks": 0,
+    "max_missed_publications": 0
+  }
+}
