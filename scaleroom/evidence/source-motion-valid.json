@@ -1,0 +1,634 @@
+{
+  "independent_scalar_reference_poses": 1153,
+  "results": {
+    "nestopia": {
+      "legacy-turn": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 216.0473658243815,
+            "source_temporal_delta_MAE": 7.899809323416816,
+            "source_temporal_delta_corr": 0.5674034247171806
+          },
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 234.28261676364474,
+            "source_temporal_delta_MAE": 8.213816356658935,
+            "source_temporal_delta_corr": 0.5176729463656452
+          }
+        }
+      },
+      "legacy-cardinal": {
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 144,
+            "distinct_native_RGB": 144,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 112.07820019192165,
+            "source_temporal_delta_MAE": 4.331911574469673,
+            "source_temporal_delta_corr": 0.38801924513386354
+          },
+          "scaled": {
+            "motion_ticks": 144,
+            "distinct_native_RGB": 144,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 122.99077580769857,
+            "source_temporal_delta_MAE": 4.428147297435337,
+            "source_temporal_delta_corr": 0.3245677257073159
+          }
+        },
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 320,
+            "distinct_native_RGB": 320,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 277.28175591362844,
+            "source_temporal_delta_MAE": 8.608011531829835,
+            "source_temporal_delta_corr": 0.5767256587924445
+          },
+          "scaled": {
+            "motion_ticks": 320,
+            "distinct_native_RGB": 320,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 303.37760916815864,
+            "source_temporal_delta_MAE": 9.012069055769178,
+            "source_temporal_delta_corr": 0.5217696926457193
+          }
+        }
+      },
+      "legacy-diagonal": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 224,
+            "distinct_native_RGB": 224,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 231.31947580973306,
+            "source_temporal_delta_MAE": 8.10315097173055,
+            "source_temporal_delta_corr": 0.5767889574680106
+          },
+          "scaled": {
+            "motion_ticks": 224,
+            "distinct_native_RGB": 224,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 251.7957398308648,
+            "source_temporal_delta_MAE": 8.456756692462497,
+            "source_temporal_delta_corr": 0.5225827513678022
+          }
+        },
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 80,
+            "distinct_native_RGB": 80,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 80,
+            "source_graded_RGB_MSE": 296.0489733695984,
+            "source_temporal_delta_MAE": 7.211731797456741,
+            "source_temporal_delta_corr": 0.6490227785337256
+          },
+          "scaled": {
+            "motion_ticks": 80,
+            "distinct_native_RGB": 80,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 80,
+            "source_graded_RGB_MSE": 324.16826620101926,
+            "source_temporal_delta_MAE": 7.751430553197861,
+            "source_temporal_delta_corr": 0.5603776119743962
+          }
+        }
+      },
+      "legacy-offaxis": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 384,
+            "distinct_native_RGB": 384,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 277.81875779893664,
+            "source_temporal_delta_MAE": 8.440766345130072,
+            "source_temporal_delta_corr": 0.32475322261798995
+          },
+          "scaled": {
+            "motion_ticks": 384,
+            "distinct_native_RGB": 384,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 327.26541180080835,
+            "source_temporal_delta_MAE": 8.721408706241183,
+            "source_temporal_delta_corr": 0.2846512554186116
+          }
+        },
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 122.79834010683257,
+            "source_temporal_delta_MAE": 3.401951058157559,
+            "source_temporal_delta_corr": 0.29288396056413313
+          },
+          "scaled": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 126.95203478582974,
+            "source_temporal_delta_MAE": 3.3863678307368836,
+            "source_temporal_delta_corr": 0.2994296272977681
+          }
+        }
+      },
+      "portal": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 51,
+            "distinct_native_RGB": 51,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 51,
+            "source_graded_RGB_MSE": 115.46968258128447,
+            "source_temporal_delta_MAE": 3.282186854119394,
+            "source_temporal_delta_corr": 0.6513217654222813
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 192,
+            "distinct_native_RGB": 192,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 203.43504163953992,
+            "source_temporal_delta_MAE": 3.1331723557578193,
+            "source_temporal_delta_corr": 0.5164842109248776
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 248.553031132139,
+            "source_temporal_delta_MAE": 3.732773238214953,
+            "source_temporal_delta_corr": 0.6614527387208166
+          }
+        },
+        "old_room_turn": {
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 1220.5035299513074,
+            "source_temporal_delta_MAE": 9.874210945765178,
+            "source_temporal_delta_corr": 0.09454073348365175
+          }
+        }
+      },
+      "far-turn": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 33,
+            "distinct_native_RGB": 33,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 33,
+            "source_graded_RGB_MSE": 119.972067861846,
+            "source_temporal_delta_MAE": 3.064133138367624,
+            "source_temporal_delta_corr": 0.32800281466180214
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 192,
+            "distinct_native_RGB": 192,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 203.43504163953992,
+            "source_temporal_delta_MAE": 3.1331723557578193,
+            "source_temporal_delta_corr": 0.5164842109248776
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 15,
+            "distinct_native_RGB": 15,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 15,
+            "source_graded_RGB_MSE": 246.72308247884115,
+            "source_temporal_delta_MAE": 4.133776887257894,
+            "source_temporal_delta_corr": 0.7611010629705925
+          }
+        },
+        "adjacent_sector37_turn": {
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 255,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 2,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 209.83314853244357,
+            "source_temporal_delta_MAE": 7.80982133017646,
+            "source_temporal_delta_corr": 0.40502978017400615
+          }
+        }
+      },
+      "corridor-diagonal": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 16,
+            "distinct_native_RGB": 16,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 16,
+            "source_graded_RGB_MSE": 120.32082176208496,
+            "source_temporal_delta_MAE": 3.0773178040981293,
+            "source_temporal_delta_corr": 0.3277218877882362
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 202,
+            "distinct_native_RGB": 202,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 260.0985211690267,
+            "source_temporal_delta_MAE": 3.459946241643694,
+            "source_temporal_delta_corr": 0.5674286736755056
+          }
+        },
+        "connector_turn": {
+          "scaled": {
+            "motion_ticks": 64,
+            "distinct_native_RGB": 62,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 3,
+            "exact_source_pairs": 64,
+            "source_graded_RGB_MSE": 299.9384744167328,
+            "source_temporal_delta_MAE": 8.236259505152702,
+            "source_temporal_delta_corr": 0.30769041672818603
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 27,
+            "distinct_native_RGB": 27,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 27,
+            "source_graded_RGB_MSE": 237.97979736328125,
+            "source_temporal_delta_MAE": 3.9429181946648493,
+            "source_temporal_delta_corr": 0.6547354082181618
+          }
+        }
+      }
+    },
+    "fceumm": {
+      "legacy-turn": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 184.77193272908528,
+            "source_temporal_delta_MAE": 7.812514734268189,
+            "source_temporal_delta_corr": 0.5763070729706007
+          },
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 206.0294088575575,
+            "source_temporal_delta_MAE": 8.125907691319783,
+            "source_temporal_delta_corr": 0.5259891269772446
+          }
+        }
+      },
+      "legacy-cardinal": {
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 144,
+            "distinct_native_RGB": 144,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 132.6761326260037,
+            "source_temporal_delta_MAE": 4.332303836610582,
+            "source_temporal_delta_corr": 0.3965088160014232
+          },
+          "scaled": {
+            "motion_ticks": 144,
+            "distinct_native_RGB": 144,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 144.5256253560384,
+            "source_temporal_delta_MAE": 4.411572390132481,
+            "source_temporal_delta_corr": 0.33120144984724353
+          }
+        },
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 320,
+            "distinct_native_RGB": 320,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 231.22357211642796,
+            "source_temporal_delta_MAE": 8.609709803263346,
+            "source_temporal_delta_corr": 0.5824627389800124
+          },
+          "scaled": {
+            "motion_ticks": 320,
+            "distinct_native_RGB": 320,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 262.2509195115831,
+            "source_temporal_delta_MAE": 9.016101757685343,
+            "source_temporal_delta_corr": 0.5275319782222715
+          }
+        }
+      },
+      "legacy-diagonal": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 224,
+            "distinct_native_RGB": 224,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 195.49200371636286,
+            "source_temporal_delta_MAE": 8.036386315027872,
+            "source_temporal_delta_corr": 0.5853312413559862
+          },
+          "scaled": {
+            "motion_ticks": 224,
+            "distinct_native_RGB": 224,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 220.065715959337,
+            "source_temporal_delta_MAE": 8.389023632473416,
+            "source_temporal_delta_corr": 0.530984414150383
+          }
+        },
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 80,
+            "distinct_native_RGB": 80,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 80,
+            "source_graded_RGB_MSE": 223.98657264709473,
+            "source_temporal_delta_MAE": 7.129986763000488,
+            "source_temporal_delta_corr": 0.6592371023541
+          },
+          "scaled": {
+            "motion_ticks": 80,
+            "distinct_native_RGB": 80,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 80,
+            "source_graded_RGB_MSE": 254.5450128555298,
+            "source_temporal_delta_MAE": 7.682284712791443,
+            "source_temporal_delta_corr": 0.5689512660983318
+          }
+        }
+      },
+      "legacy-offaxis": {
+        "old_room_turn": {
+          "v25": {
+            "motion_ticks": 384,
+            "distinct_native_RGB": 384,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 250.9835900200738,
+            "source_temporal_delta_MAE": 8.326375643412272,
+            "source_temporal_delta_corr": 0.32274505284459193
+          },
+          "scaled": {
+            "motion_ticks": 384,
+            "distinct_native_RGB": 384,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 306.6505313449436,
+            "source_temporal_delta_MAE": 8.610108444425794,
+            "source_temporal_delta_corr": 0.28126494554695675
+          }
+        },
+        "old_room_move": {
+          "v25": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 118.37279326340249,
+            "source_temporal_delta_MAE": 3.2896626571129106,
+            "source_temporal_delta_corr": 0.29718030445660154
+          },
+          "scaled": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 121.98902998299434,
+            "source_temporal_delta_MAE": 3.2636811239966033,
+            "source_temporal_delta_corr": 0.3053666874969295
+          }
+        }
+      },
+      "portal": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 51,
+            "distinct_native_RGB": 51,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 51,
+            "source_graded_RGB_MSE": 110.58146906834023,
+            "source_temporal_delta_MAE": 3.1348101531758026,
+            "source_temporal_delta_corr": 0.6441434678191374
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 192,
+            "distinct_native_RGB": 192,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 222.99180136786566,
+            "source_temporal_delta_MAE": 3.0187971221076118,
+            "source_temporal_delta_corr": 0.5432709806834115
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 29,
+            "distinct_native_RGB": 29,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 29,
+            "source_graded_RGB_MSE": 273.5400032832705,
+            "source_temporal_delta_MAE": 3.565583821000724,
+            "source_temporal_delta_corr": 0.6983694402736562
+          }
+        },
+        "old_room_turn": {
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 256,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 1097.6227010091145,
+            "source_temporal_delta_MAE": 9.757933092117309,
+            "source_temporal_delta_corr": 0.0937855709577301
+          }
+        }
+      },
+      "far-turn": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 33,
+            "distinct_native_RGB": 33,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 33,
+            "source_graded_RGB_MSE": 114.50620246656013,
+            "source_temporal_delta_MAE": 2.955636551885894,
+            "source_temporal_delta_corr": 0.3270706554744141
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 192,
+            "distinct_native_RGB": 192,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 222.99180136786566,
+            "source_temporal_delta_MAE": 3.0187971221076118,
+            "source_temporal_delta_corr": 0.5432709806834115
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 15,
+            "distinct_native_RGB": 15,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 15,
+            "source_graded_RGB_MSE": 268.0316548665365,
+            "source_temporal_delta_MAE": 3.9255165100097655,
+            "source_temporal_delta_corr": 0.7968198813775078
+          }
+        },
+        "adjacent_sector37_turn": {
+          "scaled": {
+            "motion_ticks": 256,
+            "distinct_native_RGB": 255,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 2,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 209.24104699028862,
+            "source_temporal_delta_MAE": 7.485814682642618,
+            "source_temporal_delta_corr": 0.40944653112128815
+          }
+        }
+      },
+      "corridor-diagonal": {
+        "old_room_move": {
+          "scaled": {
+            "motion_ticks": 16,
+            "distinct_native_RGB": 16,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 16,
+            "source_graded_RGB_MSE": 114.92024755477905,
+            "source_temporal_delta_MAE": 2.9689098447561264,
+            "source_temporal_delta_corr": 0.32685581745707465
+          }
+        },
+        "connector_move": {
+          "scaled": {
+            "motion_ticks": 202,
+            "distinct_native_RGB": 202,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 90,
+            "source_graded_RGB_MSE": 279.43524254692926,
+            "source_temporal_delta_MAE": 3.3250252975357903,
+            "source_temporal_delta_corr": 0.6029631114451894
+          }
+        },
+        "connector_turn": {
+          "scaled": {
+            "motion_ticks": 64,
+            "distinct_native_RGB": 62,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 3,
+            "exact_source_pairs": 64,
+            "source_graded_RGB_MSE": 328.4450557231903,
+            "source_temporal_delta_MAE": 7.776004865765572,
+            "source_temporal_delta_corr": 0.3135525221447391
+          }
+        },
+        "adjacent_sector37_move": {
+          "scaled": {
+            "motion_ticks": 27,
+            "distinct_native_RGB": 27,
+            "held_ticks_p95": 1.0,
+            "held_ticks_max": 1,
+            "exact_source_pairs": 27,
+            "source_graded_RGB_MSE": 265.76656539351853,
+            "source_temporal_delta_MAE": 3.810306955266882,
+            "source_temporal_delta_corr": 0.6832622427599303
+          }
+        }
+      }
+    }
+  },
+  "note": "Same native movement and source-space camera poses for legacy controls. Full motion cadence measured across actual moves/turns, blocked/idle excluded. Source independently projected for deterministic evenly spaced subset per route/region/motion category. Expanded corridor cannot be played in prior V25 due declared bound; report true source agreement separately, not a false paired comparison."
+}

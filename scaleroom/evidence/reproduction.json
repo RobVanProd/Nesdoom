@@ -1,0 +1,65 @@
+{
+  "ROM_sha256": "25c6d207d5340736bd62de8a7bb6c5060f1bfc48a1e22fabdba3a6556d1f6e91",
+  "fresh_ROM_sha256": "25c6d207d5340736bd62de8a7bb6c5060f1bfc48a1e22fabdba3a6556d1f6e91",
+  "exact_ROM": true,
+  "base_CHR_exact": true,
+  "fresh_pipeline_hashes": {
+    "legal.npy": {
+      "first": "73c8a4146dc23e3d5df8519526670490eb8a05177148dacd2219cc7aae921844",
+      "fresh": "73c8a4146dc23e3d5df8519526670490eb8a05177148dacd2219cc7aae921844"
+    },
+    "sector.npy": {
+      "first": "07f6d6415ac6b8e15b263c3f6cc98528fe9d71f7c3811ec0268c99e2fb52299b",
+      "fresh": "07f6d6415ac6b8e15b263c3f6cc98528fe9d71f7c3811ec0268c99e2fb52299b"
+    },
+    "source-views.npy": {
+      "first": "256a697d06285d57a4b21838010f9cac9a208e07360200c2c1289310a6caca2c",
+      "fresh": "256a697d06285d57a4b21838010f9cac9a208e07360200c2c1289310a6caca2c"
+    },
+    "source-depth.npy": {
+      "first": "fdf3b111e4089e2f114e1e235d0d949a46fcc6244166ce504e2508b95a7b20f5",
+      "fresh": "fdf3b111e4089e2f114e1e235d0d949a46fcc6244166ce504e2508b95a7b20f5"
+    },
+    "direct-attrs.npy": {
+      "first": "d9f337a2029beeec8da045a7edc41e6b8f6c0d660f75f017f327ced57725f348",
+      "fresh": "d9f337a2029beeec8da045a7edc41e6b8f6c0d660f75f017f327ced57725f348"
+    },
+    "shared-attrs.npy": {
+      "first": "819fe480ec0561438da824fbc79207e79ca097aa2b27e21ca00b394364621364",
+      "fresh": "819fe480ec0561438da824fbc79207e79ca097aa2b27e21ca00b394364621364"
+    },
+    "axis-map.npy": {
+      "first": "b33fd4a16e37a3e5413396fb72ca71371c222ce6dba0e97347d8dd4f5c560a91",
+      "fresh": "b33fd4a16e37a3e5413396fb72ca71371c222ce6dba0e97347d8dd4f5c560a91"
+    },
+    "medoid-map.npy": {
+      "first": "1e5e1458394c6f69b753bb43ca16db0ba292a8efce5a05ac7d4b82cdc684b011",
+      "fresh": "1e5e1458394c6f69b753bb43ca16db0ba292a8efce5a05ac7d4b82cdc684b011"
+    },
+    "atlas-map.json": {
+      "first": "d8a25d4db5169c583730cba27553a0a745e3761ca2d508a4a33b4ff87b15c75c",
+      "fresh": "d8a25d4db5169c583730cba27553a0a745e3761ca2d508a4a33b4ff87b15c75c"
+    },
+    "decoder.inc": {
+      "first": "bf08b52f3e4ed7901b6f7544d246f230dbd0ba813e699c8514ccaa3baea97dcc",
+      "fresh": "bf08b52f3e4ed7901b6f7544d246f230dbd0ba813e699c8514ccaa3baea97dcc"
+    },
+    "blocks.json": {
+      "first": "b2d035aa29f9d369128b9d2296d5bc30e947fdb81ec9376777bd8c7a695d4d0c",
+      "fresh": "b2d035aa29f9d369128b9d2296d5bc30e947fdb81ec9376777bd8c7a695d4d0c"
+    },
+    "legal-bits.bin": {
+      "first": "f9f8d818c1ef69c543b8309dc8e0bc5dc30bf99a77a6542632ee3d5f6ac14ee0",
+      "fresh": "f9f8d818c1ef69c543b8309dc8e0bc5dc30bf99a77a6542632ee3d5f6ac14ee0"
+    },
+    "tiles.chr": {
+      "first": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa",
+      "fresh": "185d364d17072eb76a95218e46b62817d96eb443c7ee2a51c7a2baff2b6406fa"
+    },
+    "gain.npy": {
+      "first": "d9b13c7a71bc4ec8d667c2f0f443e7de4ca8c55e0dd08c0019712e152034ef11",
+      "fresh": "d9b13c7a71bc4ec8d667c2f0f443e7de4ca8c55e0dd08c0019712e152034ef11"
+    }
+  },
+  "note": "Fresh complete source geometry projection, direct CHR encoding, spatial block fitting, native compact maps and assembly; all generated hashes and ROM reproduced exactly."
+}

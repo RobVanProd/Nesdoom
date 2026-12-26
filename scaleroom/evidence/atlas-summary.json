@@ -1,0 +1,131 @@
+{
+  "state_count": 8162,
+  "base_state_count": 3040,
+  "base_medoid_count": 95,
+  "nonaxis_keys": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39
+  ],
+  "axis_offsets": [
+    [
+      0,
+      3040,
+      714
+    ],
+    [
+      1,
+      4468,
+      540
+    ],
+    [
+      2,
+      5548,
+      765
+    ],
+    [
+      3,
+      7078,
+      542
+    ],
+    [
+      4,
+      3754,
+      714
+    ],
+    [
+      5,
+      5008,
+      540
+    ],
+    [
+      6,
+      6313,
+      765
+    ],
+    [
+      7,
+      7620,
+      542
+    ]
+  ],
+  "coverage": [
+    {
+      "axis": 0,
+      "anchors": 714,
+      "runs": 129,
+      "mean_lateral_old": 1.9858823529411764,
+      "mean_lateral_new": 6.2342342342342345,
+      "max_lateral_old": 6.0,
+      "max_lateral_new": 14.0,
+      "exact_longitudinal": true
+    },
+    {
+      "axis": 1,
+      "anchors": 540,
+      "runs": 272,
+      "mean_lateral_old": 4.651930729876676,
+      "mean_lateral_new": 11.002472309582187,
+      "max_lateral_old": 14.142135623730951,
+      "max_lateral_new": 36.76955262170047,
+      "exact_longitudinal": true
+    },
+    {
+      "axis": 2,
+      "anchors": 765,
+      "runs": 152,
+      "mean_lateral_old": 2.051764705882353,
+      "mean_lateral_new": 5.428571428571429,
+      "max_lateral_old": 6.0,
+      "max_lateral_new": 12.0,
+      "exact_longitudinal": true
+    },
+    {
+      "axis": 3,
+      "anchors": 542,
+      "runs": 272,
+      "mean_lateral_old": 4.638620484583752,
+      "mean_lateral_new": 11.002472309582187,
+      "max_lateral_old": 14.142135623730951,
+      "max_lateral_new": 36.76955262170047,
+      "exact_longitudinal": true
+    }
+  ],
+  "legal_count": 4808,
+  "old_region_cells": 1700,
+  "mean_camera_error_old_region": 4.1790959572500395,
+  "mean_camera_error_new_region": 8.153474805899112,
+  "max_camera_error": 17.204650534085253,
+  "all_old_medoids_preserved": true,
+  "new_source_views": 4840,
+  "reused_old_source_views": 3322
+}

@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "order": "current",
+      "page_size": 8,
+      "bytes": 937223,
+      "raw_bytes": 735360,
+      "ratio": 1.2745090839860749,
+      "max_region_bytes": 8185
+    },
+    {
+      "order": "current",
+      "page_size": 16,
+      "bytes": 804208,
+      "raw_bytes": 735360,
+      "ratio": 1.0936248912097477,
+      "max_region_bytes": 7033
+    },
+    {
+      "order": "current",
+      "page_size": 32,
+      "bytes": 736054,
+      "raw_bytes": 735360,
+      "ratio": 1.0009437554395126,
+      "max_region_bytes": 6497
+    },
+    {
+      "order": "current",
+      "page_size": 64,
+      "bytes": 707529,
+      "raw_bytes": 735360,
+      "ratio": 0.9621532310704961,
+      "max_region_bytes": 6301
+    },
+    {
+      "order": "geometry_order",
+      "page_size": 8,
+      "bytes": 881608,
+      "raw_bytes": 735360,
+      "ratio": 1.198879460400348,
+      "max_region_bytes": 8114
+    },
+    {
+      "order": "geometry_order",
+      "page_size": 16,
+      "bytes": 766721,
+      "raw_bytes": 735360,
+      "ratio": 1.042647138816362,
+      "max_region_bytes": 7054
+    },
+    {
+      "order": "geometry_order",
+      "page_size": 32,
+      "bytes": 715736,
+      "raw_bytes": 735360,
+      "ratio": 0.9733137510879025,
+      "max_region_bytes": 6577
+    },
+    {
+      "order": "geometry_order",
+      "page_size": 64,
+      "bytes": 693038,
+      "raw_bytes": 735360,
+      "ratio": 0.9424472367275892,
+      "max_region_bytes": 6355
+    }
+  ],
+  "note": "Offline exact coding cost bound, no native decoder qualification. Geometry ordering captures coherent source pose groups; actual packing/reordering table and mapper overhead excluded. Even best only ~6% exact index saving, insufficient to preserve V25 density over 2.83x area."
+}

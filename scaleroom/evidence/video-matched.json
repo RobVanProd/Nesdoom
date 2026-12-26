@@ -1,0 +1,33 @@
+{
+  "core": "nestopia",
+  "mode": "matched",
+  "native_hz": 60.098814,
+  "muted": true,
+  "segments": [
+    {
+      "route": "legacy-turn",
+      "start": 140,
+      "end": 404,
+      "frames": 265
+    },
+    {
+      "route": "legacy-cardinal",
+      "start": 140,
+      "end": 644,
+      "frames": 505
+    },
+    {
+      "route": "legacy-diagonal",
+      "start": 140,
+      "end": 484,
+      "frames": 345
+    },
+    {
+      "route": "legacy-offaxis",
+      "start": 140,
+      "end": 585,
+      "frames": 446
+    }
+  ],
+  "total_native_frames": 1561
+}

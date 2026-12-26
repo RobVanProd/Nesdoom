@@ -1,0 +1,351 @@
+{
+  "source_bounds": [
+    1000,
+    -3360,
+    112,
+    320
+  ],
+  "step": 2,
+  "grid": [
+    56,
+    160
+  ],
+  "spawn_index": [
+    28,
+    128
+  ],
+  "legal_count": 4808,
+  "old_legal_count": 1700,
+  "ratio": 2.828235294117647,
+  "old_footprint_identical": true,
+  "sector_counts": {
+    "37": 420,
+    "38": 4235,
+    "40": 153
+  },
+  "pad_geometry_panels": [
+    {
+      "spacing": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "axis_positions": [
+        1600,
+        1211,
+        1568,
+        1212
+      ],
+      "total_axis_states": 11182,
+      "ordinary_medoids_remaining": -158,
+      "axis_lateral_error": [
+        {
+          "mean": 1.3544093178036605,
+          "max": 4.0
+        },
+        {
+          "mean": 2.9507883647518494,
+          "max": 8.48528137423857
+        },
+        {
+          "mean": 1.403910149750416,
+          "max": 4.0
+        },
+        {
+          "mean": 2.9507883647518494,
+          "max": 8.48528137423857
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        7734,
+        7036,
+        7912,
+        7040
+      ]
+    },
+    {
+      "spacing": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "axis_positions": [
+        953,
+        817,
+        884,
+        819
+      ],
+      "total_axis_states": 6946,
+      "ordinary_medoids_remaining": -26,
+      "axis_lateral_error": [
+        {
+          "mean": 2.48585690515807,
+          "max": 8.0
+        },
+        {
+          "mean": 4.545602411171758,
+          "max": 14.142135623730951
+        },
+        {
+          "mean": 2.7433444259567388,
+          "max": 8.0
+        },
+        {
+          "mean": 4.54089620963308,
+          "max": 14.142135623730951
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        5146,
+        5460,
+        5176,
+        5468
+      ]
+    },
+    {
+      "spacing": [
+        6,
+        8,
+        6,
+        8
+      ],
+      "axis_positions": [
+        809,
+        623,
+        830,
+        623
+      ],
+      "total_axis_states": 5770,
+      "ordinary_medoids_remaining": 11,
+      "axis_lateral_error": [
+        {
+          "mean": 3.0424292845257903,
+          "max": 10.0
+        },
+        {
+          "mean": 6.14806403509202,
+          "max": 19.79898987322333
+        },
+        {
+          "mean": 2.9525790349417638,
+          "max": 10.0
+        },
+        {
+          "mean": 6.15394678701537,
+          "max": 19.79898987322333
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        4570,
+        4684,
+        4960,
+        4684
+      ]
+    },
+    {
+      "spacing": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "axis_positions": [
+        622,
+        563,
+        556,
+        562
+      ],
+      "total_axis_states": 4606,
+      "ordinary_medoids_remaining": 48,
+      "axis_lateral_error": [
+        {
+          "mean": 4.3452579034941765,
+          "max": 14.0
+        },
+        {
+          "mean": 6.9163514362813965,
+          "max": 22.627416997969522
+        },
+        {
+          "mean": 4.544925124792013,
+          "max": 12.0
+        },
+        {
+          "mean": 6.922822463397082,
+          "max": 22.627416997969522
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        3822,
+        4444,
+        3864,
+        4440
+      ]
+    },
+    {
+      "spacing": [
+        8,
+        10,
+        8,
+        10
+      ],
+      "axis_positions": [
+        622,
+        513,
+        556,
+        512
+      ],
+      "total_axis_states": 4406,
+      "ordinary_medoids_remaining": 54,
+      "axis_lateral_error": [
+        {
+          "mean": 4.3452579034941765,
+          "max": 14.0
+        },
+        {
+          "mean": 7.8517089920938865,
+          "max": 25.45584412271571
+        },
+        {
+          "mean": 4.544925124792013,
+          "max": 12.0
+        },
+        {
+          "mean": 7.854062092863225,
+          "max": 25.45584412271571
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        3822,
+        4244,
+        3864,
+        4240
+      ]
+    },
+    {
+      "spacing": [
+        10,
+        12,
+        10,
+        12
+      ],
+      "axis_positions": [
+        460,
+        431,
+        480,
+        433
+      ],
+      "total_axis_states": 3608,
+      "ordinary_medoids_remaining": 79,
+      "axis_lateral_error": [
+        {
+          "mean": 5.438435940099834,
+          "max": 18.0
+        },
+        {
+          "mean": 9.577708406404476,
+          "max": 31.11269837220809
+        },
+        {
+          "mean": 5.2362728785357735,
+          "max": 18.0
+        },
+        {
+          "mean": 9.548294646787731,
+          "max": 31.11269837220809
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        3174,
+        3916,
+        3560,
+        3924
+      ]
+    },
+    {
+      "spacing": [
+        12,
+        14,
+        12,
+        14
+      ],
+      "axis_positions": [
+        400,
+        400,
+        476,
+        399
+      ],
+      "total_axis_states": 3350,
+      "ordinary_medoids_remaining": 87,
+      "axis_lateral_error": [
+        {
+          "mean": 6.2795341098169715,
+          "max": 22.0
+        },
+        {
+          "mean": 10.709549876456819,
+          "max": 36.76955262170047
+        },
+        {
+          "mean": 5.717970049916805,
+          "max": 22.0
+        },
+        {
+          "mean": 10.760141542997621,
+          "max": 36.76955262170047
+        }
+      ],
+      "run_count": [
+        101,
+        244,
+        152,
+        244
+      ],
+      "compact_map_bytes": [
+        2934,
+        3792,
+        3544,
+        3788
+      ]
+    }
+  ],
+  "note": "Same complete old room grid plus narrow connected north corridor ending inside original source sector37 via open portal. Exact source linedef and vertical passability clearance. Source data map only, not runtime proof."
+}

@@ -1,0 +1,15 @@
+{
+  "core": "nestopia",
+  "mode": "portal",
+  "native_hz": 60.098814,
+  "muted": true,
+  "segments": [
+    {
+      "route": "portal",
+      "start": 0,
+      "end": 710,
+      "frames": 711
+    }
+  ],
+  "total_native_frames": 711
+}

@@ -1,0 +1,269 @@
+{
+  "rom_sha256": "25c6d207d5340736bd62de8a7bb6c5060f1bfc48a1e22fabdba3a6556d1f6e91",
+  "pixels_per_view": 36800,
+  "core": {
+    "nestopia": {
+      "raster": [
+        {
+          "offset": -1,
+          "matching_pixels": 13617216,
+          "compared_pixels": 13617216,
+          "accuracy": 1.0,
+          "actual_palette_RGB": [
+            "000000",
+            "561d00",
+            "4f4f4f",
+            "994e00",
+            "000000",
+            "333500",
+            "4f4f4f",
+            "6b6d00",
+            "000000",
+            "002a88",
+            "4f4f4f",
+            "155fd9",
+            "000000",
+            "4f4f4f",
+            "666666",
+            "adadad"
+          ],
+          "worst": [
+            [
+              1.0,
+              "corridor-diagonal",
+              12
+            ],
+            [
+              1.0,
+              "corridor-diagonal",
+              17
+            ],
+            [
+              1.0,
+              "corridor-diagonal",
+              27
+            ]
+          ]
+        },
+        {
+          "offset": 0,
+          "matching_pixels": 10737058,
+          "compared_pixels": 13617216,
+          "accuracy": 0.7884914214476733,
+          "actual_palette_RGB": [
+            "000000",
+            "561d00",
+            "4f4f4f",
+            "994e00",
+            "000000",
+            "333500",
+            "4f4f4f",
+            "6b6d00",
+            "000000",
+            "002a88",
+            "4f4f4f",
+            "155fd9",
+            "000000",
+            "4f4f4f",
+            "666666",
+            "adadad"
+          ],
+          "worst": [
+            [
+              0.23673583499005965,
+              "legacy-turn",
+              372
+            ],
+            [
+              0.23974900596421472,
+              "legacy-offaxis",
+              552
+            ],
+            [
+              0.2417681411530815,
+              "legacy-offaxis",
+              562
+            ]
+          ]
+        },
+        {
+          "offset": 1,
+          "matching_pixels": 10384321,
+          "compared_pixels": 13617216,
+          "accuracy": 0.7625876684338414,
+          "actual_palette_RGB": [
+            "000000",
+            "561d00",
+            "4f4f4f",
+            "994e00",
+            "000000",
+            "333500",
+            "4f4f4f",
+            "6b6d00",
+            "000000",
+            "002a88",
+            "4f4f4f",
+            "155fd9",
+            "000000",
+            "4f4f4f",
+            "666666",
+            "adadad"
+          ],
+          "worst": [
+            [
+              0.236300944333996,
+              "legacy-turn",
+              372
+            ],
+            [
+              0.23859965208747516,
+              "legacy-turn",
+              382
+            ],
+            [
+              0.24158175944333996,
+              "legacy-offaxis",
+              262
+            ]
+          ]
+        }
+      ],
+      "border_pixels": 2598912,
+      "border_wrong": 0,
+      "marker_band_pixels": 1299456,
+      "marker_band_wrong": 0
+    },
+    "fceumm": {
+      "raster": [
+        {
+          "offset": -1,
+          "matching_pixels": 13617216,
+          "compared_pixels": 13617216,
+          "accuracy": 1.0,
+          "actual_palette_RGB": [
+            "101010",
+            "621600",
+            "585858",
+            "ac4014",
+            "101010",
+            "442400",
+            "585858",
+            "7c5400",
+            "101010",
+            "00268e",
+            "585858",
+            "205cdc",
+            "101010",
+            "585858",
+            "6c6c6c",
+            "bababa"
+          ],
+          "worst": [
+            [
+              1.0,
+              "corridor-diagonal",
+              12
+            ],
+            [
+              1.0,
+              "corridor-diagonal",
+              17
+            ],
+            [
+              1.0,
+              "corridor-diagonal",
+              27
+            ]
+          ]
+        },
+        {
+          "offset": 0,
+          "matching_pixels": 10737058,
+          "compared_pixels": 13617216,
+          "accuracy": 0.7884914214476733,
+          "actual_palette_RGB": [
+            "101010",
+            "621600",
+            "585858",
+            "ac4014",
+            "101010",
+            "442400",
+            "585858",
+            "7c5400",
+            "101010",
+            "00268e",
+            "585858",
+            "205cdc",
+            "101010",
+            "585858",
+            "6c6c6c",
+            "bababa"
+          ],
+          "worst": [
+            [
+              0.23673583499005965,
+              "legacy-turn",
+              372
+            ],
+            [
+              0.23974900596421472,
+              "legacy-offaxis",
+              552
+            ],
+            [
+              0.2417681411530815,
+              "legacy-offaxis",
+              562
+            ]
+          ]
+        },
+        {
+          "offset": 1,
+          "matching_pixels": 10384321,
+          "compared_pixels": 13617216,
+          "accuracy": 0.7625876684338414,
+          "actual_palette_RGB": [
+            "101010",
+            "621600",
+            "585858",
+            "ac4014",
+            "101010",
+            "442400",
+            "585858",
+            "7c5400",
+            "101010",
+            "00268e",
+            "585858",
+            "205cdc",
+            "101010",
+            "585858",
+            "6c6c6c",
+            "bababa"
+          ],
+          "worst": [
+            [
+              0.236300944333996,
+              "legacy-turn",
+              372
+            ],
+            [
+              0.23859965208747516,
+              "legacy-turn",
+              382
+            ],
+            [
+              0.24158175944333996,
+              "legacy-offaxis",
+              262
+            ]
+          ]
+        }
+      ],
+      "border_pixels": 2598912,
+      "border_wrong": 0,
+      "marker_band_pixels": 1299456,
+      "marker_band_wrong": 0
+    }
+  },
+  "note": "Actual stock MM5 extended attributes/CHR raster exactly predicted from native shared state ID, ordinary 6502 selector buffer and PRG dictionary bytes. Actual source key pixels shifted by signed live native PPUSCROLL; compare safe 224-wide viewport, exclude crosshair, independently audit both real opaque borders and lower marker band. Wrong offsets are controls. Native captured colors learned on disjoint quarter of frames; no external source texture data."
+}

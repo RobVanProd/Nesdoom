@@ -1,0 +1,43 @@
+{
+  "axis_banks": [
+    {
+      "axis": 0,
+      "run_records": 129,
+      "anchors": 714,
+      "bytes": 4527,
+      "camX": 42631,
+      "camY": 43345
+    },
+    {
+      "axis": 1,
+      "run_records": 272,
+      "anchors": 540,
+      "bytes": 4832,
+      "camX": 43632,
+      "camY": 44172
+    },
+    {
+      "axis": 2,
+      "run_records": 152,
+      "anchors": 765,
+      "bytes": 4892,
+      "camX": 42792,
+      "camY": 43557
+    },
+    {
+      "axis": 3,
+      "run_records": 272,
+      "anchors": 542,
+      "bytes": 4840,
+      "camX": 43632,
+      "camY": 44174
+    }
+  ],
+  "medoid_map_runs": 998,
+  "medoid_bank_bytes": 5738,
+  "physical_bitset_bytes": 1120,
+  "state_count": 8162,
+  "index_banks": 103,
+  "dictionary_banks": 18,
+  "metadata_banks": 5
+}
