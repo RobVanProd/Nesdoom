@@ -1,50 +1,82 @@
 {
+  "tour": {
+    "1-4": {
+      "n": 3972,
+      "median": 9334.0,
+      "p99": 18019,
+      "max": 20033
+    },
+    "5-6": {
+      "n": 3972,
+      "median": 1429.0,
+      "p99": 6083,
+      "max": 7085
+    },
+    "max_prepublication_cycle": 20709,
+    "min_spritezero_margin": 1785
+  },
   "health-hit": {
     "1-4": {
       "n": 3442,
-      "median": 10289.5,
-      "p99": 17506,
-      "max": 19988
+      "median": 10175.0,
+      "p99": 17776,
+      "max": 20240
     },
     "5-6": {
       "n": 3442,
       "median": 1593.0,
       "p99": 5918,
-      "max": 7109
+      "max": 7085
     },
-    "max_prepublication_cycle": 20663,
-    "min_spritezero_margin": 1834
+    "max_prepublication_cycle": 20916,
+    "min_spritezero_margin": 1582
   },
   "stress": {
     "1-4": {
       "n": 5260,
-      "median": 10359.0,
-      "p99": 17547,
-      "max": 19790
+      "median": 10184.0,
+      "p99": 17883,
+      "max": 19961
     },
     "5-6": {
       "n": 5260,
       "median": 1727.0,
       "p99": 6050,
-      "max": 7109
+      "max": 7085
     },
-    "max_prepublication_cycle": 20463,
-    "min_spritezero_margin": 2037
+    "max_prepublication_cycle": 20637,
+    "min_spritezero_margin": 1862
   },
   "random-51": {
     "1-4": {
       "n": 3447,
-      "median": 9388,
-      "p99": 18220,
-      "max": 20517
+      "median": 9218,
+      "p99": 18315,
+      "max": 20589
     },
     "5-6": {
       "n": 3447,
       "median": 910,
       "p99": 6050,
-      "max": 7109
+      "max": 7085
     },
-    "max_prepublication_cycle": 21193,
-    "min_spritezero_margin": 1302
+    "max_prepublication_cycle": 21260,
+    "min_spritezero_margin": 1239
+  },
+  "revealed": {
+    "1-4": {
+      "n": 1394,
+      "median": 9334.0,
+      "p99": 17302,
+      "max": 18555
+    },
+    "5-6": {
+      "n": 1394,
+      "median": 1429.0,
+      "p99": 6050,
+      "max": 7085
+    },
+    "max_prepublication_cycle": 19229,
+    "min_spritezero_margin": 3269
   }
 }

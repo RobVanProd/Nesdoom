@@ -16,10 +16,10 @@ writes in the acceptance and capture builds.
     cc -O2 -I"$INC" verify/headless.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-check
     python verify/waypoints.py build --tour
     : > build/unused.pad
-    build/nestopia-check build/Nesdoom-v12-merged.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
-    build/nestopia-check build/Nesdoom-v12-merged.nes build/tour.pad build/replay.csv no
+    build/nestopia-check build/Nesdoom-v13-local-pursuit.nes build/unused.pad build/tour.csv no build/way.txt build/tour.pad
+    build/nestopia-check build/Nesdoom-v13-local-pursuit.nes build/tour.pad build/replay.csv no
     cmp build/tour.csv build/replay.csv
-    build/fceumm-check build/Nesdoom-v12-merged.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
+    build/fceumm-check build/Nesdoom-v13-local-pursuit.nes build/unused.pad build/fce.csv no build/way.txt build/fce.pad
 
 The optional waypoint pilot reads current position/orientation and emits normal
 controller bytes; it cannot write game memory. Each core independently
@@ -31,12 +31,12 @@ Alternative source-space route to sector 13's nukage/bridge area (generated
 from source geometry, never packed into the ROM):
 
     python verify/zigzag_way.py /path/to/DOOM1.WAD build build/zigzag-way.txt
-    PARK_YAW=128 build/nestopia-check build/Nesdoom-v12-merged.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
-    PARK_YAW=128 build/fceumm-check build/Nesdoom-v12-merged.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
+    PARK_YAW=128 build/nestopia-check build/Nesdoom-v13-local-pursuit.nes build/unused.pad build/zig.csv no build/zigzag-way.txt build/zig.pad
+    PARK_YAW=128 build/fceumm-check build/Nesdoom-v13-local-pursuit.nes build/unused.pad build/zig-fce.csv no build/zigzag-way.txt build/zig-fce.pad
 
 Record actual pixels without the pilot:
 
-    build/nestopia-check build/Nesdoom-v12-merged.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
+    build/nestopia-check build/Nesdoom-v13-local-pursuit.nes build/tour.pad build/video.csv - | ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - -an -vf scale=768:720:flags=neighbor -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart tour.mp4
 
 Actual NMI/simulation/publication counts are the cadence measure. The older
 headless view/scenery hash rectangle remains fixed for cross-version trace
@@ -50,13 +50,13 @@ Build a separate read-only ray dump executable:
 
     cc -O2 -I"$INC" verify/headless-raydump.c "$PWD/deps/nestopia/libretro/nestopia_libretro.so" -o build/nestopia-rays
     cc -O2 -I"$INC" verify/headless-raydump.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-rays
-    RAYDUMP=build/rays.bin build/nestopia-rays build/Nesdoom-v12-merged.nes build/tour.pad build/ray-trace.csv no
-    RAYDUMP=build/fce-rays.bin build/fceumm-rays build/Nesdoom-v12-merged.nes build/fce.pad build/fce-raytrace.csv no
+    RAYDUMP=build/rays.bin build/nestopia-rays build/Nesdoom-v13-local-pursuit.nes build/tour.pad build/ray-trace.csv no
+    RAYDUMP=build/fce-rays.bin build/fceumm-rays build/Nesdoom-v13-local-pursuit.nes build/fce.pad build/fce-raytrace.csv no
     BASE=$(sed -n 's/^APPEARBASE=//p' build/region.inc)
     OUTER=$(sed -n 's/^OUTERBASE=//p' build/region.inc)
-    python verify/compare_extended.py /path/to/DOOM1.WAD build/layout.json /path/V7.nes /path/V7.csv /path/V7-rays.bin build/Nesdoom-v12-merged.nes build/tour.csv build/rays.bin build/exram-row-tiles.json --base "$BASE" --outer "$OUTER"
-    python verify/raster_audit.py build/nestopia-check build/Nesdoom-v12-merged.nes build/tour.pad build/tour.csv build/rays.bin --base "$BASE" --outer "$OUTER" --height 18
-    python verify/raster_audit.py build/fceumm-check build/Nesdoom-v12-merged.nes build/fce.pad build/fce.csv build/fce-rays.bin --base "$BASE" --outer "$OUTER" --height 18
+    python verify/compare_extended.py /path/to/DOOM1.WAD build/layout.json /path/V7.nes /path/V7.csv /path/V7-rays.bin build/Nesdoom-v13-local-pursuit.nes build/tour.csv build/rays.bin build/exram-row-tiles.json --base "$BASE" --outer "$OUTER"
+    python verify/raster_audit.py build/nestopia-check build/Nesdoom-v13-local-pursuit.nes build/tour.pad build/tour.csv build/rays.bin --base "$BASE" --outer "$OUTER" --height 18
+    python verify/raster_audit.py build/fceumm-check build/Nesdoom-v13-local-pursuit.nes build/fce.pad build/fce.csv build/fce-rays.bin --base "$BASE" --outer "$OUTER" --height 18
 
 The actual CHR bytes, selected live strip IDs, row-bank selector and palette
 are independent of the source-linedef reference. The reference is not an
@@ -106,7 +106,31 @@ computed from the owner WAD at each measured camera position.
 Use verify/pickup_routes.py and panel_inputs.py to prepare the hit/miss,
 reset, re-entry and random-controller replay inputs. Use headless-fullram.c
 with RAYDUMP set to get read-only 2048-byte captures. Run
-    python verify/pickup_qualification.py /path/to/DOOM1.WAD build/layout.json captures build/Nesdoom-v12-merged.nes
+    python verify/pickup_qualification.py /path/to/DOOM1.WAD build/layout.json captures build/Nesdoom-v13-local-pursuit.nes
 For raster audit include --pickup-ram for each core capture. The earlier
 V11 geometry comparison is independently preserved by exact selected
 strip-ID checks on the six geometry streams.
+
+## Local pursuit source controls
+
+Build verify/headless-no-fire.c against an authentic core the same way as
+headless-fullram.c. The optional waypoint pilot emits only controller
+bytes, with NO_FIRE=1 disabling its ordinary auto-shot button.
+
+    python verify/pursuit_routes.py /path/to/DOOM1.WAD build/layout.json build/profile-ptr.txt build/enemygraph-preview.json build
+    NO_FIRE=1 PARK_YAW=51 build/no-fire build/Nesdoom-v13-local-pursuit.nes build/unused.pad captures/occluded.csv no build/occluded.txt build/occluded.pad
+    NO_FIRE=1 PARK_YAW=59 build/no-fire build/Nesdoom-v13-local-pursuit.nes build/unused.pad captures/revealed.csv no build/revealed.txt build/revealed.pad
+
+PARK_YAW values come from the generated pursuit-control.json. Use RAYDUMP
+for actual read-only RAM captures. The private proof archive contains
+all exact tested pad streams, including stationary-peek (occluded input
+followed by thirteen forward ticks and 180 idle ticks), and wait-visible
+/ turning-away controls. Replay on both authentic cores. The player
+position and enemy states are observed, never overwritten. For all
+captures:
+
+    python verify/ai_qualification.py /path/to/DOOM1.WAD build captures build/Nesdoom-v13-local-pursuit.nes
+
+The current bounded pursuit node state lives in internal RAM $0690..$069b.
+The graph and visibility masks are generated strictly from the supplied
+WAD source and conservative collision data.

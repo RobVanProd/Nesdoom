@@ -1,0 +1,22 @@
+{
+  "node_count": 144,
+  "nodes_per_enemy": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    1,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+  ],
+  "edges": 360,
+  "visibility_masks": 245,
+  "mask_bytes": 18,
+  "row_index_bytes": 1,
+  "estimated_atlas_bytes": 7936
+}

@@ -1,8 +1,62 @@
 {
-  "tour": 0,
-  "stress": 0,
-  "zig": 0,
-  "random-17": 0,
-  "random-51": 0,
-  "random-93": 0
+  "tour": {
+    "matched_active_geometry_poses": 3972,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "stress": {
+    "matched_active_geometry_poses": 5260,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "zig": {
+    "matched_active_geometry_poses": 3650,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "ammo-hit": {
+    "matched_active_geometry_poses": 2829,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "ammo-miss": {
+    "matched_active_geometry_poses": 2821,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "health-hit": {
+    "matched_active_geometry_poses": 3442,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "health-miss": {
+    "matched_active_geometry_poses": 3434,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "reenter-ammo": {
+    "matched_active_geometry_poses": 2947,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "reset-pickup": {
+    "matched_active_geometry_poses": 6885,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "random-17": {
+    "matched_active_geometry_poses": 3318,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "random-51": {
+    "matched_active_geometry_poses": 3447,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  },
+  "random-93": {
+    "matched_active_geometry_poses": 3287,
+    "active_pose_mismatches": 0,
+    "geometry_RAM_mismatches": 0
+  }
 }

@@ -1,5 +1,6 @@
 ; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, passive MMC5 PRG banking only.
 .setcpu "6502"
+.include "enemygraph-constants.inc"
 .segment "HEADER"
 .byte $4e,$45,$53,$1a,64,32,$50,0,0,0,0,0,0,0,0,0
 ; Public telemetry in internal NES RAM for reproducible, frame-by-frame validation.
@@ -150,7 +151,10 @@ blockWindowEnd=$99
 blockWindowCur=$9a
 prevWindowStart=$9b
 prevWindowEnd=$9c
-rayColorPair=$0690
+enemyNode=$0690
+enemyVis=$069c
+enemyCursor=$06ae
+nextEnemyNode=$06af
 colorPtr=$93
 patchPtr=$93
 stepSeen=$7b
@@ -397,7 +401,11 @@ loop:
  sta proof
  : lda #3
  sta proof
- jsr sprites
+ lda mode
+ cmp #1
+ bne :+
+ jsr enemyAI
+: jsr sprites
  jsr pickupSprites
  lda #4
  sta proof
@@ -604,9 +612,12 @@ fresh:
  dex
  bpl :-
  lda #0
+ sta enemyCursor
  ldx #ENCOUNT-1
- lda #1
-: sta alive,x
+: lda #1
+ sta alive,x
+ lda enemyOrigin,x
+ sta enemyNode,x
  dex
  bpl :-
  rts
@@ -1052,16 +1063,18 @@ loadSpan:
  clc
  adc aiHi
  sta rowptr+1
+ ldy aiLo
  lda (rowptr),y
+ tay
+ lda #0
  sta visibleLo
- lda #<LOSHI
- sta rowptr
- lda #>LOSHI
- clc
- adc aiHi
- sta rowptr+1
- lda (rowptr),y
  sta visibleHi
+.repeat ENMASKBYTES,B
+ lda losVisible+ENMASKBASE+B*256,y
+ sta enemyVis+B
+ ora visibleLo
+ sta visibleLo
+.endrepeat
  jsr pickupLoad
  ldx #6
  jsr switch ; restore descriptor bank for dense palette lookup
@@ -1455,8 +1468,6 @@ render:
  sta stepKey,x
  lda lastAppMeta
  sta rayMeta,x
- lda lastColorPair
- sta rayColorPair,x
  lda lastWall
  sta hitwall,x
  lda lastPatch
@@ -1588,8 +1599,6 @@ render:
  sta raySpan,x
  tay
  lda #0
- sta rayColorPair,x
- sta lastColorPair
  lda faceid1
  and #$1f
  sta stepKey,x
@@ -2028,24 +2037,149 @@ pickupSprites:
 ; pairs are never displayed, aimed at or allowed to deal damage.
 enemySight:
  ldx mob
- cpx #8
- bcs @upper
- lda bits,x
- and visibleLo
+ ldy enemyNode,x
+nodeVisible:
+ ldx nodeByte,y
+ lda enemyVis,x
+ and nodeBit,y
  bne @yes
  lda #$80
  rts
-@upper:
- txa
- and #7
- tax
- lda bits,x
- and visibleHi
- bne @yes
- lda #$80
+@yes: lda #1
  rts
-@yes:lda #1
+
+; One monster's legal local pursuit choice per simulation tick. Each
+; enemy can move no more than 16 source units per decision (5Hz for 12).
+; No prerecorded path; select a legal neighboring node that reduces
+; live Manhattan distance and remains in conservative current LOS.
+enemyAI:
+ inc enemyCursor
+ lda enemyCursor
+ cmp #ENCOUNT
+ bcc :+
+ lda #0
+ sta enemyCursor
+: tax
+ lda alive,x
+ bne :+
  rts
+: ldy enemyNode,x
+ jsr nodeVisible
+ bpl :+
+ rts
+: ldx enemyCursor
+ ldy enemyNode,x
+ lda px
+ asl a
+ sta temps
+ lda fx
+ bpl :+
+ inc temps
+: lda temps
+ sec
+ sbc nodeQX,y
+ sta sxsign
+ jsr absacc
+ sta mdx
+ lda py
+ asl a
+ sta temps
+ lda fy
+ bpl :+
+ inc temps
+: lda temps
+ sec
+ sbc nodeQY,y
+ sta sysign
+ jsr absacc
+ sta mdy
+ clc
+ adc mdx
+ cmp #4
+ bcs :+
+ rts ; avoid moving directly into the player
+: lda mdx
+ cmp mdy
+ bcc @verticalFirst
+ jsr aiHorizontal
+ cmp #$ff
+ bne @candidate
+ jsr aiVertical
+ jmp @candidate
+@verticalFirst:
+ jsr aiVertical
+ cmp #$ff
+ bne @candidate
+ jsr aiHorizontal
+@candidate:
+ cmp #$ff
+ bne :+
+ rts
+: sta nextEnemyNode
+ tay
+ jsr nodeVisible
+ bpl :+
+ rts
+: ; Avoid occupying another live monster's position. All looked-up
+ ; edges are independently collision/clearance/source-line checked.
+ ldy nextEnemyNode
+ lda nodeQX,y
+ sta mdx
+ lda nodeQY,y
+ sta mdy
+ ldx #0
+@occupied:
+ cpx enemyCursor
+ beq @other
+ lda alive,x
+ beq @other
+ ldy enemyNode,x
+ lda nodeQX,y
+ sec
+ sbc mdx
+ jsr absacc
+ cmp #2
+ bcs @other
+ lda nodeQY,y
+ sec
+ sbc mdy
+ jsr absacc
+ cmp #2
+ bcs @other
+ rts
+@other:
+ inx
+ cpx #ENCOUNT
+ bne @occupied
+ ldx enemyCursor
+ lda nextEnemyNode
+ sta enemyNode,x
+ rts
+aiHorizontal:
+ ldx enemyCursor
+ ldy enemyNode,x
+ lda sxsign
+ beq @noedge
+ bmi @west
+ lda nodeEast,y
+ rts
+@west: lda nodeWest,y
+ rts
+@noedge: lda #$ff
+ rts
+aiVertical:
+ ldx enemyCursor
+ ldy enemyNode,x
+ lda sysign
+ beq @noedge
+ bmi @north
+ lda nodeSouth,y
+ rts
+@north: lda nodeNorth,y
+ rts
+@noedge: lda #$ff
+ rts
+
 sprites:
  ; Keep marker in slot zero; remaining slots get only live, projected content.
  lda #$ff
@@ -2110,7 +2244,8 @@ mobloop:
  lsr a
  ora temps
  sta temps
- lda enQX,x
+ ldy enemyNode,x
+ lda nodeQX,y
  sec
  sbc temps
  sta sxsign
@@ -2127,7 +2262,8 @@ mobloop:
  lsr a
  ora temps
  sta temps
- lda enQY,x
+ ldy enemyNode,x
+ lda nodeQY,y
  sec
  sbc temps
  sta sysign
@@ -2691,6 +2827,7 @@ number:lda tens,x
 .segment "RODATA"
 .include "use.inc"
 .include "pickup.inc"
+.include "enemygraph.inc"
 palettes:
 .byte $0f,$07,$16,$28, $0f,$2d,$08,$19, $0f,$01,$11,$21, $0f,$2d,$00,$20
 .byte $0f,$2d,$10,$30, $0f,$06,$16,$27, $0f,$2d,$00,$10, $0f,$17,$28,$30
