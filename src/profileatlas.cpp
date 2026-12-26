@@ -26,9 +26,9 @@ int main(int argc,char**argv){
  map<vector<int>,int> stateids;vector<vector<int>> states;
  vector<uint8_t> rle;vector<int> ptr(g.size(),-1);
  long long dirs=0,runs=0,withdoors=0,withledge=0,distinctWall=0;int maxRuns=0;
- auto clampRow=[](int v){return min(16,max(0,v));};
+ auto clampRow=[](int v){return min(18,max(0,v));};
  auto roundEven=[](double v){return (int)nearbyint(v);};
- auto project=[&](int delta,int scale){return clampRow(roundEven(8.0+delta*scale/4.0));};
+ auto project=[&](int delta,int scale){return clampRow(1+roundEven(8.0+delta*scale/4.0));};
  auto scale=[&](int d,int axis,int a){
   // normalDist is in eighths of a fine grid cell. Clamp, don't wrap far distances.
   int w=min(255,max(1,d*8-4));
@@ -45,15 +45,15 @@ int main(int argc,char**argv){
   ptr[pos]=rle.size();vector<pair<int,int>> rr;int prevState=-1;
   for(int a=0;a<256;a++){
    dirs++;int xx=x,yy=y,e=err[a],dx=(a<64||a>=192)?1:-1,dy=a<128?1:-1;
-   array<int,16> planeCat;planeCat.fill(-1);
-   int stepTop=16,stepBot=16, upperTop=16,upperBot=16;int riserMask=0;int clipTop=0,clipBot=16;int doormask=0;vector<int> state;bool found=false;
+   array<int,18> planeCat;planeCat.fill(-1);
+   int stepTop=18,stepBot=18, upperTop=18,upperBot=18;int riserMask=0;int clipTop=0,clipBot=18;int doormask=0;vector<int> state;bool found=false;
    auto pair=[&](int bot,int lowerMask){
      // Only rows still available to visible floor can vote; don't
      // substitute the camera's gray floor for hidden/unassigned samples.
      int far=-1,near=-1;
-     for(int r=max(8,bot);r<13;r++)if(!(lowerMask&(1<<r))&&!(upperTop<=r&&r<upperBot)&&planeCat[r]>=0){far=planeCat[r];break;}
+     for(int r=max(9,bot);r<14;r++)if(!(lowerMask&(1<<r))&&!(upperTop<=r&&r<upperBot)&&planeCat[r]>=0){far=planeCat[r];break;}
      array<int,3> count{};
-     for(int r=max(13,bot);r<16;r++)if(!(lowerMask&(1<<r))&&planeCat[r]>=0)count[planeCat[r]]++;
+     for(int r=max(14,bot);r<17;r++)if(!(lowerMask&(1<<r))&&planeCat[r]>=0)count[planeCat[r]]++;
      if(count[0]+count[1]+count[2])near=int(max_element(count.begin(),count.end())-count.begin());
      if(far<0)far=near<0?surface[pos]:near;
      if(near<0)near=far;
@@ -62,14 +62,14 @@ int main(int argc,char**argv){
    auto makeProfile=[&](int axis,int mat,int before,int door){
     int d=axis?abs(yy-y):abs(xx-x),sc=scale(d,axis,a);
     int fl=before<128?floorH[before]:base,ce=before<128?ceilH[before]:cameraCeil;
-    int top=min(15,project(eye-ce,sc)),bot=max(1,project(eye-fl,sc));
-    int rawTop=roundEven(8.0+(eye-ce)*sc/4.0),rawBot=roundEven(8.0+(eye-fl)*sc/4.0);
+    int top=min(17,project(eye-ce,sc)),bot=max(1,project(eye-fl,sc));
+    int rawTop=1+roundEven(8.0+(eye-ce)*sc/4.0),rawBot=1+roundEven(8.0+(eye-fl)*sc/4.0);
     if(rawBot-rawTop<18||d>8){rawTop=rawBot=0;}
     if(argc>5&&atoi(argv[5])!=0){
      top=max(top,clipTop);bot=min(bot,clipBot);
-     if(top>=bot){top=8;bot=8;}
+     if(top>=bot){top=9;bot=9;}
     }
-    int key=sc==0?0x87:((top<<4)|(bot-1));
+    int key=sc==0?((9<<5)|8):((top<<5)|(bot-1));
     int lt=stepTop,lb=stepBot,mask=0;
     if(argc>5&&atoi(argv[5])==4&&riserMask){lt=__builtin_ctz((unsigned)riserMask);lb=32-__builtin_clz((unsigned)riserMask);}
     if(argc>5&&atoi(argv[5])>=5)mask=riserMask;
@@ -83,7 +83,7 @@ int main(int argc,char**argv){
     int ds=scale(axis?abs(yy-y):abs(xx-x),axis,a);
     int beforeFloor=before<128?floorH[before]:floor(before);
     int floorRow=project(eye-beforeFloor,ds);
-    for(int r=floorRow;r<16;r++)if(planeCat[r]<0)planeCat[r]=surface[bp];
+    for(int r=floorRow;r<18;r++)if(planeCat[r]<0)planeCat[r]=surface[bp];
     if(v>=192){int d=v-192;if(!(doormask&(1<<d))){doormask|=1<<d;state.push_back(d);state.push_back(makeProfile(axis,3,before,d));}continue;}
     if(v>=128){state.insert(state.begin(),makeProfile(axis,v&3,before,255));found=true;break;}
     // Clip distant surfaces through the actual open height of each
@@ -97,23 +97,23 @@ int main(int argc,char**argv){
        int l=max(clipTop,nb),h=min(clipBot,ob);
        if(h>l)riserMask|=(1<<h)-(1<<l);
      }
-     if(ceilH[v]<ceilH[before]&&upperTop==16&&nt>ot&&argc>5&&atoi(argv[5])>=2){
+     if(ceilH[v]<ceilH[before]&&upperTop==18&&nt>ot&&argc>5&&atoi(argv[5])>=2){
        upperTop=max(clipTop,ot);upperBot=min(clipBot,nt);
-       if(atoi(argv[5])>=3){upperTop=(upperTop/2)*2;upperBot=min(16,((upperBot+1)/2)*2);}
-       if(upperTop>=upperBot)upperTop=upperBot=16;
+       if(atoi(argv[5])>=3){upperTop=max(0,1+((max(1,upperTop)-1)/2)*2);upperBot=min(18,1+((max(1,upperBot)-1+1)/2)*2);}
+       if(upperTop>=upperBot)upperTop=upperBot=18;
      }
      clipTop=max(clipTop,max(ot,nt));clipBot=min(clipBot,min(ob,nb));
     }
-    if(stepTop==16&&floorH[v]-base>3){
+    if(stepTop==18&&floorH[v]-base>3){
       int sc=scale(axis?abs(yy-y):abs(xx-x),axis,a);stepTop=project(eye-floorH[v],sc);stepBot=project(eye-base,sc);
-      if(stepTop>=stepBot)stepTop=stepBot=16;
+      if(stepTop>=stepBot)stepTop=stepBot=18;
     }
    }
    if(!found){
     int l=stepTop,b=stepBot,m=0;
     if(argc>5&&atoi(argv[5])==4&&riserMask){l=__builtin_ctz((unsigned)riserMask);b=32-__builtin_clz((unsigned)riserMask);}
     if(argc>5&&atoi(argv[5])>=5)m=riserMask;
-    state.insert(state.begin(),getId({0x87,0,96,l,b,255,upperTop,upperBot,pair(8,(1<<b)-(1<<l)),m,pair(8,m?m:((1<<b)-(1<<l))),0,0,0}));
+    state.insert(state.begin(),getId({(9<<5)|8,0,96,l,b,255,upperTop,upperBot,pair(9,(1<<b)-(1<<l)),m,pair(9,m?m:((1<<b)-(1<<l))),0,0,0}));
    }
    if(state.size()>1)withdoors++;
    if(stepTop<stepBot)withledge++;

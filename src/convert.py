@@ -353,10 +353,10 @@ with (out/'tables.inc').open('w') as f:
  emitarr(f,'ceilH',[int((b+136)//8) for a,b in heightclasses]+[0]*(64-len(heightclasses)))
  emitarr(f,'doorH',[(secs[k][0]+136)//8 for k in doors])
  f.write('.segment "GFXBANK"\n')
- for ri,row in enumerate((13,14,15)):
+ for ri,row in enumerate((15,16,17)):
   # Normalized screen-space y to floor intersection with eye height=1 grid unit.
   # Pixel focal length ~192, one 64-WAD-unit repeat per grid cell.
-  depth=104.0/((row+.5)*8-64)
+  depth=104.0/((row+.5)*8-72)
   ft='floor'+str(ri)
   for nm,vals in (
     ('U',[128*depth*(math.cos(a)+(31/32)*0.67*math.sin(a)) for a in angles]),

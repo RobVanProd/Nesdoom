@@ -1,11 +1,11 @@
 {
-  "exram/build/tour.csv": {
+  "wide/trial2/tour.csv": {
     "callbacks": 4183,
     "hardware_nmi": 4179,
     "sim_ticks": 4179,
     "scene_publications": 4179,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 2,
     "hp": 91,
@@ -17,22 +17,22 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1699,
-      "wall_changes": 300
+      "scenery_changes": 1742,
+      "wall_changes": 305
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2029,
-      "wall_changes": 2024
+      "scenery_changes": 2020,
+      "wall_changes": 2015
     }
   },
-  "exram/build/fce.csv": {
+  "wide/trial2/fce.csv": {
     "callbacks": 4183,
     "hardware_nmi": 4178,
     "sim_ticks": 4178,
     "scene_publications": 4178,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 2,
     "hp": 91,
@@ -44,22 +44,22 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1699,
-      "wall_changes": 300
+      "scenery_changes": 1742,
+      "wall_changes": 305
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2029,
-      "wall_changes": 2024
+      "scenery_changes": 2020,
+      "wall_changes": 2015
     }
   },
-  "exram/build/stress.csv": {
+  "wide/trial2/stress.csv": {
     "callbacks": 5471,
     "hardware_nmi": 5467,
     "sim_ticks": 5467,
     "scene_publications": 5467,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 2,
     "hp": 83,
@@ -71,22 +71,22 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1699,
-      "wall_changes": 299
+      "scenery_changes": 1742,
+      "wall_changes": 304
     },
     "turning": {
       "ticks": 3398,
-      "scenery_changes": 3260,
-      "wall_changes": 3255
+      "scenery_changes": 3249,
+      "wall_changes": 3244
     }
   },
-  "exram/build/fce-stress.csv": {
+  "wide/trial2/fce-stress.csv": {
     "callbacks": 5471,
     "hardware_nmi": 5466,
     "sim_ticks": 5466,
     "scene_publications": 5466,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 2,
     "hp": 83,
@@ -98,22 +98,22 @@
     "yaw": 128,
     "moving": {
       "ticks": 1830,
-      "scenery_changes": 1699,
-      "wall_changes": 299
+      "scenery_changes": 1742,
+      "wall_changes": 304
     },
     "turning": {
       "ticks": 3398,
-      "scenery_changes": 3260,
-      "wall_changes": 3255
+      "scenery_changes": 3249,
+      "wall_changes": 3244
     }
   },
-  "exram/build/zig.csv": {
+  "wide/trial2/zig.csv": {
     "callbacks": 3770,
     "hardware_nmi": 3766,
     "sim_ticks": 3766,
     "scene_publications": 3766,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 1,
     "hp": 91,
@@ -125,22 +125,22 @@
     "yaw": 128,
     "moving": {
       "ticks": 1424,
-      "scenery_changes": 1241,
-      "wall_changes": 244
+      "scenery_changes": 1267,
+      "wall_changes": 249
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2032,
-      "wall_changes": 2028
+      "scenery_changes": 2023,
+      "wall_changes": 2019
     }
   },
-  "exram/build/zig-fce.csv": {
+  "wide/trial2/zig-fce.csv": {
     "callbacks": 3770,
     "hardware_nmi": 3765,
     "sim_ticks": 3765,
     "scene_publications": 3765,
     "missed_ticks": 0,
-    "deferred_restores": 1,
+    "deferred_restores": 0,
     "late": 0,
     "mode": 1,
     "hp": 91,
@@ -152,13 +152,13 @@
     "yaw": 128,
     "moving": {
       "ticks": 1424,
-      "scenery_changes": 1241,
-      "wall_changes": 244
+      "scenery_changes": 1267,
+      "wall_changes": 249
     },
     "turning": {
       "ticks": 2112,
-      "scenery_changes": 2032,
-      "wall_changes": 2028
+      "scenery_changes": 2023,
+      "wall_changes": 2019
     }
   }
 }

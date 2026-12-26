@@ -26,7 +26,7 @@ int main(int argc,char**argv){
    if(floorH[v]-base>3)return {};
   }return {};
  };
- auto proj=[](int delta,int sc){return max(0,min(16,(int)nearbyint(8+delta*sc/4.0)));};
+ auto proj=[](int delta,int sc){return max(0,min(18,1+(int)nearbyint(8+delta*sc/4.0)));};
  map<vector<int>,int> patchids;vector<vector<int>> patches;vector<uint16_t> data;int maxD=argc>5?atoi(argv[5]):8;
  long long all=0,good=0,nontrivial=0,dirs=0;
  for(size_t i=0;i<ptr.size();i++){
@@ -43,7 +43,7 @@ int main(int argc,char**argv){
    int key0=-1;bool changed=false;
    for(int frac=0;frac<8;frac++){
     int w=(h.dir&1)?((h.d-1)*8+frac):(h.d*8-frac);int sc=min(31,max(0,(int)nearbyint(12.0*(h.dir>=2?ay[a]:ax[a])/max(1,w))));
-    int top=min(15,proj(eyeCeil,sc)),bot=max(1,proj(eyeFloor,sc));int key=sc==0?0x87:((top<<4)|(bot-1));zt.push_back(key);zt.push_back(mat);
+    int top=min(17,proj(eyeCeil,sc)),bot=max(1,proj(eyeFloor,sc));int key=sc==0?((9<<5)|8):((top<<5)|(bot-1));zt.push_back(key);zt.push_back(mat);
     if(key0<0)key0=key;else if(key!=key0)changed=true;
    }
    if(!changed){data.push_back(0);continue;}nontrivial++;

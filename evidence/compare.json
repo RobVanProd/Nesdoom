@@ -1,6 +1,6 @@
 {
   "matched_poses": 147,
-  "extended_height": 128,
+  "extended_height": 144,
   "baseline": {
     "common_samples": 75264,
     "correct_category": 68597,
@@ -15,17 +15,17 @@
   },
   "extension": {
     "common_samples": 75264,
-    "correct_category": 68597,
-    "true_blue": 1242,
+    "correct_category": 68592,
+    "true_blue": 1281,
     "false_blue": 694,
-    "missed_blue": 500,
+    "missed_blue": 461,
     "true_green": 94,
-    "false_green": 2912,
-    "adjacent_wall_pairs": 53345,
-    "repeated_wall_pairs": 41097,
-    "full_samples": 75264,
-    "full_category_correct": 68597,
-    "actual_visible_wall_pattern_count": 102
+    "false_green": 2913,
+    "adjacent_wall_pairs": 57827,
+    "repeated_wall_pairs": 45113,
+    "full_samples": 84672,
+    "full_category_correct": 76612,
+    "actual_visible_wall_pattern_count": 97
   },
   "details": [
     {
@@ -269,7 +269,7 @@
       "correct_0": 453,
       "blue_0": 116,
       "correct_1": 453,
-      "blue_1": 115
+      "blue_1": 127
     },
     {
       "baseline_frame": 875,
@@ -278,7 +278,7 @@
       "correct_0": 454,
       "blue_0": 62,
       "correct_1": 454,
-      "blue_1": 61
+      "blue_1": 63
     },
     {
       "baseline_frame": 904,
@@ -287,7 +287,7 @@
       "correct_0": 434,
       "blue_0": 68,
       "correct_1": 434,
-      "blue_1": 68
+      "blue_1": 70
     },
     {
       "baseline_frame": 933,
@@ -296,7 +296,7 @@
       "correct_0": 423,
       "blue_0": 20,
       "correct_1": 423,
-      "blue_1": 20
+      "blue_1": 40
     },
     {
       "baseline_frame": 962,
@@ -529,7 +529,7 @@
       "reference_blue_floor": 11,
       "correct_0": 427,
       "blue_0": 3,
-      "correct_1": 427,
+      "correct_1": 428,
       "blue_1": 3
     },
     {
@@ -566,7 +566,7 @@
       "correct_0": 497,
       "blue_0": 168,
       "correct_1": 497,
-      "blue_1": 169
+      "blue_1": 170
     },
     {
       "baseline_frame": 1774,
@@ -575,7 +575,7 @@
       "correct_0": 459,
       "blue_0": 136,
       "correct_1": 459,
-      "blue_1": 135
+      "blue_1": 136
     },
     {
       "baseline_frame": 1803,
@@ -584,7 +584,7 @@
       "correct_0": 429,
       "blue_0": 65,
       "correct_1": 429,
-      "blue_1": 64
+      "blue_1": 65
     },
     {
       "baseline_frame": 1832,
@@ -610,7 +610,7 @@
       "reference_blue_floor": 0,
       "correct_0": 471,
       "blue_0": 0,
-      "correct_1": 471,
+      "correct_1": 467,
       "blue_1": 0
     },
     {
@@ -1294,7 +1294,7 @@
       "reference_blue_floor": 0,
       "correct_0": 490,
       "blue_0": 0,
-      "correct_1": 490,
+      "correct_1": 488,
       "blue_1": 0
     },
     {

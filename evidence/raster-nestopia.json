@@ -1,63 +1,63 @@
 {
   "note": "Raster audit matches immutable source-selected CHR pattern bytes to actual independent core RGB, trained on every fourth sampled capture and evaluated on held-out frames. Scene mask excludes live floor rows and all gun/crosshair pixels, and skips visible enemies. Only adjacent callback offsets considered. Palette map derived from core colors, not source imagery.",
-  "height": 128,
+  "height": 144,
   "results": [
     {
       "callback_offset": -1,
       "training_frames": 191,
       "test_frames": 570,
-      "tested_background_pixels": 13424640,
-      "matching_pixels": 13424640,
+      "tested_background_pixels": 15759360,
+      "matching_pixels": 15759360,
       "fraction": 1.0,
       "worst_frames": [
         [
-          23552,
-          23552,
+          27648,
+          27648,
           135
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           140
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           145
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           155
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           160
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           165
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           175
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           180
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           185
         ],
         [
-          23552,
-          23552,
+          27648,
+          27648,
           195
         ]
       ],
@@ -84,59 +84,59 @@
       "callback_offset": 0,
       "training_frames": 191,
       "test_frames": 570,
-      "tested_background_pixels": 13424640,
-      "matching_pixels": 12751815,
-      "fraction": 0.9498813376001144,
+      "tested_background_pixels": 15759360,
+      "matching_pixels": 14995938,
+      "fraction": 0.9515575505604289,
       "worst_frames": [
         [
-          11269,
-          23552,
-          2765
-        ],
-        [
-          12911,
-          23552,
-          2640
-        ],
-        [
-          12957,
-          23552,
+          14396,
+          27648,
           3255
         ],
         [
-          13211,
-          23552,
+          15476,
+          27648,
+          2765
+        ],
+        [
+          15818,
+          27648,
+          2640
+        ],
+        [
+          16309,
+          27648,
           1150
         ],
         [
-          13277,
-          23552,
+          16510,
+          27648,
           2780
         ],
         [
-          14216,
-          23552,
-          835
-        ],
-        [
-          14341,
-          23552,
+          17416,
+          27648,
           1120
         ],
         [
-          14889,
-          23552,
+          17454,
+          27648,
+          835
+        ],
+        [
+          18535,
+          27648,
           1105
         ],
         [
-          15543,
-          23552,
-          3560
+          18585,
+          27648,
+          2855
         ],
         [
-          16067,
-          23552,
-          2855
+          18667,
+          27648,
+          3560
         ]
       ],
       "palette_RGB": [
@@ -162,59 +162,59 @@
       "callback_offset": 1,
       "training_frames": 191,
       "test_frames": 570,
-      "tested_background_pixels": 13424640,
-      "matching_pixels": 12069105,
-      "fraction": 0.8990263426058352,
+      "tested_background_pixels": 15759360,
+      "matching_pixels": 14225651,
+      "fraction": 0.902679486984243,
       "worst_frames": [
         [
-          7453,
-          23552,
+          11737,
+          27648,
           3175
         ],
         [
-          11269,
-          23552,
-          2765
-        ],
-        [
-          12911,
-          23552,
-          2640
-        ],
-        [
-          12924,
-          23552,
-          3845
-        ],
-        [
-          12957,
-          23552,
+          14396,
+          27648,
           3255
         ],
         [
-          13092,
-          23552,
-          1095
+          15006,
+          27648,
+          3755
         ],
         [
-          13211,
-          23552,
-          1150
+          15437,
+          27648,
+          3725
         ],
         [
-          13277,
-          23552,
-          2780
+          15476,
+          27648,
+          2765
         ],
         [
-          13402,
-          23552,
+          15668,
+          27648,
+          3845
+        ],
+        [
+          15818,
+          27648,
+          2640
+        ],
+        [
+          16058,
+          27648,
           3335
         ],
         [
-          14037,
-          23552,
-          1880
+          16153,
+          27648,
+          1095
+        ],
+        [
+          16309,
+          27648,
+          1150
         ]
       ],
       "palette_RGB": [

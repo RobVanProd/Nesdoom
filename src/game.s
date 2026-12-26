@@ -1545,16 +1545,16 @@ expand:
  bne @upper
  ldy col
  ldx raySpan,y
-.repeat 3,I
- lda $a000+(I+13)*256,x
+.repeat 1,I
+ lda $a000+(I+15)*256,x
  sta display+(I+13)*32,y
 .endrepeat
  jmp @next
 @upper:
  ldy col
  ldx raySpan,y
-.repeat 3,I
- lda $b000+(I+13)*256,x
+.repeat 1,I
+ lda $b000+(I+15)*256,x
  sta display+(I+13)*32,y
 .endrepeat
 @next:
@@ -1563,7 +1563,36 @@ expand:
  cmp #32
  beq :+
  jmp @loop
-: rts
+:
+ lda dirtyCount
+ beq @outerDone
+ ldx #OUTERBASE
+ jsr crossbank
+ lda #0
+ sta crossPtr
+ ldx #0
+@outer:
+ lda prevMeta,x
+ and #$40
+ beq @outerNext
+ lda stepKey,x
+ asl a
+ clc
+ adc #$a0
+ sta crossPtr+1
+ ldy raySpan,x
+ lda (crossPtr),y
+ sta display+448,x
+ inc crossPtr+1
+ lda (crossPtr),y
+ sta display+480,x
+@outerNext:
+ inx
+ cpx #32
+ bne @outer
+@outerDone:
+ rts
+
 floor:
  lda fx
  sta camU
@@ -1590,7 +1619,7 @@ floor:
 loop:
  lda rayMeta,x
  ora rayMeta+1,x
- and #(1<<(R-10))
+ and #(1<<(R-12))
  beq step
  lda floV
  and #$f0
@@ -1602,20 +1631,20 @@ loop:
  lda .ident(.sprintf("exFloor%d",R)),y
  sta temps
  lda rayMeta,x
- and #(1<<(R-10))
+ and #(1<<(R-12))
  beq pair2
- lda display+32*R,x
+ lda display+32*(R-2),x
  and #$c0
  ora temps
- sta display+32*R,x
+ sta display+32*(R-2),x
 pair2:
  lda rayMeta+1,x
- and #(1<<(R-10))
+ and #(1<<(R-12))
  beq step
- lda display+32*R+1,x
+ lda display+32*(R-2)+1,x
  and #$c0
  ora temps
- sta display+32*R+1,x
+ sta display+32*(R-2)+1,x
 step:
  clc
  lda floU
@@ -1630,8 +1659,8 @@ step:
  cpx #32
  bne loop
 .endmacro
- floorrow 14,floor1U,floor1V,floor1D,floor1E
- floorrow 15,floor2U,floor2V,floor2D,floor2E
+ floorrow 16,floor1U,floor1V,floor1D,floor1E
+ floorrow 17,floor2U,floor2V,floor2D,floor2E
  rts
 ; Source-grid LOS for the 12 fixed enemies, baked at the same
 ; snapped cell centre as the view. No visible pair crosses a door
@@ -1861,7 +1890,7 @@ mobloop:
  sec
  sbc temps
  sta mx
- lda #94
+ lda #86
  sta my
  lda #1
  sta mflags
@@ -1923,7 +1952,7 @@ gunDraw:
 @g:sta basetile
  jsr meta
  ldx #236
- lda #99
+ lda #91
  sta oam,x
  lda #120
  sta oam+1,x
@@ -1970,113 +1999,111 @@ vwrite:
  bit $2002
  lda mode
  cmp prevStatus
- beq @scene
+ beq vwrite_scene
   lda #$3f
  sta $2006
  lda #1
  sta $2006
  ldx mode
- beq @logo
+ beq vwrite_logo
  lda #$2d
  sta $2007
  lda #$00
  sta $2007
  lda #$27
  sta $2007
- jmp @scene
-@logo: lda #$07
+ jmp vwrite_scene
+vwrite_logo: lda #$07
  sta $2007
  lda #$16
  sta $2007
  lda #$28
  sta $2007
-@scene:
+vwrite_scene:
  lda mode
  bne :+
- jmp @titleScene
+ jmp vwrite_titleScene
 :
  lda #$28
  sta attrDirty ; scratch: HUD nametable high byte
+ lda #$c0
+ sta leftPat
  lda #2
  sta $5104 ; CPU read/write ordinary ExRAM while PPU forced blank
  lda dirtyCount
  bne :+
- jmp @floorOnly
+ jmp vwrite_floorOnly
 :
- lda #0
- sta col
  lda #$ff
  sta crossBank
-@dirtyLoop:
- ldx col
- lda prevMeta,x
+.macro wideColumn C
+.local dirty,upper,done,bankok
+ lda prevMeta+C
  and #$40
- bne :+
- jmp @nextDirty
-:
- lda stepKey,x
+ bne dirty
+ jmp done
+dirty:
+ lda stepKey+C
  lsr a
  clc
  adc #APPEARBASE
  cmp crossBank
- beq :+
+ beq bankok
  pha
  ora #$80
  sta $5115
  pla
  sta crossBank
-: lda stepKey,x
+bankok:
+ ldx raySpan+C
+ lda stepKey+C
  and #1
- bne @upper
- ldy col
- ldx raySpan,y
-.repeat 13,I
+ bne upper
+.repeat 15,I
  lda $a000+I*256,x
- sta $5ca0+I*32,y
+ sta $5c60+I*32+C
 .endrepeat
- jmp @nextDirty
-@upper:
- ldy col
- ldx raySpan,y
-.repeat 13,I
+ jmp done
+upper:
+.repeat 15,I
  lda $b000+I*256,x
- sta $5ca0+I*32,y
+ sta $5c60+I*32+C
 .endrepeat
-@nextDirty:
- inc col
- lda col
- cmp #32
- bne :+
- jmp @floorOnly
-:
- jmp @dirtyLoop
-@floorOnly:
+done:
+.endmacro
+.repeat 32,C
+ wideColumn C
+.endrepeat
+vwrite_floorOnly:
  lda viewReuse
  beq :+
- jmp @floorNear
+ jmp vwrite_floorNear
 :
 .repeat 32,I
  lda display+416+I
  sta $5e40+I
 .endrepeat
-@floorNear:
+vwrite_floorNear:
 .repeat 64,I
  lda display+448+I
  sta $5e60+I
 .endrepeat
- jmp @status
-@titleScene:
+ jmp vwrite_status
+vwrite_titleScene:
  lda #0
  sta $5104
  lda #$20
  sta attrDirty
+ lda #0
+ sta leftPat
+ lda #$20
  bit $2002
  sta $2006
  lda #$a0
  sta $2006
-@drawtitle:
+vwrite_drawtitle:
  lda titlepainted
- bne @status
+ bne vwrite_status
  inc titlepainted
  ldx #0
 : lda display,x
@@ -2087,44 +2114,50 @@ vwrite:
  sta $2007
  inx
  bne :-
-@status:
+vwrite_status:
  lda mode
  cmp prevStatus
- bne @newHUD
+ bne vwrite_newHUD
  lda hp
  cmp oldHP
- beq @ammoHUD
+ beq vwrite_ammoHUD
  sta oldHP
  lda attrDirty
  sta $2006
  lda #$65
+ clc
+ adc leftPat
  sta $2006
  ldx hp
  jsr number
-@ammoHUD:
+vwrite_ammoHUD:
  lda ammo
  cmp oldAmmo
- beq @fragHUD
+ beq vwrite_fragHUD
  sta oldAmmo
  lda attrDirty
  sta $2006
  lda #$6d
+ clc
+ adc leftPat
  sta $2006
  ldx ammo
  jsr number
-@fragHUD:
+vwrite_fragHUD:
  lda frags
  cmp oldFrags
- beq @noHUD
+ beq vwrite_noHUD
  sta oldFrags
  lda attrDirty
  sta $2006
  lda #$75
+ clc
+ adc leftPat
  sta $2006
  ldx frags
  jsr number
-@noHUD:rts
-@newHUD:
+vwrite_noHUD:rts
+vwrite_newHUD:
  sta prevStatus
  lda hp
  sta oldHP
@@ -2135,6 +2168,8 @@ vwrite:
  lda attrDirty
  sta $2006
  lda #$62
+ clc
+ adc leftPat
  sta $2006
  lda #'H'-32
  sta $2007
@@ -2175,7 +2210,9 @@ vwrite:
  jsr number
  lda attrDirty
  sta $2006
- lda #$80 ; control line row 4
+ lda #$80 ; control line row4 title, row2 gameplay
+ clc
+ adc leftPat
  sta $2006
  ldx mode
  lda msglo,x
@@ -2238,7 +2275,7 @@ gameStatic:
  bne :-
  lda #$28
  sta $2006
- lda #$21
+ lda #$01
  sta $2006
  ldx #0
 : lda title,x
@@ -2250,7 +2287,7 @@ gameStatic:
  bne :-
 : lda #$28
  sta $2006
- lda #$a0
+ lda #$60
  sta $2006
  ldx #0
 @row:
@@ -2262,7 +2299,7 @@ gameStatic:
  dey
  bne :-
  inx
- cpx #16
+ cpx #18
  bne @row
  lda #$2a
  sta $2006
