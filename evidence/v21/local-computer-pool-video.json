@@ -1,0 +1,50 @@
+{
+  "frames": 855,
+  "native_hz": 60.098814,
+  "clips": [
+    {
+      "route": "computer",
+      "first_callback": 1481,
+      "last_callback": 1856,
+      "frames": 376,
+      "matched_state_keys": [
+        "mode",
+        "x",
+        "y",
+        "yaw",
+        "hp",
+        "ammo",
+        "doors",
+        "frags",
+        "shots",
+        "target",
+        "visible"
+      ]
+    },
+    {
+      "route": "pool",
+      "first_callback": 3488,
+      "last_callback": 3966,
+      "frames": 479,
+      "matched_state_keys": [
+        "mode",
+        "x",
+        "y",
+        "yaw",
+        "hp",
+        "ammo",
+        "doors",
+        "frags",
+        "shots",
+        "target",
+        "visible"
+      ]
+    }
+  ],
+  "versions": [
+    "v18",
+    "v20",
+    "local"
+  ],
+  "muted": true
+}

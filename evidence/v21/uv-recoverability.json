@@ -1,0 +1,42 @@
+{
+  "source_directions": 805376,
+  "near_uv_directions": 356336,
+  "train": 288947,
+  "holdout": 67389,
+  "classes": {
+    "tex": {
+      "holdout": 67389,
+      "train_mode_correct": 49820,
+      "heldout_oracle_upper_bound": 50190,
+      "known_ID": 67344
+    },
+    "tex_U4": {
+      "holdout": 67389,
+      "train_mode_correct": 16139,
+      "heldout_oracle_upper_bound": 18564,
+      "known_ID": 67344
+    },
+    "tex_U8": {
+      "holdout": 67389,
+      "train_mode_correct": 8229,
+      "heldout_oracle_upper_bound": 10211,
+      "known_ID": 67344
+    },
+    "tex_U8_V8": {
+      "holdout": 67389,
+      "train_mode_correct": 6345,
+      "heldout_oracle_upper_bound": 7921,
+      "known_ID": 67344
+    },
+    "tex_U4_depth4": {
+      "holdout": 67389,
+      "train_mode_correct": 12436,
+      "heldout_oracle_upper_bound": 14137,
+      "known_ID": 67344
+    }
+  },
+  "coherent_near_IDs": 0,
+  "coherent_train_rays": 0,
+  "coherent_holdout_rays": 0,
+  "note": "Threshold 65% coherent six-field source signature, \u22658 train rays; far geometry never receives a fabricated source UV."
+}

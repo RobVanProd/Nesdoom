@@ -1,0 +1,108 @@
+{
+  "actual_unsnapped_poses": 63,
+  "stats": {
+    "v18": {
+      "all_pixels": 1436253,
+      "all_rgb_sq_sum": 1518332719.0,
+      "all_gradient_sq_sum": 601639669.0,
+      "all_gradient_edges": 2842885,
+      "all_seam_sq_sum": 48665776.59375,
+      "all_seams": 170005,
+      "variant_pixels": 807800,
+      "variant_rgb_sq_sum": 828694857.625,
+      "variant_gradient_sq_sum": 220371534.4375,
+      "variant_gradient_edges": 1601832,
+      "variant_seam_sq_sum": 18834910.5234375,
+      "variant_seams": 94576,
+      "all_RGB_MSE": 1057.1485100466282,
+      "all_gradient_MSE": 211.62997061084076,
+      "all_seam_MSE": 286.2608546439811,
+      "variant_RGB_MSE": 1025.866374876207,
+      "variant_gradient_MSE": 137.57468600795838,
+      "variant_seam_MSE": 199.15105865586935
+    },
+    "v20": {
+      "all_pixels": 1436253,
+      "all_rgb_sq_sum": 3505118764.0,
+      "all_gradient_sq_sum": 657764693.0,
+      "all_gradient_edges": 2842885,
+      "all_seam_sq_sum": 80586398.0,
+      "all_seams": 170005,
+      "variant_pixels": 807800,
+      "variant_rgb_sq_sum": 1976516205.75,
+      "variant_gradient_sq_sum": 256070848.375,
+      "variant_gradient_edges": 1601832,
+      "variant_seam_sq_sum": 35638149.953125,
+      "variant_seams": 94576,
+      "all_RGB_MSE": 2440.460534460154,
+      "all_gradient_MSE": 231.37224791013355,
+      "all_seam_MSE": 474.02369342078174,
+      "variant_RGB_MSE": 2446.789063815301,
+      "variant_gradient_MSE": 159.86123911558767,
+      "variant_seam_MSE": 376.82022873799906
+    },
+    "v21": {
+      "all_pixels": 1436253,
+      "all_rgb_sq_sum": 3481636712.0,
+      "all_gradient_sq_sum": 474547892.5,
+      "all_gradient_edges": 2842885,
+      "all_seam_sq_sum": 59290635.53125,
+      "all_seams": 170005,
+      "variant_pixels": 807800,
+      "variant_rgb_sq_sum": 1953034090.0,
+      "variant_gradient_sq_sum": 73444902.25,
+      "variant_gradient_edges": 1601832,
+      "variant_seam_sq_sum": 14933239.33984375,
+      "variant_seams": 94576,
+      "all_RGB_MSE": 2424.1110110823092,
+      "all_gradient_MSE": 166.92475865186245,
+      "all_seam_MSE": 348.7581867077439,
+      "variant_RGB_MSE": 2417.719844020797,
+      "variant_gradient_MSE": 45.85056500931434,
+      "variant_seam_MSE": 157.89671100325398
+    },
+    "local": {
+      "all_pixels": 1436253,
+      "all_rgb_sq_sum": 2224573494.0,
+      "all_gradient_sq_sum": 519706447.5,
+      "all_gradient_edges": 2842885,
+      "all_seam_sq_sum": 62528711.96875,
+      "all_seams": 170005,
+      "variant_pixels": 807800,
+      "variant_rgb_sq_sum": 695970898.25,
+      "variant_gradient_sq_sum": 110827839.15625,
+      "variant_gradient_edges": 1601832,
+      "variant_seam_sq_sum": 10395695.87109375,
+      "variant_seams": 94576,
+      "all_RGB_MSE": 1548.8730007874658,
+      "all_gradient_MSE": 182.80952184136888,
+      "all_seam_MSE": 367.8051349592659,
+      "variant_RGB_MSE": 861.5633798588759,
+      "variant_gradient_MSE": 69.18817900769244,
+      "variant_seam_MSE": 109.91896327920138
+    }
+  },
+  "landmarks": [
+    {
+      "route": "near-wall",
+      "frame": 1900,
+      "score": 29632
+    },
+    {
+      "route": "near-wall",
+      "frame": 2020,
+      "score": 29632
+    },
+    {
+      "route": "near-blue",
+      "frame": 936,
+      "score": 29632
+    },
+    {
+      "route": "near-blue",
+      "frame": 1200,
+      "score": 29632
+    }
+  ],
+  "note": "Actual matched pad-native 256\u00d7144 pixels. OAM masked, pure source wall, top 120 rows. Variant identified by actual read-only V21 geometry ID >=6144. Source reference is independent WAD linedef projection, not original game executable."
+}

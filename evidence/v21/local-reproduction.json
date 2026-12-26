@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "sha256": "4680f3525218124bc8dc53766fcb4c8b48e7ead3640b9a79c3524338e3e318aa",
+  "bytes": 1310736,
+  "note": "Independent fresh V21 local palette reconstruction from re-executed UV recovery/storage selection and verified parent V20 and source UV atlas. Full fresh WAD extraction recipe included."
+}

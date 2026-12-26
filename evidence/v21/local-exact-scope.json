@@ -1,0 +1,13 @@
+{
+  "old_selector_bytes": 110592,
+  "added_variant_ids": 24,
+  "local_vs_v21_total_bytes": 589,
+  "local_vs_v21_PRG_bytes": 321,
+  "local_vs_v21_CHR_bytes": 268,
+  "changed_PRG_banks": [
+    118
+  ],
+  "source_old_CHR_exact": true,
+  "sha256": "4680f3525218124bc8dc53766fcb4c8b48e7ead3640b9a79c3524338e3e318aa",
+  "note": "All actual CPU instructions, collision map, actor data, ray state dictionary, metadata, bottom selectors and original V20 art identical between the two V21 variants. Only newly added variant attribute bytes and new source CHR patterns changed."
+}

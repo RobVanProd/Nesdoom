@@ -1,0 +1,11 @@
+{
+  "train_cells": 960,
+  "held_cells": 200,
+  "train_views": 1920,
+  "held_views": 400,
+  "train_valid_tiles": 857681,
+  "held_valid_tiles": 177781,
+  "source_tile_columns": 32,
+  "fixed_phases": 4,
+  "note": "Whole distinct source cells, real source full perspective views at disjoint random headings. Native geometry pose lookup from V20 static strip IDs."
+}

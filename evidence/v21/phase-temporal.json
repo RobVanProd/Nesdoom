@@ -1,0 +1,669 @@
+{
+  "result": {
+    "computer": {
+      "source": {
+        "pairs": 31,
+        "pixels": 796246,
+        "luma_abs_sum": 1536052.353515625,
+        "luma_mse_sum": 21229233.328125,
+        "turn_pixels": 617106,
+        "turn_luma_abs_sum": 1138118.326171875,
+        "translate_pixels": 179140,
+        "translate_luma_abs_sum": 397934.02734375,
+        "motion_warp_luma_MAE": 1.9291178272991325,
+        "motion_warp_luma_MSE": 26.661651459630566,
+        "turn_luma_MAE": 1.8442833584049985,
+        "translate_luma_MAE": 2.2213577500488446
+      },
+      "v18": {
+        "pairs": 31,
+        "pixels": 796246,
+        "luma_abs_sum": 5980557.875,
+        "luma_mse_sum": 319639820.5,
+        "turn_pixels": 617106,
+        "turn_luma_abs_sum": 4845458.65625,
+        "translate_pixels": 179140,
+        "translate_luma_abs_sum": 1135099.21875,
+        "motion_warp_luma_MAE": 7.51094244115512,
+        "motion_warp_luma_MSE": 401.4335023347056,
+        "turn_luma_MAE": 7.851906570751217,
+        "translate_luma_MAE": 6.336380589203975
+      },
+      "v20": {
+        "pairs": 31,
+        "pixels": 796246,
+        "luma_abs_sum": 8426820.703125,
+        "luma_mse_sum": 581186888.0,
+        "turn_pixels": 617106,
+        "turn_luma_abs_sum": 7163969.3125,
+        "translate_pixels": 179140,
+        "translate_luma_abs_sum": 1262851.390625,
+        "motion_warp_luma_MAE": 10.583187486185174,
+        "motion_warp_luma_MSE": 729.9087066057475,
+        "turn_luma_MAE": 11.608976922117108,
+        "translate_luma_MAE": 7.049522109104611
+      },
+      "phase": {
+        "pairs": 31,
+        "pixels": 796246,
+        "luma_abs_sum": 3511267.82421875,
+        "luma_mse_sum": 284041816.0,
+        "turn_pixels": 617106,
+        "turn_luma_abs_sum": 2923416.9375,
+        "translate_pixels": 179140,
+        "translate_luma_abs_sum": 587850.88671875,
+        "motion_warp_luma_MAE": 4.409777661952148,
+        "motion_warp_luma_MSE": 356.72620772977194,
+        "turn_luma_MAE": 4.737301107913389,
+        "translate_luma_MAE": 3.2815166167173717
+      },
+      "invariant": {
+        "pairs": 31,
+        "pixels": 796246,
+        "luma_abs_sum": 3433222.74609375,
+        "luma_mse_sum": 277876258.5,
+        "turn_pixels": 617106,
+        "turn_luma_abs_sum": 2848686.0546875,
+        "translate_pixels": 179140,
+        "translate_luma_abs_sum": 584536.69140625,
+        "motion_warp_luma_MAE": 4.31176137285933,
+        "motion_warp_luma_MSE": 348.98292550292246,
+        "turn_luma_MAE": 4.616202167354555,
+        "translate_luma_MAE": 3.263016028839176
+      }
+    },
+    "pool": {
+      "source": {
+        "pairs": 43,
+        "pixels": 905573,
+        "luma_abs_sum": 4955099.1796875,
+        "luma_mse_sum": 80154394.375,
+        "turn_pixels": 781193,
+        "turn_luma_abs_sum": 4167061.4375,
+        "translate_pixels": 124380,
+        "translate_luma_abs_sum": 788037.7421875,
+        "motion_warp_luma_MAE": 5.471783257327129,
+        "motion_warp_luma_MSE": 88.51235005350203,
+        "turn_luma_MAE": 5.334227825262131,
+        "translate_luma_MAE": 6.335727144134909
+      },
+      "v18": {
+        "pairs": 43,
+        "pixels": 905573,
+        "luma_abs_sum": 9492881.328125,
+        "luma_mse_sum": 467998642.5,
+        "turn_pixels": 781193,
+        "turn_luma_abs_sum": 8752496.890625,
+        "translate_pixels": 124380,
+        "translate_luma_abs_sum": 740384.4375,
+        "motion_warp_luma_MAE": 10.482734498626836,
+        "motion_warp_luma_MSE": 516.7983613689896,
+        "turn_luma_MAE": 11.204013464822394,
+        "translate_luma_MAE": 5.952600397973951
+      },
+      "v20": {
+        "pairs": 43,
+        "pixels": 905573,
+        "luma_abs_sum": 12850158.5390625,
+        "luma_mse_sum": 801388200.0,
+        "turn_pixels": 781193,
+        "turn_luma_abs_sum": 11961544.96875,
+        "translate_pixels": 124380,
+        "translate_luma_abs_sum": 888613.5703125,
+        "motion_warp_luma_MAE": 14.190085767864655,
+        "motion_warp_luma_MSE": 884.9515168848894,
+        "turn_luma_MAE": 15.311894715838468,
+        "translate_luma_MAE": 7.1443445112759285
+      },
+      "phase": {
+        "pairs": 43,
+        "pixels": 905573,
+        "luma_abs_sum": 3380881.7734375,
+        "luma_mse_sum": 245747516.625,
+        "turn_pixels": 781193,
+        "turn_luma_abs_sum": 3187021.60546875,
+        "translate_pixels": 124380,
+        "translate_luma_abs_sum": 193860.16796875,
+        "motion_warp_luma_MAE": 3.7334171551465203,
+        "motion_warp_luma_MSE": 271.3723980562583,
+        "turn_luma_MAE": 4.079685308840133,
+        "translate_luma_MAE": 1.5586120595654447
+      },
+      "invariant": {
+        "pairs": 43,
+        "pixels": 905573,
+        "luma_abs_sum": 3374849.1953125,
+        "luma_mse_sum": 245270941.625,
+        "turn_pixels": 781193,
+        "turn_luma_abs_sum": 3180989.02734375,
+        "translate_pixels": 124380,
+        "translate_luma_abs_sum": 193860.16796875,
+        "motion_warp_luma_MAE": 3.7267555407598283,
+        "motion_warp_luma_MSE": 270.8461290530968,
+        "turn_luma_MAE": 4.071963045423794,
+        "translate_luma_MAE": 1.5586120595654447
+      }
+    }
+  },
+  "pairs": [
+    {
+      "route": "computer",
+      "previous_callback": 1481,
+      "current_callback": 1482,
+      "source_common_wall_pixels": 30525,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1492,
+      "current_callback": 1493,
+      "source_common_wall_pixels": 32087,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1503,
+      "current_callback": 1504,
+      "source_common_wall_pixels": 29376,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1514,
+      "current_callback": 1515,
+      "source_common_wall_pixels": 27935,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1525,
+      "current_callback": 1526,
+      "source_common_wall_pixels": 25914,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1536,
+      "current_callback": 1537,
+      "source_common_wall_pixels": 23684,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1547,
+      "current_callback": 1548,
+      "source_common_wall_pixels": 24821,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1558,
+      "current_callback": 1559,
+      "source_common_wall_pixels": 25375,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1569,
+      "current_callback": 1570,
+      "source_common_wall_pixels": 25063,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1580,
+      "current_callback": 1581,
+      "source_common_wall_pixels": 24412,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1591,
+      "current_callback": 1592,
+      "source_common_wall_pixels": 24760,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1602,
+      "current_callback": 1603,
+      "source_common_wall_pixels": 23861,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1613,
+      "current_callback": 1614,
+      "source_common_wall_pixels": 24056,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1624,
+      "current_callback": 1625,
+      "source_common_wall_pixels": 23814,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1646,
+      "current_callback": 1648,
+      "source_common_wall_pixels": 24520,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1657,
+      "current_callback": 1660,
+      "source_common_wall_pixels": 23832,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1668,
+      "current_callback": 1669,
+      "source_common_wall_pixels": 23757,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1679,
+      "current_callback": 1681,
+      "source_common_wall_pixels": 24489,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1690,
+      "current_callback": 1693,
+      "source_common_wall_pixels": 25422,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1701,
+      "current_callback": 1702,
+      "source_common_wall_pixels": 26244,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1723,
+      "current_callback": 1726,
+      "source_common_wall_pixels": 25231,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1734,
+      "current_callback": 1735,
+      "source_common_wall_pixels": 24519,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1745,
+      "current_callback": 1747,
+      "source_common_wall_pixels": 23708,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1756,
+      "current_callback": 1759,
+      "source_common_wall_pixels": 23771,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1767,
+      "current_callback": 1768,
+      "source_common_wall_pixels": 24360,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1778,
+      "current_callback": 1780,
+      "source_common_wall_pixels": 25028,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1789,
+      "current_callback": 1792,
+      "source_common_wall_pixels": 25780,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1800,
+      "current_callback": 1801,
+      "source_common_wall_pixels": 26177,
+      "motion": "turn"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1811,
+      "current_callback": 1812,
+      "source_common_wall_pixels": 27775,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1822,
+      "current_callback": 1823,
+      "source_common_wall_pixels": 28014,
+      "motion": "translate"
+    },
+    {
+      "route": "computer",
+      "previous_callback": 1833,
+      "current_callback": 1834,
+      "source_common_wall_pixels": 27936,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3488,
+      "current_callback": 3489,
+      "source_common_wall_pixels": 24463,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3499,
+      "current_callback": 3500,
+      "source_common_wall_pixels": 24344,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3510,
+      "current_callback": 3511,
+      "source_common_wall_pixels": 23510,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3521,
+      "current_callback": 3522,
+      "source_common_wall_pixels": 22635,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3532,
+      "current_callback": 3533,
+      "source_common_wall_pixels": 21700,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3543,
+      "current_callback": 3544,
+      "source_common_wall_pixels": 21728,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3554,
+      "current_callback": 3555,
+      "source_common_wall_pixels": 22275,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3565,
+      "current_callback": 3566,
+      "source_common_wall_pixels": 23414,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3576,
+      "current_callback": 3577,
+      "source_common_wall_pixels": 24502,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3587,
+      "current_callback": 3588,
+      "source_common_wall_pixels": 25447,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3598,
+      "current_callback": 3599,
+      "source_common_wall_pixels": 25370,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3609,
+      "current_callback": 3610,
+      "source_common_wall_pixels": 24880,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3620,
+      "current_callback": 3621,
+      "source_common_wall_pixels": 24045,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3631,
+      "current_callback": 3632,
+      "source_common_wall_pixels": 22850,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3642,
+      "current_callback": 3643,
+      "source_common_wall_pixels": 21678,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3653,
+      "current_callback": 3654,
+      "source_common_wall_pixels": 19786,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3664,
+      "current_callback": 3665,
+      "source_common_wall_pixels": 18151,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3675,
+      "current_callback": 3676,
+      "source_common_wall_pixels": 17153,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3686,
+      "current_callback": 3688,
+      "source_common_wall_pixels": 17303,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3697,
+      "current_callback": 3700,
+      "source_common_wall_pixels": 17716,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3708,
+      "current_callback": 3709,
+      "source_common_wall_pixels": 18006,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3719,
+      "current_callback": 3721,
+      "source_common_wall_pixels": 18358,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3730,
+      "current_callback": 3733,
+      "source_common_wall_pixels": 18979,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3741,
+      "current_callback": 3742,
+      "source_common_wall_pixels": 19575,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3752,
+      "current_callback": 3754,
+      "source_common_wall_pixels": 20154,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3763,
+      "current_callback": 3766,
+      "source_common_wall_pixels": 20948,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3774,
+      "current_callback": 3775,
+      "source_common_wall_pixels": 21393,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3785,
+      "current_callback": 3787,
+      "source_common_wall_pixels": 21939,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3796,
+      "current_callback": 3797,
+      "source_common_wall_pixels": 22445,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3807,
+      "current_callback": 3808,
+      "source_common_wall_pixels": 23013,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3818,
+      "current_callback": 3821,
+      "source_common_wall_pixels": 22972,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3829,
+      "current_callback": 3830,
+      "source_common_wall_pixels": 22408,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3840,
+      "current_callback": 3842,
+      "source_common_wall_pixels": 21978,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3851,
+      "current_callback": 3854,
+      "source_common_wall_pixels": 21305,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3862,
+      "current_callback": 3863,
+      "source_common_wall_pixels": 20828,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3873,
+      "current_callback": 3875,
+      "source_common_wall_pixels": 20122,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3884,
+      "current_callback": 3887,
+      "source_common_wall_pixels": 19571,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3895,
+      "current_callback": 3896,
+      "source_common_wall_pixels": 19006,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3906,
+      "current_callback": 3908,
+      "source_common_wall_pixels": 18456,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3917,
+      "current_callback": 3920,
+      "source_common_wall_pixels": 18127,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3928,
+      "current_callback": 3929,
+      "source_common_wall_pixels": 17785,
+      "motion": "turn"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3939,
+      "current_callback": 3940,
+      "source_common_wall_pixels": 17946,
+      "motion": "translate"
+    },
+    {
+      "route": "pool",
+      "previous_callback": 3950,
+      "current_callback": 3951,
+      "source_common_wall_pixels": 17309,
+      "motion": "translate"
+    }
+  ],
+  "note": "Actual previous-to-current motion compensated nearest pixel, source-linedef visibility/texture match and conservative OAM exclusion. Native game state remains exact. Lower is better, but low-contrast flat rendering falsely improves temporal scores, so compare source texture gradients and independent heldout spatial results too."
+}

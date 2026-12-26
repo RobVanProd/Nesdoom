@@ -1,0 +1,8 @@
+{
+  "uv_appearances_retained": 13,
+  "uv_rows_retained": 20,
+  "uv_weighted_row_slots": 120,
+  "total_row_slots": 14496768,
+  "uv_direction_fraction": 9.18825492689129e-05,
+  "decision": "Rejected: fine source UV contexts were fragmented and original geometry/floor-first selection consumed all appearance slots; native coverage negligible."
+}

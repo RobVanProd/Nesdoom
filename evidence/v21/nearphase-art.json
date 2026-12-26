@@ -1,0 +1,881 @@
+{
+  "variants": [
+    {
+      "id": 6144,
+      "parent": 0,
+      "texture": "STARTAN3",
+      "quarter_U": 3,
+      "representative": [
+        70,
+        106,
+        88,
+        8,
+        2,
+        1,
+        4
+      ],
+      "training_count": 6718,
+      "held_count": 1144
+    },
+    {
+      "id": 6145,
+      "parent": 2603,
+      "texture": "COMPTILE",
+      "quarter_U": 1,
+      "representative": [
+        25,
+        46,
+        88,
+        4,
+        0,
+        1,
+        8
+      ],
+      "training_count": 2166,
+      "held_count": 443
+    },
+    {
+      "id": 6146,
+      "parent": 0,
+      "texture": "STARTAN3",
+      "quarter_U": 0,
+      "representative": [
+        70,
+        18,
+        32,
+        4,
+        0,
+        1,
+        5
+      ],
+      "training_count": 12171,
+      "held_count": 2481
+    },
+    {
+      "id": 6147,
+      "parent": 0,
+      "texture": "STARTAN3",
+      "quarter_U": 2,
+      "representative": [
+        70,
+        70,
+        88,
+        9,
+        0,
+        1,
+        4
+      ],
+      "training_count": 7969,
+      "held_count": 1453
+    },
+    {
+      "id": 6148,
+      "parent": 0,
+      "texture": "STARTAN3",
+      "quarter_U": 1,
+      "representative": [
+        70,
+        54,
+        88,
+        7,
+        -1,
+        1,
+        4
+      ],
+      "training_count": 10405,
+      "held_count": 1934
+    },
+    {
+      "id": 6149,
+      "parent": 2603,
+      "texture": "COMPTILE",
+      "quarter_U": 2,
+      "representative": [
+        25,
+        86,
+        88,
+        4,
+        -1,
+        1,
+        8
+      ],
+      "training_count": 1956,
+      "held_count": 268
+    },
+    {
+      "id": 6150,
+      "parent": 0,
+      "texture": "BRNBIGC",
+      "quarter_U": 3,
+      "representative": [
+        4,
+        110,
+        88,
+        26,
+        0,
+        1,
+        8
+      ],
+      "training_count": 672,
+      "held_count": 177
+    },
+    {
+      "id": 6151,
+      "parent": 0,
+      "texture": "STARTAN1",
+      "quarter_U": 2,
+      "representative": [
+        68,
+        34,
+        72,
+        5,
+        2,
+        1,
+        8
+      ],
+      "training_count": 948,
+      "held_count": 61
+    },
+    {
+      "id": 6152,
+      "parent": 2599,
+      "texture": "STARG3",
+      "quarter_U": 1,
+      "representative": [
+        66,
+        62,
+        64,
+        23,
+        0,
+        1,
+        4
+      ],
+      "training_count": 3039,
+      "held_count": 317
+    },
+    {
+      "id": 6153,
+      "parent": 2600,
+      "texture": "BROWNGRN",
+      "quarter_U": 2,
+      "representative": [
+        17,
+        46,
+        32,
+        14,
+        -1,
+        1,
+        4
+      ],
+      "training_count": 5439,
+      "held_count": 1622
+    },
+    {
+      "id": 6154,
+      "parent": 0,
+      "texture": "BRNBIGC",
+      "quarter_U": 2,
+      "representative": [
+        4,
+        70,
+        88,
+        26,
+        0,
+        1,
+        8
+      ],
+      "training_count": 665,
+      "held_count": 229
+    },
+    {
+      "id": 6155,
+      "parent": 0,
+      "texture": "BRNBIGC",
+      "quarter_U": 0,
+      "representative": [
+        4,
+        18,
+        88,
+        26,
+        0,
+        1,
+        8
+      ],
+      "training_count": 677,
+      "held_count": 146
+    },
+    {
+      "id": 6156,
+      "parent": 0,
+      "texture": "BRNBIGC",
+      "quarter_U": 1,
+      "representative": [
+        4,
+        50,
+        88,
+        26,
+        0,
+        1,
+        8
+      ],
+      "training_count": 711,
+      "held_count": 172
+    },
+    {
+      "id": 6157,
+      "parent": 0,
+      "texture": "BROWN144",
+      "quarter_U": 0,
+      "representative": [
+        15,
+        6,
+        40,
+        20,
+        0,
+        1,
+        8
+      ],
+      "training_count": 1949,
+      "held_count": 217
+    },
+    {
+      "id": 6158,
+      "parent": 0,
+      "texture": "BROWN144",
+      "quarter_U": 1,
+      "representative": [
+        15,
+        42,
+        40,
+        16,
+        0,
+        1,
+        8
+      ],
+      "training_count": 1622,
+      "held_count": 187
+    },
+    {
+      "id": 6159,
+      "parent": 2599,
+      "texture": "STARG3",
+      "quarter_U": 2,
+      "representative": [
+        66,
+        66,
+        64,
+        11,
+        0,
+        1,
+        4
+      ],
+      "training_count": 2487,
+      "held_count": 228
+    },
+    {
+      "id": 6160,
+      "parent": 0,
+      "texture": "BROWN144",
+      "quarter_U": 3,
+      "representative": [
+        15,
+        126,
+        40,
+        17,
+        0,
+        1,
+        8
+      ],
+      "training_count": 1479,
+      "held_count": 130
+    },
+    {
+      "id": 6161,
+      "parent": 2600,
+      "texture": "BROWNGRN",
+      "quarter_U": 1,
+      "representative": [
+        17,
+        30,
+        32,
+        12,
+        -1,
+        1,
+        4
+      ],
+      "training_count": 6782,
+      "held_count": 1946
+    },
+    {
+      "id": 6162,
+      "parent": 2603,
+      "texture": "COMPTILE",
+      "quarter_U": 3,
+      "representative": [
+        25,
+        118,
+        56,
+        4,
+        -1,
+        1,
+        4
+      ],
+      "training_count": 1374,
+      "held_count": 281
+    },
+    {
+      "id": 6163,
+      "parent": 0,
+      "texture": "BROWN1",
+      "quarter_U": 1,
+      "representative": [
+        14,
+        58,
+        48,
+        9,
+        0,
+        1,
+        5
+      ],
+      "training_count": 3948,
+      "held_count": 1057
+    },
+    {
+      "id": 6164,
+      "parent": 2599,
+      "texture": "STARG3",
+      "quarter_U": 0,
+      "representative": [
+        66,
+        6,
+        64,
+        27,
+        2,
+        1,
+        4
+      ],
+      "training_count": 3345,
+      "held_count": 408
+    },
+    {
+      "id": 6165,
+      "parent": 2603,
+      "texture": "COMPTILE",
+      "quarter_U": 0,
+      "representative": [
+        25,
+        10,
+        56,
+        4,
+        1,
+        1,
+        4
+      ],
+      "training_count": 2327,
+      "held_count": 428
+    },
+    {
+      "id": 6166,
+      "parent": 2599,
+      "texture": "STARG3",
+      "quarter_U": 3,
+      "representative": [
+        66,
+        126,
+        64,
+        12,
+        -1,
+        1,
+        4
+      ],
+      "training_count": 2065,
+      "held_count": 143
+    },
+    {
+      "id": 6167,
+      "parent": 0,
+      "texture": "STARTAN1",
+      "quarter_U": 1,
+      "representative": [
+        68,
+        30,
+        72,
+        5,
+        -2,
+        1,
+        8
+      ],
+      "training_count": 1100,
+      "held_count": 85
+    }
+  ],
+  "variant_rows_changed": [
+    12,
+    13,
+    12,
+    12,
+    12,
+    13,
+    15,
+    14,
+    15,
+    15,
+    14,
+    15,
+    15,
+    13,
+    15,
+    15,
+    14,
+    15,
+    13,
+    12,
+    15,
+    13,
+    15,
+    14
+  ],
+  "new_patterns": [
+    {
+      "row": 0,
+      "bank": 5,
+      "new_id": 6147,
+      "training_gain": 309.92333984375
+    },
+    {
+      "row": 0,
+      "bank": 32,
+      "new_id": 6148,
+      "training_gain": 113.4765625
+    },
+    {
+      "row": 0,
+      "bank": 34,
+      "new_id": 6146,
+      "training_gain": 82.3499755859375
+    },
+    {
+      "row": 0,
+      "bank": 46,
+      "new_id": 6164,
+      "training_gain": 148.212646484375
+    },
+    {
+      "row": 1,
+      "bank": 29,
+      "new_id": 6147,
+      "training_gain": 224.10107421875
+    },
+    {
+      "row": 1,
+      "bank": 50,
+      "new_id": 6148,
+      "training_gain": 100.484130859375
+    },
+    {
+      "row": 3,
+      "bank": 6,
+      "new_id": 6146,
+      "training_gain": 247.2685546875
+    },
+    {
+      "row": 3,
+      "bank": 7,
+      "new_id": 6148,
+      "training_gain": 196.793701171875
+    },
+    {
+      "row": 3,
+      "bank": 28,
+      "new_id": 6144,
+      "training_gain": 252.4014892578125
+    },
+    {
+      "row": 4,
+      "bank": 9,
+      "new_id": 6148,
+      "training_gain": 160.869140625
+    },
+    {
+      "row": 5,
+      "bank": 42,
+      "new_id": 6148,
+      "training_gain": 177.3232421875
+    },
+    {
+      "row": 5,
+      "bank": 46,
+      "new_id": 6147,
+      "training_gain": 176.42041015625
+    },
+    {
+      "row": 6,
+      "bank": 47,
+      "new_id": 6146,
+      "training_gain": 198.8392333984375
+    },
+    {
+      "row": 7,
+      "bank": 3,
+      "new_id": 6164,
+      "training_gain": 376.2249755859375
+    },
+    {
+      "row": 8,
+      "bank": 0,
+      "new_id": 6152,
+      "training_gain": 144.6817626953125
+    },
+    {
+      "row": 8,
+      "bank": 60,
+      "new_id": 6151,
+      "training_gain": 242.13720703125
+    },
+    {
+      "row": 8,
+      "bank": 61,
+      "new_id": 6167,
+      "training_gain": 141.788330078125
+    },
+    {
+      "row": 9,
+      "bank": 44,
+      "new_id": 6146,
+      "training_gain": 180.1302490234375
+    },
+    {
+      "row": 13,
+      "bank": 42,
+      "new_id": 6151,
+      "training_gain": 419.387939453125
+    },
+    {
+      "row": 13,
+      "bank": 55,
+      "new_id": 6167,
+      "training_gain": 280.697265625
+    },
+    {
+      "row": 14,
+      "bank": 47,
+      "new_id": 6151,
+      "training_gain": 499.221923828125
+    },
+    {
+      "row": 14,
+      "bank": 48,
+      "new_id": 6154,
+      "training_gain": 637.42919921875
+    }
+  ],
+  "heldout": {
+    "original": {
+      "raw_RGB_MSE": 1677.959983521744,
+      "gradient_MSE": 137.86831722220884,
+      "held_rows": 44430,
+      "groups": [
+        {
+          "id": 6144,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2356.577392578125,
+          "gradient_MSE": 153.15499877929688
+        },
+        {
+          "id": 6145,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 708.3599243164062,
+          "gradient_MSE": 13.234933853149414
+        },
+        {
+          "id": 6146,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2210.282470703125,
+          "gradient_MSE": 152.0030059814453
+        },
+        {
+          "id": 6147,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 4275.3251953125,
+          "gradient_MSE": 149.65318298339844
+        },
+        {
+          "id": 6148,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 4075.2880859375,
+          "gradient_MSE": 151.1414794921875
+        },
+        {
+          "id": 6149,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 846.3588256835938,
+          "gradient_MSE": 14.44332504272461
+        },
+        {
+          "id": 6150,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2380.8408203125,
+          "gradient_MSE": 248.36541748046875
+        },
+        {
+          "id": 6151,
+          "held_sample_rows": 915,
+          "raw_RGB_MSE": 3540.579345703125,
+          "gradient_MSE": 165.41238403320312
+        },
+        {
+          "id": 6152,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 719.2650146484375,
+          "gradient_MSE": 129.25146484375
+        },
+        {
+          "id": 6153,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 514.7890014648438,
+          "gradient_MSE": 110.70674133300781
+        },
+        {
+          "id": 6154,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2455.31884765625,
+          "gradient_MSE": 232.8355255126953
+        },
+        {
+          "id": 6155,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2413.343505859375,
+          "gradient_MSE": 305.3029479980469
+        },
+        {
+          "id": 6156,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2456.96630859375,
+          "gradient_MSE": 276.2406311035156
+        },
+        {
+          "id": 6157,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1174.14306640625,
+          "gradient_MSE": 137.8742218017578
+        },
+        {
+          "id": 6158,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1369.0419921875,
+          "gradient_MSE": 134.53561401367188
+        },
+        {
+          "id": 6159,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 720.37744140625,
+          "gradient_MSE": 131.13735961914062
+        },
+        {
+          "id": 6160,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1251.1134033203125,
+          "gradient_MSE": 136.75244140625
+        },
+        {
+          "id": 6161,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 499.93206787109375,
+          "gradient_MSE": 112.27597045898438
+        },
+        {
+          "id": 6162,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 478.26025390625,
+          "gradient_MSE": 18.390682220458984
+        },
+        {
+          "id": 6163,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1453.9537353515625,
+          "gradient_MSE": 141.4768829345703
+        },
+        {
+          "id": 6164,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 922.7167358398438,
+          "gradient_MSE": 118.79541778564453
+        },
+        {
+          "id": 6165,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 494.98211669921875,
+          "gradient_MSE": 18.510019302368164
+        },
+        {
+          "id": 6166,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 983.691650390625,
+          "gradient_MSE": 121.23544311523438
+        },
+        {
+          "id": 6167,
+          "held_sample_rows": 1275,
+          "raw_RGB_MSE": 3585.216064453125,
+          "gradient_MSE": 156.9309844970703
+        }
+      ]
+    },
+    "variant": {
+      "raw_RGB_MSE": 1313.6570670715785,
+      "gradient_MSE": 51.70283024573471,
+      "held_rows": 44430,
+      "groups": [
+        {
+          "id": 6144,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2324.23583984375,
+          "gradient_MSE": 42.92649459838867
+        },
+        {
+          "id": 6145,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 684.5650024414062,
+          "gradient_MSE": 1.086826205253601
+        },
+        {
+          "id": 6146,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 2176.281982421875,
+          "gradient_MSE": 55.048927307128906
+        },
+        {
+          "id": 6147,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 4205.69287109375,
+          "gradient_MSE": 49.902801513671875
+        },
+        {
+          "id": 6148,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 4068.63623046875,
+          "gradient_MSE": 40.311302185058594
+        },
+        {
+          "id": 6149,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 825.4664916992188,
+          "gradient_MSE": 2.292609453201294
+        },
+        {
+          "id": 6150,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 935.8302001953125,
+          "gradient_MSE": 132.489013671875
+        },
+        {
+          "id": 6151,
+          "held_sample_rows": 915,
+          "raw_RGB_MSE": 2754.656494140625,
+          "gradient_MSE": 109.07626342773438
+        },
+        {
+          "id": 6152,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 838.8922119140625,
+          "gradient_MSE": 41.563987731933594
+        },
+        {
+          "id": 6153,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 401.09991455078125,
+          "gradient_MSE": 16.516925811767578
+        },
+        {
+          "id": 6154,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 933.1334838867188,
+          "gradient_MSE": 122.25430297851562
+        },
+        {
+          "id": 6155,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 833.8917236328125,
+          "gradient_MSE": 183.98992919921875
+        },
+        {
+          "id": 6156,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 838.4154663085938,
+          "gradient_MSE": 156.32472229003906
+        },
+        {
+          "id": 6157,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 973.4697265625,
+          "gradient_MSE": 21.766334533691406
+        },
+        {
+          "id": 6158,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 938.779541015625,
+          "gradient_MSE": 8.798347473144531
+        },
+        {
+          "id": 6159,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 605.5220947265625,
+          "gradient_MSE": 39.783958435058594
+        },
+        {
+          "id": 6160,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 984.8073120117188,
+          "gradient_MSE": 24.8016357421875
+        },
+        {
+          "id": 6161,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 441.11541748046875,
+          "gradient_MSE": 19.589893341064453
+        },
+        {
+          "id": 6162,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 441.6293029785156,
+          "gradient_MSE": 6.136983394622803
+        },
+        {
+          "id": 6163,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1353.5452880859375,
+          "gradient_MSE": 30.595882415771484
+        },
+        {
+          "id": 6164,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1010.8562622070312,
+          "gradient_MSE": 56.80680847167969
+        },
+        {
+          "id": 6165,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 458.77362060546875,
+          "gradient_MSE": 6.063868522644043
+        },
+        {
+          "id": 6166,
+          "held_sample_rows": 1920,
+          "raw_RGB_MSE": 1026.8812255859375,
+          "gradient_MSE": 25.107267379760742
+        },
+        {
+          "id": 6167,
+          "held_sample_rows": 1275,
+          "raw_RGB_MSE": 2687.3349609375,
+          "gradient_MSE": 90.79766845703125
+        }
+      ]
+    }
+  },
+  "raw_banks": 112,
+  "blocks": 35699,
+  "old_selector_bytes_preserved": 110592,
+  "authentic_texture_quarter_U_rays": 97571,
+  "note": "Same original source collision, gate states, dense rows, patch states and per-frame runtime primitives. Appearance variants only for current coarse source cell/angle lookup; no claim of true continuous subcell UV. Art quantization chooses existing same-category selector or a provably unused CHR slot."
+}

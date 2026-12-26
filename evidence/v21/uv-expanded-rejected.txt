@@ -1,0 +1,7 @@
+source codebook 17811 -> 7168 category groups 2621 weighted category mismatches 0 of 20976372
+BANK BREAKDOWN {'total': 121, 'direct': 14, 'dense': 24, 'comp': 27, 'block': 72, 'appearance': 113, 'outer': 4, 'meta': 5, 'use': 127, 'pickup': 128, 'patch': 129, 'single': 131, 'multi': 134, 'single_records': 2262, 'dense_groups': 42, 'bottom': 205, 'blocks': 41440, 'patch_records': 1024, 'holdout': 44927}
+Traceback (most recent call last):
+  File "/workspace/scratch/18f595387f1a/recovery/uv/src/packregions.py", line 554, in <module>
+    assert len(banks)<=112,len(banks)
+           ^^^^^^^^^^^^^^^
+AssertionError: 121

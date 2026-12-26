@@ -1,0 +1,6753 @@
+{
+  "rom_sha256": "4946f47d17dc55c06f642217ad256ef17aece5442114f6c9d2417059ea8c58bd",
+  "core_callbacks": 146824,
+  "enemy_steps_two_cores": 576,
+  "enemy_physical_substeps_two_cores": 6912,
+  "player_segments_two_cores": 50568,
+  "stationary_peek_actual_sprite_position_changes": 3,
+  "stationary_peek_actual_source_pose_tile_changes": 4,
+  "stationary_view_motion_same_when_turning_away": true,
+  "actual_confirmed_hits_two_cores": 60,
+  "shot_callbacks_two_cores": 350,
+  "corpse_draw_callbacks_two_cores": 676,
+  "native_scanline_max": 8,
+  "occluded_actual_distance": 151.24338828524043,
+  "revealed_actual_distance": 143.81085668335336,
+  "routes": {
+    "tour": {
+      "callbacks": 4183,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 4179,
+          "sim": 4179,
+          "pub": 4179,
+          "late": 0
+        },
+        {
+          "nmi": 4178,
+          "sim": 4178,
+          "pub": 4178,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1830,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 19,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 228,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1115,
+            "enemy": 0,
+            "from_node": 0,
+            "to_node": 3,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1116,
+            "enemy": 1,
+            "from_node": 13,
+            "to_node": 14,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1127,
+            "enemy": 0,
+            "from_node": 3,
+            "to_node": 9,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1128,
+            "enemy": 1,
+            "from_node": 14,
+            "to_node": 17,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1140,
+            "enemy": 1,
+            "from_node": 17,
+            "to_node": 22,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1142,
+            "enemy": 3,
+            "from_node": 39,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1154,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1358,
+            "enemy": 3,
+            "from_node": 44,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2455,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2467,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2473,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2485,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2492,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2493,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2502,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2504,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2505,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2514,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3970,
+            "enemy": 11,
+            "from_node": 131,
+            "to_node": 133,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 6,
+        "events": [
+          {
+            "callback": 1136,
+            "target": 3,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1148,
+            "target": 3,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 1414,
+            "target": 3,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 1477,
+            "target": 1,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              1,
+              1
+            ],
+            "ammo": [
+              37,
+              36
+            ]
+          },
+          {
+            "callback": 2497,
+            "target": 7,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              1,
+              1
+            ],
+            "ammo": [
+              36,
+              35
+            ]
+          },
+          {
+            "callback": 2509,
+            "target": 7,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              1,
+              1
+            ],
+            "ammo": [
+              35,
+              34
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 34,
+        "corpse_first": 1414,
+        "corpse_last": 1447,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "2",
+        "x": "30318",
+        "y": "22150",
+        "yaw": "128",
+        "hp": "79",
+        "ammo": "34",
+        "frags": "1",
+        "doors": "13",
+        "shots": "6",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "stress": {
+      "callbacks": 5471,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 5467,
+          "sim": 5467,
+          "pub": 5467,
+          "late": 0
+        },
+        {
+          "nmi": 5466,
+          "sim": 5466,
+          "pub": 5466,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1830,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 20,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 240,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1367,
+            "enemy": 0,
+            "from_node": 0,
+            "to_node": 3,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1368,
+            "enemy": 1,
+            "from_node": 13,
+            "to_node": 14,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1379,
+            "enemy": 0,
+            "from_node": 3,
+            "to_node": 9,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1380,
+            "enemy": 1,
+            "from_node": 14,
+            "to_node": 17,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1392,
+            "enemy": 1,
+            "from_node": 17,
+            "to_node": 22,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1394,
+            "enemy": 3,
+            "from_node": 39,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1406,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1874,
+            "enemy": 3,
+            "from_node": 44,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2030,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3223,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3235,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3253,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3265,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3270,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3272,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3273,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3282,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3284,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3285,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 5266,
+            "enemy": 11,
+            "from_node": 131,
+            "to_node": 133,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1395,
+            "target": 3,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1989,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 3268,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "2",
+        "x": "30318",
+        "y": "22150",
+        "yaw": "128",
+        "hp": "67",
+        "ammo": "37",
+        "frags": "0",
+        "doors": "13",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "zig": {
+      "callbacks": 3770,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3766,
+          "sim": 3766,
+          "pub": 3766,
+          "late": 0
+        },
+        {
+          "nmi": 3765,
+          "sim": 3765,
+          "pub": 3765,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1424,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 24,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 288,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3149,
+            "enemy": 6,
+            "from_node": 77,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3161,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 70,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3173,
+            "enemy": 6,
+            "from_node": 70,
+            "to_node": 75,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3207,
+            "enemy": 4,
+            "from_node": 61,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3219,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3231,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 52,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3243,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 55,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3255,
+            "enemy": 4,
+            "from_node": 55,
+            "to_node": 59,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "24198",
+        "y": "9842",
+        "yaw": "128",
+        "hp": "75",
+        "ammo": "87",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "ammo-hit": {
+      "callbacks": 2949,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2945,
+          "sim": 2945,
+          "pub": 2945,
+          "late": 0
+        },
+        {
+          "nmi": 2944,
+          "sim": 2944,
+          "pub": 2944,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1121,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 16,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 192,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "27020",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "83",
+        "ammo": "87",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "ammo-miss": {
+      "callbacks": 2941,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2937,
+          "sim": 2937,
+          "pub": 2937,
+          "late": 0
+        },
+        {
+          "nmi": 2936,
+          "sim": 2936,
+          "pub": 2936,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1114,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 16,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 192,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "27258",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "91",
+        "ammo": "37",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "health-hit": {
+      "callbacks": 3562,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3558,
+          "sim": 3558,
+          "pub": 3558,
+          "late": 0
+        },
+        {
+          "nmi": 3557,
+          "sim": 3557,
+          "pub": 3557,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1213,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 21,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 252,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3161,
+            "enemy": 6,
+            "from_node": 77,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3173,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 70,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3185,
+            "enemy": 6,
+            "from_node": 70,
+            "to_node": 75,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3197,
+            "enemy": 6,
+            "from_node": 75,
+            "to_node": 69,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3233,
+            "enemy": 6,
+            "from_node": 69,
+            "to_node": 74,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            75,
+            75
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 3466,
+          "ids": [
+            17
+          ],
+          "hp": [
+            67,
+            92
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "24946",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "92",
+        "ammo": "99",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "health-miss": {
+      "callbacks": 3554,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3550,
+          "sim": 3550,
+          "pub": 3550,
+          "late": 0
+        },
+        {
+          "nmi": 3549,
+          "sim": 3549,
+          "pub": 3549,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1205,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 21,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 252,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3161,
+            "enemy": 6,
+            "from_node": 77,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3173,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 70,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3185,
+            "enemy": 6,
+            "from_node": 70,
+            "to_node": 75,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3197,
+            "enemy": 6,
+            "from_node": 75,
+            "to_node": 69,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3233,
+            "enemy": 6,
+            "from_node": 69,
+            "to_node": 74,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            75,
+            75
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "25218",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "63",
+        "ammo": "99",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "reenter-ammo": {
+      "callbacks": 3067,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3063,
+          "sim": 3063,
+          "pub": 3063,
+          "late": 0
+        },
+        {
+          "nmi": 3062,
+          "sim": 3062,
+          "pub": 3062,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1137,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 16,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 192,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 2949,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              87,
+              86
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "27020",
+        "y": "15214",
+        "yaw": "128",
+        "hp": "79",
+        "ammo": "86",
+        "frags": "0",
+        "doors": "11",
+        "shots": "4",
+        "blocks": "0",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "reset-pickup": {
+      "callbacks": 7125,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3559,
+          "sim": 3559,
+          "pub": 3559,
+          "late": 0
+        },
+        {
+          "nmi": 3558,
+          "sim": 3558,
+          "pub": 3558,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 2426,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 42,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 504,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2703,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2715,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2717,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2727,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2729,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2741,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3161,
+            "enemy": 6,
+            "from_node": 77,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3173,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 70,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3185,
+            "enemy": 6,
+            "from_node": 70,
+            "to_node": 75,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3197,
+            "enemy": 6,
+            "from_node": 75,
+            "to_node": 69,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3233,
+            "enemy": 6,
+            "from_node": 69,
+            "to_node": 74,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4902,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4914,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4932,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4944,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4949,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4951,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4952,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4961,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4963,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 4964,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6266,
+            "enemy": 4,
+            "from_node": 52,
+            "to_node": 53,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6278,
+            "enemy": 4,
+            "from_node": 53,
+            "to_node": 56,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6280,
+            "enemy": 6,
+            "from_node": 66,
+            "to_node": 67,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6290,
+            "enemy": 4,
+            "from_node": 56,
+            "to_node": 61,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6292,
+            "enemy": 6,
+            "from_node": 67,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6304,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 77,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6724,
+            "enemy": 6,
+            "from_node": 77,
+            "to_node": 72,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6736,
+            "enemy": 6,
+            "from_node": 72,
+            "to_node": 70,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6748,
+            "enemy": 6,
+            "from_node": 70,
+            "to_node": 75,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6760,
+            "enemy": 6,
+            "from_node": 75,
+            "to_node": 69,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 6796,
+            "enemy": 6,
+            "from_node": 69,
+            "to_node": 74,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [
+        {
+          "callback": 2854,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 3233,
+          "ids": [
+            18
+          ],
+          "hp": [
+            75,
+            75
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 3466,
+          "ids": [
+            17
+          ],
+          "hp": [
+            67,
+            92
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        },
+        {
+          "callback": 6417,
+          "ids": [
+            21
+          ],
+          "hp": [
+            91,
+            87
+          ],
+          "ammo": [
+            37,
+            87
+          ]
+        },
+        {
+          "callback": 6796,
+          "ids": [
+            18
+          ],
+          "hp": [
+            75,
+            75
+          ],
+          "ammo": [
+            87,
+            99
+          ]
+        },
+        {
+          "callback": 7029,
+          "ids": [
+            17
+          ],
+          "hp": [
+            67,
+            92
+          ],
+          "ammo": [
+            99,
+            99
+          ]
+        }
+      ],
+      "combat": {
+        "initializations": 2,
+        "confirmed_hits": 2,
+        "events": [
+          {
+            "callback": 1383,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 2731,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 2743,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 4946,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 6294,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 6306,
+            "target": 6,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "24946",
+        "y": "16268",
+        "yaw": "128",
+        "hp": "92",
+        "ammo": "99",
+        "frags": "0",
+        "doors": "11",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "random-17": {
+      "callbacks": 3438,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3434,
+          "sim": 3434,
+          "pub": 3434,
+          "late": 0
+        },
+        {
+          "nmi": 3433,
+          "sim": 3433,
+          "pub": 3433,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1767,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 5,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 60,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 6,
+        "events": [
+          {
+            "callback": 539,
+            "enemy": 0,
+            "from_node": 0,
+            "to_node": 3,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 551,
+            "enemy": 0,
+            "from_node": 3,
+            "to_node": 9,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 564,
+            "enemy": 1,
+            "from_node": 13,
+            "to_node": 14,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 576,
+            "enemy": 1,
+            "from_node": 14,
+            "to_node": 17,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 588,
+            "enemy": 1,
+            "from_node": 17,
+            "to_node": 22,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [
+          {
+            "callback": 132,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 144,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 212,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 224,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              37,
+              36
+            ]
+          },
+          {
+            "callback": 307,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              36,
+              35
+            ]
+          },
+          {
+            "callback": 319,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              35,
+              34
+            ]
+          },
+          {
+            "callback": 354,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              34,
+              33
+            ]
+          },
+          {
+            "callback": 366,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              33,
+              32
+            ]
+          },
+          {
+            "callback": 378,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              32,
+              31
+            ]
+          },
+          {
+            "callback": 421,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              31,
+              30
+            ]
+          },
+          {
+            "callback": 433,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              30,
+              29
+            ]
+          },
+          {
+            "callback": 466,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              29,
+              28
+            ]
+          },
+          {
+            "callback": 478,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              28,
+              27
+            ]
+          },
+          {
+            "callback": 587,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              27,
+              26
+            ]
+          },
+          {
+            "callback": 599,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              26,
+              25
+            ]
+          },
+          {
+            "callback": 611,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              25,
+              24
+            ]
+          },
+          {
+            "callback": 674,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              24,
+              23
+            ]
+          },
+          {
+            "callback": 686,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              23,
+              22
+            ]
+          },
+          {
+            "callback": 698,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              22,
+              21
+            ]
+          },
+          {
+            "callback": 716,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              21,
+              20
+            ]
+          },
+          {
+            "callback": 728,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              20,
+              19
+            ]
+          },
+          {
+            "callback": 740,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              19,
+              18
+            ]
+          },
+          {
+            "callback": 1010,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              18,
+              17
+            ]
+          },
+          {
+            "callback": 1022,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              17,
+              16
+            ]
+          },
+          {
+            "callback": 1069,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              16,
+              15
+            ]
+          },
+          {
+            "callback": 1081,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              15,
+              14
+            ]
+          },
+          {
+            "callback": 1093,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              14,
+              13
+            ]
+          },
+          {
+            "callback": 1105,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              13,
+              12
+            ]
+          },
+          {
+            "callback": 1117,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              12,
+              11
+            ]
+          },
+          {
+            "callback": 1130,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              11,
+              10
+            ]
+          },
+          {
+            "callback": 1142,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              10,
+              9
+            ]
+          },
+          {
+            "callback": 1183,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              9,
+              8
+            ]
+          },
+          {
+            "callback": 1195,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              8,
+              7
+            ]
+          },
+          {
+            "callback": 1307,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              7,
+              6
+            ]
+          },
+          {
+            "callback": 1319,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              6,
+              5
+            ]
+          },
+          {
+            "callback": 1331,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              5,
+              4
+            ]
+          },
+          {
+            "callback": 1406,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              4,
+              3
+            ]
+          },
+          {
+            "callback": 1418,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              3,
+              2
+            ]
+          },
+          {
+            "callback": 1430,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              2,
+              1
+            ]
+          },
+          {
+            "callback": 1442,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              1,
+              0
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "15074",
+        "y": "7905",
+        "yaw": "97",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "148",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "random-51": {
+      "callbacks": 3567,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3563,
+          "sim": 3563,
+          "pub": 3563,
+          "late": 0
+        },
+        {
+          "nmi": 3562,
+          "sim": 3562,
+          "pub": 3562,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1695,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 0,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 0,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": []
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [
+          {
+            "callback": 196,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 208,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 220,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 232,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              37,
+              36
+            ]
+          },
+          {
+            "callback": 244,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              36,
+              35
+            ]
+          },
+          {
+            "callback": 326,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              35,
+              34
+            ]
+          },
+          {
+            "callback": 338,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              34,
+              33
+            ]
+          },
+          {
+            "callback": 378,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              33,
+              32
+            ]
+          },
+          {
+            "callback": 390,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              32,
+              31
+            ]
+          },
+          {
+            "callback": 402,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              31,
+              30
+            ]
+          },
+          {
+            "callback": 505,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              30,
+              29
+            ]
+          },
+          {
+            "callback": 517,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              29,
+              28
+            ]
+          },
+          {
+            "callback": 594,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              28,
+              27
+            ]
+          },
+          {
+            "callback": 606,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              27,
+              26
+            ]
+          },
+          {
+            "callback": 618,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              26,
+              25
+            ]
+          },
+          {
+            "callback": 630,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              25,
+              24
+            ]
+          },
+          {
+            "callback": 642,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              24,
+              23
+            ]
+          },
+          {
+            "callback": 684,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              23,
+              22
+            ]
+          },
+          {
+            "callback": 696,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              22,
+              21
+            ]
+          },
+          {
+            "callback": 746,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              21,
+              20
+            ]
+          },
+          {
+            "callback": 758,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              20,
+              19
+            ]
+          },
+          {
+            "callback": 783,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              19,
+              18
+            ]
+          },
+          {
+            "callback": 795,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              18,
+              17
+            ]
+          },
+          {
+            "callback": 823,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              17,
+              16
+            ]
+          },
+          {
+            "callback": 835,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              16,
+              15
+            ]
+          },
+          {
+            "callback": 853,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              15,
+              14
+            ]
+          },
+          {
+            "callback": 865,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              14,
+              13
+            ]
+          },
+          {
+            "callback": 877,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              13,
+              12
+            ]
+          },
+          {
+            "callback": 896,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              12,
+              11
+            ]
+          },
+          {
+            "callback": 908,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              11,
+              10
+            ]
+          },
+          {
+            "callback": 953,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              10,
+              9
+            ]
+          },
+          {
+            "callback": 965,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              9,
+              8
+            ]
+          },
+          {
+            "callback": 977,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              8,
+              7
+            ]
+          },
+          {
+            "callback": 1000,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              7,
+              6
+            ]
+          },
+          {
+            "callback": 1020,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              6,
+              5
+            ]
+          },
+          {
+            "callback": 1032,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              5,
+              4
+            ]
+          },
+          {
+            "callback": 1044,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              4,
+              3
+            ]
+          },
+          {
+            "callback": 1094,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              3,
+              2
+            ]
+          },
+          {
+            "callback": 1106,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              2,
+              1
+            ]
+          },
+          {
+            "callback": 1118,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              1,
+              0
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "15443",
+        "y": "11087",
+        "yaw": "6",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "253",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "random-93": {
+      "callbacks": 3407,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3403,
+          "sim": 3403,
+          "pub": 3403,
+          "late": 0
+        },
+        {
+          "nmi": 3402,
+          "sim": 3402,
+          "pub": 3402,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1481,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 0,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 0,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": []
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [
+          {
+            "callback": 132,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 144,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 369,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 439,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              37,
+              36
+            ]
+          },
+          {
+            "callback": 740,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              36,
+              35
+            ]
+          },
+          {
+            "callback": 768,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              35,
+              34
+            ]
+          },
+          {
+            "callback": 790,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              34,
+              33
+            ]
+          },
+          {
+            "callback": 802,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              33,
+              32
+            ]
+          },
+          {
+            "callback": 886,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              32,
+              31
+            ]
+          },
+          {
+            "callback": 973,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              31,
+              30
+            ]
+          },
+          {
+            "callback": 985,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              30,
+              29
+            ]
+          },
+          {
+            "callback": 1088,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              29,
+              28
+            ]
+          },
+          {
+            "callback": 1100,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              28,
+              27
+            ]
+          },
+          {
+            "callback": 1187,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              27,
+              26
+            ]
+          },
+          {
+            "callback": 1199,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              26,
+              25
+            ]
+          },
+          {
+            "callback": 1225,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              25,
+              24
+            ]
+          },
+          {
+            "callback": 1237,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              24,
+              23
+            ]
+          },
+          {
+            "callback": 1249,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              23,
+              22
+            ]
+          },
+          {
+            "callback": 1294,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              22,
+              21
+            ]
+          },
+          {
+            "callback": 1336,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              21,
+              20
+            ]
+          },
+          {
+            "callback": 1401,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              20,
+              19
+            ]
+          },
+          {
+            "callback": 1413,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              19,
+              18
+            ]
+          },
+          {
+            "callback": 1425,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              18,
+              17
+            ]
+          },
+          {
+            "callback": 1437,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              17,
+              16
+            ]
+          },
+          {
+            "callback": 1474,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              16,
+              15
+            ]
+          },
+          {
+            "callback": 1640,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              15,
+              14
+            ]
+          },
+          {
+            "callback": 1652,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              14,
+              13
+            ]
+          },
+          {
+            "callback": 1664,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              13,
+              12
+            ]
+          },
+          {
+            "callback": 1838,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              12,
+              11
+            ]
+          },
+          {
+            "callback": 1850,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              11,
+              10
+            ]
+          },
+          {
+            "callback": 1969,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              10,
+              9
+            ]
+          },
+          {
+            "callback": 2047,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              9,
+              8
+            ]
+          },
+          {
+            "callback": 2204,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              8,
+              7
+            ]
+          },
+          {
+            "callback": 2235,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              7,
+              6
+            ]
+          },
+          {
+            "callback": 2267,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              6,
+              5
+            ]
+          },
+          {
+            "callback": 2381,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              5,
+              4
+            ]
+          },
+          {
+            "callback": 2393,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              4,
+              3
+            ]
+          },
+          {
+            "callback": 2436,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              3,
+              2
+            ]
+          },
+          {
+            "callback": 2448,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              2,
+              1
+            ]
+          },
+          {
+            "callback": 2510,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              1,
+              0
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "15890",
+        "y": "11775",
+        "yaw": "227",
+        "hp": "99",
+        "ammo": "0",
+        "frags": "0",
+        "doors": "0",
+        "shots": "40",
+        "blocks": "93",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "wait-visible": {
+      "callbacks": 2673,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2669,
+          "sim": 2669,
+          "pub": 2669,
+          "late": 0
+        },
+        {
+          "nmi": 2668,
+          "sim": 2668,
+          "pub": 2668,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1014,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 19,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 228,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1115,
+            "enemy": 0,
+            "from_node": 0,
+            "to_node": 3,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1116,
+            "enemy": 1,
+            "from_node": 13,
+            "to_node": 14,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1127,
+            "enemy": 0,
+            "from_node": 3,
+            "to_node": 9,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1128,
+            "enemy": 1,
+            "from_node": 14,
+            "to_node": 17,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1140,
+            "enemy": 1,
+            "from_node": 17,
+            "to_node": 22,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1142,
+            "enemy": 3,
+            "from_node": 39,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1154,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1358,
+            "enemy": 3,
+            "from_node": 44,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1514,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2455,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2467,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2473,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2485,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2492,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2493,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 2502,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 2504,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 2505,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 2514,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1136,
+            "target": 3,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1475,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "20492",
+        "y": "4232",
+        "yaw": "0",
+        "hp": "83",
+        "ammo": "38",
+        "frags": "0",
+        "doors": "1",
+        "shots": "2",
+        "blocks": "0",
+        "visible": "2",
+        "target": "7"
+      }
+    },
+    "wait-visible-away": {
+      "callbacks": 2673,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2669,
+          "sim": 2669,
+          "pub": 2669,
+          "late": 0
+        },
+        {
+          "nmi": 2668,
+          "sim": 2668,
+          "pub": 2668,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1014,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 19,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 228,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1115,
+            "enemy": 0,
+            "from_node": 0,
+            "to_node": 3,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1116,
+            "enemy": 1,
+            "from_node": 13,
+            "to_node": 14,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1127,
+            "enemy": 0,
+            "from_node": 3,
+            "to_node": 9,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1128,
+            "enemy": 1,
+            "from_node": 14,
+            "to_node": 17,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1140,
+            "enemy": 1,
+            "from_node": 17,
+            "to_node": 22,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1142,
+            "enemy": 3,
+            "from_node": 39,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1154,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1358,
+            "enemy": 3,
+            "from_node": 44,
+            "to_node": 40,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1514,
+            "enemy": 3,
+            "from_node": 40,
+            "to_node": 44,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2455,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2467,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2473,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2485,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2492,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2493,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2502,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2504,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2505,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2514,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 1,
+        "events": [
+          {
+            "callback": 1136,
+            "target": 3,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1475,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "20492",
+        "y": "4232",
+        "yaw": "128",
+        "hp": "79",
+        "ammo": "38",
+        "frags": "0",
+        "doors": "1",
+        "shots": "2",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "occluded": {
+      "callbacks": 1498,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 1494,
+          "sim": 1494,
+          "pub": 1494,
+          "late": 0
+        },
+        {
+          "nmi": 1493,
+          "sim": 1493,
+          "pub": 1493,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 399,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 2,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 24,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 6,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19574",
+        "y": "4232",
+        "yaw": "51",
+        "hp": "99",
+        "ammo": "40",
+        "frags": "0",
+        "doors": "1",
+        "shots": "0",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "revealed": {
+      "callbacks": 1514,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 1510,
+          "sim": 1510,
+          "pub": 1510,
+          "late": 0
+        },
+        {
+          "nmi": 1509,
+          "sim": 1509,
+          "pub": 1509,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 407,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 4,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19846",
+        "y": "4232",
+        "yaw": "59",
+        "hp": "91",
+        "ammo": "40",
+        "frags": "0",
+        "doors": "1",
+        "shots": "0",
+        "blocks": "0",
+        "visible": "1",
+        "target": "2"
+      }
+    },
+    "stationary-peek": {
+      "callbacks": 1691,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 1687,
+          "sim": 1687,
+          "pub": 1687,
+          "late": 0
+        },
+        {
+          "nmi": 1686,
+          "sim": 1686,
+          "pub": 1686,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 412,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 4,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1513,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1525,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19717",
+        "y": "4232",
+        "yaw": "51",
+        "hp": "87",
+        "ammo": "40",
+        "frags": "0",
+        "doors": "1",
+        "shots": "0",
+        "blocks": "13",
+        "visible": "1",
+        "target": "2"
+      }
+    },
+    "combat-hit": {
+      "callbacks": 2011,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2007,
+          "sim": 2007,
+          "pub": 2007,
+          "late": 0
+        },
+        {
+          "nmi": 2006,
+          "sim": 2006,
+          "pub": 2006,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 412,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 4,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1513,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1525,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 3,
+        "events": [
+          {
+            "callback": 1546,
+            "target": 2,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1570,
+            "target": 2,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 1594,
+            "target": 2,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 1980,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              1,
+              1
+            ],
+            "ammo": [
+              37,
+              36
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 194,
+        "corpse_first": 1594,
+        "corpse_last": 2010,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19717",
+        "y": "4232",
+        "yaw": "51",
+        "hp": "95",
+        "ammo": "36",
+        "frags": "1",
+        "doors": "1",
+        "shots": "4",
+        "blocks": "13",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "combat-miss": {
+      "callbacks": 1570,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 1566,
+          "sim": 1566,
+          "pub": 1566,
+          "late": 0
+        },
+        {
+          "nmi": 1565,
+          "sim": 1565,
+          "pub": 1565,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 399,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 2,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 24,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 6,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 0,
+        "events": [
+          {
+            "callback": 1498,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1522,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 1546,
+            "target": 255,
+            "hit": false,
+            "before": null,
+            "after": null,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19574",
+        "y": "4232",
+        "yaw": "51",
+        "hp": "99",
+        "ammo": "37",
+        "frags": "0",
+        "doors": "1",
+        "shots": "3",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    },
+    "combat-reset": {
+      "callbacks": 3237,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 1615,
+          "sim": 1615,
+          "pub": 1615,
+          "late": 0
+        },
+        {
+          "nmi": 1614,
+          "sim": 1614,
+          "pub": 1614,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 824,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 8,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 96,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1513,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1525,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 2958,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2970,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 3132,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 3144,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 2,
+        "confirmed_hits": 6,
+        "events": [
+          {
+            "callback": 1546,
+            "target": 2,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1570,
+            "target": 2,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 1594,
+            "target": 2,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          },
+          {
+            "callback": 3165,
+            "target": 2,
+            "hit": true,
+            "before": 30,
+            "after": 20,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 3189,
+            "target": 2,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          },
+          {
+            "callback": 3213,
+            "target": 2,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              38,
+              37
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 49,
+        "corpse_first": 1594,
+        "corpse_last": 3236,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "19717",
+        "y": "4232",
+        "yaw": "51",
+        "hp": "95",
+        "ammo": "37",
+        "frags": "1",
+        "doors": "1",
+        "shots": "3",
+        "blocks": "13",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "combat-type1-9": {
+      "callbacks": 2005,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 2001,
+          "sim": 2001,
+          "pub": 2001,
+          "late": 0
+        },
+        {
+          "nmi": 2000,
+          "sim": 2000,
+          "pub": 2000,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 544,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 10,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 120,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1627,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1633,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1639,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1645,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1662,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1664,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1665,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1674,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1676,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1677,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 2,
+        "events": [
+          {
+            "callback": 1920,
+            "target": 9,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 1944,
+            "target": 9,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "23994",
+        "y": "3722",
+        "yaw": "224",
+        "hp": "83",
+        "ammo": "38",
+        "frags": "1",
+        "doors": "1",
+        "shots": "2",
+        "blocks": "0",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "combat-type1-11": {
+      "callbacks": 3194,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 3190,
+          "sim": 3190,
+          "pub": 3190,
+          "late": 0
+        },
+        {
+          "nmi": 3189,
+          "sim": 3189,
+          "pub": 3189,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 1204,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 12,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 144,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1369,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1381,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1386,
+            "enemy": 7,
+            "from_node": 79,
+            "to_node": 82,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1388,
+            "enemy": 9,
+            "from_node": 105,
+            "to_node": 108,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1389,
+            "enemy": 10,
+            "from_node": 118,
+            "to_node": 121,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1398,
+            "enemy": 7,
+            "from_node": 82,
+            "to_node": 88,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1400,
+            "enemy": 9,
+            "from_node": 108,
+            "to_node": 114,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1401,
+            "enemy": 10,
+            "from_node": 121,
+            "to_node": 127,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2782,
+            "enemy": 11,
+            "from_node": 131,
+            "to_node": 133,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 2794,
+            "enemy": 11,
+            "from_node": 133,
+            "to_node": 139,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 1,
+        "confirmed_hits": 2,
+        "events": [
+          {
+            "callback": 3109,
+            "target": 11,
+            "hit": true,
+            "before": 20,
+            "after": 10,
+            "frags": [
+              0,
+              0
+            ],
+            "ammo": [
+              40,
+              39
+            ]
+          },
+          {
+            "callback": 3133,
+            "target": 11,
+            "hit": true,
+            "before": 10,
+            "after": 0,
+            "frags": [
+              0,
+              1
+            ],
+            "ammo": [
+              39,
+              38
+            ]
+          }
+        ],
+        "corpse_draw_callbacks": 61,
+        "corpse_first": 3133,
+        "corpse_last": 3193,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "28788",
+        "y": "18308",
+        "yaw": "139",
+        "hp": "79",
+        "ammo": "38",
+        "frags": "1",
+        "doors": "11",
+        "shots": "2",
+        "blocks": "0",
+        "visible": "1",
+        "target": "255"
+      }
+    },
+    "hud-death-reset": {
+      "callbacks": 4312,
+      "active_state_mismatches": 0,
+      "node_mismatches": 0,
+      "item_mismatches": 0,
+      "phase_mismatches": 0,
+      "oam_mismatches": 0,
+      "alive_mismatches": 0,
+      "cadence": [
+        {
+          "nmi": 4308,
+          "sim": 4308,
+          "pub": 4308,
+          "late": 0
+        },
+        {
+          "nmi": 4307,
+          "sim": 4307,
+          "pub": 4307,
+          "late": 0
+        }
+      ],
+      "geometry": {
+        "player_segments": 412,
+        "player_wall_crossings": 0,
+        "player_closed_gate_crossings": 0,
+        "enemy_steps": 4,
+        "illegal_graph_edges": 0,
+        "enemy_wall_or_gate_crossings": 0,
+        "enemy_move_despite_source_occlusion": 0,
+        "nonapproaching_moves": 0,
+        "dead_enemy_moves": 0,
+        "physical_substeps": 48,
+        "source_wall_substeps": 0,
+        "clearance_bad_substeps": 0,
+        "nonunit_substeps": 0,
+        "dead_enemy_substeps": 0,
+        "enemy_overlap_samples": 0,
+        "sprite_overflow_callbacks": 0,
+        "marker_corrupt_callbacks": 0,
+        "max_oam_sprites_per_scanline": 8,
+        "events": [
+          {
+            "callback": 1339,
+            "enemy": 8,
+            "from_node": 92,
+            "to_node": 94,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1351,
+            "enemy": 8,
+            "from_node": 94,
+            "to_node": 100,
+            "improvement_half_cells": 1,
+            "stationary_camera": false
+          },
+          {
+            "callback": 1513,
+            "enemy": 2,
+            "from_node": 26,
+            "to_node": 30,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          },
+          {
+            "callback": 1525,
+            "enemy": 2,
+            "from_node": 30,
+            "to_node": 38,
+            "improvement_half_cells": 1,
+            "stationary_camera": true
+          }
+        ]
+      },
+      "item_events": [],
+      "combat": {
+        "initializations": 2,
+        "confirmed_hits": 0,
+        "events": [],
+        "corpse_draw_callbacks": 0,
+        "corpse_first": null,
+        "corpse_last": null,
+        "actual_source_blocked_hits": 0
+      },
+      "endpoint": {
+        "mode": "1",
+        "x": "14848",
+        "y": "12800",
+        "yaw": "192",
+        "hp": "99",
+        "ammo": "40",
+        "frags": "0",
+        "doors": "0",
+        "shots": "0",
+        "blocks": "0",
+        "visible": "0",
+        "target": "255"
+      }
+    }
+  }
+}
