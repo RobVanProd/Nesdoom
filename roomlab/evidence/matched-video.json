@@ -1,0 +1,9 @@
+{
+  "native_frames": 290,
+  "match_from_callback": 138,
+  "match_to_callback": 427,
+  "actual_yaw_all_exact": true,
+  "source_yaw_motion": "fixed arbitrary pad turn/reverse at actual same world spawn",
+  "native_hz": 60.098814,
+  "muted": true
+}

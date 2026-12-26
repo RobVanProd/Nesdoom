@@ -1,0 +1,257 @@
+{
+  "rom_sha256": "8c6bd536744a45221e5ceceeaa869290b8d3d039f036e4b9e86d7ab7c8d1c3ad",
+  "pixels_per_view": 36800,
+  "core": {
+    "nestopia": [
+      {
+        "offset": -1,
+        "matching_pixels": 9052800,
+        "compared_pixels": 9052800,
+        "accuracy": 1.0,
+        "actual_palette_RGB": [
+          "000000",
+          "561d00",
+          "4f4f4f",
+          "994e00",
+          "000000",
+          "333500",
+          "4f4f4f",
+          "6b6d00",
+          "000000",
+          "002a88",
+          "4f4f4f",
+          "155fd9",
+          "000000",
+          "4f4f4f",
+          "666666",
+          "adadad"
+        ],
+        "worst": [
+          [
+            1.0,
+            "room",
+            17
+          ],
+          [
+            1.0,
+            "room",
+            22
+          ],
+          [
+            1.0,
+            "room",
+            27
+          ]
+        ]
+      },
+      {
+        "offset": 0,
+        "matching_pixels": 8642543,
+        "compared_pixels": 9052800,
+        "accuracy": 0.95468175592082,
+        "actual_palette_RGB": [
+          "000000",
+          "561d00",
+          "4f4f4f",
+          "994e00",
+          "000000",
+          "333500",
+          "4f4f4f",
+          "6b6d00",
+          "000000",
+          "002a88",
+          "4f4f4f",
+          "155fd9",
+          "000000",
+          "4f4f4f",
+          "666666",
+          "adadad"
+        ],
+        "worst": [
+          [
+            0.5197010869565217,
+            "wallface",
+            317
+          ],
+          [
+            0.5574184782608695,
+            "wallface",
+            312
+          ],
+          [
+            0.5879891304347826,
+            "spin",
+            197
+          ]
+        ]
+      },
+      {
+        "offset": 1,
+        "matching_pixels": 8245689,
+        "compared_pixels": 9052800,
+        "accuracy": 0.9108440482502651,
+        "actual_palette_RGB": [
+          "000000",
+          "561d00",
+          "4f4f4f",
+          "994e00",
+          "000000",
+          "333500",
+          "4f4f4f",
+          "6b6d00",
+          "000000",
+          "002a88",
+          "4f4f4f",
+          "155fd9",
+          "000000",
+          "4f4f4f",
+          "666666",
+          "adadad"
+        ],
+        "worst": [
+          [
+            0.48391304347826086,
+            "wallface",
+            152
+          ],
+          [
+            0.5197010869565217,
+            "wallface",
+            317
+          ],
+          [
+            0.521820652173913,
+            "wallface",
+            157
+          ]
+        ]
+      }
+    ],
+    "fceumm": [
+      {
+        "offset": -1,
+        "matching_pixels": 9052800,
+        "compared_pixels": 9052800,
+        "accuracy": 1.0,
+        "actual_palette_RGB": [
+          "101010",
+          "621600",
+          "585858",
+          "ac4014",
+          "101010",
+          "442400",
+          "585858",
+          "7c5400",
+          "101010",
+          "00268e",
+          "585858",
+          "205cdc",
+          "101010",
+          "585858",
+          "6c6c6c",
+          "bababa"
+        ],
+        "worst": [
+          [
+            1.0,
+            "room",
+            17
+          ],
+          [
+            1.0,
+            "room",
+            22
+          ],
+          [
+            1.0,
+            "room",
+            27
+          ]
+        ]
+      },
+      {
+        "offset": 0,
+        "matching_pixels": 8642543,
+        "compared_pixels": 9052800,
+        "accuracy": 0.95468175592082,
+        "actual_palette_RGB": [
+          "101010",
+          "621600",
+          "585858",
+          "ac4014",
+          "101010",
+          "442400",
+          "585858",
+          "7c5400",
+          "101010",
+          "00268e",
+          "585858",
+          "205cdc",
+          "101010",
+          "585858",
+          "6c6c6c",
+          "bababa"
+        ],
+        "worst": [
+          [
+            0.5197010869565217,
+            "wallface",
+            317
+          ],
+          [
+            0.5574184782608695,
+            "wallface",
+            312
+          ],
+          [
+            0.5879891304347826,
+            "spin",
+            197
+          ]
+        ]
+      },
+      {
+        "offset": 1,
+        "matching_pixels": 8245689,
+        "compared_pixels": 9052800,
+        "accuracy": 0.9108440482502651,
+        "actual_palette_RGB": [
+          "101010",
+          "621600",
+          "585858",
+          "ac4014",
+          "101010",
+          "442400",
+          "585858",
+          "7c5400",
+          "101010",
+          "00268e",
+          "585858",
+          "205cdc",
+          "101010",
+          "585858",
+          "6c6c6c",
+          "bababa"
+        ],
+        "worst": [
+          [
+            0.48391304347826086,
+            "wallface",
+            152
+          ],
+          [
+            0.5197010869565217,
+            "wallface",
+            317
+          ],
+          [
+            0.521820652173913,
+            "wallface",
+            157
+          ]
+        ]
+      }
+    ]
+  },
+  "note": "Actual stock MM5 extended attributes/CHR raster exactly predicted from native RAM bank/slot and ROM bytes. Exclude static crosshair only. Wrong offsets are controls. Native captured colors learned on disjoint quarter of frames; no external source texture data."
+}

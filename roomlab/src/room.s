@@ -1,0 +1,435 @@
+; Nesdoom bounded source-view room control, actual mapper5 NES.
+; Live legal movement and native camera selection; static view atlas
+; exists for entire bounded state set, no stored movement sequence.
+.segment "HEADER"
+.byte $4e,$45,$53,$1a,64,32,$50,0,0,0,0,0,0,0,0,0
+
+; Read-only evidence frontend tracks ordinary native state at these
+; same addresses as earlier renderer. x/y are 2u lattice indices.
+nmiCount=$00
+sim=$01
+prevNmi=$02
+late=$03
+publishing=$04
+pub=$05
+mode=$06
+keys=$07
+lastKeys=$08
+pressed=$09
+xhi=$0a
+px=$0b
+yhi=$0c
+py=$0d
+yaw=$0e
+hp=$0f
+blockedWall=$15
+blockedBound=$16
+tx=$17
+ty=$18
+rowptr=$19
+saved=$1b
+dX=$1c
+dY=$1d
+nmiHi=$48
+simHi=$49
+proof=$4a
+pubHi=$4b
+deferred=$4c
+poseId=$90
+viewYaw=$91
+viewBank=$92
+viewSlot=$93
+oam=$0200
+
+.segment "CODE"
+reset:
+ sei
+ cld
+ ldx #$40
+ stx $4017
+ ldx #$ff
+ txs
+ inx
+ stx $2000
+ stx $2001
+ stx $4010
+ stx $4015
+ bit $2002
+: bit $2002
+ bpl :-
+ lda #0
+ tax
+: sta $00,x
+ sta $0100,x
+ sta $0200,x
+ sta $0300,x
+ sta $0400,x
+ sta $0500,x
+ sta $0600,x
+ sta $0700,x
+ inx
+ bne :-
+: bit $2002
+ bpl :-
+ lda #$3f
+ sta $2006
+ lda #0
+ sta $2006
+ ldx #0
+: lda palettes,x
+ sta $2007
+ inx
+ cpx #32
+ bne :-
+ ; Constant CIRAM tile identities. Each address can select any of
+ ; 62 codeword patterns via ordinary MMC5 extended attributes.
+ lda #$28
+ sta $2006
+ lda #0
+ sta $2006
+ ldx #4
+ ldy #0
+: sta $2007
+ iny
+ bne :-
+ dex
+ bne :-
+ lda #$28
+ sta $2006
+ lda #0
+ sta $2006
+ ldx #0
+: lda headerTiles,x
+ sta $2007
+ inx
+ cpx #96
+ bne :-
+ lda #$28
+ sta $2006
+ lda #$60
+ sta $2006
+ ldx #0
+ ldy #2
+@tilePage:
+ txa
+ sta $2007
+ inx
+ cpx #240
+ bne @tilePage
+ ldx #0
+ dey
+ bne @tilePage
+ ; 480+96=576 scene tiles.
+: txa
+ sta $2007
+ inx
+ cpx #96
+ bne :-
+ ; White sprite-zero marker at the first scanline after scene (168).
+ lda #$2a
+ sta $2006
+ lda #$bf
+ sta $2006
+ lda #255
+ sta $2007
+ lda #2
+ sta $5104
+ lda #$fe ; font bank62, neutral palette3, also scene-end marker
+ ldx #0
+: sta $5c00,x
+ sta $5d00,x
+ sta $5e00,x
+ sta $5f00,x
+ inx
+ bne :-
+ lda #$ff
+ ldx #0
+: sta oam,x
+ inx
+ bne :-
+ lda #167
+ sta oam
+ lda #0
+ sta oam+1
+ sta oam+2
+ lda #248
+ sta oam+3
+ lda #95
+ sta oam+4
+ lda #1
+ sta oam+5
+ lda #0
+ sta oam+6
+ lda #124
+ sta oam+7
+ lda #0
+ sta $2003
+ lda #2
+ sta $4014
+ jsr fresh
+ jsr selectView
+ jsr publishView
+ lda #1
+ sta mode
+ lda #$63
+ sta hp
+ jsr restore
+ ; Main logic waits for actual NMI, then controller state and a fresh
+ ; sprite zero flag. Full 576 tile attrs publish before next NMI.
+loop:
+ lda nmiCount
+ cmp prevNmi
+ beq loop
+ sta prevNmi
+ lda #1
+ sta proof
+ inc sim
+ bne :+
+ inc simHi
+: jsr joy
+ jsr logic
+ lda #2
+ sta proof
+ jsr selectView
+ lda #4
+ sta proof
+: bit $2002
+ bvs :-
+: bit $2002
+ bvc :-
+ lda #0
+ sta $2001
+ inc publishing
+ lda #5
+ sta proof
+ jsr publishView
+ lda #6
+ sta proof
+ dec publishing
+ inc pub
+ bne :+
+ inc pubHi
+: lda deferred
+ beq loop
+ lda #0
+ sta deferred
+ bit $2002
+ bpl @miss
+ jsr restore
+ jmp loop
+@miss:
+ inc late
+ jmp loop
+
+nmi:
+ pha
+ txa
+ pha
+ tya
+ pha
+ inc nmiCount
+ bne :+
+ inc nmiHi
+: lda publishing
+ beq @ok
+ inc deferred
+ jmp @end
+@ok:
+ jsr restore
+@end:
+ pla
+ tay
+ pla
+ tax
+ pla
+irq:
+ rti
+
+restore:
+ bit $2002
+ lda #0
+ sta $2005
+ sta $2005
+ lda #1
+ sta $5104
+ lda #$8a
+ sta $2000
+ lda #$1e
+ sta $2001
+ rts
+
+fresh:
+ lda #28
+ sta px
+ lda #16
+ sta py
+ lda #192
+ sta yaw
+ lda #0
+ sta blockedWall
+ sta blockedBound
+ rts
+
+joy:
+ lda keys
+ sta lastKeys
+ lda #1
+ sta $4016
+ sta keys
+ lsr a
+ sta $4016
+: lda $4016
+ lsr a
+ rol keys
+ bcc :-
+ lda lastKeys
+ eor #$ff
+ and keys
+ sta pressed
+ rts
+
+logic:
+ lda pressed
+ and #$10
+ beq :+
+ jsr fresh
+ rts
+: lda keys
+ and #1
+ beq :+
+ inc yaw
+: lda keys
+ and #2
+ beq :+
+ dec yaw
+: lda keys
+ and #$0c
+ beq @end
+ ldx yaw
+ lda moveX,x
+ sta dX
+ lda moveY,x
+ sta dY
+ lda keys
+ and #4
+ beq @forward
+ lda dX
+ eor #$ff
+ clc
+ adc #1
+ sta dX
+ lda dY
+ eor #$ff
+ clc
+ adc #1
+ sta dY
+@forward:
+ lda px
+ clc
+ adc dX
+ cmp #56
+ bcs @bound
+ sta tx
+ lda py
+ clc
+ adc dY
+ cmp #48
+ bcs @bound
+ sta ty
+ ; Legal table only uses source-linedef conservative swept clearance
+ ; and true connected physical room. Camera selection is separate.
+ tax
+ lda poseRowLo,x
+ sta rowptr
+ lda poseRowHi,x
+ sta rowptr+1
+ ldy tx
+ lda (rowptr),y
+ cmp #255
+ beq @wall
+ lda tx
+ sta px
+ lda ty
+ sta py
+@end:
+ rts
+@wall:
+ inc blockedWall
+ rts
+@bound:
+ inc blockedBound
+ rts
+
+selectView:
+ ldx py
+ lda poseRowLo,x
+ sta rowptr
+ lda poseRowHi,x
+ sta rowptr+1
+ ldy px
+ lda (rowptr),y
+ sta poseId
+ asl a
+ asl a
+ ldx yaw
+ clc
+ adc yawBank,x
+ sta viewBank
+ lda yawSlot,x
+ sta viewSlot
+ lda yawIndex,x
+ sta viewYaw
+ rts
+
+publishView:
+ lda #2
+ sta $5104
+ lda viewBank
+ ora #$80
+ sta $5114
+ ldx viewSlot
+ ; Exactly 14 source view selector bytes per column/row in PRG.
+ ; A native indexed absolute load + absolute ExRAM store is 8 cycles
+ ; (occasional source-page crossing adds1). No dynamic per-pixel
+ ; software drawing, palette upload, or bank crossing in the loop.
+ .repeat 576,I
+  lda $8000+14*I,x
+  sta $5c60+I
+ .endrepeat
+ rts
+
+.segment "RODATA"
+palettes:
+.byte $0f,$07,$2d,$17,$0f,$08,$2d,$18,$0f,$01,$2d,$11,$0f,$2d,$00,$10
+.byte $0f,$2d,$00,$20,$0f,$07,$17,$27,$0f,$2d,$00,$20,$0f,$2d,$00,$20
+headerTiles:
+.byte "NESDOOM / ROOM CAMERA LAB       "
+.byte "D-PAD MOVE/TURN    START RESET  "
+.byte "SOURCE VIEW ATLAS / NATIVE MMC5 "
+.assert *-headerTiles=96,error,"header width"
+.include "tables.inc"
+poseMap:
+.incbin "pose-map.bin"
+
+.segment "BOOT"
+power:
+ sei
+ lda #3
+ sta $5100
+ lda #$80
+ sta $5114
+ lda #$fe
+ sta $5116
+ lda #$ff
+ sta $5117
+ lda #0
+ sta $5101
+ sta $5104
+ lda #31
+ sta $5127
+ lda #$50
+ sta $5105
+ jmp reset
+.segment "VECTORS"
+.word nmi,power,irq
+.include "banks.inc"

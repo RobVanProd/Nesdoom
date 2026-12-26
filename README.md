@@ -121,3 +121,6 @@ V18 remains RGB-fidelity fallback, V20 source-family fallback, V16
 higher CPU-margin fallback. Next research should change representation
 toward compact spatially coherent full-view/region tile selection,
 not more palette fits on coarse strips.
+
+## Standalone bounded view codec research
+See roomlab/README.md for a separate native V22 view-atlas control. It does not replace full-Hangar V21.

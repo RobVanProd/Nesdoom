@@ -1,0 +1,26 @@
+{
+  "raw": {
+    "callbacks_with_native_markers": 2266,
+    "max_logic_cycles": 415,
+    "min_to_sprite_zero_cycles": 21049,
+    "max_native_publication_cycles": 4670,
+    "min_native_publication_cycles": 4643,
+    "late_flags": 0
+  },
+  "tone": {
+    "callbacks_with_native_markers": 2266,
+    "max_logic_cycles": 415,
+    "min_to_sprite_zero_cycles": 21049,
+    "max_native_publication_cycles": 4670,
+    "min_native_publication_cycles": 4643,
+    "late_flags": 0
+  },
+  "dither": {
+    "callbacks_with_native_markers": 2266,
+    "max_logic_cycles": 415,
+    "min_to_sprite_zero_cycles": 21049,
+    "max_native_publication_cycles": 4670,
+    "min_native_publication_cycles": 4643,
+    "late_flags": 0
+  }
+}

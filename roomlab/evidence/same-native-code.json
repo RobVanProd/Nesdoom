@@ -1,0 +1,5 @@
+{
+  "fixed_16KiB_native_code_and_physical_map_byte_exact": true,
+  "fixed_sha256": "80bee7fc2cc23b4071d091dae887142d284b83f13cb95b40fe8b259d61243293",
+  "note": "All CPU code, pose legality/camera selection tables, OAM/PPU/sprite-zero logic byte-identical; only artwork and view bank selectors changed."
+}

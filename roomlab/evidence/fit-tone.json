@@ -1,0 +1,3050 @@
+{
+  "view_count": 1680,
+  "view_bytes": 967680,
+  "raw_PRG_view_banks": 120,
+  "bank_bytes": 8192,
+  "view_bank_used": 8064,
+  "CHR_bytes": 262144,
+  "tile_groups": 240,
+  "pattern_slots": 12880,
+  "source_tiles": 967680,
+  "raw_RGB_MSE": 510.8835022184584,
+  "gradient_MSE": 124.96098554134369,
+  "groups": [
+    {
+      "group": 0,
+      "raw_RGB_MSE": 499.5582580566406,
+      "gradient_MSE": 110.71528625488281,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 1,
+      "raw_RGB_MSE": 505.03521728515625,
+      "gradient_MSE": 104.58659362792969,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 2,
+      "raw_RGB_MSE": 498.045166015625,
+      "gradient_MSE": 103.87033081054688,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 3,
+      "raw_RGB_MSE": 495.29754638671875,
+      "gradient_MSE": 107.97859191894531,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 4,
+      "raw_RGB_MSE": 495.5845031738281,
+      "gradient_MSE": 113.32096862792969,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 5,
+      "raw_RGB_MSE": 491.2592468261719,
+      "gradient_MSE": 105.15682220458984,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 6,
+      "raw_RGB_MSE": 490.5042419433594,
+      "gradient_MSE": 107.4832763671875,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 7,
+      "raw_RGB_MSE": 490.8758239746094,
+      "gradient_MSE": 108.60157775878906,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 8,
+      "raw_RGB_MSE": 481.44976806640625,
+      "gradient_MSE": 104.83453369140625,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 9,
+      "raw_RGB_MSE": 486.51116943359375,
+      "gradient_MSE": 107.47235107421875,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 10,
+      "raw_RGB_MSE": 479.6070251464844,
+      "gradient_MSE": 105.63072204589844,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 11,
+      "raw_RGB_MSE": 472.9473876953125,
+      "gradient_MSE": 100.02452087402344,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 12,
+      "raw_RGB_MSE": 478.3010559082031,
+      "gradient_MSE": 102.92375946044922,
+      "capacity": {
+        "0": 13,
+        "1": 8,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 5040
+    },
+    {
+      "group": 13,
+      "raw_RGB_MSE": 470.8262634277344,
+      "gradient_MSE": 101.88790893554688,
+      "capacity": {
+        "0": 13,
+        "1": 8,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 5040
+    },
+    {
+      "group": 14,
+      "raw_RGB_MSE": 470.83056640625,
+      "gradient_MSE": 100.68514251708984,
+      "capacity": {
+        "0": 13,
+        "1": 8,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 5040
+    },
+    {
+      "group": 15,
+      "raw_RGB_MSE": 473.8798828125,
+      "gradient_MSE": 104.01453399658203,
+      "capacity": {
+        "0": 13,
+        "1": 7,
+        "3": 42
+      },
+      "patterns": 50,
+      "source_tiles": 5040
+    },
+    {
+      "group": 16,
+      "raw_RGB_MSE": 414.775146484375,
+      "gradient_MSE": 98.07586669921875,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 17,
+      "raw_RGB_MSE": 421.2400817871094,
+      "gradient_MSE": 100.52970886230469,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 18,
+      "raw_RGB_MSE": 418.40521240234375,
+      "gradient_MSE": 98.60594177246094,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 19,
+      "raw_RGB_MSE": 423.90185546875,
+      "gradient_MSE": 100.99252319335938,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 20,
+      "raw_RGB_MSE": 427.32916259765625,
+      "gradient_MSE": 103.4674072265625,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 21,
+      "raw_RGB_MSE": 430.71356201171875,
+      "gradient_MSE": 103.80767059326172,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 22,
+      "raw_RGB_MSE": 428.4311828613281,
+      "gradient_MSE": 99.92744445800781,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 23,
+      "raw_RGB_MSE": 429.6852111816406,
+      "gradient_MSE": 97.1225814819336,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 24,
+      "raw_RGB_MSE": 433.4816589355469,
+      "gradient_MSE": 104.3899917602539,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 25,
+      "raw_RGB_MSE": 438.62396240234375,
+      "gradient_MSE": 99.51826477050781,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 26,
+      "raw_RGB_MSE": 438.1544494628906,
+      "gradient_MSE": 103.99755859375,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 27,
+      "raw_RGB_MSE": 435.788330078125,
+      "gradient_MSE": 101.58989715576172,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 28,
+      "raw_RGB_MSE": 438.5299072265625,
+      "gradient_MSE": 101.43829345703125,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 29,
+      "raw_RGB_MSE": 441.5492248535156,
+      "gradient_MSE": 97.4551773071289,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 30,
+      "raw_RGB_MSE": 435.6152038574219,
+      "gradient_MSE": 98.98628234863281,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 31,
+      "raw_RGB_MSE": 435.5982666015625,
+      "gradient_MSE": 104.43356323242188,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 32,
+      "raw_RGB_MSE": 453.7600402832031,
+      "gradient_MSE": 99.96229553222656,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 33,
+      "raw_RGB_MSE": 443.3698425292969,
+      "gradient_MSE": 100.17455291748047,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 34,
+      "raw_RGB_MSE": 437.16156005859375,
+      "gradient_MSE": 97.31792449951172,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 35,
+      "raw_RGB_MSE": 439.8785705566406,
+      "gradient_MSE": 107.43350219726562,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 36,
+      "raw_RGB_MSE": 433.37091064453125,
+      "gradient_MSE": 97.51461029052734,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 37,
+      "raw_RGB_MSE": 433.3439636230469,
+      "gradient_MSE": 102.19773864746094,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 38,
+      "raw_RGB_MSE": 437.34503173828125,
+      "gradient_MSE": 106.70323181152344,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 39,
+      "raw_RGB_MSE": 428.5925598144531,
+      "gradient_MSE": 105.77766418457031,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 40,
+      "raw_RGB_MSE": 432.4641418457031,
+      "gradient_MSE": 99.01013946533203,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 41,
+      "raw_RGB_MSE": 430.4023132324219,
+      "gradient_MSE": 103.87045288085938,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 42,
+      "raw_RGB_MSE": 423.746826171875,
+      "gradient_MSE": 107.85382080078125,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 43,
+      "raw_RGB_MSE": 427.47265625,
+      "gradient_MSE": 101.15763854980469,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 44,
+      "raw_RGB_MSE": 420.4617614746094,
+      "gradient_MSE": 98.97883605957031,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 45,
+      "raw_RGB_MSE": 419.3769836425781,
+      "gradient_MSE": 103.39772033691406,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 46,
+      "raw_RGB_MSE": 422.4496154785156,
+      "gradient_MSE": 101.79302978515625,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 47,
+      "raw_RGB_MSE": 418.2530517578125,
+      "gradient_MSE": 101.34719848632812,
+      "capacity": {
+        "0": 12,
+        "1": 8,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 48,
+      "raw_RGB_MSE": 422.8706359863281,
+      "gradient_MSE": 106.95101928710938,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 49,
+      "raw_RGB_MSE": 430.2143249511719,
+      "gradient_MSE": 111.20600891113281,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 50,
+      "raw_RGB_MSE": 423.0965881347656,
+      "gradient_MSE": 109.72333526611328,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 51,
+      "raw_RGB_MSE": 423.87652587890625,
+      "gradient_MSE": 104.24462127685547,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 52,
+      "raw_RGB_MSE": 427.3812255859375,
+      "gradient_MSE": 108.68272399902344,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 53,
+      "raw_RGB_MSE": 427.5797424316406,
+      "gradient_MSE": 101.97834777832031,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 54,
+      "raw_RGB_MSE": 424.42340087890625,
+      "gradient_MSE": 100.46310424804688,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 55,
+      "raw_RGB_MSE": 426.8077392578125,
+      "gradient_MSE": 108.22630310058594,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 56,
+      "raw_RGB_MSE": 425.5855712890625,
+      "gradient_MSE": 105.13323974609375,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 57,
+      "raw_RGB_MSE": 434.57611083984375,
+      "gradient_MSE": 103.7093505859375,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 58,
+      "raw_RGB_MSE": 429.5781555175781,
+      "gradient_MSE": 106.91535949707031,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 59,
+      "raw_RGB_MSE": 442.13543701171875,
+      "gradient_MSE": 102.42698669433594,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 60,
+      "raw_RGB_MSE": 438.16741943359375,
+      "gradient_MSE": 103.09623718261719,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 61,
+      "raw_RGB_MSE": 443.6351318359375,
+      "gradient_MSE": 106.01393127441406,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 62,
+      "raw_RGB_MSE": 444.423828125,
+      "gradient_MSE": 100.60490417480469,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 63,
+      "raw_RGB_MSE": 444.534912109375,
+      "gradient_MSE": 98.74517822265625,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 64,
+      "raw_RGB_MSE": 444.9686584472656,
+      "gradient_MSE": 97.61805725097656,
+      "capacity": {
+        "0": 11,
+        "1": 8,
+        "3": 43
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 65,
+      "raw_RGB_MSE": 450.45135498046875,
+      "gradient_MSE": 103.5035171508789,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 66,
+      "raw_RGB_MSE": 455.67950439453125,
+      "gradient_MSE": 99.3546142578125,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 67,
+      "raw_RGB_MSE": 449.974853515625,
+      "gradient_MSE": 107.23870849609375,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 68,
+      "raw_RGB_MSE": 441.38690185546875,
+      "gradient_MSE": 104.56411743164062,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 69,
+      "raw_RGB_MSE": 450.75994873046875,
+      "gradient_MSE": 104.97286987304688,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 70,
+      "raw_RGB_MSE": 450.40966796875,
+      "gradient_MSE": 105.78758239746094,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 71,
+      "raw_RGB_MSE": 437.9888916015625,
+      "gradient_MSE": 104.19078826904297,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 72,
+      "raw_RGB_MSE": 445.14385986328125,
+      "gradient_MSE": 105.66218566894531,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 73,
+      "raw_RGB_MSE": 435.7345275878906,
+      "gradient_MSE": 99.3920669555664,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 74,
+      "raw_RGB_MSE": 428.7650451660156,
+      "gradient_MSE": 99.17774963378906,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 75,
+      "raw_RGB_MSE": 434.44976806640625,
+      "gradient_MSE": 103.38196563720703,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 76,
+      "raw_RGB_MSE": 434.77752685546875,
+      "gradient_MSE": 104.51793670654297,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 77,
+      "raw_RGB_MSE": 433.8392333984375,
+      "gradient_MSE": 101.42796325683594,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 78,
+      "raw_RGB_MSE": 435.1214904785156,
+      "gradient_MSE": 100.88270568847656,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 79,
+      "raw_RGB_MSE": 430.95477294921875,
+      "gradient_MSE": 99.90931701660156,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 80,
+      "raw_RGB_MSE": 480.4554138183594,
+      "gradient_MSE": 115.85015869140625,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 81,
+      "raw_RGB_MSE": 477.16363525390625,
+      "gradient_MSE": 115.67546081542969,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 82,
+      "raw_RGB_MSE": 484.6796875,
+      "gradient_MSE": 116.35186767578125,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 83,
+      "raw_RGB_MSE": 484.4670104980469,
+      "gradient_MSE": 117.8230209350586,
+      "capacity": {
+        "0": 12,
+        "1": 9,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 5040
+    },
+    {
+      "group": 84,
+      "raw_RGB_MSE": 484.4738464355469,
+      "gradient_MSE": 120.4408950805664,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 85,
+      "raw_RGB_MSE": 480.58392333984375,
+      "gradient_MSE": 117.8205337524414,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "3": 42
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 86,
+      "raw_RGB_MSE": 493.02587890625,
+      "gradient_MSE": 120.90284729003906,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 87,
+      "raw_RGB_MSE": 492.8597106933594,
+      "gradient_MSE": 123.51020812988281,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 88,
+      "raw_RGB_MSE": 488.779296875,
+      "gradient_MSE": 120.01380920410156,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 89,
+      "raw_RGB_MSE": 499.1460876464844,
+      "gradient_MSE": 120.7225341796875,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 90,
+      "raw_RGB_MSE": 500.0091247558594,
+      "gradient_MSE": 120.99200439453125,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 91,
+      "raw_RGB_MSE": 493.2100524902344,
+      "gradient_MSE": 121.44414520263672,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 92,
+      "raw_RGB_MSE": 507.32611083984375,
+      "gradient_MSE": 121.185546875,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "2": 1,
+        "3": 40
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 93,
+      "raw_RGB_MSE": 509.0638122558594,
+      "gradient_MSE": 124.91912841796875,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "2": 1,
+        "3": 40
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 94,
+      "raw_RGB_MSE": 508.251220703125,
+      "gradient_MSE": 123.1464614868164,
+      "capacity": {
+        "0": 11,
+        "1": 10,
+        "2": 1,
+        "3": 40
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 95,
+      "raw_RGB_MSE": 498.69384765625,
+      "gradient_MSE": 117.85658264160156,
+      "capacity": {
+        "0": 11,
+        "1": 9,
+        "2": 1,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 5040
+    },
+    {
+      "group": 96,
+      "raw_RGB_MSE": 479.8152770996094,
+      "gradient_MSE": 112.61683654785156,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 97,
+      "raw_RGB_MSE": 490.9812927246094,
+      "gradient_MSE": 113.46212768554688,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 98,
+      "raw_RGB_MSE": 487.6180114746094,
+      "gradient_MSE": 114.6843032836914,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 99,
+      "raw_RGB_MSE": 485.7665710449219,
+      "gradient_MSE": 115.15579223632812,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 100,
+      "raw_RGB_MSE": 485.9870910644531,
+      "gradient_MSE": 110.61404418945312,
+      "capacity": {
+        "0": 14,
+        "1": 4,
+        "3": 44
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 101,
+      "raw_RGB_MSE": 483.815185546875,
+      "gradient_MSE": 116.71080017089844,
+      "capacity": {
+        "0": 14,
+        "1": 4,
+        "3": 44
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 102,
+      "raw_RGB_MSE": 482.446044921875,
+      "gradient_MSE": 112.08727264404297,
+      "capacity": {
+        "0": 14,
+        "1": 4,
+        "3": 44
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 103,
+      "raw_RGB_MSE": 486.3356628417969,
+      "gradient_MSE": 116.73835754394531,
+      "capacity": {
+        "0": 14,
+        "1": 4,
+        "3": 44
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 104,
+      "raw_RGB_MSE": 484.17181396484375,
+      "gradient_MSE": 114.30964660644531,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 105,
+      "raw_RGB_MSE": 487.7270202636719,
+      "gradient_MSE": 115.00527954101562,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 106,
+      "raw_RGB_MSE": 483.2245178222656,
+      "gradient_MSE": 114.49176025390625,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 107,
+      "raw_RGB_MSE": 484.12469482421875,
+      "gradient_MSE": 112.30059814453125,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 108,
+      "raw_RGB_MSE": 481.4415283203125,
+      "gradient_MSE": 112.17243194580078,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 109,
+      "raw_RGB_MSE": 482.38763427734375,
+      "gradient_MSE": 111.82148742675781,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 110,
+      "raw_RGB_MSE": 474.1622009277344,
+      "gradient_MSE": 106.17549133300781,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "3": 45
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 111,
+      "raw_RGB_MSE": 467.7564392089844,
+      "gradient_MSE": 105.59578704833984,
+      "capacity": {
+        "0": 15,
+        "1": 2,
+        "3": 45
+      },
+      "patterns": 48,
+      "source_tiles": 3360
+    },
+    {
+      "group": 112,
+      "raw_RGB_MSE": 529.2088623046875,
+      "gradient_MSE": 138.8856658935547,
+      "capacity": {
+        "0": 15,
+        "1": 3,
+        "2": 2,
+        "3": 42
+      },
+      "patterns": 48,
+      "source_tiles": 3360
+    },
+    {
+      "group": 113,
+      "raw_RGB_MSE": 539.7925415039062,
+      "gradient_MSE": 158.51622009277344,
+      "capacity": {
+        "0": 15,
+        "1": 3,
+        "2": 2,
+        "3": 42
+      },
+      "patterns": 48,
+      "source_tiles": 3360
+    },
+    {
+      "group": 114,
+      "raw_RGB_MSE": 538.3131713867188,
+      "gradient_MSE": 147.6177215576172,
+      "capacity": {
+        "0": 15,
+        "1": 3,
+        "2": 2,
+        "3": 42
+      },
+      "patterns": 48,
+      "source_tiles": 3360
+    },
+    {
+      "group": 115,
+      "raw_RGB_MSE": 542.2285766601562,
+      "gradient_MSE": 155.91004943847656,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 116,
+      "raw_RGB_MSE": 551.2578125,
+      "gradient_MSE": 158.20436096191406,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 117,
+      "raw_RGB_MSE": 551.159912109375,
+      "gradient_MSE": 161.31784057617188,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 118,
+      "raw_RGB_MSE": 553.8887939453125,
+      "gradient_MSE": 165.46023559570312,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 119,
+      "raw_RGB_MSE": 562.9611206054688,
+      "gradient_MSE": 166.2110595703125,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 120,
+      "raw_RGB_MSE": 568.8780517578125,
+      "gradient_MSE": 173.78363037109375,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 121,
+      "raw_RGB_MSE": 565.5504760742188,
+      "gradient_MSE": 165.16403198242188,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 122,
+      "raw_RGB_MSE": 566.1287231445312,
+      "gradient_MSE": 165.87612915039062,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 123,
+      "raw_RGB_MSE": 567.9866333007812,
+      "gradient_MSE": 162.86785888671875,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 124,
+      "raw_RGB_MSE": 568.3737182617188,
+      "gradient_MSE": 164.86703491210938,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 125,
+      "raw_RGB_MSE": 571.395263671875,
+      "gradient_MSE": 167.34597778320312,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 126,
+      "raw_RGB_MSE": 569.9351806640625,
+      "gradient_MSE": 161.63368225097656,
+      "capacity": {
+        "0": 14,
+        "1": 3,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 49,
+      "source_tiles": 3360
+    },
+    {
+      "group": 127,
+      "raw_RGB_MSE": 570.0081787109375,
+      "gradient_MSE": 158.1397247314453,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 128,
+      "raw_RGB_MSE": 573.8845825195312,
+      "gradient_MSE": 164.27093505859375,
+      "capacity": {
+        "0": 10,
+        "1": 5,
+        "2": 4,
+        "3": 43
+      },
+      "patterns": 53,
+      "source_tiles": 3360
+    },
+    {
+      "group": 129,
+      "raw_RGB_MSE": 576.7408447265625,
+      "gradient_MSE": 169.17376708984375,
+      "capacity": {
+        "0": 11,
+        "1": 4,
+        "2": 4,
+        "3": 43
+      },
+      "patterns": 53,
+      "source_tiles": 3360
+    },
+    {
+      "group": 130,
+      "raw_RGB_MSE": 580.1386108398438,
+      "gradient_MSE": 170.84423828125,
+      "capacity": {
+        "0": 11,
+        "1": 4,
+        "2": 4,
+        "3": 43
+      },
+      "patterns": 53,
+      "source_tiles": 3360
+    },
+    {
+      "group": 131,
+      "raw_RGB_MSE": 568.0349731445312,
+      "gradient_MSE": 169.73513793945312,
+      "capacity": {
+        "0": 12,
+        "1": 4,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 132,
+      "raw_RGB_MSE": 572.1450805664062,
+      "gradient_MSE": 169.85623168945312,
+      "capacity": {
+        "0": 12,
+        "1": 4,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 133,
+      "raw_RGB_MSE": 564.1810302734375,
+      "gradient_MSE": 166.1440887451172,
+      "capacity": {
+        "0": 12,
+        "1": 3,
+        "2": 4,
+        "3": 43
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 134,
+      "raw_RGB_MSE": 568.7904052734375,
+      "gradient_MSE": 172.5378875732422,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 135,
+      "raw_RGB_MSE": 570.4821166992188,
+      "gradient_MSE": 179.0683135986328,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 136,
+      "raw_RGB_MSE": 569.813720703125,
+      "gradient_MSE": 186.48130798339844,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 137,
+      "raw_RGB_MSE": 566.2210083007812,
+      "gradient_MSE": 170.01756286621094,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 138,
+      "raw_RGB_MSE": 557.7156982421875,
+      "gradient_MSE": 174.4617462158203,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 139,
+      "raw_RGB_MSE": 557.3161010742188,
+      "gradient_MSE": 168.79930114746094,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 140,
+      "raw_RGB_MSE": 546.7454223632812,
+      "gradient_MSE": 160.19146728515625,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 141,
+      "raw_RGB_MSE": 547.120361328125,
+      "gradient_MSE": 156.76800537109375,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 142,
+      "raw_RGB_MSE": 540.4651489257812,
+      "gradient_MSE": 147.7054901123047,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 143,
+      "raw_RGB_MSE": 535.2371215820312,
+      "gradient_MSE": 148.25277709960938,
+      "capacity": {
+        "0": 13,
+        "1": 3,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 144,
+      "raw_RGB_MSE": 574.5191040039062,
+      "gradient_MSE": 133.95556640625,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 145,
+      "raw_RGB_MSE": 577.8018798828125,
+      "gradient_MSE": 137.4060821533203,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 146,
+      "raw_RGB_MSE": 577.7001953125,
+      "gradient_MSE": 134.91702270507812,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 147,
+      "raw_RGB_MSE": 580.8307495117188,
+      "gradient_MSE": 131.3980712890625,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 148,
+      "raw_RGB_MSE": 578.6200561523438,
+      "gradient_MSE": 128.90249633789062,
+      "capacity": {
+        "0": 13,
+        "1": 5,
+        "2": 4,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 149,
+      "raw_RGB_MSE": 572.8786010742188,
+      "gradient_MSE": 129.01303100585938,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 5,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 150,
+      "raw_RGB_MSE": 578.6815185546875,
+      "gradient_MSE": 127.4959716796875,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 5,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 151,
+      "raw_RGB_MSE": 578.8597412109375,
+      "gradient_MSE": 130.98846435546875,
+      "capacity": {
+        "0": 13,
+        "1": 5,
+        "2": 4,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 152,
+      "raw_RGB_MSE": 576.84814453125,
+      "gradient_MSE": 131.90972900390625,
+      "capacity": {
+        "0": 13,
+        "1": 4,
+        "2": 5,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 153,
+      "raw_RGB_MSE": 577.8817749023438,
+      "gradient_MSE": 127.76298522949219,
+      "capacity": {
+        "0": 13,
+        "1": 5,
+        "2": 4,
+        "3": 40
+      },
+      "patterns": 50,
+      "source_tiles": 3360
+    },
+    {
+      "group": 154,
+      "raw_RGB_MSE": 575.8768920898438,
+      "gradient_MSE": 120.98182678222656,
+      "capacity": {
+        "0": 12,
+        "1": 5,
+        "2": 5,
+        "3": 40
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 155,
+      "raw_RGB_MSE": 576.5086059570312,
+      "gradient_MSE": 129.83282470703125,
+      "capacity": {
+        "0": 12,
+        "1": 5,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 156,
+      "raw_RGB_MSE": 580.0469360351562,
+      "gradient_MSE": 130.1934814453125,
+      "capacity": {
+        "0": 12,
+        "1": 5,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 51,
+      "source_tiles": 3360
+    },
+    {
+      "group": 157,
+      "raw_RGB_MSE": 580.5861206054688,
+      "gradient_MSE": 130.470947265625,
+      "capacity": {
+        "0": 11,
+        "1": 6,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 53,
+      "source_tiles": 3360
+    },
+    {
+      "group": 158,
+      "raw_RGB_MSE": 581.7451171875,
+      "gradient_MSE": 129.2694549560547,
+      "capacity": {
+        "0": 11,
+        "1": 6,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 52,
+      "source_tiles": 3360
+    },
+    {
+      "group": 159,
+      "raw_RGB_MSE": 584.679443359375,
+      "gradient_MSE": 129.843994140625,
+      "capacity": {
+        "0": 10,
+        "1": 6,
+        "2": 5,
+        "3": 41
+      },
+      "patterns": 55,
+      "source_tiles": 3360
+    },
+    {
+      "group": 160,
+      "raw_RGB_MSE": 625.2273559570312,
+      "gradient_MSE": 152.2967071533203,
+      "capacity": {
+        "0": 6,
+        "1": 8,
+        "2": 4,
+        "3": 44
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 161,
+      "raw_RGB_MSE": 627.7430419921875,
+      "gradient_MSE": 148.44808959960938,
+      "capacity": {
+        "0": 6,
+        "1": 8,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 162,
+      "raw_RGB_MSE": 626.211669921875,
+      "gradient_MSE": 154.99127197265625,
+      "capacity": {
+        "0": 6,
+        "1": 8,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 163,
+      "raw_RGB_MSE": 625.3577270507812,
+      "gradient_MSE": 161.27793884277344,
+      "capacity": {
+        "0": 6,
+        "1": 7,
+        "2": 5,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 164,
+      "raw_RGB_MSE": 626.3626098632812,
+      "gradient_MSE": 152.0657958984375,
+      "capacity": {
+        "0": 6,
+        "1": 7,
+        "2": 5,
+        "3": 44
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 165,
+      "raw_RGB_MSE": 611.781494140625,
+      "gradient_MSE": 145.43319702148438,
+      "capacity": {
+        "0": 7,
+        "1": 8,
+        "2": 5,
+        "3": 42
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 166,
+      "raw_RGB_MSE": 614.0912475585938,
+      "gradient_MSE": 146.3308868408203,
+      "capacity": {
+        "0": 7,
+        "1": 7,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 167,
+      "raw_RGB_MSE": 615.4578247070312,
+      "gradient_MSE": 155.354248046875,
+      "capacity": {
+        "0": 7,
+        "1": 7,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 168,
+      "raw_RGB_MSE": 614.4796752929688,
+      "gradient_MSE": 148.47247314453125,
+      "capacity": {
+        "0": 7,
+        "1": 7,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 169,
+      "raw_RGB_MSE": 609.6292724609375,
+      "gradient_MSE": 143.9600830078125,
+      "capacity": {
+        "0": 8,
+        "1": 7,
+        "2": 5,
+        "3": 42
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 170,
+      "raw_RGB_MSE": 609.881591796875,
+      "gradient_MSE": 148.20947265625,
+      "capacity": {
+        "0": 7,
+        "1": 7,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 171,
+      "raw_RGB_MSE": 610.8970947265625,
+      "gradient_MSE": 144.59439086914062,
+      "capacity": {
+        "0": 8,
+        "1": 6,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 172,
+      "raw_RGB_MSE": 608.3177490234375,
+      "gradient_MSE": 150.56307983398438,
+      "capacity": {
+        "0": 8,
+        "1": 6,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 173,
+      "raw_RGB_MSE": 606.591552734375,
+      "gradient_MSE": 147.61587524414062,
+      "capacity": {
+        "0": 8,
+        "1": 6,
+        "2": 5,
+        "3": 43
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 174,
+      "raw_RGB_MSE": 607.6683349609375,
+      "gradient_MSE": 148.47772216796875,
+      "capacity": {
+        "0": 8,
+        "1": 6,
+        "2": 4,
+        "3": 44
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 175,
+      "raw_RGB_MSE": 604.9725341796875,
+      "gradient_MSE": 148.51063537597656,
+      "capacity": {
+        "0": 8,
+        "1": 6,
+        "2": 4,
+        "3": 44
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 176,
+      "raw_RGB_MSE": 588.4866943359375,
+      "gradient_MSE": 130.07412719726562,
+      "capacity": {
+        "0": 9,
+        "1": 7,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 177,
+      "raw_RGB_MSE": 587.0177612304688,
+      "gradient_MSE": 128.10122680664062,
+      "capacity": {
+        "0": 8,
+        "1": 8,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 178,
+      "raw_RGB_MSE": 584.2628173828125,
+      "gradient_MSE": 125.6383056640625,
+      "capacity": {
+        "0": 9,
+        "1": 8,
+        "2": 4,
+        "3": 41
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 179,
+      "raw_RGB_MSE": 587.0595092773438,
+      "gradient_MSE": 137.00991821289062,
+      "capacity": {
+        "0": 8,
+        "1": 8,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 180,
+      "raw_RGB_MSE": 592.7963256835938,
+      "gradient_MSE": 136.89434814453125,
+      "capacity": {
+        "0": 8,
+        "1": 8,
+        "2": 4,
+        "3": 42
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 181,
+      "raw_RGB_MSE": 587.2807006835938,
+      "gradient_MSE": 143.55404663085938,
+      "capacity": {
+        "0": 8,
+        "1": 9,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 182,
+      "raw_RGB_MSE": 587.1610717773438,
+      "gradient_MSE": 144.94113159179688,
+      "capacity": {
+        "0": 8,
+        "1": 9,
+        "2": 3,
+        "3": 42
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 183,
+      "raw_RGB_MSE": 591.623291015625,
+      "gradient_MSE": 145.8082275390625,
+      "capacity": {
+        "0": 7,
+        "1": 9,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 184,
+      "raw_RGB_MSE": 586.138916015625,
+      "gradient_MSE": 142.2268829345703,
+      "capacity": {
+        "0": 7,
+        "1": 9,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 185,
+      "raw_RGB_MSE": 588.9982299804688,
+      "gradient_MSE": 141.95602416992188,
+      "capacity": {
+        "0": 7,
+        "1": 9,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 186,
+      "raw_RGB_MSE": 592.4959716796875,
+      "gradient_MSE": 144.66464233398438,
+      "capacity": {
+        "0": 7,
+        "1": 9,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 56,
+      "source_tiles": 3360
+    },
+    {
+      "group": 187,
+      "raw_RGB_MSE": 592.6837158203125,
+      "gradient_MSE": 143.96041870117188,
+      "capacity": {
+        "0": 6,
+        "1": 10,
+        "2": 3,
+        "3": 43
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 188,
+      "raw_RGB_MSE": 597.3150634765625,
+      "gradient_MSE": 146.9711151123047,
+      "capacity": {
+        "0": 6,
+        "1": 10,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 189,
+      "raw_RGB_MSE": 598.675048828125,
+      "gradient_MSE": 149.6217041015625,
+      "capacity": {
+        "0": 6,
+        "1": 11,
+        "2": 2,
+        "3": 43
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 190,
+      "raw_RGB_MSE": 600.5057373046875,
+      "gradient_MSE": 148.775390625,
+      "capacity": {
+        "0": 6,
+        "1": 10,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 57,
+      "source_tiles": 3360
+    },
+    {
+      "group": 191,
+      "raw_RGB_MSE": 598.326904296875,
+      "gradient_MSE": 153.9757080078125,
+      "capacity": {
+        "0": 6,
+        "1": 10,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 58,
+      "source_tiles": 3360
+    },
+    {
+      "group": 192,
+      "raw_RGB_MSE": 594.8526000976562,
+      "gradient_MSE": 152.80218505859375,
+      "capacity": {
+        "0": 2,
+        "1": 11,
+        "2": 2,
+        "3": 47
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 193,
+      "raw_RGB_MSE": 597.1838989257812,
+      "gradient_MSE": 151.3347930908203,
+      "capacity": {
+        "0": 2,
+        "1": 11,
+        "2": 2,
+        "3": 47
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 194,
+      "raw_RGB_MSE": 592.388671875,
+      "gradient_MSE": 151.91302490234375,
+      "capacity": {
+        "0": 2,
+        "1": 11,
+        "2": 2,
+        "3": 47
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 195,
+      "raw_RGB_MSE": 594.6607055664062,
+      "gradient_MSE": 152.43319702148438,
+      "capacity": {
+        "0": 3,
+        "1": 11,
+        "2": 2,
+        "3": 46
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 196,
+      "raw_RGB_MSE": 608.5718994140625,
+      "gradient_MSE": 155.915283203125,
+      "capacity": {
+        "0": 3,
+        "1": 11,
+        "2": 2,
+        "3": 46
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 197,
+      "raw_RGB_MSE": 594.8709716796875,
+      "gradient_MSE": 157.97073364257812,
+      "capacity": {
+        "0": 3,
+        "1": 11,
+        "2": 3,
+        "3": 45
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 198,
+      "raw_RGB_MSE": 597.206298828125,
+      "gradient_MSE": 153.8116455078125,
+      "capacity": {
+        "0": 3,
+        "1": 11,
+        "2": 3,
+        "3": 45
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 199,
+      "raw_RGB_MSE": 606.1912841796875,
+      "gradient_MSE": 152.18118286132812,
+      "capacity": {
+        "0": 3,
+        "1": 10,
+        "2": 3,
+        "3": 46
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 200,
+      "raw_RGB_MSE": 608.5863037109375,
+      "gradient_MSE": 157.18505859375,
+      "capacity": {
+        "0": 3,
+        "1": 10,
+        "2": 3,
+        "3": 46
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 201,
+      "raw_RGB_MSE": 604.798583984375,
+      "gradient_MSE": 154.4110565185547,
+      "capacity": {
+        "0": 4,
+        "1": 10,
+        "2": 3,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 202,
+      "raw_RGB_MSE": 609.28173828125,
+      "gradient_MSE": 152.15167236328125,
+      "capacity": {
+        "0": 4,
+        "1": 10,
+        "2": 3,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 203,
+      "raw_RGB_MSE": 610.667236328125,
+      "gradient_MSE": 148.8721160888672,
+      "capacity": {
+        "0": 4,
+        "1": 9,
+        "2": 4,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 204,
+      "raw_RGB_MSE": 609.5921630859375,
+      "gradient_MSE": 153.5990447998047,
+      "capacity": {
+        "0": 4,
+        "1": 10,
+        "2": 4,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 205,
+      "raw_RGB_MSE": 612.3206176757812,
+      "gradient_MSE": 140.18405151367188,
+      "capacity": {
+        "0": 4,
+        "1": 10,
+        "2": 4,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 206,
+      "raw_RGB_MSE": 606.2578125,
+      "gradient_MSE": 145.1787872314453,
+      "capacity": {
+        "0": 4,
+        "1": 9,
+        "2": 4,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 207,
+      "raw_RGB_MSE": 608.92041015625,
+      "gradient_MSE": 142.74832153320312,
+      "capacity": {
+        "0": 4,
+        "1": 9,
+        "2": 4,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 208,
+      "raw_RGB_MSE": 592.6842041015625,
+      "gradient_MSE": 149.33277893066406,
+      "capacity": {
+        "0": 4,
+        "1": 12,
+        "2": 2,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 209,
+      "raw_RGB_MSE": 586.172607421875,
+      "gradient_MSE": 144.6383514404297,
+      "capacity": {
+        "0": 4,
+        "1": 12,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 210,
+      "raw_RGB_MSE": 589.3367919921875,
+      "gradient_MSE": 148.9764404296875,
+      "capacity": {
+        "0": 4,
+        "1": 12,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 211,
+      "raw_RGB_MSE": 586.0676879882812,
+      "gradient_MSE": 148.88719177246094,
+      "capacity": {
+        "0": 4,
+        "1": 12,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 212,
+      "raw_RGB_MSE": 587.0253295898438,
+      "gradient_MSE": 145.26112365722656,
+      "capacity": {
+        "0": 4,
+        "1": 13,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 213,
+      "raw_RGB_MSE": 584.3773193359375,
+      "gradient_MSE": 139.92510986328125,
+      "capacity": {
+        "0": 4,
+        "1": 13,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 214,
+      "raw_RGB_MSE": 587.7105712890625,
+      "gradient_MSE": 146.99139404296875,
+      "capacity": {
+        "0": 4,
+        "1": 12,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 215,
+      "raw_RGB_MSE": 584.608154296875,
+      "gradient_MSE": 147.44459533691406,
+      "capacity": {
+        "0": 3,
+        "1": 13,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 216,
+      "raw_RGB_MSE": 587.0585327148438,
+      "gradient_MSE": 144.342041015625,
+      "capacity": {
+        "0": 4,
+        "1": 13,
+        "2": 1,
+        "3": 44
+      },
+      "patterns": 59,
+      "source_tiles": 3360
+    },
+    {
+      "group": 217,
+      "raw_RGB_MSE": 590.3806762695312,
+      "gradient_MSE": 146.333984375,
+      "capacity": {
+        "0": 3,
+        "1": 13,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 218,
+      "raw_RGB_MSE": 578.5526733398438,
+      "gradient_MSE": 149.3539276123047,
+      "capacity": {
+        "0": 3,
+        "1": 13,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 219,
+      "raw_RGB_MSE": 584.96826171875,
+      "gradient_MSE": 147.67002868652344,
+      "capacity": {
+        "0": 3,
+        "1": 13,
+        "2": 1,
+        "3": 45
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 220,
+      "raw_RGB_MSE": 587.4443969726562,
+      "gradient_MSE": 153.18450927734375,
+      "capacity": {
+        "0": 3,
+        "1": 14,
+        "3": 45
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 221,
+      "raw_RGB_MSE": 583.1373291015625,
+      "gradient_MSE": 147.094970703125,
+      "capacity": {
+        "0": 3,
+        "1": 14,
+        "3": 45
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 222,
+      "raw_RGB_MSE": 582.572998046875,
+      "gradient_MSE": 143.4488525390625,
+      "capacity": {
+        "0": 3,
+        "1": 13,
+        "3": 46
+      },
+      "patterns": 60,
+      "source_tiles": 3360
+    },
+    {
+      "group": 223,
+      "raw_RGB_MSE": 581.8577880859375,
+      "gradient_MSE": 145.49850463867188,
+      "capacity": {
+        "0": 2,
+        "1": 14,
+        "3": 46
+      },
+      "patterns": 61,
+      "source_tiles": 3360
+    },
+    {
+      "group": 224,
+      "raw_RGB_MSE": 543.97021484375,
+      "gradient_MSE": 134.679931640625,
+      "capacity": {
+        "0": 1,
+        "1": 11,
+        "3": 50
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 225,
+      "raw_RGB_MSE": 542.4625854492188,
+      "gradient_MSE": 128.02166748046875,
+      "capacity": {
+        "0": 1,
+        "1": 11,
+        "3": 50
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 226,
+      "raw_RGB_MSE": 541.977294921875,
+      "gradient_MSE": 128.33888244628906,
+      "capacity": {
+        "0": 1,
+        "1": 12,
+        "3": 49
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 227,
+      "raw_RGB_MSE": 541.8143310546875,
+      "gradient_MSE": 129.64700317382812,
+      "capacity": {
+        "0": 1,
+        "1": 12,
+        "3": 49
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 228,
+      "raw_RGB_MSE": 539.0929565429688,
+      "gradient_MSE": 132.43023681640625,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 229,
+      "raw_RGB_MSE": 542.5916748046875,
+      "gradient_MSE": 135.833740234375,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 230,
+      "raw_RGB_MSE": 547.5936889648438,
+      "gradient_MSE": 130.9533233642578,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 231,
+      "raw_RGB_MSE": 546.9213256835938,
+      "gradient_MSE": 134.0612030029297,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 232,
+      "raw_RGB_MSE": 542.9158935546875,
+      "gradient_MSE": 132.96017456054688,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 233,
+      "raw_RGB_MSE": 546.8052368164062,
+      "gradient_MSE": 134.34542846679688,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 234,
+      "raw_RGB_MSE": 548.8245239257812,
+      "gradient_MSE": 138.5939178466797,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 235,
+      "raw_RGB_MSE": 548.8440551757812,
+      "gradient_MSE": 133.12326049804688,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 236,
+      "raw_RGB_MSE": 554.7037963867188,
+      "gradient_MSE": 144.26629638671875,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 237,
+      "raw_RGB_MSE": 555.8461303710938,
+      "gradient_MSE": 142.15562438964844,
+      "capacity": {
+        "0": 1,
+        "1": 13,
+        "2": 1,
+        "3": 47
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 238,
+      "raw_RGB_MSE": 563.7683715820312,
+      "gradient_MSE": 139.59059143066406,
+      "capacity": {
+        "0": 1,
+        "1": 12,
+        "2": 1,
+        "3": 48
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    },
+    {
+      "group": 239,
+      "raw_RGB_MSE": 558.6862182617188,
+      "gradient_MSE": 138.9578857421875,
+      "capacity": {
+        "0": 1,
+        "1": 12,
+        "2": 1,
+        "3": 48
+      },
+      "patterns": 62,
+      "source_tiles": 3360
+    }
+  ],
+  "palette_codes": [
+    [
+      15,
+      7,
+      45,
+      23
+    ],
+    [
+      15,
+      8,
+      45,
+      24
+    ],
+    [
+      15,
+      1,
+      45,
+      17
+    ],
+    [
+      15,
+      45,
+      0,
+      16
+    ]
+  ],
+  "note": "Tone-graded coherent source views over complete bounded camera state set; no prerecorded trajectory, dynamic world state, or live raycasting. Actual cartridge full view lookup and native sprite-zero budget validated separately."
+}

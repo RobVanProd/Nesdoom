@@ -1,0 +1,10 @@
+{
+  "fresh_source_atlas_bytes_identical": true,
+  "fresh_source_atlas_sha256": "80ba5cb51603475eae55449b8e943ba6ee6e0f2006c045739f08389eb171375d",
+  "fresh_rom_bytes_identical": true,
+  "fresh_rom_sha256": "8c6bd536744a45221e5ceceeaa869290b8d3d039f036e4b9e86d7ab7c8d1c3ad",
+  "rom_bytes": 1310736,
+  "source_positions": 30,
+  "heading_samples": 56,
+  "note": "Fresh independent full pipeline actually reran every source WAD view, native tile palette/dictionary fit, state bank packing, 6502 assembly/link. No generated files from first run supplied to second run; both final SHA hashes identical."
+}

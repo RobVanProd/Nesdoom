@@ -1,0 +1,170 @@
+{
+  "sha256": "8c6bd536744a45221e5ceceeaa869290b8d3d039f036e4b9e86d7ab7c8d1c3ad",
+  "total": {
+    "callbacks": 9342,
+    "active": 9307,
+    "movement_segments": 2316,
+    "wall_block_events": 844,
+    "bounded_edge_events": 1014,
+    "moving_or_turning_callbacks": 6340,
+    "distinct_camera_state": 1474,
+    "distinct_native_scene_hash": 1474,
+    "source_linedef_clearance_blocks": 844,
+    "controller_resets": 8
+  },
+  "routes": {
+    "room": {
+      "nestopia": {
+        "callbacks": 601,
+        "active": 598,
+        "movement_segments": 115,
+        "wall_block_events": 46,
+        "bounded_edge_events": 48,
+        "moving_or_turning_callbacks": 307,
+        "distinct_camera_state": 56,
+        "distinct_native_scene_hash": 56,
+        "source_linedef_clearance_blocks": 46,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "fceumm": {
+        "callbacks": 601,
+        "active": 597,
+        "movement_segments": 115,
+        "wall_block_events": 46,
+        "bounded_edge_events": 48,
+        "moving_or_turning_callbacks": 307,
+        "distinct_camera_state": 56,
+        "distinct_native_scene_hash": 56,
+        "source_linedef_clearance_blocks": 46,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "cross_core_matched_state_callbacks": 597
+    },
+    "alternate": {
+      "nestopia": {
+        "callbacks": 719,
+        "active": 716,
+        "movement_segments": 68,
+        "wall_block_events": 111,
+        "bounded_edge_events": 86,
+        "moving_or_turning_callbacks": 356,
+        "distinct_camera_state": 73,
+        "distinct_native_scene_hash": 73,
+        "controller_resets": 1,
+        "source_linedef_clearance_blocks": 111,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "fceumm": {
+        "callbacks": 719,
+        "active": 715,
+        "movement_segments": 68,
+        "wall_block_events": 111,
+        "bounded_edge_events": 86,
+        "moving_or_turning_callbacks": 356,
+        "distinct_camera_state": 73,
+        "distinct_native_scene_hash": 73,
+        "controller_resets": 1,
+        "source_linedef_clearance_blocks": 111,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "cross_core_matched_state_callbacks": 715
+    },
+    "stress": {
+      "nestopia": {
+        "callbacks": 2270,
+        "active": 2267,
+        "movement_segments": 884,
+        "wall_block_events": 239,
+        "bounded_edge_events": 333,
+        "moving_or_turning_callbacks": 1776,
+        "distinct_camera_state": 458,
+        "distinct_native_scene_hash": 458,
+        "source_linedef_clearance_blocks": 239,
+        "controller_resets": 2,
+        "min_true_wall_clearance": 15.231546211727817,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "fceumm": {
+        "callbacks": 2270,
+        "active": 2266,
+        "movement_segments": 884,
+        "wall_block_events": 239,
+        "bounded_edge_events": 333,
+        "moving_or_turning_callbacks": 1776,
+        "distinct_camera_state": 458,
+        "distinct_native_scene_hash": 458,
+        "source_linedef_clearance_blocks": 239,
+        "controller_resets": 2,
+        "min_true_wall_clearance": 15.231546211727817,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "cross_core_matched_state_callbacks": 2266
+    },
+    "spin": {
+      "nestopia": {
+        "callbacks": 428,
+        "active": 425,
+        "movement_segments": 0,
+        "wall_block_events": 0,
+        "bounded_edge_events": 0,
+        "controller_resets": 1,
+        "moving_or_turning_callbacks": 256,
+        "distinct_camera_state": 56,
+        "distinct_native_scene_hash": 56,
+        "min_true_wall_clearance": 45.254833995939045,
+        "max_actual_camera_center_error": 0.0
+      },
+      "fceumm": {
+        "callbacks": 428,
+        "active": 424,
+        "movement_segments": 0,
+        "wall_block_events": 0,
+        "bounded_edge_events": 0,
+        "controller_resets": 1,
+        "moving_or_turning_callbacks": 256,
+        "distinct_camera_state": 56,
+        "distinct_native_scene_hash": 56,
+        "min_true_wall_clearance": 45.254833995939045,
+        "max_actual_camera_center_error": 0.0
+      },
+      "cross_core_matched_state_callbacks": 424
+    },
+    "wallface": {
+      "nestopia": {
+        "callbacks": 653,
+        "active": 650,
+        "movement_segments": 91,
+        "wall_block_events": 26,
+        "bounded_edge_events": 40,
+        "moving_or_turning_callbacks": 475,
+        "distinct_camera_state": 94,
+        "distinct_native_scene_hash": 94,
+        "source_linedef_clearance_blocks": 26,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "fceumm": {
+        "callbacks": 653,
+        "active": 649,
+        "movement_segments": 91,
+        "wall_block_events": 26,
+        "bounded_edge_events": 40,
+        "moving_or_turning_callbacks": 475,
+        "distinct_camera_state": 94,
+        "distinct_native_scene_hash": 94,
+        "source_linedef_clearance_blocks": 26,
+        "min_true_wall_clearance": 16.0,
+        "max_actual_camera_center_error": 12.165525060596439
+      },
+      "cross_core_matched_state_callbacks": 649
+    }
+  },
+  "zero_missed_publications": true,
+  "zero_source_crossings": true,
+  "actual_dual_core_world_states_exact": true,
+  "note": "Fixed actual native controller streams cold boot on both production cores. Check every active camera state against true source physical positions and selected native PRG bank/slot; source walls/clearance independently decoded. Boundary events separate from source wall. Distinct scene hash at next callback; 60Hz publication does not mean unique visual scenes every motion tick."
+}

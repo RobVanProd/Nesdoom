@@ -1,0 +1,114 @@
+{
+  "raw_scene_selector_bytes": 967680,
+  "banks": 120,
+  "physical_bank_padding": 15360,
+  "native_code_other_banks": 8,
+  "blocks": [
+    {
+      "block_tiles": 2,
+      "unique_blocks": 27758,
+      "index_bytes": 2,
+      "dictionary_bytes": 55516,
+      "reference_bytes": 967680,
+      "total_bytes": 1023196,
+      "banks": 125,
+      "ratio": 1.057370205026455
+    },
+    {
+      "block_tiles": 3,
+      "unique_blocks": 154107,
+      "index_bytes": 3,
+      "dictionary_bytes": 462321,
+      "reference_bytes": 967680,
+      "total_bytes": 1430001,
+      "banks": 175,
+      "ratio": 1.4777622767857144
+    },
+    {
+      "block_tiles": 4,
+      "unique_blocks": 162272,
+      "index_bytes": 3,
+      "dictionary_bytes": 649088,
+      "reference_bytes": 725760,
+      "total_bytes": 1374848,
+      "banks": 168,
+      "ratio": 1.4207671957671957
+    },
+    {
+      "block_tiles": 6,
+      "unique_blocks": 137027,
+      "index_bytes": 3,
+      "dictionary_bytes": 822162,
+      "reference_bytes": 483840,
+      "total_bytes": 1306002,
+      "banks": 160,
+      "ratio": 1.3496217757936508
+    },
+    {
+      "block_tiles": 8,
+      "unique_blocks": 109388,
+      "index_bytes": 3,
+      "dictionary_bytes": 875104,
+      "reference_bytes": 362880,
+      "total_bytes": 1237984,
+      "banks": 152,
+      "ratio": 1.2793320105820105
+    },
+    {
+      "block_tiles": 12,
+      "unique_blocks": 78040,
+      "index_bytes": 3,
+      "dictionary_bytes": 936480,
+      "reference_bytes": 241920,
+      "total_bytes": 1178400,
+      "banks": 144,
+      "ratio": 1.2177579365079365
+    },
+    {
+      "block_tiles": 16,
+      "unique_blocks": 59292,
+      "index_bytes": 2,
+      "dictionary_bytes": 948672,
+      "reference_bytes": 120960,
+      "total_bytes": 1069632,
+      "banks": 131,
+      "ratio": 1.105357142857143
+    },
+    {
+      "block_tiles": 18,
+      "unique_blocks": 53286,
+      "index_bytes": 2,
+      "dictionary_bytes": 959148,
+      "reference_bytes": 107520,
+      "total_bytes": 1066668,
+      "banks": 131,
+      "ratio": 1.1022941468253968
+    },
+    {
+      "block_tiles": 24,
+      "unique_blocks": 40156,
+      "index_bytes": 2,
+      "dictionary_bytes": 963744,
+      "reference_bytes": 80640,
+      "total_bytes": 1044384,
+      "banks": 128,
+      "ratio": 1.079265873015873
+    },
+    {
+      "block_tiles": 32,
+      "unique_blocks": 30169,
+      "index_bytes": 2,
+      "dictionary_bytes": 965408,
+      "reference_bytes": 60480,
+      "total_bytes": 1025888,
+      "banks": 126,
+      "ratio": 1.0601521164021164
+    }
+  ],
+  "zlib_entire_atlas": 766588,
+  "independent_view_zlib_sum": 912574,
+  "full_hangar_3146_cells_56_yaw_bytes": 101477376,
+  "room_all_1700_positions_256_yaw_bytes": 250675200,
+  "room_30_positions_256_yaw_bytes": 4423680,
+  "note": "Offline exact compression sizes only, not a qualified native decoder; fixed tile address group codebook means adjacent source atlas rows have little exact byte-block reuse. LZ whole-array random-access cost unmeasured."
+}
