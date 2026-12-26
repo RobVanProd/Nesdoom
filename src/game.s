@@ -1,4 +1,4 @@
-; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, standard MMC5 ExRAM and CHR banking.
+; NES E1M1 geometric tile-strip renderer. Native NTSC 2A03/PPU, passive MMC5 PRG banking only.
 .setcpu "6502"
 .segment "HEADER"
 .byte $4e,$45,$53,$1a,64,32,$50,0,0,0,0,0,0,0,0,0
@@ -122,6 +122,7 @@ physY=$78
 camEye=$79
 patchCols=$0640
 patchIds=$0660
+patchIdsHi=$06b0
 patchCount=$0680
 patchCursor=$0681
 patchPhaseX=$0682
@@ -810,14 +811,65 @@ boxcheck:
 @accept:lda #0
 @blocked:rts
 use:
- ; Only reachable door if a central ray hit it within two tile widths.
- ldx #16
- lda hitwall,x
- cmp #$c0
- bcc @ex
- lda hitwall,x
- and #7
+ ; Use the previously displayed collision-grid interaction query,
+ ; independent of the newly source-linedef-projected scenery.
+ ldx #USEBANK
+ jsr lowbank
+ lda aiHi
+ clc
+ adc #$80
+ sta rowptr+1
+ lda #0
+ sta rowptr
+ ldy aiLo
+ lda (rowptr),y
+ beq @restoreMissing
  tax
+ lda $8000+USEPTR,x
+ sta rowptr
+ lda $8100+USEPTR,x
+ sta rowptr+1
+ lda lastViewYaw
+ clc
+ adc #1 ; original centre ray index 16
+ sta ang
+ ldy #0
+@run:
+ lda (rowptr),y
+ cmp ang
+ bcs @found
+ iny
+ iny
+ bne @run
+@found:
+ iny
+ lda (rowptr),y
+ tax
+ lda useSequenceLo,x
+ sta temps
+ lda useSequenceHi,x
+ sta temps+1
+ ldx #3
+ jsr switch
+@doorSeq:
+ lda temps
+ and #$0f
+ beq @ex
+ tax
+ dex
+ lda bits,x
+ and lastViewDoors
+ beq @selected
+ .repeat 4
+ lsr temps+1
+ ror temps
+ .endrepeat
+ jmp @doorSeq
+@restoreMissing:
+ ldx #3
+ jsr switch
+ jmp @ex
+@selected:
  lda px
  sec
  sbc doorCX,x
@@ -1170,39 +1222,64 @@ prepareSets:
  cpx #32
  bne @direct
  rts
-; Patch a static, phase-certified nearest-plane span. Its material, nearest
-; wall identity and front-to-back visibility are constant for ALL 256 phases.
-; Only the row bounds change with actual normal-axis origin bin (4 units).
-; Y=patch ID; returns faceid0:faceid1 and preserves Y; X untouched.
+; Source-linedef patch: centre plus four 2D quarter-cell origins.
+; Select among sampled static source rays by actual fixed-point position.
+; X = high record group, Y = low index; result faceid0:faceid1.
+; Not an exact continuous field or a full-frame cache.
 resolvePatch:
- lda patchAxis,y
- beq @phaseX
- lda patchPhaseY
- jmp @axis
-@phaseX:lda patchPhaseX
-@axis:
- clc
- adc #>patchLo
+ lda patchBank,x
+ sta $5114
+ lda patchPage,x
  sta patchPtr+1
  lda #0
  sta patchPtr
+ lda patchPhaseX
+ cmp #3
+ bcc @corner
+ cmp #5
+ bcs @corner
+ lda patchPhaseY
+ cmp #3
+ bcc @corner
+ cmp #5
+ bcs @corner
+ lda #0
+ beq @phase
+@corner:
+ lda patchPhaseY
+ lsr a
+ lsr a
+ asl a
+ sta cc
+ lda patchPhaseX
+ lsr a
+ lsr a
+ clc
+ adc cc
+ clc
+ adc #1
+@phase:
+ clc
+ adc patchPtr+1
+ sta patchPtr+1
  lda (patchPtr),y
  sta faceid0
  lda patchPtr+1
  clc
- adc #(>patchHi)-(>patchLo)
+ adc #5
  sta patchPtr+1
  lda (patchPtr),y
  sta faceid1
  rts
-; Appending columns once per newly resolved spatial/angle state avoids
-; scanning all 32 rays during subcell-only camera motion.
 appendPatch:
  ldy patchCount
  txa
  sta patchCols,y
  lda lastStateLo
  sta patchIds,y
+ lda lastStateHi
+ and #$3f
+ sta patchIdsHi,y
  inc patchCount
  rts
 refreshPatches:
@@ -1214,6 +1291,12 @@ refreshPatches:
  bne @check
  rts
 @check:
+ lda patchCount
+ bne :+
+ rts
+:
+ ldx #METABASE
+ jsr crossbank
  ldx #0
  stx patchCursor
 @loop:
@@ -1222,6 +1305,8 @@ refreshPatches:
  bcc :+
  rts
 : ldy patchIds,x
+ lda patchIdsHi,x
+ tax
  jsr resolvePatch
  ldx patchCursor
  lda patchCols,x
@@ -1241,7 +1326,7 @@ refreshPatches:
  lda faceid1
  sta stepKey,x
  clc
- adc #>appearanceMeta
+ adc #$a0
  sta crossPtr+1
  lda #0
  sta crossPtr
@@ -1313,6 +1398,8 @@ render:
  lda doors
  sta lastViewDoors
  jsr prepareSets
+ ldx #METABASE
+ jsr crossbank
  lda #0
  sta col
  sta rays
@@ -1362,6 +1449,9 @@ render:
  jsr appendPatch
  lda lastStateLo
  tay
+ lda lastStateHi
+ and #$3f
+ tax
  jsr resolvePatch
  jmp @profile
 @normalState:
@@ -1372,7 +1462,7 @@ render:
  bne @multiGate
  ; Single gate: 256-aligned fields. No per-ray multiply/address carry.
  lda faceid1
- and #7
+ and #$0f
  tax
  lda singleBank,x
  sta $5114
@@ -1467,10 +1557,10 @@ render:
  sta rayColorPair,x
  sta lastColorPair
  lda faceid1
- and #$0f
+ and #$1f
  sta stepKey,x
  clc
- adc #>appearanceMeta
+ adc #$a0
  sta crossPtr+1
  lda #0
  sta crossPtr
@@ -1508,10 +1598,12 @@ expand:
  lda viewReuse
  beq :+
  rts
-: lda #0
- sta col
+: ldx #OUTERBASE
+ jsr crossbank
+ lda #0
+ sta crossPtr
+ ldx #0
 @loop:
- ldx col
  lda prevShape,x
  cmp raySpan,x
  bne @refill
@@ -1531,66 +1623,25 @@ expand:
  ora #$40
  sta prevMeta,x
  inc dirtyCount
+ ; All three rows indexed by an exact shared triple. The one bank
+ ; stays mapped, regardless of which appearance IDs are visible.
  lda stepKey,x
- lsr a
- clc
- adc #APPEARBASE
- cmp crossBank
- beq :+
- tax
- jsr crossbank
-: ldx col
- lda stepKey,x
- and #1
- bne @upper
- ldy col
- ldx raySpan,y
-.repeat 1,I
- lda $a000+(I+15)*256,x
- sta display+(I+13)*32,y
-.endrepeat
- jmp @next
-@upper:
- ldy col
- ldx raySpan,y
-.repeat 1,I
- lda $b000+(I+15)*256,x
- sta display+(I+13)*32,y
-.endrepeat
-@next:
- inc col
- lda col
- cmp #32
- beq :+
- jmp @loop
-:
- lda dirtyCount
- beq @outerDone
- ldx #OUTERBASE
- jsr crossbank
- lda #0
- sta crossPtr
- ldx #0
-@outer:
- lda prevMeta,x
- and #$40
- beq @outerNext
- lda stepKey,x
- asl a
  clc
  adc #$a0
  sta crossPtr+1
  ldy raySpan,x
  lda (crossPtr),y
+ tay
+ lda $a000+BOTTOMBASE,y
+ sta display+416,x
+ lda $a100+BOTTOMBASE,y
  sta display+448,x
- inc crossPtr+1
- lda (crossPtr),y
+ lda $a200+BOTTOMBASE,y
  sta display+480,x
-@outerNext:
+@next:
  inx
  cpx #32
- bne @outer
-@outerDone:
+ bne @loop
  rts
 
 floor:
@@ -2329,6 +2380,7 @@ number:lda tens,x
 .include "tables.inc"
 .include "region.inc"
 .segment "RODATA"
+.include "use.inc"
 palettes:
 .byte $0f,$07,$16,$28, $0f,$2d,$08,$19, $0f,$01,$11,$21, $0f,$2d,$00,$20
 .byte $0f,$2d,$10,$30, $0f,$06,$16,$27, $0f,$2d,$00,$10, $0f,$17,$28,$30

@@ -75,7 +75,7 @@ for label,zz in metrics.items():
 out=Path(a.out);out.mkdir(exist_ok=True,parents=True)
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',15)
 m=Image.new('RGB',(1576,len(landmarks)*312+50),(20,24,30));dr=ImageDraw.Draw(m)
-for z,t in enumerate(('Source-linedef software reference','V8 actual NES baseline','V9 actual NES: fitted tiles + rust accent')):dr.text((10+z*522,10),t,font=font,fill='white')
+for z,t in enumerate(('Source-linedef software reference','V9 actual NES visual baseline','Exact source-linedef candidate: fitted tiles')):dr.text((10+z*522,10),t,font=font,fill='white')
 for j,i in enumerate(landmarks):
  for z,img in enumerate([refs[i],frames[0][i],frames[1][i]]):m.paste(Image.fromarray(img).resize((512,288),Image.Resampling.NEAREST),(10+z*522,36+312*j))
  dr.text((10,326+312*j),f'Actual callback {i}, same controller pose, source reference based on preceding published tick.',font=font,fill='#c5ceda')

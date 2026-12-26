@@ -1,0 +1,312 @@
+{
+  "sha256": "43ae1decf3458aaad86f6dc9baa152c48966de2ca9f2978a652a8267c58110d6",
+  "core_callbacks": 47672,
+  "routes": {
+    "tour": {
+      "cores": [
+        {
+          "active": 3972,
+          "callbacks": 4183,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "4179",
+            "sim": "4179",
+            "pub": "4179",
+            "late": "0",
+            "mode": "2",
+            "x": "30318",
+            "y": "22150",
+            "yaw": "128",
+            "doors": "13",
+            "hp": "91",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 3972,
+          "callbacks": 4183,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "4178",
+            "sim": "4178",
+            "pub": "4178",
+            "late": "0",
+            "mode": "2",
+            "x": "30318",
+            "y": "22150",
+            "yaw": "128",
+            "doors": "13",
+            "hp": "91",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    },
+    "stress": {
+      "cores": [
+        {
+          "active": 5260,
+          "callbacks": 5471,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "5467",
+            "sim": "5467",
+            "pub": "5467",
+            "late": "0",
+            "mode": "2",
+            "x": "30318",
+            "y": "22150",
+            "yaw": "128",
+            "doors": "13",
+            "hp": "83",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 5260,
+          "callbacks": 5471,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "5466",
+            "sim": "5466",
+            "pub": "5466",
+            "late": "0",
+            "mode": "2",
+            "x": "30318",
+            "y": "22150",
+            "yaw": "128",
+            "doors": "13",
+            "hp": "83",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    },
+    "zig": {
+      "cores": [
+        {
+          "active": 3650,
+          "callbacks": 3770,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3766",
+            "sim": "3766",
+            "pub": "3766",
+            "late": "0",
+            "mode": "1",
+            "x": "24198",
+            "y": "9842",
+            "yaw": "128",
+            "doors": "11",
+            "hp": "91",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 3650,
+          "callbacks": 3770,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3765",
+            "sim": "3765",
+            "pub": "3765",
+            "late": "0",
+            "mode": "1",
+            "x": "24198",
+            "y": "9842",
+            "yaw": "128",
+            "doors": "11",
+            "hp": "91",
+            "ammo": "37",
+            "frags": "3",
+            "shots": "3",
+            "blocks": "0",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    },
+    "random-17": {
+      "cores": [
+        {
+          "active": 3318,
+          "callbacks": 3438,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3434",
+            "sim": "3434",
+            "pub": "3434",
+            "late": "0",
+            "mode": "1",
+            "x": "15074",
+            "y": "7905",
+            "yaw": "97",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "148",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 3318,
+          "callbacks": 3438,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3433",
+            "sim": "3433",
+            "pub": "3433",
+            "late": "0",
+            "mode": "1",
+            "x": "15074",
+            "y": "7905",
+            "yaw": "97",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "148",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    },
+    "random-51": {
+      "cores": [
+        {
+          "active": 3447,
+          "callbacks": 3567,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3563",
+            "sim": "3563",
+            "pub": "3563",
+            "late": "0",
+            "mode": "1",
+            "x": "15443",
+            "y": "11087",
+            "yaw": "6",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "253",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 3447,
+          "callbacks": 3567,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3562",
+            "sim": "3562",
+            "pub": "3562",
+            "late": "0",
+            "mode": "1",
+            "x": "15443",
+            "y": "11087",
+            "yaw": "6",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "253",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    },
+    "random-93": {
+      "cores": [
+        {
+          "active": 3287,
+          "callbacks": 3407,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3403",
+            "sim": "3403",
+            "pub": "3403",
+            "late": "0",
+            "mode": "1",
+            "x": "15890",
+            "y": "11775",
+            "yaw": "227",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "93",
+            "visible": "0"
+          }
+        },
+        {
+          "active": 3287,
+          "callbacks": 3407,
+          "bad_active": 0,
+          "endpoint": {
+            "nmi": "3402",
+            "sim": "3402",
+            "pub": "3402",
+            "late": "0",
+            "mode": "1",
+            "x": "15890",
+            "y": "11775",
+            "yaw": "227",
+            "doors": "0",
+            "hp": "99",
+            "ammo": "0",
+            "frags": "0",
+            "shots": "40",
+            "blocks": "93",
+            "visible": "0"
+          }
+        }
+      ],
+      "active_core_state_mismatches": 0,
+      "active_ray_id_mismatches": 0,
+      "V10_gameplay_mismatches_excluding_new_ammo": 0
+    }
+  }
+}

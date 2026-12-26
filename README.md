@@ -1,73 +1,101 @@
-# Nesdoom V9: contrast-preserving source material pass
+# Nesdoom V11 — source-linedef projection, independent gate interaction
 
-A real native NTSC NES reduced E1M1 port using standard MMC5 mapper,
-**1 MiB PRG, 256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**.
-Same 256x144 (18 genuinely projected rows) playable scene, 32-angle live
-geometry-conditioned renderer, collision, controls, enemies and doors as V8.
-No host renderer, additional CPU/coprocessor or prerecorded footage.
-Not full vanilla Doom. Physical cartridge testing remains unperformed.
+Native NTSC NES reduced E1M1 port: **standard MMC5, 1 MiB PRG ROM,
+256 KiB CHR ROM and built-in 1 KiB ExRAM extended attributes**. No new
+coprocessor, host renderer, prerecorded camera frames or soundtrack.
+Physical cartridge testing remains unperformed. Not the full original Doom.
+This checkpoint isolates visual geometry; V10's pickups are intentionally
+not added until the subsequent separately verified integration.
 
-## Art method
+## Architecture
 
-The material fitter generates source-linedef software reference views from
-the owner's own WAD at 48 deterministically selected reachable cell-centres,
-four headings per cell (192 source views), with all gates open. The geometric
-reference is used only to fit reusable **8x8 row-bank CHR material tiles**.
-Twenty separate source cells / 80 views are held out. No recorded controller
-route is used to select training cells. Only reference patches where at least
-60 of 64 pixels are source walls and the real geometry selector chooses a
-normal wall tile contribute. The already qualified V8 runtime still chooses
-row-bank/palette bytes from live camera/controller/door state.
+The owner WAD converter now intersects actual source linedefs, side/sector
+relationships, heights and ordered door portals rather than only casting
+the conservative 32-source-unit collision raster. For all 3,146 reachable
+cells × 256 angular rays it generates reusable vertical geometry strip
+descriptors. A 6,144-entry global appearance codebook preserves every
+encountered wall/floor/ceiling **row-category signature** at the sampled
+origins. Each selected column remains 18 actual projected tile rows. The
+runtime chooses its compressed row/angle data from actual controller pose
+and live door mask. It does not interpolate arbitrary full-screen images.
+Exact source geometry at sample anchors does not mean continuous exact
+source geometry or exact material at every possible camera pose.
 
-First, a mean-patch objective produced better RGB error but overly flat
-walls. Rejected as final art. The retained fit compares actual source patch
-medoids, locally contrast-mapped source patches and palette remaps of the
-original source-derived patterns. It rejects changed tiles with inadequate
-color separation or edge energy. The resulting pixel art remains visibly
-limited by NES colors and coarse geometry; not pixel-perfect original art.
-A single gameplay palette byte changes saturated gold $27 to muted warm rust
-$17 (nearly tied $18 in source-fit objective; $17 retains the source's warm
-rust character). All other PRG/header bytes and title/sprite CHR identical
-to V8. Only reusable row-bank CHR art changes.
+1,024 selected static-ray patch tuples use center plus four independently
+cast quarter-cell origins. Patch ranking uses intermediate training
+offsets disjoint from the held-out ±4/±12 source offsets. The selected
+patches cover 38,856 of 805,376 cell-direction slots. Their independent
+raw-category holdout error dropped 47,258→44,113 out of 1,271,700 row
+samples; the actual runtime scene improvement is measured separately.
+Some source ray states remain cell-centered, especially dynamically
+gated rays. A prior high-frequency patch ranking increased error and was
+rejected. All sampled source-sector wall transitions remain approximations.
 
-## Evidence
+A renderer change must not change what a player can operate. The new
+source-visible centre ray first changed which doors would open, then a
+live interaction cone opened too many gates and missed a publication.
+Rejected. A 6,274-byte compact interaction atlas derives the previously
+validated collision-grid first closed gate query independently from the
+geometry renderer: 238 gate rows, 11 ordered gate sequences, at most 7 runs
+per query. Preserve previous view yaw, gate ordering, actual current
+position reach, and the original conservative collision field.
+The exact lower-row dictionary (161 triples) avoids repeated bank
+switching. It also made the geometry-only candidate fit in 111 data banks,
+leaving one bank for future verified gameplay integration.
 
-- Offline disjoint geometric holdout (26,318 source-wall patch uses):
-  contrast-preserving fit before rust accent: raw RGB MSE 2968.8→1564.6,
-  gradient MSE1255.2→489.3, normalised luminance structure MSE1.818→1.780.
-  The first unqualified mean fit had even less gradient energy but visually
-  flattened walls, and is retained as research evidence only.
-- Actual unmodified native-ROM RGB vs source-linedef software reference
-  on 48 fresh ordinary-route poses outside all training/holdout cells:
-  raw RGB MSE3935.5→3059.0, gradient MSE1475.2→780.7. Eight distinct
-  landmark poses2804.1→1450.9 raw RGB and1537.2→665.1 gradient MSE.
-  On a separate alternate route: fresh raw RGB3461.6→2788.2, gradient
- 1377.1→713.8. Actual comparison excludes sprite regions and only samples
-  near-complete source/ROM wall overlaps; this is not DOS pixel parity.
-- 481 observed actual wall CHR pixel patterns instead of97 on the matched
-  route without new per-frame decoder work. Adjacent pattern repeat counts
-  remained comparable (45113→45105 of57827). All live read-only strip IDs
-  and renderer state in the ordinary route ray dump are byte-identical V8.
-- Each independently driven ordinary, five-turn stress and sector13
-  viewpoint route in both unmodified Nestopia and FCEUmm has matching NMI,
-  simulation and publication counts (4179/4178,5467/5466,3766/3765),
-  zero missed ticks. Same terminal game state and 1830/1424 moving
-  segments with zero strict source impassable crossings. Native normal
-  and alternate fixed-pad replays exact. Same moving/turn scene/wall
-  raster-change counts as V8, no flattening-induced cadence claim.
-- Independent raster audit: both cores match all 15,759,360 held-out
-  sampled static background pixels to actual selected CHR bits and ExRAM
-  8x8 palette at the measured single callback lag; exclusions specified in
-  verify/README. No sampled static scanline tear, not physical hardware.
+## Qualification
 
-Build from owner's WAD/archive (no copyrighted source art, map binary,
-ROM, demo video, soundtrack or reference renders are committed):
+- Six actual controller streams on two independent unmodified cores
+  (Nestopia UE d071ee07... and FCEUmm b931a1e3...): 47,672 callbacks,
+  zero NMI/simulation/publication disagreements among active callbacks,
+  zero core gameplay/selected-ray-ID differences. All tested trajectories
+  and door changes match V10's prior independently certified collision
+  path, excluding ammo effects from V10's intentionally absent pickups.
+  The six routes comprise the original tour, five-spin stress, independent
+  source pool/zigzag route and three fresh random-controller streams.
+- 20,054 movement segments across those two-core paths. Source impassable
+  line crossings and closed source gate crossings were zero in the
+  corresponding V10 paths, which match this checkpoint frame-for-frame.
+  This is not a universal no-clipping proof or full polygonal Doom physics.
+- Actual live ROM strip geometry compared to an independent WAD reference
+  at exact unsnapped controller positions (not reconstructed cell centres):
+  775 poses, 446,400 projected sample centers. **89.95%→96.49%** agreement.
+  Source-wall-near40 (335 poses) 91.42→96.19%; source-gate-near96
+  (205 poses) 88.73→94.37%; height-portal-near32 (250 poses) 88.27→94.35%;
+  offsets ≥8 units (339 poses) 88.66→94.82%; offsets ≥12 units
+  (196 poses) 88.79→94.69%. False openings 24,258→9,720 and false
+  walls 20,621→5,931. This is geometric category error, not pixel-perfect
+  DOS rendering or a promise of exact viewpoints.
+- Source palette blue-floor false positives 3,813→1,453 on that panel.
+  Ground-material classification remains a limited far/near representation.
+- Same contrast-preserving source-material fitter as V9, disjoint
+  training/holdout cells. 208 reusable CHR patterns changed. Fresh actual
+  native source-wall RGB MSE 3,059→2,382 versus V9; gradient MSE
+  781→789 (slightly worse). Eight named landmarks' RGB MSE 1,451→1,566,
+  gradient 665→675 (worse). The new geometry is the principal improvement;
+  art is not uniformly better. Matched source vs authentic-V9/V11 frames
+  and synchronized real-ROM video are delivered privately.
+- Independent static pixel audit exactly matched 15,759,360 held-out
+  background pixels per core, excluding visible actor frames, gun/crosshair
+  area and dynamic floor rows. Actual selected CHR/ExRAM bytes, not source
+  screenshot resemblance. Instrumented Nestopia measured a minimum
+  sprite-zero margin 1,848 CPU cycles across tour/stress/random-51 and
+  a worst publish span 7,085 cycles. Actual scene publication remains
+  60.10Hz in these tested streams, with quantised view changes.
 
-    make WAD=/path/to/DOOM1.WAD
-    sha256sum build/Nesdoom-v9-materials.nes
+See evidence/pose-geometry-dense.json, qualification.json, cycles.json,
+packing-useatlas.json, profile-study.json and native-art-metrics.json.
+No WAD, generated proprietary map/art files, ROM or media in this
+source-only repository.
 
-SHA256 2698f80e6bc6af837e2919e1d8f9999bed33718d80d5c0ef2c23ab62734f09a5.
-The fit is performed offline during the build, and its private generated
-dictionary/geometry outputs are never linked as whole frames. The 6502
-still performs the same real interactive gameplay and scene publication.
-Standard mapper documentation: https://www.nesdev.org/wiki/MMC5.
+## Rebuild
+
+Install cc65, C++ compiler and Python 3 with numpy/Pillow.
+Run make WAD=/path/to/DOOM1.WAD (or supply the owner's doom-box.zip).
+Output build/Nesdoom-v11-source-geometry.nes; exact clean reproduction:
+
+    SHA-256 43ae1decf3458aaad86f6dc9baa152c48966de2ca9f2978a652a8267c58110d6
+
+Source conversion, offline geometry, prior interaction atlas, actual native
+code and all reusable art generation are in src/. Native validation
+tools in verify/. The user's WAD is required privately.
