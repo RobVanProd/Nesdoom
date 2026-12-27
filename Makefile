@@ -14,7 +14,10 @@ FRONTENDS = $(foreach v,FRONTEND OTHER_FRONTEND THIRD_FRONTEND,$(if $($(v)),"$($
 .PHONY: all $(CARTS) verify $(addprefix verify-,$(CARTS))
 .PHONY: replays chips nrom-replays nrom-chips check-map
 
+# Older releases generated NROM symbols at the top level. Update the matching
+# debug files as a set so the ROM inspector can check this copy, too.
 all: sectors
+	cp "$(BUILD)/sectors/game.lbl" "$(BUILD)/sectors/game.map" "$(BUILD)/sectors/constants.inc" "$(BUILD)/"
 	cp "$(BUILD)/sectors/Nesdoom.nes" "$(BUILD)/Nesdoom.nes"
 
 $(CARTS): DIR = $(BUILD)/$@
@@ -48,6 +51,7 @@ verify-detail verify-pal verify-lab:
 	$(PYTHON) verify/detail.py "$(BUILD)/$<" $(FRONTENDS)
 
 verify-classic: classic
+	$(PYTHON) verify/cartridge.py "$(BUILD)/classic/Nesdoom.nes"
 	$(PYTHON) verify/validation.py "$(BUILD)/classic" "$(FRONTEND)" $(if $(OTHER_FRONTEND),"$(OTHER_FRONTEND)")
 
 verify-testcart: testcart detail

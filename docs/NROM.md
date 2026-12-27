@@ -1,6 +1,6 @@
 # The smaller mapper 0 builds
 
-These targets preserve the original flat Hangar experiment and a more detailed NROM version. Both use a 75 × 47 grid derived from the WAD. They require 32 KiB PRG ROM and 8 KiB CHR ROM with vertical mirroring and no cartridge work RAM. Each image is 40,976 bytes with its header. Use the default [MMC3 build](../README.md) for the stairs, lift and variable sector heights.
+These targets preserve the original flat Hangar experiment and a more detailed NROM version. Both use a 75 × 47 grid derived from the WAD. They require 32 KiB PRG ROM and 8 KiB CHR ROM with no cartridge work RAM. The classic build uses horizontal mirroring. The detailed, PAL and lab targets use vertical mirroring for two display pages. Each image is 40,976 bytes with its header. Use the default [MMC3 build](../README.md) for the stairs, lift and variable sector heights.
 
 | Target | Play area | Projection | Sound |
 | --- | --- | --- | --- |

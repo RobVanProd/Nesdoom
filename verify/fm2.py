@@ -16,7 +16,10 @@ from cartridge import inspect
 
 
 def select(rom, full):
-    if inspect(rom)["board"].startswith("MMC3"):
+    board = inspect(rom)
+    if board["mirroring"] == "horizontal":
+        raise ValueError("Use verify-classic for the original, single-page Hangar route")
+    if board["board"].startswith("MMC3"):
         return "Nesdoom-Sectors", run(full).keys, "sweep" if full else "demo"
     if full:
         raise ValueError("The extended route requires the sector build")

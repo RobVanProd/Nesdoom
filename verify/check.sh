@@ -15,6 +15,10 @@ done
 make -j"${JOBS:-2}" all verify verify-sectors-pal verify-sectors-test verify-sectors-test-pal \
     check-map OPENMP=-fopenmp replays FRONTEND=build/tools/nestopia \
     OTHER_FRONTEND=build/tools/fceumm THIRD_FRONTEND=build/tools/mesen
+for file in Nesdoom.nes game.lbl game.map constants.inc; do
+    cmp "$BUILD/$file" "$BUILD/sectors/$file"
+done
+"$PYTHON" verify/cartridge.py "$BUILD/Nesdoom.nes"
 for dir in sectors sectors-pal; do
     "$PYTHON" verify/sector_timing.py "$BUILD/$dir" build/tools/observer
     "$PYTHON" verify/overlook.py "$BUILD/$dir" build/tools/nestopia build/tools/fceumm \
