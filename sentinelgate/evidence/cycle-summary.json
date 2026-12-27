@@ -1,0 +1,82 @@
+{
+  "combat-type1-11": {
+    "callbacks": 3074,
+    "logic_max_cycles": 21041,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 784,
+    "floor_median_cycles": 2506.0,
+    "late": 0
+  },
+  "combat-type1-9": {
+    "callbacks": 1885,
+    "logic_max_cycles": 21318,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 504,
+    "floor_median_cycles": 2261,
+    "late": 0
+  },
+  "slow-offset-closed": {
+    "callbacks": 2631,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2391,
+    "late": 0
+  },
+  "slow-offset-open": {
+    "callbacks": 2893,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2395,
+    "late": 0
+  },
+  "slow-south-closed": {
+    "callbacks": 2496,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2392.0,
+    "late": 0
+  },
+  "slow-south-open": {
+    "callbacks": 2758,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2392.0,
+    "late": 0
+  },
+  "stress": {
+    "callbacks": 5260,
+    "logic_max_cycles": 20283,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1540,
+    "floor_median_cycles": 2528.0,
+    "late": 0
+  },
+  "tour": {
+    "callbacks": 3972,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2582.0,
+    "late": 0
+  },
+  "turn-closed": {
+    "callbacks": 3176,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 1924.0,
+    "late": 0
+  },
+  "turn-open": {
+    "callbacks": 3186,
+    "logic_max_cycles": 20302,
+    "publication_max_cycles": 6969,
+    "min_to_publish_cycles": 1526,
+    "floor_median_cycles": 2061.5,
+    "late": 0
+  }
+}

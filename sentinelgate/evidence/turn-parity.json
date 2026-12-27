@@ -1,0 +1,1978 @@
+{
+  "turn-closed": {
+    "nestopia": {
+      "baseline": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 368.55566903948784,
+              "native_RGB_jump_RMS_mean": 9.289441043045372,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 736.5184326171875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 384.79752589946656,
+              "native_RGB_jump_RMS_mean": 4.297494991420535,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 4284.4619140625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 350.29791047559047,
+              "native_RGB_jump_RMS_mean": 3.5350738871493377,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 4405.6376953125
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 371.62265288829803,
+              "native_RGB_jump_RMS_mean": 9.279855429660529,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 782.5013427734375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 388.59560406644414,
+              "native_RGB_jump_RMS_mean": 4.271706814382924,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 0.768798828125,
+              "max_temporal_MSE": 4359.8837890625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 352.38386630502646,
+              "native_RGB_jump_RMS_mean": 3.56752020517888,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.790771484375,
+              "max_temporal_MSE": 4328.56103515625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 213,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 18,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 393.8351516276598,
+              "native_RGB_jump_RMS_mean": 9.32793352380395,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.16796875,
+              "max_temporal_MSE": 899.7495727539062
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 352.09625746197344,
+              "native_RGB_jump_RMS_mean": 3.6932557015825296,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 0.773681640625,
+              "max_temporal_MSE": 4325.1396484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 433.19892425388025,
+              "native_RGB_jump_RMS_mean": 4.616378030375927,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.785400390625,
+              "max_temporal_MSE": 4278.9072265625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "exact": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 368.55566903948784,
+              "native_RGB_jump_RMS_mean": 9.289441043045372,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 736.5184326171875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 384.79752589946656,
+              "native_RGB_jump_RMS_mean": 4.297494991420535,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 4284.4619140625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 350.29791047559047,
+              "native_RGB_jump_RMS_mean": 3.5350738871493377,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 4405.6376953125
+            }
+          },
+          "representation_states": {
+            "(1, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 241,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 4,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 344.8952647447586,
+              "native_RGB_jump_RMS_mean": 7.8184838951565325,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.05859375,
+              "max_temporal_MSE": 737.9473266601562
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 270.0085586273908,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 419.4906267458864,
+              "native_RGB_jump_RMS_mean": 4.449998776777647,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.796875,
+              "max_temporal_MSE": 4263.662109375
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 428.52104745805264,
+              "native_RGB_jump_RMS_mean": 12.622771902009845,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 782.0220947265625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 585.5407939720135,
+              "native_RGB_jump_RMS_mean": 13.675649818469537,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.3369140625,
+              "max_temporal_MSE": 2688.884521484375
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "adaptive": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 368.55566903948784,
+              "native_RGB_jump_RMS_mean": 9.289441043045372,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 736.5184326171875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 384.79752589946656,
+              "native_RGB_jump_RMS_mean": 4.297494991420535,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 4284.4619140625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 350.29791047559047,
+              "native_RGB_jump_RMS_mean": 3.5350738871493377,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 4405.6376953125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 252,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 393.27582958340645,
+              "native_RGB_jump_RMS_mean": 10.90114511596039,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.015625,
+              "max_temporal_MSE": 888.0772094726562
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 270.0085586273908,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 514.6756746596293,
+              "native_RGB_jump_RMS_mean": 7.789464970352128,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.688232421875,
+              "max_temporal_MSE": 4307.17578125
+            }
+          },
+          "representation_states": {
+            "(1, 2, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 254,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 426.1885046362877,
+              "native_RGB_jump_RMS_mean": 12.339096239302307,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0078125,
+              "max_temporal_MSE": 797.9878540039062
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 580.9574530616628,
+              "native_RGB_jump_RMS_mean": 13.077547688793857,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.39501953125,
+              "max_temporal_MSE": 2450.937255859375
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "sentinel": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 368.55566903948784,
+              "native_RGB_jump_RMS_mean": 9.289441043045372,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 736.5184326171875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 384.79752589946656,
+              "native_RGB_jump_RMS_mean": 4.297494991420535,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 4284.4619140625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 350.29791047559047,
+              "native_RGB_jump_RMS_mean": 3.5350738871493377,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 4405.6376953125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 436.99858063459396,
+              "native_RGB_jump_RMS_mean": 13.0341631565243,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 746.4998779296875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 271.1118627266824,
+              "native_RGB_jump_RMS_mean": 0.07074585574446246,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 0.99462890625,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 601.7256947799033,
+              "native_RGB_jump_RMS_mean": 12.128449988435023,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.42578125,
+              "max_temporal_MSE": 4126.0
+            }
+          },
+          "representation_states": {
+            "(1, 2, 1, 2)": 42,
+            "(1, 2, 1, 4)": 2,
+            "(1, 2, 1, 1)": 34,
+            "(1, 2, 0, 0)": 156,
+            "(1, 2, 1, 3)": 22
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 399.03067840635777,
+              "native_RGB_jump_RMS_mean": 11.014268306083977,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 737.171142578125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 527.5883635615428,
+              "native_RGB_jump_RMS_mean": 11.372177113196813,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.40087890625,
+              "max_temporal_MSE": 2947.357421875
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      }
+    },
+    "fceumm": {
+      "baseline": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 377.1183271706104,
+              "native_RGB_jump_RMS_mean": 9.66361062694341,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 766.3096923828125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 398.0601775981304,
+              "native_RGB_jump_RMS_mean": 4.316569086833624,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 5024.12646484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 354.6976151125964,
+              "native_RGB_jump_RMS_mean": 3.462683899939293,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 380.3935409486294,
+              "native_RGB_jump_RMS_mean": 9.650574510451406,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 808.594970703125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 402.03029112022887,
+              "native_RGB_jump_RMS_mean": 4.292242602110491,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 0.768798828125,
+              "max_temporal_MSE": 5165.6943359375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 357.0338526466221,
+              "native_RGB_jump_RMS_mean": 3.491487862280337,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.790771484375,
+              "max_temporal_MSE": 5091.6181640625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 213,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 18,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 405.4728537350893,
+              "native_RGB_jump_RMS_mean": 9.736166049260646,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.16796875,
+              "max_temporal_MSE": 975.6136474609375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 355.52319948076547,
+              "native_RGB_jump_RMS_mean": 3.609247681830311,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 0.773681640625,
+              "max_temporal_MSE": 4949.31005859375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 453.51585271693693,
+              "native_RGB_jump_RMS_mean": 4.681080787820974,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.785400390625,
+              "max_temporal_MSE": 5060.76416015625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "exact": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 377.1183271706104,
+              "native_RGB_jump_RMS_mean": 9.66361062694341,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 766.3096923828125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 398.0601775981304,
+              "native_RGB_jump_RMS_mean": 4.316569086833624,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 5024.12646484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 354.6976151125964,
+              "native_RGB_jump_RMS_mean": 3.462683899939293,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(1, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 241,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 4,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 360.49339148402214,
+              "native_RGB_jump_RMS_mean": 8.543376613408327,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.05859375,
+              "max_temporal_MSE": 772.0044555664062
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 270.0085586273908,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 450.84575418106397,
+              "native_RGB_jump_RMS_mean": 4.755970619968139,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.796875,
+              "max_temporal_MSE": 5122.64697265625
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 457.60287392139435,
+              "native_RGB_jump_RMS_mean": 13.55364984809421,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 775.1630249023438
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 643.9718994298419,
+              "native_RGB_jump_RMS_mean": 14.447425218560966,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.3369140625,
+              "max_temporal_MSE": 3546.908935546875
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "adaptive": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 377.1183271706104,
+              "native_RGB_jump_RMS_mean": 9.66361062694341,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 766.3096923828125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 398.0601775981304,
+              "native_RGB_jump_RMS_mean": 4.316569086833624,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 5024.12646484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 354.6976151125964,
+              "native_RGB_jump_RMS_mean": 3.462683899939293,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 252,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 410.14099195599556,
+              "native_RGB_jump_RMS_mean": 11.535693340469152,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.015625,
+              "max_temporal_MSE": 951.0831909179688
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 270.0085586273908,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 548.446191669871,
+              "native_RGB_jump_RMS_mean": 8.044517908943817,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.688232421875,
+              "max_temporal_MSE": 5368.26611328125
+            }
+          },
+          "representation_states": {
+            "(1, 2, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 254,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 455.66722129285336,
+              "native_RGB_jump_RMS_mean": 13.298764918232337,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0078125,
+              "max_temporal_MSE": 796.8695678710938
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 640.0815363899565,
+              "native_RGB_jump_RMS_mean": 13.906482941296417,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.39501953125,
+              "max_temporal_MSE": 2875.65673828125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "sentinel": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 246,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 377.1183271706104,
+              "native_RGB_jump_RMS_mean": 9.66361062694341,
+              "source_RGB_jump_RMS_mean": 15.676394287496805,
+              "native_unchanged_fraction": 0.0390625,
+              "max_temporal_MSE": 766.3096923828125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 398.0601775981304,
+              "native_RGB_jump_RMS_mean": 4.316569086833624,
+              "source_RGB_jump_RMS_mean": 14.757300794495677,
+              "native_unchanged_fraction": 0.765380859375,
+              "max_temporal_MSE": 5024.12646484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 354.6976151125964,
+              "native_RGB_jump_RMS_mean": 3.462683899939293,
+              "source_RGB_jump_RMS_mean": 14.738536751217907,
+              "native_unchanged_fraction": 0.793212890625,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 470.5528450012207,
+              "native_RGB_jump_RMS_mean": 14.172656461596489,
+              "source_RGB_jump_RMS_mean": 15.796652369201183,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 765.8959350585938
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 270.9118746111035,
+              "native_RGB_jump_RMS_mean": 0.06389552287873812,
+              "source_RGB_jump_RMS_mean": 14.82680724882448,
+              "native_unchanged_fraction": 0.99462890625,
+              "max_temporal_MSE": 1521.654541015625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 669.3053428448184,
+              "native_RGB_jump_RMS_mean": 12.883249447797425,
+              "source_RGB_jump_RMS_mean": 14.74820338493737,
+              "native_unchanged_fraction": 0.42578125,
+              "max_temporal_MSE": 4843.61279296875
+            }
+          },
+          "representation_states": {
+            "(1, 2, 1, 2)": 42,
+            "(1, 2, 1, 4)": 2,
+            "(1, 2, 1, 1)": 34,
+            "(1, 2, 0, 0)": 156,
+            "(1, 2, 1, 3)": 22
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 0,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 420.9423196017742,
+              "native_RGB_jump_RMS_mean": 11.599833730841056,
+              "source_RGB_jump_RMS_mean": 15.705164967104793,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 785.2288818359375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 268.6817756139608,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.636922366051294,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 1391.5107421875
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 571.4811000962618,
+              "native_RGB_jump_RMS_mean": 11.795176517451182,
+              "source_RGB_jump_RMS_mean": 14.543059210292995,
+              "native_unchanged_fraction": 0.40087890625,
+              "max_temporal_MSE": 3981.981689453125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      }
+    }
+  },
+  "turn-open": {
+    "nestopia": {
+      "baseline": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 503.94550427794456,
+              "native_RGB_jump_RMS_mean": 13.714680940378457,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1644.1087646484375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 600.3283933047023,
+              "native_RGB_jump_RMS_mean": 8.74924471664417,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 7847.80712890625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 406.87726178527737,
+              "native_RGB_jump_RMS_mean": 5.856093541777227,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 4593.658203125
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 507.5310730934143,
+              "native_RGB_jump_RMS_mean": 13.69908374780789,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1571.4442138671875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 598.8062172650225,
+              "native_RGB_jump_RMS_mean": 8.759796427708352,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 8932.8896484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 415.4806891666085,
+              "native_RGB_jump_RMS_mean": 5.900846269811154,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.677490234375,
+              "max_temporal_MSE": 4328.56103515625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 234,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 18,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 537.6475498825312,
+              "native_RGB_jump_RMS_mean": 14.543100924231112,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0859375,
+              "max_temporal_MSE": 1336.0621337890625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 465.2609730351651,
+              "native_RGB_jump_RMS_mean": 7.654165348489187,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 0.611328125,
+              "max_temporal_MSE": 4325.1396484375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 608.3608493108295,
+              "native_RGB_jump_RMS_mean": 8.318413404587773,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.64013671875,
+              "max_temporal_MSE": 7968.07763671875
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "exact": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 503.94550427794456,
+              "native_RGB_jump_RMS_mean": 13.714680940378457,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1644.1087646484375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 600.3283933047023,
+              "native_RGB_jump_RMS_mean": 8.74924471664417,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 7847.80712890625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 406.87726178527737,
+              "native_RGB_jump_RMS_mean": 5.856093541777227,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 4593.658203125
+            }
+          },
+          "representation_states": {
+            "(1, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 241,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 4,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 432.8100526332855,
+              "native_RGB_jump_RMS_mean": 11.0897609568201,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.05859375,
+              "max_temporal_MSE": 1222.85693359375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 276.0397791081905,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 590.9719475368329,
+              "native_RGB_jump_RMS_mean": 7.605967880925164,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.78125,
+              "max_temporal_MSE": 6047.4990234375
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 516.9833978265524,
+              "native_RGB_jump_RMS_mean": 15.149675780907273,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1293.270751953125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 755.4096865075808,
+              "native_RGB_jump_RMS_mean": 15.435221395542612,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.3837890625,
+              "max_temporal_MSE": 9349.0673828125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "adaptive": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 503.94550427794456,
+              "native_RGB_jump_RMS_mean": 13.714680940378457,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1644.1087646484375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 600.3283933047023,
+              "native_RGB_jump_RMS_mean": 8.74924471664417,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 7847.80712890625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 406.87726178527737,
+              "native_RGB_jump_RMS_mean": 5.856093541777227,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 4593.658203125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 252,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 487.86429992318153,
+              "native_RGB_jump_RMS_mean": 13.605649646837264,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.015625,
+              "max_temporal_MSE": 1301.636962890625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 276.0397791081905,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 700.3887848904924,
+              "native_RGB_jump_RMS_mean": 10.809990747482516,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.656982421875,
+              "max_temporal_MSE": 7278.96240234375
+            }
+          },
+          "representation_states": {
+            "(1, 2, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 254,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 500.5433627963066,
+              "native_RGB_jump_RMS_mean": 14.6370780155994,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0078125,
+              "max_temporal_MSE": 1236.879150390625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 723.0256706930923,
+              "native_RGB_jump_RMS_mean": 14.429749910428654,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.44189453125,
+              "max_temporal_MSE": 9330.4306640625
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "sentinel": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 503.94550427794456,
+              "native_RGB_jump_RMS_mean": 13.714680940378457,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1644.1087646484375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 600.3283933047023,
+              "native_RGB_jump_RMS_mean": 8.74924471664417,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 7847.80712890625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 406.87726178527737,
+              "native_RGB_jump_RMS_mean": 5.856093541777227,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 4593.658203125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 497.47913533449173,
+              "native_RGB_jump_RMS_mean": 15.202881744131446,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1054.5728759765625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.14308320748205,
+              "native_RGB_jump_RMS_mean": 0.07074585574446246,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 0.99462890625,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 717.9519778440153,
+              "native_RGB_jump_RMS_mean": 13.713208307977766,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.5029296875,
+              "max_temporal_MSE": 5528.53564453125
+            }
+          },
+          "representation_states": {
+            "(1, 2, 1, 2)": 16,
+            "(1, 2, 0, 0)": 208,
+            "(1, 2, 1, 1)": 32
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 483.23610140383244,
+              "native_RGB_jump_RMS_mean": 14.001534195616841,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1142.3160400390625
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 688.4996841091161,
+              "native_RGB_jump_RMS_mean": 13.53415254491847,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.46240234375,
+              "max_temporal_MSE": 7197.17626953125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      }
+    },
+    "fceumm": {
+      "baseline": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 493.3693771660328,
+              "native_RGB_jump_RMS_mean": 13.55252651590854,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1525.917236328125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 582.9901469424185,
+              "native_RGB_jump_RMS_mean": 8.42407115091919,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 6957.125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 403.5592559980687,
+              "native_RGB_jump_RMS_mean": 5.594812780342181,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 495.4771904051304,
+              "native_RGB_jump_RMS_mean": 13.536724571604282,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1447.46630859375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 578.2125910396553,
+              "native_RGB_jump_RMS_mean": 8.432810995262116,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 8399.625
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 412.4571318612725,
+              "native_RGB_jump_RMS_mean": 5.634810922041652,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.677490234375,
+              "max_temporal_MSE": 5091.6181640625
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 234,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 18,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 531.5239284783602,
+              "native_RGB_jump_RMS_mean": 14.422404896002263,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0859375,
+              "max_temporal_MSE": 1309.4603271484375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 452.5250213414365,
+              "native_RGB_jump_RMS_mean": 7.251477797733969,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 0.611328125,
+              "max_temporal_MSE": 4949.31005859375
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 609.3468583255999,
+              "native_RGB_jump_RMS_mean": 8.115367823891575,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.64013671875,
+              "max_temporal_MSE": 7063.07080078125
+            }
+          },
+          "representation_states": {
+            "(0, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "exact": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 493.3693771660328,
+              "native_RGB_jump_RMS_mean": 13.55252651590854,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1525.917236328125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 582.9901469424185,
+              "native_RGB_jump_RMS_mean": 8.42407115091919,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 6957.125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 403.5592559980687,
+              "native_RGB_jump_RMS_mean": 5.594812780342181,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(1, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 241,
+          "p95_hold_ticks": 2.0,
+          "max_hold_ticks": 4,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 439.33301135897636,
+              "native_RGB_jump_RMS_mean": 11.454214530065656,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.05859375,
+              "max_temporal_MSE": 1164.404296875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 276.0397791081905,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 604.11633072517,
+              "native_RGB_jump_RMS_mean": 7.738104448188096,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.78125,
+              "max_temporal_MSE": 5786.892578125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 548.6983070373535,
+              "native_RGB_jump_RMS_mean": 16.086120115360245,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1286.002685546875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 819.0074584321519,
+              "native_RGB_jump_RMS_mean": 16.21009656766546,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.3837890625,
+              "max_temporal_MSE": 10327.986328125
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "adaptive": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 493.3693771660328,
+              "native_RGB_jump_RMS_mean": 13.55252651590854,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1525.917236328125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 582.9901469424185,
+              "native_RGB_jump_RMS_mean": 8.42407115091919,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 6957.125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 403.5592559980687,
+              "native_RGB_jump_RMS_mean": 5.594812780342181,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 252,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 491.84660878777504,
+              "native_RGB_jump_RMS_mean": 13.8882781364955,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.015625,
+              "max_temporal_MSE": 1219.013671875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 276.0397791081905,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 708.1531726731555,
+              "native_RGB_jump_RMS_mean": 10.880889585474506,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.656982421875,
+              "max_temporal_MSE": 6869.53369140625
+            }
+          },
+          "representation_states": {
+            "(1, 2, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 254,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 2,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 532.1785356849432,
+              "native_RGB_jump_RMS_mean": 15.597923647845164,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0078125,
+              "max_temporal_MSE": 1237.8460693359375
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 786.4604637660777,
+              "native_RGB_jump_RMS_mean": 15.280441992275883,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.44189453125,
+              "max_temporal_MSE": 10169.546875
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      },
+      "sentinel": {
+        "outer_edge": {
+          "camera": [
+            1459.75,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 248,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 5,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 493.3693771660328,
+              "native_RGB_jump_RMS_mean": 13.55252651590854,
+              "source_RGB_jump_RMS_mean": 15.757907275110483,
+              "native_unchanged_fraction": 0.03125,
+              "max_temporal_MSE": 1525.917236328125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 582.9901469424185,
+              "native_RGB_jump_RMS_mean": 8.42407115091919,
+              "source_RGB_jump_RMS_mean": 14.573836312069034,
+              "native_unchanged_fraction": 0.635986328125,
+              "max_temporal_MSE": 6957.125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 403.5592559980687,
+              "native_RGB_jump_RMS_mean": 5.594812780342181,
+              "source_RGB_jump_RMS_mean": 14.538052058167523,
+              "native_unchanged_fraction": 0.67919921875,
+              "max_temporal_MSE": 5134.98828125
+            }
+          },
+          "representation_states": {
+            "(0, 1, 0, 0)": 256
+          },
+          "active_misses": 0
+        },
+        "adjacent_interior": {
+          "camera": [
+            1468.25,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 549.1864226460457,
+              "native_RGB_jump_RMS_mean": 16.823924398049712,
+              "source_RGB_jump_RMS_mean": 15.941192485392094,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1151.0330810546875
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 276.94309509190316,
+              "native_RGB_jump_RMS_mean": 0.06389552287873812,
+              "source_RGB_jump_RMS_mean": 14.69438466052452,
+              "native_unchanged_fraction": 0.99462890625,
+              "max_temporal_MSE": 3396.62158203125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 821.8239987279667,
+              "native_RGB_jump_RMS_mean": 15.028206255694386,
+              "source_RGB_jump_RMS_mean": 14.584953587982454,
+              "native_unchanged_fraction": 0.5029296875,
+              "max_temporal_MSE": 5287.462890625
+            }
+          },
+          "representation_states": {
+            "(1, 2, 1, 2)": 16,
+            "(1, 2, 0, 0)": 208,
+            "(1, 2, 1, 1)": 32
+          },
+          "active_misses": 0
+        },
+        "inner_band": {
+          "camera": [
+            1481.0,
+            -2545.0
+          ],
+          "gate": 1,
+          "actual_unique_updates_lower_bound": 256,
+          "p95_hold_ticks": 1.0,
+          "max_hold_ticks": 1,
+          "grouped": {
+            "all": {
+              "samples": 256,
+              "source_temporal_MSE": 510.9122859686613,
+              "native_RGB_jump_RMS_mean": 14.854543410940096,
+              "source_RGB_jump_RMS_mean": 15.995354937389493,
+              "native_unchanged_fraction": 0.0,
+              "max_temporal_MSE": 1131.0391845703125
+            },
+            "absolute_angle_even": {
+              "samples": 4096,
+              "source_temporal_MSE": 277.2765697867544,
+              "native_RGB_jump_RMS_mean": 0.0,
+              "source_RGB_jump_RMS_mean": 14.588953111851879,
+              "native_unchanged_fraction": 1.0,
+              "max_temporal_MSE": 2765.956298828125
+            },
+            "absolute_angle_odd": {
+              "samples": 4096,
+              "source_temporal_MSE": 743.8664584624457,
+              "native_RGB_jump_RMS_mean": 14.31020334130153,
+              "source_RGB_jump_RMS_mean": 14.526094984030351,
+              "native_unchanged_fraction": 0.46240234375,
+              "max_temporal_MSE": 7330.68701171875
+            }
+          },
+          "representation_states": {
+            "(1, 0, 0, 0)": 256
+          },
+          "active_misses": 0
+        }
+      }
+    }
+  }
+}

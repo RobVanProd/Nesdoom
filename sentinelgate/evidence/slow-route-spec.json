@@ -1,0 +1,62 @@
+[
+  {
+    "route": "slow-south-closed",
+    "door_held": false,
+    "lateral_offset": false,
+    "approach": [
+      2424,
+      2508
+    ],
+    "retreat": [
+      2520,
+      2604
+    ],
+    "total_callbacks": 2616,
+    "sha256": "bed8265f7accd4d021e0bddc3d30324e1d07d1e15b7c9be9fd6647fc000c2889"
+  },
+  {
+    "route": "slow-south-open",
+    "door_held": true,
+    "lateral_offset": false,
+    "approach": [
+      2434,
+      2644
+    ],
+    "retreat": [
+      2656,
+      2866
+    ],
+    "total_callbacks": 2878,
+    "sha256": "bcf0fdb8331a7ecf61a797b710955b574fc9426f893497200adf4caaf170685e"
+  },
+  {
+    "route": "slow-offset-closed",
+    "door_held": false,
+    "lateral_offset": true,
+    "approach": [
+      2559,
+      2643
+    ],
+    "retreat": [
+      2655,
+      2739
+    ],
+    "total_callbacks": 2751,
+    "sha256": "a07cf2e089748618579425f1ee68ef9d03c90be5771dc4c8e306d7325a9cba0a"
+  },
+  {
+    "route": "slow-offset-open",
+    "door_held": true,
+    "lateral_offset": true,
+    "approach": [
+      2569,
+      2779
+    ],
+    "retreat": [
+      2791,
+      3001
+    ],
+    "total_callbacks": 3013,
+    "sha256": "8fe1584cce944409ea68eff2aec232797c47aeda3ad470e6deb9bb1e7f0b6aa0"
+  }
+]

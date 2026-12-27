@@ -1,0 +1,82 @@
+{
+  "slow-south-closed/nestopia/sentinel": {
+    "sentinel_columns": 66,
+    "unoccluded_pixels": 74880,
+    "pixel_mismatches": 0
+  },
+  "slow-south-closed/nestopia/boundary": {
+    "sentinel_columns": 588,
+    "unoccluded_pixels": 632640,
+    "pixel_mismatches": 0
+  },
+  "slow-south-closed/fceumm/sentinel": {
+    "sentinel_columns": 66,
+    "unoccluded_pixels": 74880,
+    "pixel_mismatches": 0
+  },
+  "slow-south-closed/fceumm/boundary": {
+    "sentinel_columns": 588,
+    "unoccluded_pixels": 632640,
+    "pixel_mismatches": 0
+  },
+  "slow-south-open/nestopia/sentinel": {
+    "sentinel_columns": 48,
+    "unoccluded_pixels": 55296,
+    "pixel_mismatches": 0
+  },
+  "slow-south-open/nestopia/boundary": {
+    "sentinel_columns": 786,
+    "unoccluded_pixels": 869376,
+    "pixel_mismatches": 0
+  },
+  "slow-south-open/fceumm/sentinel": {
+    "sentinel_columns": 48,
+    "unoccluded_pixels": 55296,
+    "pixel_mismatches": 0
+  },
+  "slow-south-open/fceumm/boundary": {
+    "sentinel_columns": 786,
+    "unoccluded_pixels": 869376,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-closed/nestopia/sentinel": {
+    "sentinel_columns": 66,
+    "unoccluded_pixels": 76032,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-closed/nestopia/boundary": {
+    "sentinel_columns": 834,
+    "unoccluded_pixels": 921792,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-closed/fceumm/sentinel": {
+    "sentinel_columns": 66,
+    "unoccluded_pixels": 76032,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-closed/fceumm/boundary": {
+    "sentinel_columns": 834,
+    "unoccluded_pixels": 921792,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-open/nestopia/sentinel": {
+    "sentinel_columns": 78,
+    "unoccluded_pixels": 89856,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-open/nestopia/boundary": {
+    "sentinel_columns": 714,
+    "unoccluded_pixels": 778944,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-open/fceumm/sentinel": {
+    "sentinel_columns": 78,
+    "unoccluded_pixels": 89856,
+    "pixel_mismatches": 0
+  },
+  "slow-offset-open/fceumm/boundary": {
+    "sentinel_columns": 714,
+    "unoccluded_pixels": 778944,
+    "pixel_mismatches": 0
+  }
+}

@@ -126,3 +126,7 @@ not more palette fits on coarse strips.
 See roomlab/README.md for a separate native V22 view-atlas control. It does not replace full-Hangar V21.
 
 See scrollroom/README.md for V23 native camera reprojection control.
+
+## V29 native live-ray mixture (research only)
+
+See [sentinelgate/README.md](sentinelgate/README.md). V29 integrates real live original geometric rays with the local source strip renderer in the same 6502 loop. Both candidate variants preserve the existing hardware limits; V29A passes the full native gameplay/publication panel and selected original-ray actual pixels, but fails the strict visual seam gate. V29B demonstrates a measured fidelity/transfer tradeoff rather than a promotion. Main remains unchanged.

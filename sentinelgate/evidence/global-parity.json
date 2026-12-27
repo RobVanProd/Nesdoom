@@ -1,0 +1,287 @@
+{
+  "per_route": {
+    "ammo-hit-fce": {
+      "callbacks": 2949,
+      "global_scenery_samples": 2781,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "ammo-hit": {
+      "callbacks": 2949,
+      "global_scenery_samples": 2781,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "ammo-miss-fce": {
+      "callbacks": 2941,
+      "global_scenery_samples": 2773,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "ammo-miss": {
+      "callbacks": 2941,
+      "global_scenery_samples": 2773,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "combat-hit-fce": {
+      "callbacks": 2011,
+      "global_scenery_samples": 1695,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "combat-hit": {
+      "callbacks": 2011,
+      "global_scenery_samples": 1695,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "combat-miss-fce": {
+      "callbacks": 1570,
+      "global_scenery_samples": 1192,
+      "local_scenery_samples": 257,
+      "global_scenery_mismatches": 0
+    },
+    "combat-miss": {
+      "callbacks": 1570,
+      "global_scenery_samples": 1192,
+      "local_scenery_samples": 257,
+      "global_scenery_mismatches": 0
+    },
+    "combat-reset-fce": {
+      "callbacks": 3237,
+      "global_scenery_samples": 2607,
+      "local_scenery_samples": 390,
+      "global_scenery_mismatches": 0
+    },
+    "combat-reset": {
+      "callbacks": 3237,
+      "global_scenery_samples": 2606,
+      "local_scenery_samples": 390,
+      "global_scenery_mismatches": 0
+    },
+    "combat-type1-11-fce": {
+      "callbacks": 3194,
+      "global_scenery_samples": 3026,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "combat-type1-11": {
+      "callbacks": 3194,
+      "global_scenery_samples": 3026,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "combat-type1-9-fce": {
+      "callbacks": 2005,
+      "global_scenery_samples": 1837,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "combat-type1-9": {
+      "callbacks": 2005,
+      "global_scenery_samples": 1837,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "health-hit-fce": {
+      "callbacks": 3562,
+      "global_scenery_samples": 3394,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "health-hit": {
+      "callbacks": 3562,
+      "global_scenery_samples": 3394,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "health-miss-fce": {
+      "callbacks": 3554,
+      "global_scenery_samples": 3386,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "health-miss": {
+      "callbacks": 3554,
+      "global_scenery_samples": 3386,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "hud-death-reset-fce": {
+      "callbacks": 4312,
+      "global_scenery_samples": 3475,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "hud-death-reset": {
+      "callbacks": 4312,
+      "global_scenery_samples": 3475,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "occluded-fce": {
+      "callbacks": 1498,
+      "global_scenery_samples": 1192,
+      "local_scenery_samples": 185,
+      "global_scenery_mismatches": 0
+    },
+    "occluded": {
+      "callbacks": 1498,
+      "global_scenery_samples": 1192,
+      "local_scenery_samples": 185,
+      "global_scenery_mismatches": 0
+    },
+    "random-17-fce": {
+      "callbacks": 3438,
+      "global_scenery_samples": 3317,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "random-17": {
+      "callbacks": 3438,
+      "global_scenery_samples": 3317,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "random-51-fce": {
+      "callbacks": 3567,
+      "global_scenery_samples": 3446,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "random-51": {
+      "callbacks": 3567,
+      "global_scenery_samples": 3446,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "random-93-fce": {
+      "callbacks": 3407,
+      "global_scenery_samples": 3286,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "random-93": {
+      "callbacks": 3407,
+      "global_scenery_samples": 3286,
+      "local_scenery_samples": 0,
+      "global_scenery_mismatches": 0
+    },
+    "reenter-ammo-fce": {
+      "callbacks": 3067,
+      "global_scenery_samples": 2899,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "reenter-ammo": {
+      "callbacks": 3067,
+      "global_scenery_samples": 2899,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "reset-pickup-fce": {
+      "callbacks": 7125,
+      "global_scenery_samples": 6791,
+      "local_scenery_samples": 94,
+      "global_scenery_mismatches": 0
+    },
+    "reset-pickup": {
+      "callbacks": 7125,
+      "global_scenery_samples": 6790,
+      "local_scenery_samples": 94,
+      "global_scenery_mismatches": 0
+    },
+    "revealed-fce": {
+      "callbacks": 1514,
+      "global_scenery_samples": 1346,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "revealed": {
+      "callbacks": 1514,
+      "global_scenery_samples": 1346,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "stationary-peek-fce": {
+      "callbacks": 1691,
+      "global_scenery_samples": 1375,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "stationary-peek": {
+      "callbacks": 1691,
+      "global_scenery_samples": 1375,
+      "local_scenery_samples": 195,
+      "global_scenery_mismatches": 0
+    },
+    "stress-fce": {
+      "callbacks": 5471,
+      "global_scenery_samples": 5213,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "stress": {
+      "callbacks": 5471,
+      "global_scenery_samples": 5213,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "tour-fce": {
+      "callbacks": 4183,
+      "global_scenery_samples": 3925,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "tour": {
+      "callbacks": 4183,
+      "global_scenery_samples": 3925,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "wait-visible-away-fce": {
+      "callbacks": 2673,
+      "global_scenery_samples": 2505,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "wait-visible-away": {
+      "callbacks": 2673,
+      "global_scenery_samples": 2505,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "wait-visible-fce": {
+      "callbacks": 2673,
+      "global_scenery_samples": 2505,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "wait-visible": {
+      "callbacks": 2673,
+      "global_scenery_samples": 2505,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "zig-fce": {
+      "callbacks": 3770,
+      "global_scenery_samples": 3602,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    },
+    "zig": {
+      "callbacks": 3770,
+      "global_scenery_samples": 3602,
+      "local_scenery_samples": 47,
+      "global_scenery_mismatches": 0
+    }
+  },
+  "totals": {
+    "callbacks": 146824,
+    "global_scenery_samples": 135134,
+    "local_scenery_samples": 4244,
+    "global_scenery_mismatches": 0
+  },
+  "first_mismatches": []
+}

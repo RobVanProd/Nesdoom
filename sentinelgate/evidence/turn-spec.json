@@ -1,0 +1,50 @@
+[
+  {
+    "route": "turn-closed",
+    "door_held": false,
+    "turns": [
+      {
+        "label": "outer_edge",
+        "start": 2446,
+        "end": 2702
+      },
+      {
+        "label": "adjacent_interior",
+        "start": 2728,
+        "end": 2984
+      },
+      {
+        "label": "inner_band",
+        "start": 3011,
+        "end": 3267
+      }
+    ],
+    "total_callbacks": 3296,
+    "steps": 256,
+    "sha256": "a30ea678708ed7bfb0984f159f073a26cc536c347054935b5c6eb5255d5d4a79"
+  },
+  {
+    "route": "turn-open",
+    "door_held": true,
+    "turns": [
+      {
+        "label": "outer_edge",
+        "start": 2456,
+        "end": 2712
+      },
+      {
+        "label": "adjacent_interior",
+        "start": 2738,
+        "end": 2994
+      },
+      {
+        "label": "inner_band",
+        "start": 3021,
+        "end": 3277
+      }
+    ],
+    "total_callbacks": 3306,
+    "steps": 256,
+    "sha256": "c72ac65e95971b7ad6c58c5f35ccd42881e56004a98ab9500fbb0230348abc3f"
+  }
+]

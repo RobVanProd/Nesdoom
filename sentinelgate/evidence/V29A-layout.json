@@ -1,0 +1,140 @@
+{
+  "states": 590,
+  "adaptive_samples": 212,
+  "unchanged_interior_rows": 378,
+  "physical_unique_rows": 590,
+  "required_slots": 588,
+  "capacity_slots": 560,
+  "packed_index_bytes": 84672,
+  "geometry_x_step": 4,
+  "interior_step": 8,
+  "heading_count": 128,
+  "shared_profile_count": 512,
+  "profiles_SHA256": "a05ebb687af1e4dc3339161cf2429a34e6dfbd7e41197d78cb1629494699c810",
+  "source_dynamic_states": 2,
+  "ramp": 24.0,
+  "smooth": 0.45,
+  "bands": 3,
+  "source_graph_reports": [
+    {
+      "transition_blend_MSE": 233.6370391845703,
+      "neighbor_residual_MSE": 563.375465300025,
+      "distinct_rows": 584
+    },
+    {
+      "transition_blend_MSE": 236.55044555664062,
+      "neighbor_residual_MSE": 531.2224562730246,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 236.70132446289062,
+      "neighbor_residual_MSE": 525.2928965188623,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 237.29734802246094,
+      "neighbor_residual_MSE": 522.3644139359637,
+      "distinct_rows": 588
+    }
+  ],
+  "source_outer_exact_global_width_units": 4,
+  "note": "Adaptive geometry/material radial profiles. Independent source wall/portal rays, no stored complete views or controller path. Constant old codebook, only local position rows.",
+  "live_geometric_sentinel": true,
+  "reserved_profile": 511,
+  "replaced_old_local_511_with": 448,
+  "source_eligible_rows": 194,
+  "lambda_x": 3.2,
+  "boundary_weight": 2.0,
+  "rounds": 2,
+  "sentinel_reports": [
+    {
+      "source_pixel_MSE": 724.8944558353747,
+      "x_neighbor_residual_MSE": 421.73962508610316,
+      "sentinel_rows": 0,
+      "all_sentinel_rows": 0,
+      "sentinel_rays": 0,
+      "mean_sentinel_rays_nonzero": 0
+    },
+    {
+      "source_pixel_MSE": 595.8294992737851,
+      "x_neighbor_residual_MSE": 322.9017748696463,
+      "sentinel_rows": 170,
+      "all_sentinel_rows": 0,
+      "sentinel_rays": 1509,
+      "mean_sentinel_rays_nonzero": 8.876470588235295
+    },
+    {
+      "source_pixel_MSE": 586.2790577516718,
+      "x_neighbor_residual_MSE": 315.78773057120185,
+      "sentinel_rows": 164,
+      "all_sentinel_rows": 0,
+      "sentinel_rays": 1151,
+      "mean_sentinel_rays_nonzero": 7.0182926829268295
+    }
+  ],
+  "rays_sha256": "257d2e54bd2e60d08a53e9ac90f120fcf81b72b942ca07f87d410bbbe9adb1b8",
+  "unchanged_dictionary": true,
+  "packing": {
+    "full_records": 551,
+    "delta_records": 39,
+    "delta_replacements": 939,
+    "logical_record_bytes": 81200,
+    "physical_index_banks": 10,
+    "bank_used_bytes": [
+      8182,
+      8182,
+      8180,
+      8180,
+      8175,
+      8173,
+      8171,
+      8169,
+      8165,
+      7623
+    ],
+    "all_state_rows_exact": true,
+    "original_all_full_unique_bytes": 84960,
+    "index_free_bytes": 720,
+    "delta_state_indices": [
+      0,
+      2,
+      12,
+      14,
+      15,
+      24,
+      26,
+      28,
+      39,
+      75,
+      147,
+      169,
+      171,
+      172,
+      199,
+      201,
+      202,
+      204,
+      229,
+      231,
+      232,
+      234,
+      262,
+      292,
+      297,
+      299,
+      322,
+      327,
+      331,
+      351,
+      352,
+      369,
+      387,
+      399,
+      501,
+      529,
+      531,
+      532,
+      562
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "V29A": {
+    "original_sha256": "951fa842484fdd52d606010402428c7c5581d7806c1e963c75fd7224b6e75464",
+    "fresh_sha256": "951fa842484fdd52d606010402428c7c5581d7806c1e963c75fd7224b6e75464",
+    "byte_exact": true,
+    "source_indices_SHA256": "16706e65497183ae90ad9efde286b81bf007cca8b493e8622fc747899bc45711",
+    "fresh_indices_SHA256": "16706e65497183ae90ad9efde286b81bf007cca8b493e8622fc747899bc45711",
+    "independently_regenerated_previous_adaptive_state_rows": true,
+    "fullpixel_recompiled": true
+  },
+  "V29B": {
+    "original_sha256": "217d13d4f735cc11ae379ba2482ab6f32ee58edef380fe84a3239ab6d359ac2e",
+    "fresh_sha256": "217d13d4f735cc11ae379ba2482ab6f32ee58edef380fe84a3239ab6d359ac2e",
+    "byte_exact": true,
+    "source_indices_SHA256": "02acd212f955b33bdc970e2d3f77f7728178b391cb0bb7b1645a58aa48c1430f",
+    "fresh_indices_SHA256": "02acd212f955b33bdc970e2d3f77f7728178b391cb0bb7b1645a58aa48c1430f",
+    "independently_regenerated_previous_adaptive_state_rows": true,
+    "fullpixel_and_sentinel_recompiled": true
+  }
+}
