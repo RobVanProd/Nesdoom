@@ -177,3 +177,7 @@ candidate restores all shared V31G plane selectors exactly but runs34.974Hz.
 Native source wall fidelity improves in both, but actual full 60Hz,
 temporal behavior and exact arbitrary source visibility still fail.
 V31G remains the recommended full-Hangar fallback.
+
+## V36 hardware-first direct physical column research (not qualified)
+
+See [hardwarecolumn/README.md](hardwarecolumn/README.md) for documented 2A03/2C02/MMC5 limits, actual native shared column dictionary and direct ExRAM publication. Primary 55.939Hz, held-out 55.355Hz; 96/94 missing active publications. V31G remains full playable fallback; V35 exact common-plane research variant retained. No main merge.

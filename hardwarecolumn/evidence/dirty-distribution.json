@@ -1,0 +1,714 @@
+{
+  "pilot_V35": {
+    "all": {
+      "dirty_upper_columns": {
+        "count": 1198,
+        "median": 18.0,
+        "p95": 30.149999999999864,
+        "maximum": 32,
+        "mean": 18.247913188647747
+      },
+      "dirty_upper_tiles": {
+        "count": 1198,
+        "median": 135.0,
+        "p95": 234.0,
+        "maximum": 469,
+        "mean": 133.08263772954925
+      },
+      "dirty_bottom_tiles": {
+        "count": 1198,
+        "median": 24.0,
+        "p95": 43.149999999999864,
+        "maximum": 94,
+        "mean": 24.18280467445743
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1198,
+        "median": 97.0,
+        "p95": 167.0,
+        "maximum": 469,
+        "mean": 96.8313856427379
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1198,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.8038397328881469
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1198,
+        "median": 14.0,
+        "p95": 26.0,
+        "maximum": 31,
+        "mean": 13.752086811352253
+      }
+    },
+    "turn": {
+      "dirty_upper_columns": {
+        "count": 1153,
+        "median": 18.0,
+        "p95": 30.0,
+        "maximum": 32,
+        "mean": 18.350390286209887
+      },
+      "dirty_upper_tiles": {
+        "count": 1153,
+        "median": 136.0,
+        "p95": 234.0,
+        "maximum": 291,
+        "mean": 134.77883781439724
+      },
+      "dirty_bottom_tiles": {
+        "count": 1153,
+        "median": 23.0,
+        "p95": 40.0,
+        "maximum": 55,
+        "mean": 23.214223764093667
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1153,
+        "median": 98.0,
+        "p95": 167.0,
+        "maximum": 209,
+        "mean": 97.11274934952299
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1153,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.8352124891587164
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1153,
+        "median": 14.0,
+        "p95": 27.0,
+        "maximum": 31,
+        "mean": 13.649609713790113
+      }
+    },
+    "door": {
+      "dirty_upper_columns": {
+        "count": 1,
+        "median": 32.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 32.0
+      },
+      "dirty_upper_tiles": {
+        "count": 1,
+        "median": 469.0,
+        "p95": 469.0,
+        "maximum": 469,
+        "mean": 469.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 1,
+        "median": 94.0,
+        "p95": 94.0,
+        "maximum": 94,
+        "mean": 94.0
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1,
+        "median": 469.0,
+        "p95": 469.0,
+        "maximum": 469,
+        "mean": 469.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      }
+    },
+    "translation": {
+      "dirty_upper_columns": {
+        "count": 44,
+        "median": 13.0,
+        "p95": 31.400000000000006,
+        "maximum": 32,
+        "mean": 15.25
+      },
+      "dirty_upper_tiles": {
+        "count": 44,
+        "median": 72.5,
+        "p95": 163.85000000000002,
+        "maximum": 252,
+        "mean": 81.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 44,
+        "median": 51.0,
+        "p95": 61.0,
+        "maximum": 64,
+        "mean": 47.97727272727273
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 44,
+        "median": 72.5,
+        "p95": 163.85000000000002,
+        "maximum": 252,
+        "mean": 81.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 44,
+        "median": 19.0,
+        "p95": 23.85,
+        "maximum": 24,
+        "mean": 16.75
+      }
+    }
+  },
+  "pilot_G": {
+    "all": {
+      "dirty_upper_columns": {
+        "count": 1198,
+        "median": 5.0,
+        "p95": 13.0,
+        "maximum": 32,
+        "mean": 5.71118530884808
+      },
+      "dirty_upper_tiles": {
+        "count": 1198,
+        "median": 40.0,
+        "p95": 109.0,
+        "maximum": 401,
+        "mean": 47.32303839732888
+      },
+      "dirty_bottom_tiles": {
+        "count": 1198,
+        "median": 6.0,
+        "p95": 39.0,
+        "maximum": 80,
+        "mean": 11.27295492487479
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1198,
+        "median": 29.0,
+        "p95": 68.0,
+        "maximum": 401,
+        "mean": 32.06928213689483
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1198,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.5626043405676127
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1198,
+        "median": 27.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 26.28881469115192
+      }
+    },
+    "turn": {
+      "dirty_upper_columns": {
+        "count": 1153,
+        "median": 6.0,
+        "p95": 12.0,
+        "maximum": 16,
+        "mean": 5.756287944492628
+      },
+      "dirty_upper_tiles": {
+        "count": 1153,
+        "median": 42.0,
+        "p95": 108.0,
+        "maximum": 154,
+        "mean": 47.40416305290547
+      },
+      "dirty_bottom_tiles": {
+        "count": 1153,
+        "median": 6.0,
+        "p95": 32.0,
+        "maximum": 51,
+        "mean": 10.070251517779704
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1153,
+        "median": 31.0,
+        "p95": 67.0,
+        "maximum": 94,
+        "mean": 31.575021682567215
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1153,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.5828274067649609
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1153,
+        "median": 26.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 26.243712055507373
+      }
+    },
+    "door": {
+      "dirty_upper_columns": {
+        "count": 1,
+        "median": 31.0,
+        "p95": 31.0,
+        "maximum": 31,
+        "mean": 31.0
+      },
+      "dirty_upper_tiles": {
+        "count": 1,
+        "median": 401.0,
+        "p95": 401.0,
+        "maximum": 401,
+        "mean": 401.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 1,
+        "median": 80.0,
+        "p95": 80.0,
+        "maximum": 80,
+        "mean": 80.0
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1,
+        "median": 401.0,
+        "p95": 401.0,
+        "maximum": 401,
+        "mean": 401.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 1.0
+      }
+    },
+    "translation": {
+      "dirty_upper_columns": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 31.85,
+        "maximum": 32,
+        "mean": 3.9545454545454546
+      },
+      "dirty_upper_tiles": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 309.3,
+        "maximum": 371,
+        "mean": 37.15909090909091
+      },
+      "dirty_bottom_tiles": {
+        "count": 44,
+        "median": 46.5,
+        "p95": 61.85,
+        "maximum": 70,
+        "mean": 41.22727272727273
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 301.65000000000003,
+        "maximum": 371,
+        "mean": 36.63636363636363
+      },
+      "optimal_scroll_nonzero": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 1,
+        "mean": 0.045454545454545456
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 44,
+        "median": 32.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 28.045454545454547
+      }
+    }
+  },
+  "fce_V35": {
+    "all": {
+      "dirty_upper_columns": {
+        "count": 1198,
+        "median": 18.0,
+        "p95": 30.149999999999864,
+        "maximum": 32,
+        "mean": 18.247913188647747
+      },
+      "dirty_upper_tiles": {
+        "count": 1198,
+        "median": 135.0,
+        "p95": 234.0,
+        "maximum": 469,
+        "mean": 133.08263772954925
+      },
+      "dirty_bottom_tiles": {
+        "count": 1198,
+        "median": 24.0,
+        "p95": 43.149999999999864,
+        "maximum": 94,
+        "mean": 24.18280467445743
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1198,
+        "median": 97.0,
+        "p95": 167.0,
+        "maximum": 469,
+        "mean": 96.8313856427379
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1198,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.8038397328881469
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1198,
+        "median": 14.0,
+        "p95": 26.0,
+        "maximum": 31,
+        "mean": 13.752086811352253
+      }
+    },
+    "turn": {
+      "dirty_upper_columns": {
+        "count": 1153,
+        "median": 18.0,
+        "p95": 30.0,
+        "maximum": 32,
+        "mean": 18.350390286209887
+      },
+      "dirty_upper_tiles": {
+        "count": 1153,
+        "median": 136.0,
+        "p95": 234.0,
+        "maximum": 291,
+        "mean": 134.77883781439724
+      },
+      "dirty_bottom_tiles": {
+        "count": 1153,
+        "median": 23.0,
+        "p95": 40.0,
+        "maximum": 55,
+        "mean": 23.214223764093667
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1153,
+        "median": 98.0,
+        "p95": 167.0,
+        "maximum": 209,
+        "mean": 97.11274934952299
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1153,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.8352124891587164
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1153,
+        "median": 14.0,
+        "p95": 27.0,
+        "maximum": 31,
+        "mean": 13.649609713790113
+      }
+    },
+    "door": {
+      "dirty_upper_columns": {
+        "count": 1,
+        "median": 32.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 32.0
+      },
+      "dirty_upper_tiles": {
+        "count": 1,
+        "median": 469.0,
+        "p95": 469.0,
+        "maximum": 469,
+        "mean": 469.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 1,
+        "median": 94.0,
+        "p95": 94.0,
+        "maximum": 94,
+        "mean": 94.0
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1,
+        "median": 469.0,
+        "p95": 469.0,
+        "maximum": 469,
+        "mean": 469.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      }
+    },
+    "translation": {
+      "dirty_upper_columns": {
+        "count": 44,
+        "median": 13.0,
+        "p95": 31.400000000000006,
+        "maximum": 32,
+        "mean": 15.25
+      },
+      "dirty_upper_tiles": {
+        "count": 44,
+        "median": 72.5,
+        "p95": 163.85000000000002,
+        "maximum": 252,
+        "mean": 81.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 44,
+        "median": 51.0,
+        "p95": 61.0,
+        "maximum": 64,
+        "mean": 47.97727272727273
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 44,
+        "median": 72.5,
+        "p95": 163.85000000000002,
+        "maximum": 252,
+        "mean": 81.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 44,
+        "median": 19.0,
+        "p95": 23.85,
+        "maximum": 24,
+        "mean": 16.75
+      }
+    }
+  },
+  "fce_G": {
+    "all": {
+      "dirty_upper_columns": {
+        "count": 1198,
+        "median": 5.0,
+        "p95": 13.0,
+        "maximum": 32,
+        "mean": 5.71118530884808
+      },
+      "dirty_upper_tiles": {
+        "count": 1198,
+        "median": 40.0,
+        "p95": 109.0,
+        "maximum": 401,
+        "mean": 47.32303839732888
+      },
+      "dirty_bottom_tiles": {
+        "count": 1198,
+        "median": 6.0,
+        "p95": 39.0,
+        "maximum": 80,
+        "mean": 11.27295492487479
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1198,
+        "median": 29.0,
+        "p95": 68.0,
+        "maximum": 401,
+        "mean": 32.06928213689483
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1198,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.5626043405676127
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1198,
+        "median": 27.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 26.28881469115192
+      }
+    },
+    "turn": {
+      "dirty_upper_columns": {
+        "count": 1153,
+        "median": 6.0,
+        "p95": 12.0,
+        "maximum": 16,
+        "mean": 5.756287944492628
+      },
+      "dirty_upper_tiles": {
+        "count": 1153,
+        "median": 42.0,
+        "p95": 108.0,
+        "maximum": 154,
+        "mean": 47.40416305290547
+      },
+      "dirty_bottom_tiles": {
+        "count": 1153,
+        "median": 6.0,
+        "p95": 32.0,
+        "maximum": 51,
+        "mean": 10.070251517779704
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1153,
+        "median": 31.0,
+        "p95": 67.0,
+        "maximum": 94,
+        "mean": 31.575021682567215
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1153,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 0.5828274067649609
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1153,
+        "median": 26.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 26.243712055507373
+      }
+    },
+    "door": {
+      "dirty_upper_columns": {
+        "count": 1,
+        "median": 31.0,
+        "p95": 31.0,
+        "maximum": 31,
+        "mean": 31.0
+      },
+      "dirty_upper_tiles": {
+        "count": 1,
+        "median": 401.0,
+        "p95": 401.0,
+        "maximum": 401,
+        "mean": 401.0
+      },
+      "dirty_bottom_tiles": {
+        "count": 1,
+        "median": 80.0,
+        "p95": 80.0,
+        "maximum": 80,
+        "mean": 80.0
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 1,
+        "median": 401.0,
+        "p95": 401.0,
+        "maximum": 401,
+        "mean": 401.0
+      },
+      "optimal_scroll_nonzero": {
+        "count": 1,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0,
+        "mean": 0.0
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 1,
+        "median": 1.0,
+        "p95": 1.0,
+        "maximum": 1,
+        "mean": 1.0
+      }
+    },
+    "translation": {
+      "dirty_upper_columns": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 31.85,
+        "maximum": 32,
+        "mean": 3.9545454545454546
+      },
+      "dirty_upper_tiles": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 309.3,
+        "maximum": 371,
+        "mean": 37.15909090909091
+      },
+      "dirty_bottom_tiles": {
+        "count": 44,
+        "median": 46.5,
+        "p95": 61.85,
+        "maximum": 70,
+        "mean": 41.22727272727273
+      },
+      "optimistic_best_whole_tile_scroll_dirty_upper_tiles": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 301.65000000000003,
+        "maximum": 371,
+        "mean": 36.63636363636363
+      },
+      "optimal_scroll_nonzero": {
+        "count": 44,
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 1,
+        "mean": 0.045454545454545456
+      },
+      "static_upper_exact_columns_saved": {
+        "count": 44,
+        "median": 32.0,
+        "p95": 32.0,
+        "maximum": 32,
+        "mean": 28.045454545454547
+      }
+    }
+  }
+}

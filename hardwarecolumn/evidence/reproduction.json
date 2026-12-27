@@ -1,0 +1,42 @@
+{
+  "study4": {
+    "files": 4,
+    "exact": 4,
+    "mismatch": []
+  },
+  "vocab-sparse": {
+    "files": 3,
+    "exact": 3,
+    "mismatch": []
+  },
+  "uncached": {
+    "files": 98,
+    "exact": 98,
+    "mismatch": [],
+    "ROM_sha256": "c7e858ff54374c0e453b144f81246d38bf11df8dd860599977fe7fe542e72f97"
+  },
+  "radialcache": {
+    "files": 98,
+    "exact": 98,
+    "mismatch": [],
+    "ROM_sha256": "bd6e5f81602c4f761a06b79b99fba843c23700966339e73fd9b6c936f0eacaf8"
+  },
+  "directcache": {
+    "files": 98,
+    "exact": 98,
+    "mismatch": [],
+    "ROM_sha256": "9ca02cd0d61a2fa8f94d53d6d757d370f6be3900ad426ec1d34d1b057ddd2a2c"
+  },
+  "hybrid": {
+    "files": 99,
+    "exact": 99,
+    "mismatch": [],
+    "ROM_sha256": "46114c3ba4bddc03fec3d50b33cae8b1e99473da9d49ae25294ccfe7416dc90d"
+  },
+  "translation": {
+    "files": 99,
+    "exact": 99,
+    "mismatch": [],
+    "ROM_sha256": "04de8d23b187aaa1f321627385c7ab285af14fc2e7109a24489e26aa6ef21c40"
+  }
+}

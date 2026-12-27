@@ -1,0 +1,17 @@
+{
+  "base_V36_columns": 17682,
+  "old_G_reusable_plane_profiles": 182,
+  "unique_G_phase_rows": 76,
+  "geometry_plane_bindings": 8666,
+  "conservative_material_column_plane_pairs": 85720,
+  "pairs_unchanged": 11130,
+  "merged_exact_common_plane_columns": 48323,
+  "median_G_variants_per_base": 4.0,
+  "max_G_variants_per_base": 46,
+  "optimistic_full_column_bytes": 869814,
+  "optimistic_sparse_pair_map_bytes": 257160,
+  "base_source_recipe_path_bytes": 329938,
+  "optimistic_total_without_G_profile_dir_and_code": 1456912,
+  "max_reclaimed_bytes": 860160,
+  "note": "Conservative cross product over every reachable G plane profile and every primary profile map output of this geometry program. Exact common-plane RGB, same physical wall selectors. No view images; direct native full-column pair storage bound."
+}

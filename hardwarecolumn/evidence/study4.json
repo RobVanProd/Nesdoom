@@ -1,0 +1,24 @@
+{
+  "source_anchor_step": 4,
+  "source_geometry_positions": 1536,
+  "total_physical_samples": 6291456,
+  "mixed_geometry_columns": 2767472,
+  "unique_exact_mixed_columns": 27773,
+  "raw_exact_column_bytes": 499914,
+  "key_statistics": {
+    "p_unique_keys": 24173,
+    "p_exact_sample_count": 2282615,
+    "p_unique_tuple_outputs": 52023,
+    "p+s_unique_keys": 62706,
+    "p+s_exact_sample_count": 2670144,
+    "p+s_unique_tuple_outputs": 72030,
+    "p+coarse-s_unique_keys": 34694,
+    "p+coarse-s_exact_sample_count": 2408976,
+    "p+coarse-s_unique_tuple_outputs": 58287
+  },
+  "primary_exact_fraction": 0.824801479472963,
+  "secondary_exact_fraction": 0.9648314418357259,
+  "coarse_secondary_exact_fraction": 0.8704608393508588,
+  "actual_profile_math": "MMC5 unsigned products compose signed Q8 tangent; log-depth art band with actual world range and forward factor",
+  "source_only": true
+}
