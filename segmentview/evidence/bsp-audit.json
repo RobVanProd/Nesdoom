@@ -1,0 +1,1222 @@
+{
+  "bsp-exact": {
+    "views": 1264,
+    "source_rows": 728064,
+    "true_wall_rows": 529605,
+    "wall_mask_equal": 727712,
+    "actual_source_wall_section_equal": 524499,
+    "matched_wall_U_error": {
+      "count": 524499,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "work": {
+      "candidates": {
+        "count": 1264,
+        "mean": 732.0,
+        "p50": 732.0,
+        "p95": 732.0,
+        "max": 732
+      },
+      "front": {
+        "count": 1264,
+        "mean": 93.47072784810126,
+        "p50": 56.5,
+        "p95": 261.0,
+        "max": 345
+      },
+      "screen": {
+        "count": 1264,
+        "mean": 15.890822784810126,
+        "p50": 11.0,
+        "p95": 46.0,
+        "max": 92
+      },
+      "columns": {
+        "count": 1264,
+        "mean": 90.35205696202532,
+        "p50": 77.0,
+        "p95": 187.8499999999999,
+        "max": 268
+      },
+      "accepted": {
+        "count": 1264,
+        "mean": 71.19303797468355,
+        "p50": 64.0,
+        "p95": 149.0,
+        "max": 243
+      },
+      "portal": {
+        "count": 1264,
+        "mean": 40.078322784810126,
+        "p50": 32.0,
+        "p95": 117.84999999999991,
+        "max": 211
+      },
+      "axis": {
+        "count": 1264,
+        "mean": 11.706487341772151,
+        "p50": 7.0,
+        "p95": 39.0,
+        "max": 60
+      },
+      "diagonal": {
+        "count": 1264,
+        "mean": 4.184335443037975,
+        "p50": 2.0,
+        "p95": 14.0,
+        "max": 35
+      },
+      "visited": {
+        "count": 1264,
+        "mean": 32.0,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      },
+      "firstSolid": {
+        "count": 1264,
+        "mean": 31.11471518987342,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      }
+    },
+    "sector_panel": {
+      "0": {
+        "source_views": 4,
+        "true_wall_rows": 1817,
+        "exact_wall_rows": 1817,
+        "candidates": {
+          "count": 4,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 105.25,
+          "p50": 101.5,
+          "p95": 183.45,
+          "max": 186
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 81.75,
+          "p50": 72.5,
+          "p95": 144.14999999999998,
+          "max": 150
+        }
+      },
+      "2": {
+        "source_views": 18,
+        "true_wall_rows": 9290,
+        "exact_wall_rows": 9290,
+        "candidates": {
+          "count": 18,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 18,
+          "mean": 67.61111111111111,
+          "p50": 45.0,
+          "p95": 137.64999999999998,
+          "max": 147
+        },
+        "actual_accepted": {
+          "count": 18,
+          "mean": 41.166666666666664,
+          "p50": 33.5,
+          "p95": 64.74999999999997,
+          "max": 86
+        }
+      },
+      "3": {
+        "source_views": 4,
+        "true_wall_rows": 2198,
+        "exact_wall_rows": 2198,
+        "candidates": {
+          "count": 4,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 53.75,
+          "p50": 53.0,
+          "p95": 66.89999999999999,
+          "max": 69
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 44.75,
+          "p50": 44.0,
+          "p95": 50.4,
+          "max": 51
+        }
+      },
+      "4": {
+        "source_views": 2,
+        "true_wall_rows": 1026,
+        "exact_wall_rows": 1026,
+        "candidates": {
+          "count": 2,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 2,
+          "mean": 76.0,
+          "p50": 76.0,
+          "p95": 95.8,
+          "max": 98
+        },
+        "actual_accepted": {
+          "count": 2,
+          "mean": 75.0,
+          "p50": 75.0,
+          "p95": 93.89999999999999,
+          "max": 96
+        }
+      },
+      "7": {
+        "source_views": 192,
+        "true_wall_rows": 79619,
+        "exact_wall_rows": 79619,
+        "candidates": {
+          "count": 192,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 192,
+          "mean": 103.22395833333333,
+          "p50": 79.0,
+          "p95": 222.24999999999994,
+          "max": 250
+        },
+        "actual_accepted": {
+          "count": 192,
+          "mean": 83.69270833333333,
+          "p50": 64.0,
+          "p95": 192.79999999999995,
+          "max": 243
+        }
+      },
+      "38": {
+        "source_views": 84,
+        "true_wall_rows": 27554,
+        "exact_wall_rows": 27554,
+        "candidates": {
+          "count": 84,
+          "mean": 732.0,
+          "p50": 732.0,
+          "p95": 732.0,
+          "max": 732
+        },
+        "projected_columns": {
+          "count": 84,
+          "mean": 80.14285714285714,
+          "p50": 61.5,
+          "p95": 161.85,
+          "max": 179
+        },
+        "actual_accepted": {
+          "count": 84,
+          "mean": 63.226190476190474,
+          "p50": 45.5,
+          "p95": 138.5999999999999,
+          "max": 157
+        }
+      }
+    }
+  },
+  "bsp-pvs-axis": {
+    "views": 1264,
+    "source_rows": 728064,
+    "true_wall_rows": 529605,
+    "wall_mask_equal": 521052,
+    "actual_source_wall_section_equal": 319261,
+    "matched_wall_U_error": {
+      "count": 319261,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "work": {
+      "candidates": {
+        "count": 1264,
+        "mean": 105.25316455696202,
+        "p50": 111.0,
+        "p95": 142.0,
+        "max": 148
+      },
+      "front": {
+        "count": 1264,
+        "mean": 52.298259493670884,
+        "p50": 50.0,
+        "p95": 83.0,
+        "max": 98
+      },
+      "screen": {
+        "count": 1264,
+        "mean": 10.246044303797468,
+        "p50": 6.0,
+        "p95": 31.0,
+        "max": 48
+      },
+      "columns": {
+        "count": 1264,
+        "mean": 56.73101265822785,
+        "p50": 42.0,
+        "p95": 146.69999999999982,
+        "max": 250
+      },
+      "accepted": {
+        "count": 1264,
+        "mean": 42.2998417721519,
+        "p50": 32.0,
+        "p95": 123.84999999999991,
+        "max": 242
+      },
+      "portal": {
+        "count": 1264,
+        "mean": 24.161392405063292,
+        "p50": 9.0,
+        "p95": 97.84999999999991,
+        "max": 211
+      },
+      "axis": {
+        "count": 1264,
+        "mean": 10.246044303797468,
+        "p50": 6.0,
+        "p95": 31.0,
+        "max": 48
+      },
+      "diagonal": {
+        "count": 1264,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0
+      },
+      "visited": {
+        "count": 1264,
+        "mean": 18.48971518987342,
+        "p50": 21.0,
+        "p95": 32.0,
+        "max": 32
+      },
+      "firstSolid": {
+        "count": 1264,
+        "mean": 18.138449367088608,
+        "p50": 20.0,
+        "p95": 32.0,
+        "max": 32
+      }
+    },
+    "sector_panel": {
+      "0": {
+        "source_views": 4,
+        "true_wall_rows": 1817,
+        "exact_wall_rows": 1817,
+        "candidates": {
+          "count": 4,
+          "mean": 70.0,
+          "p50": 70.0,
+          "p95": 70.0,
+          "max": 70
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 101.0,
+          "p50": 94.0,
+          "p95": 179.5,
+          "max": 184
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 81.75,
+          "p50": 72.5,
+          "p95": 144.14999999999998,
+          "max": 150
+        }
+      },
+      "2": {
+        "source_views": 18,
+        "true_wall_rows": 9290,
+        "exact_wall_rows": 890,
+        "candidates": {
+          "count": 18,
+          "mean": 104.0,
+          "p50": 104.0,
+          "p95": 104.0,
+          "max": 104
+        },
+        "projected_columns": {
+          "count": 18,
+          "mean": 55.94444444444444,
+          "p50": 43.5,
+          "p95": 122.84999999999994,
+          "max": 156
+        },
+        "actual_accepted": {
+          "count": 18,
+          "mean": 12.38888888888889,
+          "p50": 7.0,
+          "p95": 37.99999999999997,
+          "max": 55
+        }
+      },
+      "3": {
+        "source_views": 4,
+        "true_wall_rows": 2198,
+        "exact_wall_rows": 1386,
+        "candidates": {
+          "count": 4,
+          "mean": 66.0,
+          "p50": 66.0,
+          "p95": 66.0,
+          "max": 66
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 32.0,
+          "p50": 32.0,
+          "p95": 32.0,
+          "max": 32
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 32.0,
+          "p50": 32.0,
+          "p95": 32.0,
+          "max": 32
+        }
+      },
+      "4": {
+        "source_views": 2,
+        "true_wall_rows": 1026,
+        "exact_wall_rows": 180,
+        "candidates": {
+          "count": 2,
+          "mean": 10.0,
+          "p50": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "projected_columns": {
+          "count": 2,
+          "mean": 37.0,
+          "p50": 37.0,
+          "p95": 61.3,
+          "max": 64
+        },
+        "actual_accepted": {
+          "count": 2,
+          "mean": 37.0,
+          "p50": 37.0,
+          "p95": 61.3,
+          "max": 64
+        }
+      },
+      "7": {
+        "source_views": 192,
+        "true_wall_rows": 79619,
+        "exact_wall_rows": 79107,
+        "candidates": {
+          "count": 192,
+          "mean": 137.0,
+          "p50": 137.0,
+          "p95": 137.0,
+          "max": 137
+        },
+        "projected_columns": {
+          "count": 192,
+          "mean": 92.36979166666667,
+          "p50": 64.0,
+          "p95": 201.0,
+          "max": 250
+        },
+        "actual_accepted": {
+          "count": 192,
+          "mean": 82.375,
+          "p50": 64.0,
+          "p95": 192.34999999999997,
+          "max": 242
+        }
+      },
+      "38": {
+        "source_views": 84,
+        "true_wall_rows": 27554,
+        "exact_wall_rows": 19625,
+        "candidates": {
+          "count": 84,
+          "mean": 142.0,
+          "p50": 142.0,
+          "p95": 142.0,
+          "max": 142
+        },
+        "projected_columns": {
+          "count": 84,
+          "mean": 63.76190476190476,
+          "p50": 41.5,
+          "p95": 151.64999999999995,
+          "max": 165
+        },
+        "actual_accepted": {
+          "count": 84,
+          "mean": 49.57142857142857,
+          "p50": 32.0,
+          "p95": 127.49999999999994,
+          "max": 144
+        }
+      }
+    }
+  },
+  "bsp-pvs-center": {
+    "views": 1264,
+    "source_rows": 728064,
+    "true_wall_rows": 529605,
+    "wall_mask_equal": 717672,
+    "actual_source_wall_section_equal": 516835,
+    "matched_wall_U_error": {
+      "count": 516835,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "work": {
+      "candidates": {
+        "count": 1264,
+        "mean": 105.25316455696202,
+        "p50": 111.0,
+        "p95": 142.0,
+        "max": 148
+      },
+      "front": {
+        "count": 1264,
+        "mean": 43.261867088607595,
+        "p50": 44.0,
+        "p95": 96.0,
+        "max": 138
+      },
+      "screen": {
+        "count": 1264,
+        "mean": 12.323575949367088,
+        "p50": 9.0,
+        "p95": 34.0,
+        "max": 55
+      },
+      "columns": {
+        "count": 1264,
+        "mean": 78.95569620253164,
+        "p50": 65.0,
+        "p95": 165.0,
+        "max": 250
+      },
+      "accepted": {
+        "count": 1264,
+        "mean": 70.16851265822785,
+        "p50": 64.0,
+        "p95": 147.8499999999999,
+        "max": 243
+      },
+      "portal": {
+        "count": 1264,
+        "mean": 39.50791139240506,
+        "p50": 32.0,
+        "p95": 116.84999999999991,
+        "max": 211
+      },
+      "axis": {
+        "count": 1264,
+        "mean": 8.784810126582279,
+        "p50": 5.0,
+        "p95": 28.0,
+        "max": 48
+      },
+      "diagonal": {
+        "count": 1264,
+        "mean": 3.5387658227848102,
+        "p50": 2.0,
+        "p95": 12.0,
+        "max": 27
+      },
+      "visited": {
+        "count": 1264,
+        "mean": 31.509493670886076,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      },
+      "firstSolid": {
+        "count": 1264,
+        "mean": 30.660601265822784,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      }
+    },
+    "sector_panel": {
+      "0": {
+        "source_views": 4,
+        "true_wall_rows": 1817,
+        "exact_wall_rows": 1817,
+        "candidates": {
+          "count": 4,
+          "mean": 70.0,
+          "p50": 70.0,
+          "p95": 70.0,
+          "max": 70
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 101.0,
+          "p50": 94.0,
+          "p95": 179.5,
+          "max": 184
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 81.75,
+          "p50": 72.5,
+          "p95": 144.14999999999998,
+          "max": 150
+        }
+      },
+      "2": {
+        "source_views": 18,
+        "true_wall_rows": 9290,
+        "exact_wall_rows": 9290,
+        "candidates": {
+          "count": 18,
+          "mean": 104.0,
+          "p50": 104.0,
+          "p95": 104.0,
+          "max": 104
+        },
+        "projected_columns": {
+          "count": 18,
+          "mean": 57.72222222222222,
+          "p50": 37.0,
+          "p95": 125.79999999999998,
+          "max": 136
+        },
+        "actual_accepted": {
+          "count": 18,
+          "mean": 41.166666666666664,
+          "p50": 33.5,
+          "p95": 64.74999999999997,
+          "max": 86
+        }
+      },
+      "3": {
+        "source_views": 4,
+        "true_wall_rows": 2198,
+        "exact_wall_rows": 2198,
+        "candidates": {
+          "count": 4,
+          "mean": 66.0,
+          "p50": 66.0,
+          "p95": 66.0,
+          "max": 66
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 50.0,
+          "p50": 52.5,
+          "p95": 54.85,
+          "max": 55
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 44.75,
+          "p50": 44.0,
+          "p95": 50.4,
+          "max": 51
+        }
+      },
+      "4": {
+        "source_views": 2,
+        "true_wall_rows": 1026,
+        "exact_wall_rows": 630,
+        "candidates": {
+          "count": 2,
+          "mean": 10.0,
+          "p50": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "projected_columns": {
+          "count": 2,
+          "mean": 54.0,
+          "p50": 54.0,
+          "p95": 93.6,
+          "max": 98
+        },
+        "actual_accepted": {
+          "count": 2,
+          "mean": 53.0,
+          "p50": 53.0,
+          "p95": 91.69999999999999,
+          "max": 96
+        }
+      },
+      "7": {
+        "source_views": 192,
+        "true_wall_rows": 79619,
+        "exact_wall_rows": 79586,
+        "candidates": {
+          "count": 192,
+          "mean": 137.0,
+          "p50": 137.0,
+          "p95": 137.0,
+          "max": 137
+        },
+        "projected_columns": {
+          "count": 192,
+          "mean": 94.83854166666667,
+          "p50": 64.5,
+          "p95": 204.14999999999992,
+          "max": 250
+        },
+        "actual_accepted": {
+          "count": 192,
+          "mean": 83.66145833333333,
+          "p50": 64.0,
+          "p95": 192.79999999999995,
+          "max": 243
+        }
+      },
+      "38": {
+        "source_views": 84,
+        "true_wall_rows": 27554,
+        "exact_wall_rows": 27554,
+        "candidates": {
+          "count": 84,
+          "mean": 142.0,
+          "p50": 142.0,
+          "p95": 142.0,
+          "max": 142
+        },
+        "projected_columns": {
+          "count": 84,
+          "mean": 74.51190476190476,
+          "p50": 49.5,
+          "p95": 160.85,
+          "max": 179
+        },
+        "actual_accepted": {
+          "count": 84,
+          "mean": 63.226190476190474,
+          "p50": 45.5,
+          "p95": 138.5999999999999,
+          "max": 157
+        }
+      }
+    }
+  },
+  "bsp-pvs-coarse": {
+    "views": 1264,
+    "source_rows": 728064,
+    "true_wall_rows": 529605,
+    "wall_mask_equal": 716165,
+    "actual_source_wall_section_equal": 516088,
+    "matched_wall_U_error": {
+      "count": 516088,
+      "mean": 1.0022215843200684,
+      "p50": 1.0003204345703125,
+      "p95": 1.9029693603515625,
+      "max": 1
+    },
+    "work": {
+      "candidates": {
+        "count": 1264,
+        "mean": 105.25316455696202,
+        "p50": 111.0,
+        "p95": 142.0,
+        "max": 148
+      },
+      "front": {
+        "count": 1264,
+        "mean": 43.261867088607595,
+        "p50": 44.0,
+        "p95": 96.0,
+        "max": 138
+      },
+      "screen": {
+        "count": 1264,
+        "mean": 12.323575949367088,
+        "p50": 9.0,
+        "p95": 34.0,
+        "max": 55
+      },
+      "columns": {
+        "count": 1264,
+        "mean": 78.95569620253164,
+        "p50": 65.0,
+        "p95": 165.0,
+        "max": 250
+      },
+      "accepted": {
+        "count": 1264,
+        "mean": 70.15901898734177,
+        "p50": 64.0,
+        "p95": 147.8499999999999,
+        "max": 243
+      },
+      "portal": {
+        "count": 1264,
+        "mean": 39.50237341772152,
+        "p50": 32.0,
+        "p95": 116.84999999999991,
+        "max": 211
+      },
+      "axis": {
+        "count": 1264,
+        "mean": 8.784810126582279,
+        "p50": 5.0,
+        "p95": 28.0,
+        "max": 48
+      },
+      "diagonal": {
+        "count": 1264,
+        "mean": 3.5387658227848102,
+        "p50": 2.0,
+        "p95": 12.0,
+        "max": 27
+      },
+      "visited": {
+        "count": 1264,
+        "mean": 31.509493670886076,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      },
+      "firstSolid": {
+        "count": 1264,
+        "mean": 30.656645569620252,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      }
+    },
+    "sector_panel": {
+      "0": {
+        "source_views": 4,
+        "true_wall_rows": 1817,
+        "exact_wall_rows": 1815,
+        "candidates": {
+          "count": 4,
+          "mean": 70.0,
+          "p50": 70.0,
+          "p95": 70.0,
+          "max": 70
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 101.0,
+          "p50": 94.0,
+          "p95": 179.5,
+          "max": 184
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 81.75,
+          "p50": 72.5,
+          "p95": 144.14999999999998,
+          "max": 150
+        }
+      },
+      "2": {
+        "source_views": 18,
+        "true_wall_rows": 9290,
+        "exact_wall_rows": 9288,
+        "candidates": {
+          "count": 18,
+          "mean": 104.0,
+          "p50": 104.0,
+          "p95": 104.0,
+          "max": 104
+        },
+        "projected_columns": {
+          "count": 18,
+          "mean": 57.72222222222222,
+          "p50": 37.0,
+          "p95": 125.79999999999998,
+          "max": 136
+        },
+        "actual_accepted": {
+          "count": 18,
+          "mean": 41.166666666666664,
+          "p50": 33.5,
+          "p95": 64.74999999999997,
+          "max": 86
+        }
+      },
+      "3": {
+        "source_views": 4,
+        "true_wall_rows": 2198,
+        "exact_wall_rows": 2198,
+        "candidates": {
+          "count": 4,
+          "mean": 66.0,
+          "p50": 66.0,
+          "p95": 66.0,
+          "max": 66
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 50.0,
+          "p50": 52.5,
+          "p95": 54.85,
+          "max": 55
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 44.75,
+          "p50": 44.0,
+          "p95": 50.4,
+          "max": 51
+        }
+      },
+      "4": {
+        "source_views": 2,
+        "true_wall_rows": 1026,
+        "exact_wall_rows": 629,
+        "candidates": {
+          "count": 2,
+          "mean": 10.0,
+          "p50": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "projected_columns": {
+          "count": 2,
+          "mean": 54.0,
+          "p50": 54.0,
+          "p95": 93.6,
+          "max": 98
+        },
+        "actual_accepted": {
+          "count": 2,
+          "mean": 53.0,
+          "p50": 53.0,
+          "p95": 91.69999999999999,
+          "max": 96
+        }
+      },
+      "7": {
+        "source_views": 192,
+        "true_wall_rows": 79619,
+        "exact_wall_rows": 79434,
+        "candidates": {
+          "count": 192,
+          "mean": 137.0,
+          "p50": 137.0,
+          "p95": 137.0,
+          "max": 137
+        },
+        "projected_columns": {
+          "count": 192,
+          "mean": 94.83854166666667,
+          "p50": 64.5,
+          "p95": 204.14999999999992,
+          "max": 250
+        },
+        "actual_accepted": {
+          "count": 192,
+          "mean": 83.66145833333333,
+          "p50": 64.0,
+          "p95": 192.79999999999995,
+          "max": 243
+        }
+      },
+      "38": {
+        "source_views": 84,
+        "true_wall_rows": 27554,
+        "exact_wall_rows": 27459,
+        "candidates": {
+          "count": 84,
+          "mean": 142.0,
+          "p50": 142.0,
+          "p95": 142.0,
+          "max": 142
+        },
+        "projected_columns": {
+          "count": 84,
+          "mean": 74.51190476190476,
+          "p50": 49.5,
+          "p95": 160.85,
+          "max": 179
+        },
+        "actual_accepted": {
+          "count": 84,
+          "mean": 63.226190476190474,
+          "p50": 45.5,
+          "p95": 138.5999999999999,
+          "max": 157
+        }
+      }
+    }
+  },
+  "bsp-pvs-exact": {
+    "views": 1264,
+    "source_rows": 728064,
+    "true_wall_rows": 529605,
+    "wall_mask_equal": 720746,
+    "actual_source_wall_section_equal": 519926,
+    "matched_wall_U_error": {
+      "count": 519926,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "work": {
+      "candidates": {
+        "count": 1264,
+        "mean": 105.25316455696202,
+        "p50": 111.0,
+        "p95": 142.0,
+        "max": 148
+      },
+      "front": {
+        "count": 1264,
+        "mean": 42.22072784810127,
+        "p50": 43.0,
+        "p95": 95.0,
+        "max": 138
+      },
+      "screen": {
+        "count": 1264,
+        "mean": 12.242088607594937,
+        "p50": 9.0,
+        "p95": 34.0,
+        "max": 55
+      },
+      "columns": {
+        "count": 1264,
+        "mean": 78.71756329113924,
+        "p50": 65.0,
+        "p95": 165.0,
+        "max": 250
+      },
+      "accepted": {
+        "count": 1264,
+        "mean": 70.52848101265823,
+        "p50": 64.0,
+        "p95": 148.8499999999999,
+        "max": 243
+      },
+      "portal": {
+        "count": 1264,
+        "mean": 39.70569620253165,
+        "p50": 32.0,
+        "p95": 117.0,
+        "max": 211
+      },
+      "axis": {
+        "count": 1264,
+        "mean": 8.738132911392405,
+        "p50": 5.0,
+        "p95": 28.0,
+        "max": 48
+      },
+      "diagonal": {
+        "count": 1264,
+        "mean": 3.5039556962025316,
+        "p50": 2.0,
+        "p95": 12.0,
+        "max": 27
+      },
+      "visited": {
+        "count": 1264,
+        "mean": 31.673259493670887,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      },
+      "firstSolid": {
+        "count": 1264,
+        "mean": 30.82278481012658,
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32
+      }
+    },
+    "sector_panel": {
+      "0": {
+        "source_views": 4,
+        "true_wall_rows": 1817,
+        "exact_wall_rows": 1817,
+        "candidates": {
+          "count": 4,
+          "mean": 70.0,
+          "p50": 70.0,
+          "p95": 70.0,
+          "max": 70
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 101.0,
+          "p50": 94.0,
+          "p95": 179.5,
+          "max": 184
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 81.75,
+          "p50": 72.5,
+          "p95": 144.14999999999998,
+          "max": 150
+        }
+      },
+      "2": {
+        "source_views": 18,
+        "true_wall_rows": 9290,
+        "exact_wall_rows": 9290,
+        "candidates": {
+          "count": 18,
+          "mean": 104.0,
+          "p50": 104.0,
+          "p95": 104.0,
+          "max": 104
+        },
+        "projected_columns": {
+          "count": 18,
+          "mean": 57.72222222222222,
+          "p50": 37.0,
+          "p95": 125.79999999999998,
+          "max": 136
+        },
+        "actual_accepted": {
+          "count": 18,
+          "mean": 41.166666666666664,
+          "p50": 33.5,
+          "p95": 64.74999999999997,
+          "max": 86
+        }
+      },
+      "3": {
+        "source_views": 4,
+        "true_wall_rows": 2198,
+        "exact_wall_rows": 2198,
+        "candidates": {
+          "count": 4,
+          "mean": 66.0,
+          "p50": 66.0,
+          "p95": 66.0,
+          "max": 66
+        },
+        "projected_columns": {
+          "count": 4,
+          "mean": 50.0,
+          "p50": 52.5,
+          "p95": 54.85,
+          "max": 55
+        },
+        "actual_accepted": {
+          "count": 4,
+          "mean": 44.75,
+          "p50": 44.0,
+          "p95": 50.4,
+          "max": 51
+        }
+      },
+      "4": {
+        "source_views": 2,
+        "true_wall_rows": 1026,
+        "exact_wall_rows": 630,
+        "candidates": {
+          "count": 2,
+          "mean": 10.0,
+          "p50": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "projected_columns": {
+          "count": 2,
+          "mean": 54.0,
+          "p50": 54.0,
+          "p95": 93.6,
+          "max": 98
+        },
+        "actual_accepted": {
+          "count": 2,
+          "mean": 53.0,
+          "p50": 53.0,
+          "p95": 91.69999999999999,
+          "max": 96
+        }
+      },
+      "7": {
+        "source_views": 192,
+        "true_wall_rows": 79619,
+        "exact_wall_rows": 79619,
+        "candidates": {
+          "count": 192,
+          "mean": 137.0,
+          "p50": 137.0,
+          "p95": 137.0,
+          "max": 137
+        },
+        "projected_columns": {
+          "count": 192,
+          "mean": 94.8125,
+          "p50": 64.5,
+          "p95": 204.14999999999992,
+          "max": 250
+        },
+        "actual_accepted": {
+          "count": 192,
+          "mean": 83.69270833333333,
+          "p50": 64.0,
+          "p95": 192.79999999999995,
+          "max": 243
+        }
+      },
+      "38": {
+        "source_views": 84,
+        "true_wall_rows": 27554,
+        "exact_wall_rows": 27554,
+        "candidates": {
+          "count": 84,
+          "mean": 142.0,
+          "p50": 142.0,
+          "p95": 142.0,
+          "max": 142
+        },
+        "projected_columns": {
+          "count": 84,
+          "mean": 74.51190476190476,
+          "p50": 49.5,
+          "p95": 160.85,
+          "max": 179
+        },
+        "actual_accepted": {
+          "count": 84,
+          "mean": 63.226190476190474,
+          "p50": 45.5,
+          "p95": 138.5999999999999,
+          "max": 157
+        }
+      }
+    }
+  }
+}

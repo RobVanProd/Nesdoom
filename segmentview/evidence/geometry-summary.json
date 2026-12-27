@@ -1,0 +1,14 @@
+{
+  "source_linedefs": 475,
+  "source_BSP_nodes": 236,
+  "source_BSP_subsectors": 237,
+  "source_BSP_segments": 732,
+  "axis_aligned_segments": 566,
+  "source_door_sectors": [
+    4,
+    68,
+    81,
+    76
+  ],
+  "source_only": true
+}

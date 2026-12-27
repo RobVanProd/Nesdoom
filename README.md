@@ -155,3 +155,14 @@ appended to V31G, and are not promoted. V31G remains the best qualified
 playable ROM. The next architecture should replace the geometry
 cache and expand stage with bounded physical segment/portal projection,
 not another atlas or palette adjustment.
+
+## V34 actual bounded native physical segment/portal renderer (not promoted)
+
+[Physical source segment/portal renderer](segmentview/README.md) genuinely
+replaces the old ray-cache decode/expand in a 24-cell original first-gate
+corridor. Native matched source near-wall RGB improves ~41–43% in both
+cores and original bounded gameplay/door collision matches, but mid/far,
+plane and temporal controls regress and the actual scene publishes only
+18.29Hz on the extended route. V31G remains the qualified full map.
+Source, actual native timing, independent original-source geometry and
+reproducibility evidence record the decisive portal-work blocker.
