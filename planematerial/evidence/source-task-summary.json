@@ -1,0 +1,15 @@
+{
+  "cells": 3146,
+  "source_ray_tasks": 201344,
+  "poses_per_cell": 8,
+  "screen_columns_per_pose": 8,
+  "viewports": 32,
+  "source_held_tasks": 40448,
+  "all_cells_independently_chosen_from_source": true,
+  "exact_native_plane_UV_selector_tables": true,
+  "full_original_native_geometry": true,
+  "actual_camera_yaw_and_screen_col": true,
+  "floor_rows": 807755,
+  "ceiling_rows": 280188,
+  "note": "Eight fixed source geometry subcell poses per legal cell, full 32 native screen columns covered twice at different world yaw. Same source WAD geometry/material reference, real camera perspective. No controller route in source task list."
+}

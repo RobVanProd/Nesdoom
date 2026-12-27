@@ -1,0 +1,298 @@
+{
+  "ROM_PRG_bytes_changed": 1928,
+  "static_lookup_offsets": 1864,
+  "only_allowed_lookup_PRG_bytes_changed": true,
+  "actual_6502_code_unchanged": true,
+  "all_profiles_ROM_decoded": true,
+  "all_changed_profiles_floor_and_palette_exact": true,
+  "per_route": {
+    "combat-type1-9-fce": {
+      "active": 1885,
+      "actual_rays": 60320,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 180960,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 31760,
+      "changed_upper_floor_bytes": 6670,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "combat-type1-9": {
+      "active": 1885,
+      "actual_rays": 60320,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 180960,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 31760,
+      "changed_upper_floor_bytes": 6670,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "computer-fce": {
+      "active": 1737,
+      "actual_rays": 55584,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 166752,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 8077,
+      "changed_upper_floor_bytes": 2558,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "computer": {
+      "active": 1737,
+      "actual_rays": 55584,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 166752,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 8077,
+      "changed_upper_floor_bytes": 2558,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "gate-fce": {
+      "active": 2737,
+      "actual_rays": 87584,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 262752,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "gate-heldout-fce": {
+      "active": 2896,
+      "actual_rays": 92672,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 278016,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "gate-heldout": {
+      "active": 2896,
+      "actual_rays": 92672,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 278016,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "gate": {
+      "active": 2737,
+      "actual_rays": 87584,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 262752,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "near-blue-fce": {
+      "active": 1090,
+      "actual_rays": 34880,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 104640,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 7219,
+      "changed_upper_floor_bytes": 2072,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "near-blue": {
+      "active": 1090,
+      "actual_rays": 34880,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 104640,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 7219,
+      "changed_upper_floor_bytes": 2072,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "near-wall-fce": {
+      "active": 2040,
+      "actual_rays": 65280,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 195840,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "near-wall": {
+      "active": 2040,
+      "actual_rays": 65280,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 195840,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "pool-fce": {
+      "active": 3847,
+      "actual_rays": 123104,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 369312,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 23709,
+      "changed_upper_floor_bytes": 16091,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "pool": {
+      "active": 3847,
+      "actual_rays": 123104,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 369312,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 23709,
+      "changed_upper_floor_bytes": 16091,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-offset-closed-fce": {
+      "active": 2631,
+      "actual_rays": 84192,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 252576,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-offset-closed": {
+      "active": 2631,
+      "actual_rays": 84192,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 252576,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-offset-open-fce": {
+      "active": 2893,
+      "actual_rays": 92576,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 277728,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-offset-open": {
+      "active": 2893,
+      "actual_rays": 92576,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 277728,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-south-closed-fce": {
+      "active": 2496,
+      "actual_rays": 79872,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 239616,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-south-closed": {
+      "active": 2496,
+      "actual_rays": 79872,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 239616,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-south-open-fce": {
+      "active": 2758,
+      "actual_rays": 88256,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 264768,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "slow-south-open": {
+      "active": 2758,
+      "actual_rays": 88256,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 264768,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 24855,
+      "changed_upper_floor_bytes": 6316,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "stress-fce": {
+      "active": 5260,
+      "actual_rays": 168320,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 504960,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 29503,
+      "changed_upper_floor_bytes": 10194,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "stress": {
+      "active": 5260,
+      "actual_rays": 168320,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 504960,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 29503,
+      "changed_upper_floor_bytes": 10194,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "tour-fce": {
+      "active": 3972,
+      "actual_rays": 127104,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 381312,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 29503,
+      "changed_upper_floor_bytes": 9906,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "tour": {
+      "active": 3972,
+      "actual_rays": 127104,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 381312,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 29503,
+      "changed_upper_floor_bytes": 9906,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "zig-fce": {
+      "active": 3650,
+      "actual_rays": 116800,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 350400,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 21135,
+      "changed_upper_floor_bytes": 12815,
+      "all_original_actual_palette_indices_exact": true
+    },
+    "zig": {
+      "active": 3650,
+      "actual_rays": 116800,
+      "all_actual_geometry_meta_exact": true,
+      "actual_bottom_bytes": 350400,
+      "computed_actual_mismatches": 0,
+      "changed_bottom_bytes": 21135,
+      "changed_upper_floor_bytes": 12815,
+      "all_original_actual_palette_indices_exact": true
+    }
+  },
+  "totals": {
+    "active": 79784,
+    "actual_rays": 2553088,
+    "actual_bottom_bytes": 7659264,
+    "computed_actual_mismatches": 0,
+    "changed_bottom_bytes": 649782,
+    "changed_upper_floor_bytes": 209036
+  }
+}

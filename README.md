@@ -134,3 +134,7 @@ See [sentinelgate/README.md](sentinelgate/README.md). V29 integrates real live o
 ## V30 unified global material quality (research)
 
 See [worldmaterial/README.md](worldmaterial/README.md). A single shared source-derived world material/geometry cache improves the actual whole-Hangar native RGB comparison by about 23% on both stock cores, preserves every source geometry parent and original world state, and passes all prior native gameplay/deadline checks. The earlier local atlas seam is gone. Source floor error and coarse closed-gate subcell motion remain explicit limitations. Same standard MMC5 1 MiB PRG/256 KiB CHR; separate research branch.
+
+## V31 shared source floor research
+
+The [V31 source-world floor gradient/material dictionary](planematerial/README.md) is the integrated successor to V30B. Same standard MMC5 cartridge and preserved original source geometry/live controller simulation; source-derived palette-specific plane patterns, not another view atlas. Optional ceiling refit is separately rejected; see actual dual-core evidence and reproduction.

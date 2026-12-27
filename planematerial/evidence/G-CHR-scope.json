@@ -1,0 +1,11 @@
+{
+  "changed_CHR_bytes": 1478,
+  "changed_patterns": 114,
+  "patterns_per_original_domain": {
+    "floor": 76,
+    "spare": 38
+  },
+  "all_non_plane_and_sprite_HUD_art_exact": true,
+  "original_palette_RAM_setup_unchanged": true,
+  "all_new_banks_previously_unselectable": true
+}

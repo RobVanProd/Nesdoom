@@ -1,0 +1,65 @@
+{
+  "frames": 1551,
+  "native_fps": 60.0988139,
+  "actual_stock_core": "Nestopia",
+  "rom_sha256": {
+    "V30 old plane art": "23d520901978ef55a92389b866926e0770233823fe8b1eeff969f6881181bb17",
+    "V31 shared source floors": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c"
+  },
+  "video_sha256": "331b26ea3dcf05c9fdd66a5c4500d2dcac852a777a3416dc346abcb8b48322cb",
+  "routes": [
+    {
+      "route": "near-blue",
+      "actual_input_callbacks": 1210,
+      "included_callback_ranges": [
+        [
+          0,
+          143
+        ],
+        [
+          710,
+          970
+        ]
+      ],
+      "controller_sha256": "80e815a47c2e8e30658fdcc7ac595e5ae28039bc30472089c0671fb6b9e33e81"
+    },
+    {
+      "route": "pool",
+      "actual_input_callbacks": 3967,
+      "included_callback_ranges": [
+        [
+          620,
+          865
+        ],
+        [
+          3710,
+          3966
+        ]
+      ],
+      "controller_sha256": "462a92d4806ec33d7e2c24f44fd9f8df0fb572e24a1e42fc30278f8a19cd7ae4"
+    },
+    {
+      "route": "slow-offset-open",
+      "actual_input_callbacks": 3013,
+      "included_callback_ranges": [
+        [
+          2550,
+          2801
+        ]
+      ],
+      "controller_sha256": "8fe1584cce944409ea68eff2aec232797c47aeda3ad470e6deb9bb1e7f0b6aa0"
+    },
+    {
+      "route": "tour",
+      "actual_input_callbacks": 4183,
+      "included_callback_ranges": [
+        [
+          3410,
+          3800
+        ]
+      ],
+      "controller_sha256": "9c8653b558095374a413d1f8019b25298ec3a1d87f23d7b54a6fe629320ab23c"
+    }
+  ],
+  "note": "Actual read-only emulator pixel output, nearest-neighbor scaling/captions, disclosed travel cuts. Silent; no source rendered background or music."
+}

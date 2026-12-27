@@ -1,0 +1,286 @@
+{
+  "per_route": {
+    "ammo-hit-fce": {
+      "active": 2829,
+      "actual_plane_bytes": 271584,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50092
+    },
+    "ammo-hit": {
+      "active": 2829,
+      "actual_plane_bytes": 271584,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50092
+    },
+    "ammo-miss-fce": {
+      "active": 2821,
+      "actual_plane_bytes": 270816,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50628
+    },
+    "ammo-miss": {
+      "active": 2821,
+      "actual_plane_bytes": 270816,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50628
+    },
+    "combat-hit-fce": {
+      "active": 1891,
+      "actual_plane_bytes": 181536,
+      "mismatches": 0,
+      "dynamic_floor_rays": 29690
+    },
+    "combat-hit": {
+      "active": 1891,
+      "actual_plane_bytes": 181536,
+      "mismatches": 0,
+      "dynamic_floor_rays": 29690
+    },
+    "combat-miss-fce": {
+      "active": 1450,
+      "actual_plane_bytes": 139200,
+      "mismatches": 0,
+      "dynamic_floor_rays": 18402
+    },
+    "combat-miss": {
+      "active": 1450,
+      "actual_plane_bytes": 139200,
+      "mismatches": 0,
+      "dynamic_floor_rays": 18402
+    },
+    "combat-reset-fce": {
+      "active": 2998,
+      "actual_plane_bytes": 287808,
+      "mismatches": 0,
+      "dynamic_floor_rays": 42210
+    },
+    "combat-reset": {
+      "active": 2997,
+      "actual_plane_bytes": 287712,
+      "mismatches": 0,
+      "dynamic_floor_rays": 42183
+    },
+    "combat-type1-11-fce": {
+      "active": 3074,
+      "actual_plane_bytes": 295104,
+      "mismatches": 0,
+      "dynamic_floor_rays": 63232
+    },
+    "combat-type1-11": {
+      "active": 3074,
+      "actual_plane_bytes": 295104,
+      "mismatches": 0,
+      "dynamic_floor_rays": 63232
+    },
+    "combat-type1-9-fce": {
+      "active": 1885,
+      "actual_plane_bytes": 180960,
+      "mismatches": 0,
+      "dynamic_floor_rays": 32717
+    },
+    "combat-type1-9": {
+      "active": 1885,
+      "actual_plane_bytes": 180960,
+      "mismatches": 0,
+      "dynamic_floor_rays": 32717
+    },
+    "health-hit-fce": {
+      "active": 3442,
+      "actual_plane_bytes": 330432,
+      "mismatches": 0,
+      "dynamic_floor_rays": 60420
+    },
+    "health-hit": {
+      "active": 3442,
+      "actual_plane_bytes": 330432,
+      "mismatches": 0,
+      "dynamic_floor_rays": 60420
+    },
+    "health-miss-fce": {
+      "active": 3434,
+      "actual_plane_bytes": 329664,
+      "mismatches": 0,
+      "dynamic_floor_rays": 60580
+    },
+    "health-miss": {
+      "active": 3434,
+      "actual_plane_bytes": 329664,
+      "mismatches": 0,
+      "dynamic_floor_rays": 60580
+    },
+    "hud-death-reset-fce": {
+      "active": 3671,
+      "actual_plane_bytes": 352416,
+      "mismatches": 0,
+      "dynamic_floor_rays": 80354
+    },
+    "hud-death-reset": {
+      "active": 3671,
+      "actual_plane_bytes": 352416,
+      "mismatches": 0,
+      "dynamic_floor_rays": 80354
+    },
+    "occluded-fce": {
+      "active": 1378,
+      "actual_plane_bytes": 132288,
+      "mismatches": 0,
+      "dynamic_floor_rays": 18114
+    },
+    "occluded": {
+      "active": 1378,
+      "actual_plane_bytes": 132288,
+      "mismatches": 0,
+      "dynamic_floor_rays": 18114
+    },
+    "random-17-fce": {
+      "active": 3318,
+      "actual_plane_bytes": 318528,
+      "mismatches": 0,
+      "dynamic_floor_rays": 68236
+    },
+    "random-17": {
+      "active": 3318,
+      "actual_plane_bytes": 318528,
+      "mismatches": 0,
+      "dynamic_floor_rays": 68236
+    },
+    "random-51-fce": {
+      "active": 3447,
+      "actual_plane_bytes": 330912,
+      "mismatches": 0,
+      "dynamic_floor_rays": 77563
+    },
+    "random-51": {
+      "active": 3447,
+      "actual_plane_bytes": 330912,
+      "mismatches": 0,
+      "dynamic_floor_rays": 77563
+    },
+    "random-93-fce": {
+      "active": 3287,
+      "actual_plane_bytes": 315552,
+      "mismatches": 0,
+      "dynamic_floor_rays": 63419
+    },
+    "random-93": {
+      "active": 3287,
+      "actual_plane_bytes": 315552,
+      "mismatches": 0,
+      "dynamic_floor_rays": 63419
+    },
+    "reenter-ammo-fce": {
+      "active": 2947,
+      "actual_plane_bytes": 282912,
+      "mismatches": 0,
+      "dynamic_floor_rays": 52524
+    },
+    "reenter-ammo": {
+      "active": 2947,
+      "actual_plane_bytes": 282912,
+      "mismatches": 0,
+      "dynamic_floor_rays": 52524
+    },
+    "reset-pickup-fce": {
+      "active": 6886,
+      "actual_plane_bytes": 661056,
+      "mismatches": 0,
+      "dynamic_floor_rays": 120888
+    },
+    "reset-pickup": {
+      "active": 6885,
+      "actual_plane_bytes": 660960,
+      "mismatches": 0,
+      "dynamic_floor_rays": 120864
+    },
+    "revealed-fce": {
+      "active": 1394,
+      "actual_plane_bytes": 133824,
+      "mismatches": 0,
+      "dynamic_floor_rays": 20819
+    },
+    "revealed": {
+      "active": 1394,
+      "actual_plane_bytes": 133824,
+      "mismatches": 0,
+      "dynamic_floor_rays": 20819
+    },
+    "stationary-peek-fce": {
+      "active": 1571,
+      "actual_plane_bytes": 150816,
+      "mismatches": 0,
+      "dynamic_floor_rays": 23049
+    },
+    "stationary-peek": {
+      "active": 1571,
+      "actual_plane_bytes": 150816,
+      "mismatches": 0,
+      "dynamic_floor_rays": 23049
+    },
+    "stress-fce": {
+      "active": 5260,
+      "actual_plane_bytes": 504960,
+      "mismatches": 0,
+      "dynamic_floor_rays": 102919
+    },
+    "stress": {
+      "active": 5260,
+      "actual_plane_bytes": 504960,
+      "mismatches": 0,
+      "dynamic_floor_rays": 102919
+    },
+    "tour-fce": {
+      "active": 3972,
+      "actual_plane_bytes": 381312,
+      "mismatches": 0,
+      "dynamic_floor_rays": 80252
+    },
+    "tour": {
+      "active": 3972,
+      "actual_plane_bytes": 381312,
+      "mismatches": 0,
+      "dynamic_floor_rays": 80252
+    },
+    "wait-visible-away-fce": {
+      "active": 2553,
+      "actual_plane_bytes": 245088,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50832
+    },
+    "wait-visible-away": {
+      "active": 2553,
+      "actual_plane_bytes": 245088,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50832
+    },
+    "wait-visible-fce": {
+      "active": 2553,
+      "actual_plane_bytes": 245088,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50832
+    },
+    "wait-visible": {
+      "active": 2553,
+      "actual_plane_bytes": 245088,
+      "mismatches": 0,
+      "dynamic_floor_rays": 50832
+    },
+    "zig-fce": {
+      "active": 3650,
+      "actual_plane_bytes": 350400,
+      "mismatches": 0,
+      "dynamic_floor_rays": 68997
+    },
+    "zig": {
+      "active": 3650,
+      "actual_plane_bytes": 350400,
+      "mismatches": 0,
+      "dynamic_floor_rays": 68997
+    }
+  },
+  "totals": {
+    "active": 139420,
+    "actual_plane_bytes": 13384320,
+    "mismatches": 0,
+    "dynamic_floor_rays": 2573487
+  }
+}

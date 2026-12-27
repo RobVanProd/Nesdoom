@@ -1,0 +1,6131 @@
+{
+  "safe_floor_banks": 82,
+  "safe_ceiling_banks": 78,
+  "fitted_floor_banks": 76,
+  "fitted_ceiling_banks": 55,
+  "native_plane_scope": "existing CHR plane-only patterns; exact original geometry, world UV lookup, plane palette selectors; no art asset copied from BX3D",
+  "heldout": {
+    "V30": {
+      "heldout": {
+        "floor": {
+          "tiles": 130108,
+          "RGB_MSE": 5773.3769464598645,
+          "gradient_MSE": 2883.972988966378,
+          "source_edge_energy": 10.54903913673783,
+          "native_edge_energy": 52.84609348016708,
+          "luminance_structure_corr": 0.008810533009751022
+        },
+        "floor_static": {
+          "tiles": 80063,
+          "RGB_MSE": 6086.663895931953,
+          "gradient_MSE": 2015.4312884853177,
+          "source_edge_energy": 11.6022410488947,
+          "native_edge_energy": 37.357276164551664,
+          "luminance_structure_corr": 0.01290355471919806
+        },
+        "floor_bottom": {
+          "tiles": 50045,
+          "RGB_MSE": 5272.174168248576,
+          "gradient_MSE": 4273.483512807224,
+          "source_edge_energy": 8.864105483165737,
+          "native_edge_energy": 77.6254157049671,
+          "luminance_structure_corr": 0.0022624343560701697
+        },
+        "ceiling": {
+          "tiles": 36170,
+          "RGB_MSE": 1759.6595170902488,
+          "gradient_MSE": 236.6695242985395,
+          "source_edge_energy": 7.202512206311446,
+          "native_edge_energy": 3.269505111479713,
+          "luminance_structure_corr": 0.006655157597533141
+        }
+      }
+    },
+    "A": {
+      "heldout": {
+        "floor": {
+          "tiles": 130108,
+          "RGB_MSE": 1339.4027019860423,
+          "gradient_MSE": 124.24436084093959,
+          "source_edge_energy": 10.54903913673783,
+          "native_edge_energy": 1.7883472119526422,
+          "luminance_structure_corr": 0.004486329085960204
+        },
+        "floor_static": {
+          "tiles": 80063,
+          "RGB_MSE": 1346.642773503366,
+          "gradient_MSE": 140.33659411182444,
+          "source_edge_energy": 11.6022410488947,
+          "native_edge_energy": 1.984381342661404,
+          "luminance_structure_corr": 0.006640996335381005
+        },
+        "floor_bottom": {
+          "tiles": 50045,
+          "RGB_MSE": 1327.8198895993605,
+          "gradient_MSE": 98.49968160491495,
+          "source_edge_energy": 8.864105483165737,
+          "native_edge_energy": 1.4747278572331777,
+          "luminance_structure_corr": 0.0010392489782495924
+        },
+        "ceiling": {
+          "tiles": 36170,
+          "RGB_MSE": 1759.6595170902488,
+          "gradient_MSE": 236.6695242985395,
+          "source_edge_energy": 7.202512206311446,
+          "native_edge_energy": 3.269505111479713,
+          "luminance_structure_corr": 0.006655157597533141
+        }
+      }
+    },
+    "B": {
+      "heldout": {
+        "floor": {
+          "tiles": 130108,
+          "RGB_MSE": 5028.199064521157,
+          "gradient_MSE": 2349.487928511944,
+          "source_edge_energy": 10.54903913673783,
+          "native_edge_energy": 39.54589417210388,
+          "luminance_structure_corr": 0.009693386724532708
+        },
+        "floor_static": {
+          "tiles": 80063,
+          "RGB_MSE": 5356.296953649002,
+          "gradient_MSE": 1713.9483063337623,
+          "source_edge_energy": 11.6022410488947,
+          "native_edge_energy": 29.675650077358515,
+          "luminance_structure_corr": 0.014478668516730407
+        },
+        "floor_bottom": {
+          "tiles": 50045,
+          "RGB_MSE": 4503.301446432586,
+          "gradient_MSE": 3366.237029729884,
+          "source_edge_energy": 8.864105483165737,
+          "native_edge_energy": 55.33650967730117,
+          "luminance_structure_corr": 0.0020377964332204015
+        },
+        "ceiling": {
+          "tiles": 36170,
+          "RGB_MSE": 1759.6595170902488,
+          "gradient_MSE": 236.6695242985395,
+          "source_edge_energy": 7.202512206311446,
+          "native_edge_energy": 3.269505111479713,
+          "luminance_structure_corr": 0.006655157597533141
+        }
+      }
+    },
+    "C": {
+      "heldout": {
+        "floor": {
+          "tiles": 130108,
+          "RGB_MSE": 5028.199064521157,
+          "gradient_MSE": 2349.487928511944,
+          "source_edge_energy": 10.54903913673783,
+          "native_edge_energy": 39.54589417210388,
+          "luminance_structure_corr": 0.009693386724532708
+        },
+        "floor_static": {
+          "tiles": 80063,
+          "RGB_MSE": 5356.296953649002,
+          "gradient_MSE": 1713.9483063337623,
+          "source_edge_energy": 11.6022410488947,
+          "native_edge_energy": 29.675650077358515,
+          "luminance_structure_corr": 0.014478668516730407
+        },
+        "floor_bottom": {
+          "tiles": 50045,
+          "RGB_MSE": 4503.301446432586,
+          "gradient_MSE": 3366.237029729884,
+          "source_edge_energy": 8.864105483165737,
+          "native_edge_energy": 55.33650967730117,
+          "luminance_structure_corr": 0.0020377964332204015
+        },
+        "ceiling": {
+          "tiles": 36170,
+          "RGB_MSE": 1628.1562197271026,
+          "gradient_MSE": 122.47532168702918,
+          "source_edge_energy": 7.202512206311446,
+          "native_edge_energy": 1.4367088435992768,
+          "luminance_structure_corr": 0.007715991154655028
+        }
+      }
+    }
+  },
+  "per_pattern": [
+    {
+      "source_edge_energy": 6.295304298400879,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        2510,
+        841
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 16,
+      "row": 0,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 3351,
+      "held": 743,
+      "chosen_B": "original",
+      "B_score": 4861.043197416291,
+      "B_expected_RGB": 4819.08251953125,
+      "B_gradient": 0.23949050903320312,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.9796833992004395,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        280,
+        1647,
+        0,
+        338
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 32,
+      "row": 0,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 2265,
+      "held": 654,
+      "chosen_B": "original",
+      "B_score": 3455.675299454243,
+      "B_expected_RGB": 3386.145263671875,
+      "B_gradient": 5.4117865562438965,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 4.4732441902160645,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        18392,
+        0,
+        0,
+        12176
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 0,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 30568,
+      "held": 7000,
+      "chosen_B": "original",
+      "B_score": 692.0125999418389,
+      "B_expected_RGB": 670.8760375976562,
+      "B_gradient": 0.0025979040656238794,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 5.074163436889648,
+      "world_UV_dither_phase": [
+        3,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        46
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 0,
+      "bank": 3,
+      "kind": "ceiling",
+      "train": 46,
+      "held": 11,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 995.3667344734538,
+      "B_expected_RGB": 967.8723754882812,
+      "B_gradient": 0.7117811441421509,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.789126396179199,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        6135
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 25,
+      "row": 0,
+      "bank": 4,
+      "kind": "ceiling",
+      "train": 6135,
+      "held": 1672,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 4038.8338844873483,
+      "B_expected_RGB": 3990.041748046875,
+      "B_gradient": 0.2552639842033386,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.738651752471924,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        26
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 18,
+      "row": 0,
+      "bank": 6,
+      "kind": "ceiling",
+      "train": 26,
+      "held": 10,
+      "chosen_B": "texture_order_control",
+      "B_score": 1484.4755485712553,
+      "B_expected_RGB": 1425.52587890625,
+      "B_gradient": 139.68643188476562,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 7.168837070465088,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        155,
+        244,
+        0,
+        7
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 38,
+      "row": 0,
+      "bank": 8,
+      "kind": "ceiling",
+      "train": 406,
+      "held": 96,
+      "chosen_B": "original",
+      "B_score": 1220.026573486328,
+      "B_expected_RGB": 1073.8497314453125,
+      "B_gradient": 348.04010009765625,
+      "B_edge_energy": 10.36638069152832
+    },
+    {
+      "source_edge_energy": 10.391814231872559,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        71,
+        7,
+        0,
+        2
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 29,
+      "row": 0,
+      "bank": 9,
+      "kind": "ceiling",
+      "train": 80,
+      "held": 17,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 907.7185861206054,
+      "B_expected_RGB": 809.9424438476562,
+      "B_gradient": 232.8003387451172,
+      "B_edge_energy": 11.854104042053223
+    },
+    {
+      "source_edge_energy": 7.579677581787109,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        20,
+        0,
+        0,
+        53
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 33,
+      "row": 0,
+      "bank": 10,
+      "kind": "ceiling",
+      "train": 73,
+      "held": 43,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 843.1539294608828,
+      "B_expected_RGB": 781.4732055664062,
+      "B_gradient": 2.375152587890625,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.453077793121338,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        12,
+        0,
+        0,
+        39
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 24,
+      "row": 0,
+      "bank": 11,
+      "kind": "ceiling",
+      "train": 51,
+      "held": 37,
+      "chosen_B": "original",
+      "B_score": 1042.184705846334,
+      "B_expected_RGB": 986.4187622070312,
+      "B_gradient": 121.50680541992188,
+      "B_edge_energy": 3.4685521125793457
+    },
+    {
+      "source_edge_energy": 5.166326999664307,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        9616,
+        0,
+        0,
+        113
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 28,
+      "row": 1,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 9729,
+      "held": 2449,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 546.4493172645496,
+      "B_expected_RGB": 518.2529907226562,
+      "B_gradient": 0.009587617591023445,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.555618286132812,
+      "world_UV_dither_phase": [
+        1,
+        2
+      ],
+      "palette_support": [
+        107,
+        0,
+        0,
+        122
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 27,
+      "row": 1,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 229,
+      "held": 94,
+      "chosen_B": "source_material_medoid",
+      "B_score": 797.5453025578652,
+      "B_expected_RGB": 741.5065307617188,
+      "B_gradient": 91.29268646240234,
+      "B_edge_energy": 2.90063738822937
+    },
+    {
+      "source_edge_energy": 21.578933715820312,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        351
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 12,
+      "row": 1,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 351,
+      "held": 88,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 3317.59166015625,
+      "B_expected_RGB": 2658.1083984375,
+      "B_gradient": 1570.1982421875,
+      "B_edge_energy": 21.428571701049805
+    },
+    {
+      "source_edge_energy": 8.61905574798584,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        17550,
+        0,
+        6449
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 31,
+      "row": 1,
+      "bank": 6,
+      "kind": "ceiling",
+      "train": 23999,
+      "held": 5382,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 1419.778702894976,
+      "B_expected_RGB": 1333.6783447265625,
+      "B_gradient": 18.17506980895996,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 15.823612213134766,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        1025,
+        0,
+        87
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 1,
+      "bank": 8,
+      "kind": "ceiling",
+      "train": 1112,
+      "held": 316,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 3141.0947733672665,
+      "B_expected_RGB": 2861.788330078125,
+      "B_gradient": 35.32258987426758,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.155580997467041,
+      "world_UV_dither_phase": [
+        0,
+        3
+      ],
+      "palette_support": [
+        0,
+        2,
+        0,
+        37
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 1,
+      "bank": 9,
+      "kind": "ceiling",
+      "train": 39,
+      "held": 16,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 935.1898132452002,
+      "B_expected_RGB": 894.355712890625,
+      "B_gradient": 1.9322481155395508,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 13.828885078430176,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        5,
+        72,
+        0,
+        19
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 18,
+      "row": 1,
+      "bank": 11,
+      "kind": "ceiling",
+      "train": 96,
+      "held": 29,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 2229.5224521020564,
+      "B_expected_RGB": 2014.1832275390625,
+      "B_gradient": 31.7714786529541,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 18.58001136779785,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        3,
+        0,
+        0,
+        596
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 2,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 599,
+      "held": 157,
+      "chosen_B": "source_material_medoid",
+      "B_score": 219.25698924271828,
+      "B_expected_RGB": 162.37765502929688,
+      "B_gradient": 110.83357238769531,
+      "B_edge_energy": 10.044350624084473
+    },
+    {
+      "source_edge_energy": 19.33620834350586,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        2,
+        2413,
+        0,
+        105
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 33,
+      "row": 2,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 2520,
+      "held": 579,
+      "chosen_B": "source_material_medoid",
+      "B_score": 622.6725671289022,
+      "B_expected_RGB": 450.1391906738281,
+      "B_gradient": 110.99151611328125,
+      "B_edge_energy": 5.4715800285339355
+    },
+    {
+      "source_edge_energy": 4.593459606170654,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        10388,
+        0,
+        0,
+        10435
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 2,
+      "bank": 4,
+      "kind": "ceiling",
+      "train": 20823,
+      "held": 4583,
+      "chosen_B": "original",
+      "B_score": 700.5900896504899,
+      "B_expected_RGB": 678.2990112304688,
+      "B_gradient": 0.010332176461815834,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.219230651855469,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        95,
+        9,
+        0,
+        123
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 32,
+      "row": 2,
+      "bank": 6,
+      "kind": "ceiling",
+      "train": 227,
+      "held": 74,
+      "chosen_B": "original",
+      "B_score": 1234.5232432497683,
+      "B_expected_RGB": 1169.6322021484375,
+      "B_gradient": 101.90827178955078,
+      "B_edge_energy": 3.0199880599975586
+    },
+    {
+      "source_edge_energy": 10.609434127807617,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        69,
+        22,
+        0,
+        4
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 2,
+      "bank": 7,
+      "kind": "ceiling",
+      "train": 95,
+      "held": 33,
+      "chosen_B": "original",
+      "B_score": 803.0955086100481,
+      "B_expected_RGB": 735.710205078125,
+      "B_gradient": 156.11471557617188,
+      "B_edge_energy": 6.043577671051025
+    },
+    {
+      "source_edge_energy": 12.064950942993164,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        4096,
+        0,
+        428
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 29,
+      "row": 2,
+      "bank": 11,
+      "kind": "ceiling",
+      "train": 4524,
+      "held": 1120,
+      "chosen_B": "source_gradient_world_dither",
+      "B_score": 1122.3777981022574,
+      "B_expected_RGB": 910.2549438476562,
+      "B_gradient": 496.2797546386719,
+      "B_edge_energy": 25.35551643371582
+    },
+    {
+      "source_edge_energy": 5.702272415161133,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        4775,
+        0,
+        0,
+        14728
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 3,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 19503,
+      "held": 4184,
+      "chosen_B": "original",
+      "B_score": 785.6876213975318,
+      "B_expected_RGB": 751.2703247070312,
+      "B_gradient": 0.1723000407218933,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.28353214263916,
+      "world_UV_dither_phase": [
+        2,
+        2
+      ],
+      "palette_support": [
+        5,
+        0,
+        0,
+        40
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 25,
+      "row": 3,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 45,
+      "held": 24,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 638.2552404540764,
+      "B_expected_RGB": 578.7319946289062,
+      "B_gradient": 8.30798053741455,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 11.909366607666016,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        1408,
+        0,
+        520
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 3,
+      "bank": 3,
+      "kind": "ceiling",
+      "train": 1928,
+      "held": 449,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 1242.4939820016364,
+      "B_expected_RGB": 1140.3363037109375,
+      "B_gradient": 242.9986572265625,
+      "B_edge_energy": 7.542853832244873
+    },
+    {
+      "source_edge_energy": 18.212913513183594,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        21,
+        0,
+        14
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 11,
+      "row": 3,
+      "bank": 4,
+      "kind": "ceiling",
+      "train": 35,
+      "held": 5,
+      "chosen_B": "source_material_medoid",
+      "B_score": 1812.8069964599608,
+      "B_expected_RGB": 1646.7254638671875,
+      "B_gradient": 395.4322204589844,
+      "B_edge_energy": 22.29570198059082
+    },
+    {
+      "source_edge_energy": 13.270922660827637,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        11,
+        19,
+        0,
+        6
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 43,
+      "row": 3,
+      "bank": 5,
+      "kind": "ceiling",
+      "train": 36,
+      "held": 7,
+      "chosen_B": "source_material_medoid",
+      "B_score": 989.7045880126952,
+      "B_expected_RGB": 848.68701171875,
+      "B_gradient": 335.7561340332031,
+      "B_edge_energy": 9.889575004577637
+    },
+    {
+      "source_edge_energy": 13.311691284179688,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        57,
+        13,
+        0,
+        16
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 35,
+      "row": 3,
+      "bank": 8,
+      "kind": "ceiling",
+      "train": 86,
+      "held": 18,
+      "chosen_B": "original",
+      "B_score": 1232.5386539816232,
+      "B_expected_RGB": 1141.851318359375,
+      "B_gradient": 187.26272583007812,
+      "B_edge_energy": 6.458334922790527
+    },
+    {
+      "source_edge_energy": 17.76634979248047,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        0,
+        786,
+        0,
+        44
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 35,
+      "row": 3,
+      "bank": 9,
+      "kind": "ceiling",
+      "train": 830,
+      "held": 173,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 847.6300592720082,
+      "B_expected_RGB": 716.69775390625,
+      "B_gradient": 89.81986236572266,
+      "B_edge_energy": 5.442131519317627
+    },
+    {
+      "source_edge_energy": 6.226574420928955,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        146,
+        51,
+        0,
+        6
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 29,
+      "row": 3,
+      "bank": 11,
+      "kind": "ceiling",
+      "train": 203,
+      "held": 44,
+      "chosen_B": "original",
+      "B_score": 958.0928057861328,
+      "B_expected_RGB": 880.945068359375,
+      "B_gradient": 183.68508911132812,
+      "B_edge_energy": 6.8512043952941895
+    },
+    {
+      "source_edge_energy": 15.397425651550293,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        11,
+        670,
+        0,
+        23
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 41,
+      "row": 4,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 704,
+      "held": 196,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 811.0138740841674,
+      "B_expected_RGB": 716.1460571289062,
+      "B_gradient": 109.47285461425781,
+      "B_edge_energy": 5.586145401000977
+    },
+    {
+      "source_edge_energy": 11.983360290527344,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        156,
+        0,
+        14
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 17,
+      "row": 4,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 170,
+      "held": 54,
+      "chosen_B": "source_material_medoid",
+      "B_score": 1032.0902282714844,
+      "B_expected_RGB": 886.7099609375,
+      "B_gradient": 346.14349365234375,
+      "B_edge_energy": 16.288022994995117
+    },
+    {
+      "source_edge_energy": 5.595188140869141,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        4730,
+        0,
+        0,
+        9444
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 4,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 14174,
+      "held": 2763,
+      "chosen_B": "original",
+      "B_score": 671.837209168527,
+      "B_expected_RGB": 638.7609252929688,
+      "B_gradient": 0.021865982562303543,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.176072120666504,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        101,
+        674,
+        0,
+        44
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 47,
+      "row": 4,
+      "bank": 3,
+      "kind": "ceiling",
+      "train": 819,
+      "held": 172,
+      "chosen_B": "original",
+      "B_score": 1039.942026311456,
+      "B_expected_RGB": 877.9397583007812,
+      "B_gradient": 385.17462158203125,
+      "B_edge_energy": 12.182250022888184
+    },
+    {
+      "source_edge_energy": 12.913732528686523,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        24,
+        29,
+        0,
+        3
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 35,
+      "row": 4,
+      "bank": 4,
+      "kind": "ceiling",
+      "train": 56,
+      "held": 6,
+      "chosen_B": "original",
+      "B_score": 899.5077899169921,
+      "B_expected_RGB": 785.8150024414062,
+      "B_gradient": 270.6971130371094,
+      "B_edge_energy": 8.986003875732422
+    },
+    {
+      "source_edge_energy": 13.83586311340332,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        0,
+        14,
+        0,
+        190
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 11,
+      "row": 4,
+      "bank": 7,
+      "kind": "ceiling",
+      "train": 204,
+      "held": 43,
+      "chosen_B": "source_material_medoid",
+      "B_score": 2861.352172838158,
+      "B_expected_RGB": 2230.3115234375,
+      "B_gradient": 1457.0400390625,
+      "B_edge_energy": 32.50355911254883
+    },
+    {
+      "source_edge_energy": 6.033195972442627,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        2,
+        0,
+        0,
+        21
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 11,
+      "row": 4,
+      "bank": 8,
+      "kind": "ceiling",
+      "train": 23,
+      "held": 7,
+      "chosen_B": "source_material_world_dither",
+      "B_score": 2445.8487893177144,
+      "B_expected_RGB": 1016.17822265625,
+      "B_gradient": 1885.6142578125,
+      "B_edge_energy": 51.089866638183594
+    },
+    {
+      "source_edge_energy": 6.031932353973389,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        7,
+        0,
+        0,
+        55
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 4,
+      "bank": 11,
+      "kind": "ceiling",
+      "train": 62,
+      "held": 20,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 693.9465410684267,
+      "B_expected_RGB": 654.6304321289062,
+      "B_gradient": 2.1078317165374756,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.24639892578125,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        37,
+        398,
+        0,
+        139
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 39,
+      "row": 5,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 574,
+      "held": 138,
+      "chosen_B": "texture_order_control",
+      "B_score": 1252.0275201416016,
+      "B_expected_RGB": 1068.0556640625,
+      "B_gradient": 438.0282287597656,
+      "B_edge_energy": 11.660460472106934
+    },
+    {
+      "source_edge_energy": 9.43476676940918,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        3,
+        3,
+        0,
+        21
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 16,
+      "row": 5,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 27,
+      "held": 8,
+      "chosen_B": "source_material_medoid",
+      "B_score": 1116.257124633789,
+      "B_expected_RGB": 907.44384765625,
+      "B_gradient": 497.1744689941406,
+      "B_edge_energy": 12.59563159942627
+    },
+    {
+      "source_edge_energy": 13.36506462097168,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        0,
+        222,
+        0,
+        3
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 18,
+      "row": 5,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 225,
+      "held": 44,
+      "chosen_B": "source_material_medoid",
+      "B_score": 688.2290344238281,
+      "B_expected_RGB": 533.5520629882812,
+      "B_gradient": 368.27850341796875,
+      "B_edge_energy": 19.97308349609375
+    },
+    {
+      "source_edge_energy": 7.088263511657715,
+      "world_UV_dither_phase": [
+        2,
+        1
+      ],
+      "palette_support": [
+        4,
+        0,
+        0,
+        22
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 5,
+      "bank": 3,
+      "kind": "ceiling",
+      "train": 26,
+      "held": 1,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 714.0351789837432,
+      "B_expected_RGB": 657.863037109375,
+      "B_gradient": 7.386825084686279,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.88208293914795,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        17
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 18,
+      "row": 5,
+      "bank": 7,
+      "kind": "ceiling",
+      "train": 17,
+      "held": 7,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 667.1792312877961,
+      "B_expected_RGB": 556.2985229492188,
+      "B_gradient": 18.409570693969727,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 5.977579593658447,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        2305,
+        0,
+        0,
+        6663
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 25,
+      "row": 5,
+      "bank": 8,
+      "kind": "ceiling",
+      "train": 8968,
+      "held": 1679,
+      "chosen_B": "original",
+      "B_score": 645.2998785216495,
+      "B_expected_RGB": 607.5333862304688,
+      "B_gradient": 0.05985712260007858,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 16.41606903076172,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        173,
+        0,
+        65
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 34,
+      "row": 5,
+      "bank": 9,
+      "kind": "ceiling",
+      "train": 238,
+      "held": 56,
+      "chosen_B": "source_material_medoid",
+      "B_score": 673.7430492570948,
+      "B_expected_RGB": 522.9866943359375,
+      "B_gradient": 349.8951721191406,
+      "B_edge_energy": 9.4375
+    },
+    {
+      "source_edge_energy": 7.648105144500732,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        35
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 5,
+      "bank": 10,
+      "kind": "ceiling",
+      "train": 35,
+      "held": 9,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 719.5969267891415,
+      "B_expected_RGB": 657.11865234375,
+      "B_gradient": 1.653576374053955,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.204865455627441,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        0,
+        33,
+        0,
+        113
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 32,
+      "row": 6,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 146,
+      "held": 39,
+      "chosen_B": "source_material_medoid",
+      "B_score": 625.614509558385,
+      "B_expected_RGB": 577.3710327148438,
+      "B_gradient": 91.37071228027344,
+      "B_edge_energy": 2.6964287757873535
+    },
+    {
+      "source_edge_energy": 8.681294441223145,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        3,
+        0,
+        13
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 28,
+      "row": 6,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 16,
+      "held": 4,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 605.0028143407255,
+      "B_expected_RGB": 521.6426391601562,
+      "B_gradient": 8.942923545837402,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.8201799392700195,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        55
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 6,
+      "bank": 2,
+      "kind": "ceiling",
+      "train": 55,
+      "held": 20,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 706.3163793897158,
+      "B_expected_RGB": 656.8024291992188,
+      "B_gradient": 0.9110362529754639,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.5344877243042,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        139,
+        137,
+        0,
+        26
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 51,
+      "row": 6,
+      "bank": 3,
+      "kind": "ceiling",
+      "train": 302,
+      "held": 82,
+      "chosen_B": "source_material_medoid",
+      "B_score": 618.6811936659215,
+      "B_expected_RGB": 565.6649780273438,
+      "B_gradient": 94.54625701904297,
+      "B_edge_energy": 3.8903160095214844
+    },
+    {
+      "source_edge_energy": 6.950678825378418,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        29
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 6,
+      "bank": 4,
+      "kind": "ceiling",
+      "train": 29,
+      "held": 6,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 565.8503044438288,
+      "B_expected_RGB": 514.3002319335938,
+      "B_gradient": 1.2394999265670776,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 6.341186046600342,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        2563,
+        0,
+        0,
+        757
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 6,
+      "bank": 5,
+      "kind": "ceiling",
+      "train": 3320,
+      "held": 657,
+      "chosen_B": "original",
+      "B_score": 620.1304206279226,
+      "B_expected_RGB": 577.5830078125,
+      "B_gradient": 0.1783900260925293,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.283452033996582,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        73,
+        0,
+        0,
+        21
+      ],
+      "original_hue": [
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 27,
+      "row": 7,
+      "bank": 0,
+      "kind": "ceiling",
+      "train": 94,
+      "held": 49,
+      "chosen_B": "source_material_medoid",
+      "B_score": 523.2852818968086,
+      "B_expected_RGB": 484.2564697265625,
+      "B_gradient": 52.96553039550781,
+      "B_edge_energy": 2.1432371139526367
+    },
+    {
+      "source_edge_energy": 9.134181022644043,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        2,
+        11,
+        0,
+        4
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 7,
+      "bank": 1,
+      "kind": "ceiling",
+      "train": 17,
+      "held": 3,
+      "chosen_B": "original",
+      "B_score": 1112.1468963623047,
+      "B_expected_RGB": 943.6486206054688,
+      "B_gradient": 401.1863708496094,
+      "B_edge_energy": 10.017593383789062
+    },
+    {
+      "source_edge_energy": 17.184207916259766,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        1248
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 29,
+      "row": 10,
+      "bank": 0,
+      "kind": "floor",
+      "train": 1248,
+      "held": 407,
+      "chosen_B": "source_gradient_world_dither",
+      "B_score": 992.6292044804519,
+      "B_expected_RGB": 769.0519409179688,
+      "B_gradient": 23.016067504882812,
+      "B_edge_energy": 1.9196429252624512
+    },
+    {
+      "source_edge_energy": 9.823771476745605,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        7711,
+        14,
+        2,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 2,
+      "row": 10,
+      "bank": 1,
+      "kind": "floor",
+      "train": 7727,
+      "held": 1827,
+      "chosen_B": "source_hue_preserved_dither",
+      "B_score": 6325.619125948725,
+      "B_expected_RGB": 5477.70751953125,
+      "B_gradient": 1580.0953369140625,
+      "B_edge_energy": 39.63740921020508
+    },
+    {
+      "source_edge_energy": 17.6623477935791,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        9153
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 26,
+      "row": 11,
+      "bank": 0,
+      "kind": "floor",
+      "train": 9153,
+      "held": 2542,
+      "chosen_B": "source_material_medoid",
+      "B_score": 1395.8294522093422,
+      "B_expected_RGB": 1217.2467041015625,
+      "B_gradient": 204.60348510742188,
+      "B_edge_energy": 5.392857074737549
+    },
+    {
+      "source_edge_energy": 9.905426979064941,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        18235,
+        763,
+        442,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 11,
+      "bank": 1,
+      "kind": "floor",
+      "train": 19440,
+      "held": 4939,
+      "chosen_B": "original",
+      "B_score": 9252.977799635799,
+      "B_expected_RGB": 6321.404296875,
+      "B_gradient": 4155.619140625,
+      "B_edge_energy": 72.78175354003906
+    },
+    {
+      "source_edge_energy": 15.49648380279541,
+      "world_UV_dither_phase": [
+        1,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        16571
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 12,
+      "bank": 0,
+      "kind": "floor",
+      "train": 16571,
+      "held": 4166,
+      "chosen_B": "source_material_medoid",
+      "B_score": 1105.3073135093034,
+      "B_expected_RGB": 954.888427734375,
+      "B_gradient": 355.7384338378906,
+      "B_edge_energy": 9.4375
+    },
+    {
+      "source_edge_energy": 11.391850471496582,
+      "world_UV_dither_phase": [
+        2,
+        2
+      ],
+      "palette_support": [
+        26562,
+        3433,
+        1499,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 12,
+      "bank": 1,
+      "kind": "floor",
+      "train": 31494,
+      "held": 8103,
+      "chosen_B": "original",
+      "B_score": 7441.701808365844,
+      "B_expected_RGB": 5961.79345703125,
+      "B_gradient": 2680.90478515625,
+      "B_edge_energy": 50.82086181640625
+    },
+    {
+      "source_edge_energy": 13.248138427734375,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        22490
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 13,
+      "bank": 0,
+      "kind": "floor",
+      "train": 22490,
+      "held": 5579,
+      "chosen_B": "source_material_medoid",
+      "B_score": 926.9083546065306,
+      "B_expected_RGB": 810.7174682617188,
+      "B_gradient": 152.51243591308594,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 11.939724922180176,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        34167,
+        6018,
+        2602,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 13,
+      "bank": 1,
+      "kind": "floor",
+      "train": 42787,
+      "held": 10876,
+      "chosen_B": "original",
+      "B_score": 7989.8384180894745,
+      "B_expected_RGB": 7153.32275390625,
+      "B_gradient": 1818.9190673828125,
+      "B_edge_energy": 35.55786895751953
+    },
+    {
+      "source_edge_energy": 11.876497268676758,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        27134
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 14,
+      "bank": 0,
+      "kind": "floor",
+      "train": 27134,
+      "held": 6625,
+      "chosen_B": "source_material_medoid",
+      "B_score": 898.988239168775,
+      "B_expected_RGB": 793.1419067382812,
+      "B_gradient": 101.81573486328125,
+      "B_edge_energy": 2.6964285373687744
+    },
+    {
+      "source_edge_energy": 11.205950736999512,
+      "world_UV_dither_phase": [
+        2,
+        2
+      ],
+      "palette_support": [
+        37700,
+        10316,
+        3925,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 14,
+      "bank": 1,
+      "kind": "floor",
+      "train": 51941,
+      "held": 12943,
+      "chosen_B": "original",
+      "B_score": 8147.80738745596,
+      "B_expected_RGB": 7326.66943359375,
+      "B_gradient": 1829.4129638671875,
+      "B_edge_energy": 32.218448638916016
+    },
+    {
+      "source_edge_energy": 10.40534782409668,
+      "world_UV_dither_phase": [
+        2,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        31114
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 15,
+      "bank": 0,
+      "kind": "floor",
+      "train": 31114,
+      "held": 7576,
+      "chosen_B": "source_material_medoid",
+      "B_score": 874.2846226054468,
+      "B_expected_RGB": 791.75341796875,
+      "B_gradient": 152.50254821777344,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 10.201898574829102,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        41178,
+        12907,
+        4901,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 15,
+      "bank": 1,
+      "kind": "floor",
+      "train": 58986,
+      "held": 14480,
+      "chosen_B": "original",
+      "B_score": 9736.500272461499,
+      "B_expected_RGB": 8476.34375,
+      "B_gradient": 2506.50439453125,
+      "B_edge_energy": 41.64546203613281
+    },
+    {
+      "source_edge_energy": 9.309379577636719,
+      "world_UV_dither_phase": [
+        1,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        2372
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 2,
+      "kind": "floor",
+      "train": 2372,
+      "held": 616,
+      "chosen_B": "source_material_medoid",
+      "B_score": 946.3451171875,
+      "B_expected_RGB": 796.6004028320312,
+      "B_gradient": 356.5350341796875,
+      "B_edge_energy": 9.4375
+    },
+    {
+      "source_edge_energy": 9.32813835144043,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        7395
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 3,
+      "kind": "floor",
+      "train": 7395,
+      "held": 1773,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 852.1662772558277,
+      "B_expected_RGB": 760.2518920898438,
+      "B_gradient": 0.013507798314094543,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.24136734008789,
+      "world_UV_dither_phase": [
+        1,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        6227
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 4,
+      "kind": "floor",
+      "train": 6227,
+      "held": 1547,
+      "chosen_B": "source_material_medoid",
+      "B_score": 920.5358050537109,
+      "B_expected_RGB": 813.6041870117188,
+      "B_gradient": 254.59909057617188,
+      "B_edge_energy": 6.7410712242126465
+    },
+    {
+      "source_edge_energy": 9.3186674118042,
+      "world_UV_dither_phase": [
+        1,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        3451
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 24,
+      "row": 16,
+      "bank": 5,
+      "kind": "floor",
+      "train": 3451,
+      "held": 839,
+      "chosen_B": "source_material_medoid",
+      "B_score": 831.2388497003005,
+      "B_expected_RGB": 757.0380249023438,
+      "B_gradient": 152.56077575683594,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 9.414199829101562,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        4502
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 16,
+      "bank": 6,
+      "kind": "floor",
+      "train": 4502,
+      "held": 1118,
+      "chosen_B": "source_material_medoid",
+      "B_score": 851.7928825328017,
+      "B_expected_RGB": 777.06591796875,
+      "B_gradient": 152.30282592773438,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 9.233650207519531,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        2932
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 16,
+      "bank": 7,
+      "kind": "floor",
+      "train": 2932,
+      "held": 704,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 852.4533174064671,
+      "B_expected_RGB": 762.388671875,
+      "B_gradient": 0.020137423649430275,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.275835037231445,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        1753
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 16,
+      "bank": 8,
+      "kind": "floor",
+      "train": 1753,
+      "held": 441,
+      "chosen_B": "source_material_medoid",
+      "B_score": 961.0580346679687,
+      "B_expected_RGB": 832.3112182617188,
+      "B_gradient": 306.5400390625,
+      "B_edge_energy": 8.089285850524902
+    },
+    {
+      "source_edge_energy": 9.262252807617188,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        1603
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 16,
+      "bank": 9,
+      "kind": "floor",
+      "train": 1603,
+      "held": 400,
+      "chosen_B": "source_material_medoid",
+      "B_score": 915.3564910673174,
+      "B_expected_RGB": 829.34716796875,
+      "B_gradient": 202.43951416015625,
+      "B_edge_energy": 5.392857074737549
+    },
+    {
+      "source_edge_energy": 9.414850234985352,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        790
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 10,
+      "kind": "floor",
+      "train": 790,
+      "held": 195,
+      "chosen_B": "source_material_medoid",
+      "B_score": 934.9821051025391,
+      "B_expected_RGB": 828.22021484375,
+      "B_gradient": 254.19497680664062,
+      "B_edge_energy": 6.7410712242126465
+    },
+    {
+      "source_edge_energy": 9.433984756469727,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        485
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 16,
+      "bank": 11,
+      "kind": "floor",
+      "train": 485,
+      "held": 111,
+      "chosen_B": "source_material_medoid",
+      "B_score": 862.2841769502807,
+      "B_expected_RGB": 787.5182495117188,
+      "B_gradient": 152.07699584960938,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 9.536754608154297,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        813
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 16,
+      "bank": 12,
+      "kind": "floor",
+      "train": 813,
+      "held": 226,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 857.1264867804593,
+      "B_expected_RGB": 761.0296020507812,
+      "B_gradient": 0.07446737587451935,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.323532104492188,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        519
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 25,
+      "row": 16,
+      "bank": 13,
+      "kind": "floor",
+      "train": 519,
+      "held": 109,
+      "chosen_B": "source_material_medoid",
+      "B_score": 837.7146383009999,
+      "B_expected_RGB": 763.453125,
+      "B_gradient": 152.62945556640625,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 9.47469711303711,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        466
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 16,
+      "bank": 14,
+      "kind": "floor",
+      "train": 466,
+      "held": 113,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 850.7658780549007,
+      "B_expected_RGB": 755.8748168945312,
+      "B_gradient": 0.17052315175533295,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.665024757385254,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        403
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 15,
+      "kind": "floor",
+      "train": 403,
+      "held": 88,
+      "chosen_B": "source_material_medoid",
+      "B_score": 945.2221826171875,
+      "B_expected_RGB": 839.033447265625,
+      "B_gradient": 252.830322265625,
+      "B_edge_energy": 6.7410712242126465
+    },
+    {
+      "source_edge_energy": 9.574485778808594,
+      "world_UV_dither_phase": [
+        2,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        453
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 24,
+      "row": 16,
+      "bank": 16,
+      "kind": "floor",
+      "train": 453,
+      "held": 104,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 839.5773760688204,
+      "B_expected_RGB": 742.659912109375,
+      "B_gradient": 0.2147732675075531,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 9.023529052734375,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        141
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 16,
+      "bank": 17,
+      "kind": "floor",
+      "train": 141,
+      "held": 51,
+      "chosen_B": "source_material_medoid",
+      "B_score": 837.2150000145125,
+      "B_expected_RGB": 751.41650390625,
+      "B_gradient": 202.95358276367188,
+      "B_edge_energy": 5.392857074737549
+    },
+    {
+      "source_edge_energy": 9.206432342529297,
+      "world_UV_dither_phase": [
+        0,
+        3
+      ],
+      "palette_support": [
+        3176,
+        1064,
+        398,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 18,
+      "kind": "floor",
+      "train": 4638,
+      "held": 1118,
+      "chosen_B": "original",
+      "B_score": 13315.143424097147,
+      "B_expected_RGB": 5473.45361328125,
+      "B_gradient": 7886.986328125,
+      "B_edge_energy": 123.44096374511719
+    },
+    {
+      "source_edge_energy": 9.191883087158203,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        9256,
+        3118,
+        1221,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 19,
+      "kind": "floor",
+      "train": 13595,
+      "held": 3275,
+      "chosen_B": "original",
+      "B_score": 14393.311035029797,
+      "B_expected_RGB": 6927.80029296875,
+      "B_gradient": 7846.93359375,
+      "B_edge_energy": 119.10540771484375
+    },
+    {
+      "source_edge_energy": 9.324594497680664,
+      "world_UV_dither_phase": [
+        3,
+        2
+      ],
+      "palette_support": [
+        8208,
+        2882,
+        1014,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 20,
+      "kind": "floor",
+      "train": 12104,
+      "held": 2996,
+      "chosen_B": "original",
+      "B_score": 12671.102930527362,
+      "B_expected_RGB": 5261.91259765625,
+      "B_gradient": 7376.0205078125,
+      "B_edge_energy": 121.06838989257812
+    },
+    {
+      "source_edge_energy": 9.23587703704834,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        4302,
+        1480,
+        557,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 21,
+      "kind": "floor",
+      "train": 6339,
+      "held": 1564,
+      "chosen_B": "original",
+      "B_score": 9487.685043549143,
+      "B_expected_RGB": 6722.85302734375,
+      "B_gradient": 3815.151611328125,
+      "B_edge_energy": 70.99528503417969
+    },
+    {
+      "source_edge_energy": 9.248098373413086,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        5804,
+        1938,
+        752,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 22,
+      "kind": "floor",
+      "train": 8494,
+      "held": 2012,
+      "chosen_B": "original",
+      "B_score": 8108.98518149113,
+      "B_expected_RGB": 6571.72021484375,
+      "B_gradient": 2571.5625,
+      "B_edge_energy": 50.91758728027344
+    },
+    {
+      "source_edge_energy": 9.290559768676758,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        3605,
+        1227,
+        463,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 23,
+      "kind": "floor",
+      "train": 5295,
+      "held": 1310,
+      "chosen_B": "original",
+      "B_score": 7202.862049145192,
+      "B_expected_RGB": 6365.72607421875,
+      "B_gradient": 1703.5269775390625,
+      "B_edge_energy": 34.62704849243164
+    },
+    {
+      "source_edge_energy": 9.369498252868652,
+      "world_UV_dither_phase": [
+        2,
+        1
+      ],
+      "palette_support": [
+        2181,
+        771,
+        265,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 24,
+      "kind": "floor",
+      "train": 3217,
+      "held": 780,
+      "chosen_B": "original",
+      "B_score": 6865.279973520408,
+      "B_expected_RGB": 6125.00048828125,
+      "B_gradient": 1567.47265625,
+      "B_edge_energy": 31.646238327026367
+    },
+    {
+      "source_edge_energy": 9.267921447753906,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        2209,
+        725,
+        269,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 25,
+      "kind": "floor",
+      "train": 3203,
+      "held": 776,
+      "chosen_B": "original",
+      "B_score": 7361.0323508594365,
+      "B_expected_RGB": 6557.39013671875,
+      "B_gradient": 1676.899658203125,
+      "B_edge_energy": 32.90512466430664
+    },
+    {
+      "source_edge_energy": 9.353231430053711,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        1013,
+        340,
+        134,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 26,
+      "kind": "floor",
+      "train": 1487,
+      "held": 337,
+      "chosen_B": "original",
+      "B_score": 7811.3053611286605,
+      "B_expected_RGB": 6920.25537109375,
+      "B_gradient": 1759.1136474609375,
+      "B_edge_energy": 36.81131362915039
+    },
+    {
+      "source_edge_energy": 8.840843200683594,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        659,
+        202,
+        92,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 27,
+      "kind": "floor",
+      "train": 953,
+      "held": 218,
+      "chosen_B": "original",
+      "B_score": 9066.043212826344,
+      "B_expected_RGB": 7241.32568359375,
+      "B_gradient": 2982.069580078125,
+      "B_edge_energy": 54.179107666015625
+    },
+    {
+      "source_edge_energy": 9.312823295593262,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        1021,
+        356,
+        156,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 28,
+      "kind": "floor",
+      "train": 1533,
+      "held": 389,
+      "chosen_B": "original",
+      "B_score": 9162.543651084448,
+      "B_expected_RGB": 6770.3828125,
+      "B_gradient": 3634.79345703125,
+      "B_edge_energy": 63.74612808227539
+    },
+    {
+      "source_edge_energy": 9.364389419555664,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        683,
+        231,
+        86,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 29,
+      "kind": "floor",
+      "train": 1000,
+      "held": 249,
+      "chosen_B": "original",
+      "B_score": 10349.792714847707,
+      "B_expected_RGB": 7597.78857421875,
+      "B_gradient": 4018.51416015625,
+      "B_edge_energy": 68.90483856201172
+    },
+    {
+      "source_edge_energy": 9.308469772338867,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        492,
+        186,
+        67,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 30,
+      "kind": "floor",
+      "train": 745,
+      "held": 200,
+      "chosen_B": "original",
+      "B_score": 8980.383133239662,
+      "B_expected_RGB": 7194.67578125,
+      "B_gradient": 3001.5458984375,
+      "B_edge_energy": 53.451114654541016
+    },
+    {
+      "source_edge_energy": 9.263705253601074,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        455,
+        148,
+        55,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 31,
+      "kind": "floor",
+      "train": 658,
+      "held": 169,
+      "chosen_B": "original",
+      "B_score": 9360.152591540807,
+      "B_expected_RGB": 6384.68505859375,
+      "B_gradient": 4255.60205078125,
+      "B_edge_energy": 71.63819122314453
+    },
+    {
+      "source_edge_energy": 9.233480453491211,
+      "world_UV_dither_phase": [
+        0,
+        3
+      ],
+      "palette_support": [
+        581,
+        180,
+        56,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 32,
+      "kind": "floor",
+      "train": 817,
+      "held": 175,
+      "chosen_B": "original",
+      "B_score": 11412.813397023294,
+      "B_expected_RGB": 7029.64501953125,
+      "B_gradient": 5453.8759765625,
+      "B_edge_energy": 89.41001892089844
+    },
+    {
+      "source_edge_energy": 8.94189167022705,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        210,
+        70,
+        27,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 16,
+      "bank": 33,
+      "kind": "floor",
+      "train": 307,
+      "held": 73,
+      "chosen_B": "original",
+      "B_score": 10965.140423649429,
+      "B_expected_RGB": 6212.12451171875,
+      "B_gradient": 6029.48486328125,
+      "B_edge_energy": 91.05142974853516
+    },
+    {
+      "source_edge_energy": 8.243292808532715,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        2462
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 17,
+      "bank": 2,
+      "kind": "floor",
+      "train": 2462,
+      "held": 633,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 801.4063361067385,
+      "B_expected_RGB": 729.6203002929688,
+      "B_gradient": 0.02825343608856201,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.392243385314941,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        7831
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 3,
+      "kind": "floor",
+      "train": 7831,
+      "held": 1954,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 838.758906870462,
+      "B_expected_RGB": 764.36474609375,
+      "B_gradient": 0.00651989271864295,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.383620262145996,
+      "world_UV_dither_phase": [
+        3,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        7052
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 4,
+      "kind": "floor",
+      "train": 7052,
+      "held": 1719,
+      "chosen_B": "source_material_medoid",
+      "B_score": 918.1438049316406,
+      "B_expected_RGB": 811.3812866210938,
+      "B_gradient": 254.19647216796875,
+      "B_edge_energy": 6.741071701049805
+    },
+    {
+      "source_edge_energy": 8.454235076904297,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        3878
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 5,
+      "kind": "floor",
+      "train": 3878,
+      "held": 961,
+      "chosen_B": "source_material_medoid",
+      "B_score": 856.3813329220174,
+      "B_expected_RGB": 786.6596069335938,
+      "B_gradient": 153.47869873046875,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 8.314881324768066,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        5019
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 24,
+      "row": 17,
+      "bank": 6,
+      "kind": "floor",
+      "train": 5019,
+      "held": 1292,
+      "chosen_B": "source_material_medoid",
+      "B_score": 829.0102503360027,
+      "B_expected_RGB": 767.7671508789062,
+      "B_gradient": 102.15864562988281,
+      "B_edge_energy": 2.6964285373687744
+    },
+    {
+      "source_edge_energy": 8.414745330810547,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        3242
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 17,
+      "bank": 7,
+      "kind": "floor",
+      "train": 3242,
+      "held": 809,
+      "chosen_B": "source_material_medoid",
+      "B_score": 832.4552969803419,
+      "B_expected_RGB": 763.0143432617188,
+      "B_gradient": 153.24954223632812,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 8.536276817321777,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        1766
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 19,
+      "row": 17,
+      "bank": 8,
+      "kind": "floor",
+      "train": 1766,
+      "held": 501,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 848.9218630269696,
+      "B_expected_RGB": 771.9343872070312,
+      "B_gradient": 0.04911353811621666,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.419551849365234,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        1891
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 21,
+      "row": 17,
+      "bank": 9,
+      "kind": "floor",
+      "train": 1891,
+      "held": 444,
+      "chosen_B": "source_material_medoid",
+      "B_score": 847.9949067081279,
+      "B_expected_RGB": 779.1309204101562,
+      "B_gradient": 151.82275390625,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 8.202180862426758,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        891
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 17,
+      "bank": 10,
+      "kind": "floor",
+      "train": 891,
+      "held": 205,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 777.8861066412994,
+      "B_expected_RGB": 706.8001098632812,
+      "B_gradient": 0.06181848794221878,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.313000679016113,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        545
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 17,
+      "bank": 11,
+      "kind": "floor",
+      "train": 545,
+      "held": 123,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 803.4394070666895,
+      "B_expected_RGB": 730.3733520507812,
+      "B_gradient": 0.17348413169384003,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.168414115905762,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        719
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 12,
+      "kind": "floor",
+      "train": 719,
+      "held": 179,
+      "chosen_B": "source_material_medoid",
+      "B_score": 908.0435165405273,
+      "B_expected_RGB": 822.3779296875,
+      "B_gradient": 203.96568298339844,
+      "B_edge_energy": 5.392857074737549
+    },
+    {
+      "source_edge_energy": 8.411388397216797,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        516
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 20,
+      "row": 17,
+      "bank": 13,
+      "kind": "floor",
+      "train": 516,
+      "held": 118,
+      "chosen_B": "source_material_medoid",
+      "B_score": 893.8656928981048,
+      "B_expected_RGB": 825.3635864257812,
+      "B_gradient": 151.05117797851562,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 8.738977432250977,
+      "world_UV_dither_phase": [
+        1,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        393
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 23,
+      "row": 17,
+      "bank": 14,
+      "kind": "floor",
+      "train": 393,
+      "held": 105,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 760.4721010267951,
+      "B_expected_RGB": 679.6812133789062,
+      "B_gradient": 0.2984856367111206,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 7.8197526931762695,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        402
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 15,
+      "kind": "floor",
+      "train": 402,
+      "held": 104,
+      "chosen_B": "source_material_medoid",
+      "B_score": 806.5560236779974,
+      "B_expected_RGB": 739.4793090820312,
+      "B_gradient": 153.29067993164062,
+      "B_edge_energy": 4.044642925262451
+    },
+    {
+      "source_edge_energy": 8.260321617126465,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        413
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 22,
+      "row": 17,
+      "bank": 16,
+      "kind": "floor",
+      "train": 413,
+      "held": 112,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 772.9573272865158,
+      "B_expected_RGB": 700.7936401367188,
+      "B_gradient": 0.22064895927906036,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.156476020812988,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        0,
+        0,
+        0,
+        125
+      ],
+      "original_hue": [
+        [
+          0,
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 24,
+      "row": 17,
+      "bank": 17,
+      "kind": "floor",
+      "train": 125,
+      "held": 46,
+      "chosen_B": "joint_rgb_optimum",
+      "B_score": 759.0653481937367,
+      "B_expected_RGB": 688.4845581054688,
+      "B_gradient": 0.7392460107803345,
+      "B_edge_energy": 0.0
+    },
+    {
+      "source_edge_energy": 8.503724098205566,
+      "world_UV_dither_phase": [
+        1,
+        3
+      ],
+      "palette_support": [
+        3137,
+        1131,
+        437,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 18,
+      "kind": "floor",
+      "train": 4705,
+      "held": 1130,
+      "chosen_B": "original",
+      "B_score": 13319.460446777357,
+      "B_expected_RGB": 5426.93115234375,
+      "B_gradient": 7818.47119140625,
+      "B_edge_energy": 123.07213592529297
+    },
+    {
+      "source_edge_energy": 8.461217880249023,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        9493,
+        3468,
+        1285,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 19,
+      "kind": "floor",
+      "train": 14246,
+      "held": 3618,
+      "chosen_B": "original",
+      "B_score": 14311.549175522334,
+      "B_expected_RGB": 6819.0078125,
+      "B_gradient": 7765.89111328125,
+      "B_edge_energy": 118.49861145019531
+    },
+    {
+      "source_edge_energy": 8.507084846496582,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        8795,
+        3134,
+        1137,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 20,
+      "kind": "floor",
+      "train": 13066,
+      "held": 3153,
+      "chosen_B": "original",
+      "B_score": 12767.857621030424,
+      "B_expected_RGB": 5242.21337890625,
+      "B_gradient": 7364.09228515625,
+      "B_edge_energy": 121.00830078125
+    },
+    {
+      "source_edge_energy": 8.472436904907227,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        4911,
+        1729,
+        629,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 21,
+      "kind": "floor",
+      "train": 7269,
+      "held": 1734,
+      "chosen_B": "original",
+      "B_score": 9474.747260974857,
+      "B_expected_RGB": 6658.1640625,
+      "B_gradient": 3804.085693359375,
+      "B_edge_energy": 70.87516784667969
+    },
+    {
+      "source_edge_energy": 8.503506660461426,
+      "world_UV_dither_phase": [
+        0,
+        1
+      ],
+      "palette_support": [
+        6169,
+        2182,
+        802,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 22,
+      "kind": "floor",
+      "train": 9153,
+      "held": 2206,
+      "chosen_B": "original",
+      "B_score": 8045.215240581149,
+      "B_expected_RGB": 6482.60546875,
+      "B_gradient": 2554.3154296875,
+      "B_edge_energy": 50.724246978759766
+    },
+    {
+      "source_edge_energy": 8.425722122192383,
+      "world_UV_dither_phase": [
+        1,
+        2
+      ],
+      "palette_support": [
+        3929,
+        1427,
+        576,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 23,
+      "kind": "floor",
+      "train": 5932,
+      "held": 1374,
+      "chosen_B": "original",
+      "B_score": 7194.960845069023,
+      "B_expected_RGB": 6340.20166015625,
+      "B_gradient": 1693.431884765625,
+      "B_edge_energy": 34.529457092285156
+    },
+    {
+      "source_edge_energy": 8.565150260925293,
+      "world_UV_dither_phase": [
+        1,
+        0
+      ],
+      "palette_support": [
+        2344,
+        848,
+        305,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 24,
+      "kind": "floor",
+      "train": 3497,
+      "held": 861,
+      "chosen_B": "original",
+      "B_score": 6866.422684390141,
+      "B_expected_RGB": 6110.38818359375,
+      "B_gradient": 1563.620849609375,
+      "B_edge_energy": 31.602569580078125
+    },
+    {
+      "source_edge_energy": 8.660689353942871,
+      "world_UV_dither_phase": [
+        3,
+        2
+      ],
+      "palette_support": [
+        2217,
+        816,
+        311,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 25,
+      "kind": "floor",
+      "train": 3344,
+      "held": 783,
+      "chosen_B": "original",
+      "B_score": 7268.780702072599,
+      "B_expected_RGB": 6465.154296875,
+      "B_gradient": 1651.11376953125,
+      "B_edge_energy": 32.61735153198242
+    },
+    {
+      "source_edge_energy": 8.591925621032715,
+      "world_UV_dither_phase": [
+        2,
+        0
+      ],
+      "palette_support": [
+        982,
+        368,
+        160,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 26,
+      "kind": "floor",
+      "train": 1510,
+      "held": 371,
+      "chosen_B": "original",
+      "B_score": 7808.79530539893,
+      "B_expected_RGB": 6903.43359375,
+      "B_gradient": 1744.0426025390625,
+      "B_edge_energy": 36.683509826660156
+    },
+    {
+      "source_edge_energy": 8.523480415344238,
+      "world_UV_dither_phase": [
+        0,
+        0
+      ],
+      "palette_support": [
+        645,
+        219,
+        79,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 27,
+      "kind": "floor",
+      "train": 943,
+      "held": 223,
+      "chosen_B": "original",
+      "B_score": 8854.473962884227,
+      "B_expected_RGB": 7042.14111328125,
+      "B_gradient": 2942.462646484375,
+      "B_edge_energy": 53.7321891784668
+    },
+    {
+      "source_edge_energy": 8.415491104125977,
+      "world_UV_dither_phase": [
+        3,
+        3
+      ],
+      "palette_support": [
+        964,
+        325,
+        111,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 28,
+      "kind": "floor",
+      "train": 1400,
+      "held": 335,
+      "chosen_B": "original",
+      "B_score": 9091.694902203943,
+      "B_expected_RGB": 6627.61572265625,
+      "B_gradient": 3647.7919921875,
+      "B_edge_energy": 63.83890151977539
+    },
+    {
+      "source_edge_energy": 8.441390037536621,
+      "world_UV_dither_phase": [
+        2,
+        3
+      ],
+      "palette_support": [
+        665,
+        230,
+        86,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 29,
+      "kind": "floor",
+      "train": 981,
+      "held": 269,
+      "chosen_B": "original",
+      "B_score": 10409.773725013465,
+      "B_expected_RGB": 7600.802734375,
+      "B_gradient": 3998.019287109375,
+      "B_edge_energy": 68.76266479492188
+    },
+    {
+      "source_edge_energy": 8.242825508117676,
+      "world_UV_dither_phase": [
+        1,
+        1
+      ],
+      "palette_support": [
+        512,
+        177,
+        70,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 30,
+      "kind": "floor",
+      "train": 759,
+      "held": 194,
+      "chosen_B": "original",
+      "B_score": 9105.476161126397,
+      "B_expected_RGB": 7241.59033203125,
+      "B_gradient": 3029.294677734375,
+      "B_edge_energy": 53.70641326904297
+    },
+    {
+      "source_edge_energy": 8.925307273864746,
+      "world_UV_dither_phase": [
+        3,
+        1
+      ],
+      "palette_support": [
+        473,
+        188,
+        57,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 31,
+      "kind": "floor",
+      "train": 718,
+      "held": 163,
+      "chosen_B": "original",
+      "B_score": 9055.215937707875,
+      "B_expected_RGB": 6152.22021484375,
+      "B_gradient": 4139.4033203125,
+      "B_edge_energy": 70.4665756225586
+    },
+    {
+      "source_edge_energy": 8.677936553955078,
+      "world_UV_dither_phase": [
+        0,
+        2
+      ],
+      "palette_support": [
+        515,
+        193,
+        66,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 32,
+      "kind": "floor",
+      "train": 774,
+      "held": 198,
+      "chosen_B": "original",
+      "B_score": 11214.996916586046,
+      "B_expected_RGB": 6930.53369140625,
+      "B_gradient": 5301.806640625,
+      "B_edge_energy": 87.7776870727539
+    },
+    {
+      "source_edge_energy": 8.580147743225098,
+      "world_UV_dither_phase": [
+        3,
+        0
+      ],
+      "palette_support": [
+        199,
+        63,
+        19,
+        0
+      ],
+      "original_hue": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "safe_candidates": 1,
+      "row": 17,
+      "bank": 33,
+      "kind": "floor",
+      "train": 281,
+      "held": 52,
+      "chosen_B": "original",
+      "B_score": 10928.318819835484,
+      "B_expected_RGB": 6105.68603515625,
+      "B_gradient": 6055.85205078125,
+      "B_edge_energy": 91.35795593261719
+    }
+  ],
+  "phase_pattern_diversity": {
+    "16": {
+      "original": 32,
+      "A": 10,
+      "B": 28
+    },
+    "17": {
+      "original": 32,
+      "A": 11,
+      "B": 25
+    }
+  },
+  "ROMs": {
+    "A": {
+      "sha256": "11b9ced0b8f27df098a74d82ffb9941a77fc717410ad75d1c99527e5bc4a520f",
+      "changed_plane_patterns": 76,
+      "changes": [
+        {
+          "row": 10,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 10,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 11,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 11,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 12,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 12,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 13,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 13,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 14,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 14,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 15,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 15,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 17,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 18,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 19,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 20,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 21,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 22,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 23,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 24,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 25,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 26,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 27,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 28,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 29,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 30,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 31,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 32,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 33,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 17,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 18,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 19,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 20,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 21,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 22,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 23,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 24,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 25,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 26,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 27,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 28,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 29,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 30,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 31,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 32,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 33,
+          "kind": "floor"
+        }
+      ],
+      "changed_bytes": 1052,
+      "PRG_byte_exact": true
+    },
+    "B": {
+      "sha256": "126af206fb4f1994b0498be83dde8e391f3603c2dd9f12d7d66396f28eeac553",
+      "changed_plane_patterns": 39,
+      "changes": [
+        {
+          "row": 10,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 10,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 11,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 12,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 13,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 14,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 15,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 17,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 17,
+          "kind": "floor"
+        }
+      ],
+      "changed_bytes": 535,
+      "PRG_byte_exact": true
+    },
+    "C": {
+      "sha256": "8be11adfadfa5c17f76d93d7e210747d68b51ca876f9a9b154f58988fdc63033",
+      "changed_plane_patterns": 77,
+      "changes": [
+        {
+          "row": 0,
+          "bank": 3,
+          "kind": "ceiling"
+        },
+        {
+          "row": 0,
+          "bank": 4,
+          "kind": "ceiling"
+        },
+        {
+          "row": 0,
+          "bank": 6,
+          "kind": "ceiling"
+        },
+        {
+          "row": 0,
+          "bank": 9,
+          "kind": "ceiling"
+        },
+        {
+          "row": 0,
+          "bank": 10,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 1,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 2,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 6,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 8,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 9,
+          "kind": "ceiling"
+        },
+        {
+          "row": 1,
+          "bank": 11,
+          "kind": "ceiling"
+        },
+        {
+          "row": 2,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 2,
+          "bank": 1,
+          "kind": "ceiling"
+        },
+        {
+          "row": 2,
+          "bank": 11,
+          "kind": "ceiling"
+        },
+        {
+          "row": 3,
+          "bank": 2,
+          "kind": "ceiling"
+        },
+        {
+          "row": 3,
+          "bank": 3,
+          "kind": "ceiling"
+        },
+        {
+          "row": 3,
+          "bank": 4,
+          "kind": "ceiling"
+        },
+        {
+          "row": 3,
+          "bank": 5,
+          "kind": "ceiling"
+        },
+        {
+          "row": 3,
+          "bank": 9,
+          "kind": "ceiling"
+        },
+        {
+          "row": 4,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 4,
+          "bank": 1,
+          "kind": "ceiling"
+        },
+        {
+          "row": 4,
+          "bank": 7,
+          "kind": "ceiling"
+        },
+        {
+          "row": 4,
+          "bank": 8,
+          "kind": "ceiling"
+        },
+        {
+          "row": 4,
+          "bank": 11,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 1,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 2,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 3,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 7,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 9,
+          "kind": "ceiling"
+        },
+        {
+          "row": 5,
+          "bank": 10,
+          "kind": "ceiling"
+        },
+        {
+          "row": 6,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 6,
+          "bank": 1,
+          "kind": "ceiling"
+        },
+        {
+          "row": 6,
+          "bank": 2,
+          "kind": "ceiling"
+        },
+        {
+          "row": 6,
+          "bank": 3,
+          "kind": "ceiling"
+        },
+        {
+          "row": 6,
+          "bank": 4,
+          "kind": "ceiling"
+        },
+        {
+          "row": 7,
+          "bank": 0,
+          "kind": "ceiling"
+        },
+        {
+          "row": 10,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 10,
+          "bank": 1,
+          "kind": "floor"
+        },
+        {
+          "row": 11,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 12,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 13,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 14,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 15,
+          "bank": 0,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 16,
+          "bank": 17,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 2,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 3,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 4,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 5,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 6,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 7,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 8,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 9,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 10,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 11,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 12,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 13,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 14,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 15,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 16,
+          "kind": "floor"
+        },
+        {
+          "row": 17,
+          "bank": 17,
+          "kind": "floor"
+        }
+      ],
+      "changed_bytes": 770,
+      "PRG_byte_exact": true
+    }
+  }
+}

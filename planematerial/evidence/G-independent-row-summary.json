@@ -1,0 +1,70 @@
+{
+  "nestopia": {
+    "matched_floor_upper": {
+      "pixels": 692123,
+      "V30_source_RGB_MSE": 5389.012609512087,
+      "G_source_RGB_MSE": 1248.5979153994303,
+      "reduction": 0.7683067370828667,
+      "actual_source_temporal": {
+        "V30": {
+          "pixels": 639096,
+          "source_temporal_MSE": 178.82477011626824
+        },
+        "G": {
+          "pixels": 639096,
+          "source_temporal_MSE": 178.25196197691983
+        }
+      }
+    },
+    "matched_floor_bottom": {
+      "pixels": 403007,
+      "V30_source_RGB_MSE": 4988.214393298379,
+      "G_source_RGB_MSE": 1235.9526931293997,
+      "reduction": 0.7522254266396626,
+      "actual_source_temporal": {
+        "V30": {
+          "pixels": 383670,
+          "source_temporal_MSE": 3675.2428523092967
+        },
+        "G": {
+          "pixels": 383670,
+          "source_temporal_MSE": 327.65038019173784
+        }
+      }
+    }
+  },
+  "fceumm": {
+    "matched_floor_upper": {
+      "pixels": 692123,
+      "V30_source_RGB_MSE": 6049.926650320825,
+      "G_source_RGB_MSE": 941.5983893036354,
+      "reduction": 0.8443620156529166,
+      "actual_source_temporal": {
+        "V30": {
+          "pixels": 639096,
+          "source_temporal_MSE": 178.47763836200127
+        },
+        "G": {
+          "pixels": 639096,
+          "source_temporal_MSE": 172.03048906342173
+        }
+      }
+    },
+    "matched_floor_bottom": {
+      "pixels": 403007,
+      "V30_source_RGB_MSE": 5299.297587055974,
+      "G_source_RGB_MSE": 785.2926301528262,
+      "reduction": 0.851811939742547,
+      "actual_source_temporal": {
+        "V30": {
+          "pixels": 383670,
+          "source_temporal_MSE": 3290.6899186358273
+        },
+        "G": {
+          "pixels": 383670,
+          "source_temporal_MSE": 293.89334352529926
+        }
+      }
+    }
+  }
+}

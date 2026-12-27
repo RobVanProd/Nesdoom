@@ -1,0 +1,7 @@
+{
+  "candidate_sha256": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+  "rejected_ceiling_variant_sha256": "5de2eec67e60400649694c2025b84f9a98ea2b605ff687d6699afce8614c955e",
+  "exact_PRG_and_floor_wall_patterns_to_F": true,
+  "restored_original_ceiling_patterns": 34,
+  "restored_ceiling_bytes": 230
+}

@@ -1,0 +1,12 @@
+{
+  "ROM_sha256": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+  "video_sha256": "afcf9292139a5144bddb505428f96654afea8d4328cfb1f56ebd6cfc105e0f47",
+  "controller_sha256": "9c8653b558095374a413d1f8019b25298ec3a1d87f23d7b54a6fe629320ab23c",
+  "actual_core": "Nestopia",
+  "actual_frames": 4183,
+  "actual_native_hz": 60.0988139,
+  "duration_seconds": 69.602039,
+  "exit_mode": 2,
+  "silent": true,
+  "actual_video_read_only": true
+}
