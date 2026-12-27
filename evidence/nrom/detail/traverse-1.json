@@ -1,0 +1,16 @@
+{
+  "refreshes": 610570,
+  "stable_pairs": 305218,
+  "peak_sprites_per_line": 8,
+  "active_views_after_last_door": 302843,
+  "cells_visited": 1098,
+  "cells_with_every_heading": 1098,
+  "cell_heading_pairs": 281088,
+  "missed": 0,
+  "late": 0,
+  "exit": true,
+  "rom_sha256": "c138a71193fcd962caf5d9d2facc1a09ae24724e0087cb42101f9d033d95d6b5",
+  "input_sha256": "eb29ebe7120d5ac1baf4cf5a676893b7c56b727e7918df7535dec35027074aa9",
+  "csv_sha256": "ae5c96274cac9e48f5849411a0ce69c7a7c3c20f8b8d641062bc35fdc99d4e45",
+  "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz"
+}

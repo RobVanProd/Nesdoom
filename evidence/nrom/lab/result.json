@@ -1,0 +1,149 @@
+{
+  "region": "NTSC",
+  "rom_sha256": "c710b2435ee232590d9fc4a22b52e7208315846e01c3124dffaca67716dbb9d3",
+  "input_sha256": {
+    "clear": "7a043c1317c9f1e821ec3c5e6718e35b76f4d2c9b3ab2ac56bcfb455cc8f49c0",
+    "sweeps": "0006a8e7a83e94980ee2eeae7204ef209400fc9101dfd3db7af4edf7fd515f18"
+  },
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "clear": {
+        "refreshes": 980,
+        "stable_pairs": 459,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 384,
+        "changing_scenery": 381,
+        "final": {
+          "mode": 2,
+          "x": 10095,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 83,
+          "ammo": 24,
+          "frags": 2,
+          "doors": 1,
+          "shots": 16,
+          "blocks": 7,
+          "paused": 0
+        },
+        "cold_boot_identical": true
+      },
+      "sweeps": {
+        "refreshes": 2378,
+        "stable_pairs": 1158,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1106,
+        "changing_scenery": 1106,
+        "final": {
+          "mode": 1,
+          "x": 8548,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 27,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      }
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "clear": {
+        "refreshes": 980,
+        "stable_pairs": 459,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 384,
+        "changing_scenery": 381,
+        "final": {
+          "mode": 2,
+          "x": 10095,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 83,
+          "ammo": 24,
+          "frags": 2,
+          "doors": 1,
+          "shots": 16,
+          "blocks": 7,
+          "paused": 0
+        }
+      },
+      "sweeps": {
+        "refreshes": 2378,
+        "stable_pairs": 1158,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1106,
+        "changing_scenery": 1106,
+        "final": {
+          "mode": 1,
+          "x": 8548,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 27,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      }
+    },
+    "Mesen 0.9.9": {
+      "clear": {
+        "refreshes": 980,
+        "stable_pairs": 459,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 384,
+        "changing_scenery": 381,
+        "final": {
+          "mode": 2,
+          "x": 10095,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 83,
+          "ammo": 24,
+          "frags": 2,
+          "doors": 1,
+          "shots": 16,
+          "blocks": 7,
+          "paused": 0
+        }
+      },
+      "sweeps": {
+        "refreshes": 2378,
+        "stable_pairs": 1158,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1106,
+        "changing_scenery": 1106,
+        "final": {
+          "mode": 1,
+          "x": 8548,
+          "y": 6016,
+          "yaw": 0,
+          "hp": 27,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      }
+    }
+  }
+}

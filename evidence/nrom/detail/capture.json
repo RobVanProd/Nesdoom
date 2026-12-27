@@ -1,0 +1,35 @@
+{
+  "refreshes": 4964,
+  "stable_pairs": 2415,
+  "missed": 0,
+  "late": 0,
+  "peak_sprites_per_line": 8,
+  "moving_views": 1929,
+  "changing_scenery": 1926,
+  "final": {
+    "mode": 2,
+    "x": 15236,
+    "y": 10948,
+    "yaw": 64,
+    "hp": 67,
+    "ammo": 28,
+    "frags": 12,
+    "doors": 15,
+    "shots": 12,
+    "blocks": 0,
+    "paused": 0
+  },
+  "rom_sha256": "c138a71193fcd962caf5d9d2facc1a09ae24724e0087cb42101f9d033d95d6b5",
+  "trace_sha256": "fcc2e9e54d1dfcfc710e5b835cde9c02aa1f2384d7b0b8879fbf7363bdacee27",
+  "complete_3d_views": 2265,
+  "rays_checked": 72480,
+  "wall_hits": 65950,
+  "capped": 6530,
+  "wall_or_depth_mismatches": 0,
+  "sha256": {
+    "replay.pad": "bd54ac534ec147e5594d20945a61b52e98c5f957f110547ba68d274070e1a3f9",
+    "trace.csv": "7756a49b99537ad555b46a3e94d5c9a45df0f85bc8a854ed163ffaad88869d73",
+    "raw.rgb": "432e54c834c523f8ecf624c3e936392e9428e92bbf182fa95f447c25dcfd7bbd",
+    "sound.s16": "39918c9d0fcd79a6f9fe17294b1e96afbb1a1f7c06860d2b979762f3a1b2a00d"
+  }
+}

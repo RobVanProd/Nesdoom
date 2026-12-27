@@ -1,0 +1,30 @@
+{
+  "rom_sha256": "9822bebc53b10f561d85ed6e0909ed6da363fd31a496b454d6eeb83584a2a12c",
+  "region": "PAL",
+  "board": "NROM-256",
+  "mirroring": "vertical",
+  "prg_sha256": "0af698e13e31758a961ebefda1a6562a58bf663e553407ca6dcf18ee32761add",
+  "chr_sha256": "8679685eeafb824993ff568c8bbbd5ce9d08c0ac36ed395743000035fb50ca23",
+  "sprite_zero_hit_xy": [
+    80,
+    221
+  ],
+  "playable_sha256": "1a0ddc2b00100097faee6b625c528fe5b895492682fecb81cdfc5aad93166a16",
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matched_gameplay_refreshes": 4832
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matched_gameplay_refreshes": 4832
+    },
+    "Mesen 0.9.9": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matched_gameplay_refreshes": 4832
+    }
+  }
+}

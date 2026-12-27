@@ -9,3 +9,12 @@
 *.o
 *.so
 __pycache__/
+*.prg
+*.chr
+.venv/
+*.s16
+*.rgb
+*.pad
+*.webm
+*.Wad
+*.ZIP

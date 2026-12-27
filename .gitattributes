@@ -1,0 +1,4 @@
+# Preserve the hashes of input movies and measurement exports on all platforms.
+replays/*.fm2 -text linguist-generated=true
+evidence/** -text linguist-generated=true
+docs/heights.svg -text linguist-generated=true

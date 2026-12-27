@@ -1,0 +1,28 @@
+{
+  "refreshes": 59936,
+  "stable_pairs": 29901,
+  "peak_sprites_per_line": 8,
+  "active_views_after_last_door": 27526,
+  "cells_visited": 1098,
+  "cells_with_every_heading": 35,
+  "cell_heading_pairs": 16691,
+  "missed": 0,
+  "late": 0,
+  "exit": true,
+  "rom_sha256": "1a0ddc2b00100097faee6b625c528fe5b895492682fecb81cdfc5aad93166a16",
+  "input_sha256": "0eb1da5508b5a211710def10fd0e963c4435eb378488e3cf9d9425340513ace2",
+  "csv_sha256": "4988a351c2b6b96632b6c60de2442029b60e3d7ba913814963a27a715e31b6d4",
+  "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz",
+  "observer": {
+    "tails": 59803,
+    "completions": 59802,
+    "latest_left_ready": 26614,
+    "latest_right_ready": 25650,
+    "min_ready_to_blank": 4545,
+    "max_tail_duration": 1917,
+    "latest_tail": 33078,
+    "cycles_to_vblank": 169,
+    "latest_nmi_ppu_done": 2240,
+    "cycles_to_ppu_deadline": 317
+  }
+}

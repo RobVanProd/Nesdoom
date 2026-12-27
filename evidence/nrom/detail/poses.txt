@@ -1,0 +1,4 @@
+spawn left 19826 cycles, phase 2 to 3 19815 cycles
+35864576 synthetic poses
+half 0 max 24046 cycles at 12768,5536 yaw 13 doors 0
+half 1 max 24582 cycles at 3072,4288 yaw 88 doors 0

@@ -1,0 +1,448 @@
+; The visible page is unchanged until both halves and the corresponding OAM
+; are ready. PPUCTRL increment 32 streams a complete column at a time.
+initTitle:
+ ; Load colors at the start of vblank. Even during forced blank the
+ ; PPU can show the palette entry under its address on a visible line.
+ lda #$3f
+ sta $2006
+ lda #0
+ sta $2006
+ tax
+: lda titlePalette,x
+ sta $2007
+ inx
+ cpx #16
+ bne :-
+ jsr leavePalette
+ ldx #$20
+ stx $2006
+ sta $2006
+ ldx #4
+ tay
+: sta $2007
+ iny
+ bne :-
+ dex
+ bne :-
+ ; Title data is a list of (high,low,length,tiles...) runs.
+ lda #<titleRuns
+ sta strptr
+ lda #>titleRuns
+ sta strptr+1
+@run:
+ ldy #0
+ lda (strptr),y
+ beq titleDone
+ sta $2006
+ iny
+ lda (strptr),y
+ sta $2006
+ iny
+ lda (strptr),y
+ tax
+: iny
+ lda (strptr),y
+ sta $2007
+ dex
+ bne :-
+ tya
+ sec
+ adc strptr
+ sta strptr
+ bcc @run
+ inc strptr+1
+ jmp @run
+ ; Leave palette space via $3f00 to avoid corrupting the palette on
+ ; early PPUs. Both writes to $2006 are paired.
+leavePalette:
+ lda #$3f
+ sta $2006
+ lda #0
+ sta $2006
+ sta $2006
+ sta $2006
+titleDone:
+ rts
+
+initGame:
+ lda #0
+ sta $2001
+ bit $2002
+ ; The palette fits in the current vblank. The 2 KiB nametable
+ ; clear can then run into the active picture with a black backdrop.
+ lda #$3f
+ sta $2006
+ lda #0
+ sta $2006
+ tax
+: lda palettes,x
+ sta $2007
+ inx
+ cpx #32
+ bne :-
+ jsr leavePalette
+ lda #$20
+ sta $2006
+ lda #0
+ sta $2006
+ ; Both nametables, including attributes, under forced blank.
+ ldx #8
+ ldy #0
+: sta $2007
+ iny
+ bne :-
+ dex
+ bne :-
+ .repeat 2,P
+ lda #$23+4*P
+ sta $2006
+ lda #0
+ sta $2006
+ tax
+: lda dashboard,x
+ sta $2007
+ inx
+ bpl :-
+ lda #$23+4*P
+ sta $2006
+ lda #$f0
+ sta $2006
+ ldx #0
+: lda panelColors,x
+ sta $2007
+ inx
+ cpx #8
+ bne :-
+ .endrepeat
+ lda #$1e
+ sta playMask
+ jsr hideSprites
+ lda #$ff
+ sta target
+ lda #$24
+ sta dest
+ lda #$27
+ sta destAttr
+ lda #$a0
+ sta front
+ rts
+
+; For each half, X is 0 or 16. The 32-byte row pitch and page-aligned
+; buffer guarantee no indexed read crosses a page, even at column 31.
+; On NTSC, the final column of the first burst straddles vblank.
+.macro pushColumns begin, count, lastRows
+ ldy dest
+ .repeat count,I
+ sty $2006
+ lda #$40+begin+I
+ ora half
+ sta $2006
+ .repeat 22,R
+ .if I+1 < count .or R < lastRows
+.ifdef SECTORS
+ lda columns+128*(begin+I)+R,x
+.else
+ lda viewh+32*R+begin+I,x
+.endif
+ sta $2007
+ .endif
+ .endrepeat
+ .endrepeat
+.endmacro
+
+sendHalf:
+ ; If drawing ever overruns, keep the old display for another refresh.
+ ; A set flag at entry might be arbitrarily old. Only accept a fresh hit.
+ bit $2002
+ bvc @hit
+.ifndef SECTORS
+ inc missed
+.endif
+ lda nmic
+: cmp nmic
+ beq :-
+: bit $2002
+ bvs :-
+@hit:
+ bit $2002
+ bvc @hit
+.ifdef SECTORS
+ ; Match the idle border's color emphasis even under forced blank.
+ lda playMask
+ and #$e0
+.else
+ lda #0
+.endif
+ sta $2001
+ lda #5
+ sta proof
+ inc publishing
+ lda #$a4
+ sta $2000
+.ifdef SECTORS
+ ldx copyOffset
+.else
+ ldx half
+.endif
+.ifdef PAL
+ pushColumns 0,10,22
+.else
+ pushColumns 0,11,12
+.endif
+.ifdef SECTORS
+ lda half
+ beq :+
+ ; Update the two enemy banks only when the matching OAM and
+ ; nametable are ready. Restore a possibly interrupted bank selection.
+ lda #4
+ sta $8000
+ lda actorQueued
+ sta $8001
+ lda #5
+ sta $8000
+ lda actorQueued+1
+ sta $8001
+ lda bankSelect
+ sta $8000
+:
+.endif
+ inc publishing
+ lda #6
+ sta proof
+: lda publishing
+ bne :-
+ rts
+
+; Rendering stays disabled across the interrupt. Neither the PPU address
+; nor its vertical increment changes. Finish the last ten tiles of column
+; 10, then stream five more columns, the HUD and the palette selections.
+; The split keeps the pre-vblank burst inside even a PAL lower border.
+finishHalf:
+.ifdef SECTORS
+ ldx copyOffset
+.else
+ ldx half
+.endif
+.ifdef PAL
+ ; PAL has fewer CPU cycles from sprite zero to vblank, but a much
+ ; longer vblank. Complete six full columns before the attribute writes.
+ pushColumns 10,6,22
+.else
+ .repeat 10,R
+.ifdef SECTORS
+ lda columns+128*10+12+R,x
+.else
+ lda viewh+32*(12+R)+10,x
+.endif
+ sta $2007
+ .endrepeat
+ pushColumns 11,5,22
+.endif
+ lda destAttr
+ sta $2006
+ ldx attrOffset
+ lda hudLeft,x
+ sta $2006
+ .repeat 4,I
+ .if I=2
+ lda destAttr
+ sta $2006
+ lda hudRight,x
+ sta $2006
+ .elseif I=1 .or I=3
+ lda destAttr
+ sta $2006
+ .if I=1
+ lda hudLeft,x
+ .else
+ lda hudRight,x
+ .endif
+ clc
+ adc #1
+ sta $2006
+ .endif
+.ifdef SECTORS
+ lda queuedDigits+I,x
+ sta $2007
+ lda queuedDigits+8+I,x
+.else
+ lda digits+I,x
+ sta $2007
+ lda digits+8+I,x
+.endif
+ sta $2007
+ .endrepeat
+ lda front
+ sta $2000
+ .repeat 6,R
+ lda destAttr
+ sta $2006
+ lda #$c0+8*R
+ ora attrOffset
+ sta $2006
+ .repeat 4,C
+ .ifdef SECTORS
+ .if R<2
+ lda queuedUpper+C,x
+ .elseif R=5
+ lda queuedLower+C,x
+ .else
+ lda queuedColors+C,x
+ .endif
+ .else
+ .if R<2
+ lda upperColors+C,x
+ .elseif R=5
+ lda lowerColors+C,x
+ .else
+ lda colors+C,x
+ .endif
+ .endif
+ sta $2007
+ .endrepeat
+ .endrepeat
+ rts
+hudLeft: .byte 3,0,0,0,20
+hudRight:.byte 10,0,0,0,27
+
+nmi:
+ pha
+ txa
+ pha
+ tya
+ pha
+ lda front
+ and #$10
+ bne @title
+ lda publishing
+ beq @dma
+ cmp #2
+ beq @finish
+ inc late
+ jmp @input
+@finish:
+ jsr finishHalf
+ lda half
+ beq @dma
+ lda front
+ eor #1
+ sta front
+ lda dest
+ eor #4
+ sta dest
+ ora #3
+ sta destAttr
+ ; A brief red emphasis on damage. Latch it at the page flip so both
+ ; refreshes of a view are identical, including on pause and restart.
+ lda #$1e
+.ifdef SECTORS
+ ldx pendingOam
+ stx visibleOam
+ ldx pendingPause
+ bne :+
+ ldx pendingHurt
+.else
+ ldx paused
+ bne :+
+ ldx hurt
+.endif
+ cpx #7
+ bcc :+
+ lda #damageMask
+: sta playMask
+ inc pubtick
+ bne @dma
+ inc pub_hi
+@dma:
+ lda #0
+ sta $2003
+.ifdef SECTORS
+ lda visibleOam
+.else
+ lda #2
+.endif
+ sta $4014
+ ldx playMask
+ bne @scroll
+@title:
+ ldx #$0a
+@scroll:
+ bit $2002
+ lda #0
+ sta $2005
+ sta $2005
+ lda front
+ sta $2000
+ stx $2001
+ lda #7
+ sta proof
+ lda #0
+ sta publishing
+.ifdef SECTORS
+ ; Arm an early wakeup. The actual transfer is still synchronized
+ ; against an opaque sprite-zero pixel, independent of IRQ revision.
+ lda mode
+ beq :+
+ lda #218
+ sta $c000
+ sta $c001
+ sta $e001
+:
+.endif
+@input:
+.ifdef SECTORS
+ lda keys
+ pha
+ lda pressed
+ pha
+ lda physical
+ sta keys
+.endif
+.ifdef DIAGNOSTIC
+ jsr testInput
+.else
+ jsr joy
+.endif
+ jsr audio
+ ldx inputWrite
+ lda keys
+ sta keyQueue,x
+ lda pressed
+ sta pressQueue,x
+ inx
+ txa
+ and #queueMask
+ sta inputWrite
+.ifdef SECTORS
+ ; A zero difference after writing is an overrun, not an empty queue.
+ ldy mode
+ beq @stored
+ sec
+ sbc inputRead
+ and #queueMask
+ bne :+
+ inc cpuFault
+: cmp maxLag
+ bcc @stored
+ sta maxLag
+@stored:
+ lda keys
+ sta physical
+ pla
+ sta pressed
+ pla
+ sta keys
+.endif
+
+ inc nmic
+ bne :+
+ inc nmi_hi
+: pla
+ tay
+ pla
+ tax
+ pla
+.ifndef SECTORS
+irq:
+.endif
+ rti

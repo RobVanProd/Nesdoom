@@ -1,0 +1,634 @@
+{
+  "region": "NTSC",
+  "rom_sha256": "c138a71193fcd962caf5d9d2facc1a09ae24724e0087cb42101f9d033d95d6b5",
+  "input_sha256": {
+    "tour": "c894594a25faa1af5f3e535631c040304195d83b0bac7381520a910831aba329",
+    "stress": "918a1787273d8ea973cb82431c88a39621cbc1e49c2fca037dfa654e5cc2c1fd",
+    "showcase": "bd54ac534ec147e5594d20945a61b52e98c5f957f110547ba68d274070e1a3f9",
+    "pause": "ddc5eafc4206c07ea9c80c710dd7089f124afbae072712bba66a8ce8844fc0d4",
+    "neutral": "d5f4c7c518c96a231eeb3e0eb0dbcee8db55aeaddad3517f9b333c4643ca1257",
+    "wall": "46e7ba980585f07b59f6b22aaf1a09d83f6737b434df4a4be807994d5ef7727e",
+    "restart": "394908589151b525e2a3a5d14403de26e2baa556dfe0eb32a56bdc1240476b13",
+    "reset": "c85daf32fff8d8248d46e85fa328bbbdd248e0a06c6324f8ceae0ccd6d9695b5",
+    "sound": "bb908363a75854c1854ec7bb3ad59ea1dc32f109414d17d05dacf59c424e28de"
+  },
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "tour": {
+        "refreshes": 2268,
+        "stable_pairs": 1088,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 972,
+        "changing_scenery": 972,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10523,
+          "yaw": 64,
+          "hp": 87,
+          "ammo": 0,
+          "frags": 2,
+          "doors": 14,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        },
+        "cold_boot_identical": true
+      },
+      "stress": {
+        "refreshes": 7378,
+        "stable_pairs": 3643,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 3525,
+        "changing_scenery": 3511,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10506,
+          "yaw": 64,
+          "hp": 59,
+          "ammo": 0,
+          "frags": 1,
+          "doors": 13,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "showcase": {
+        "refreshes": 4964,
+        "stable_pairs": 2415,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1929,
+        "changing_scenery": 1926,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10948,
+          "yaw": 64,
+          "hp": 67,
+          "ammo": 28,
+          "frags": 12,
+          "doors": 15,
+          "shots": 12,
+          "blocks": 0,
+          "paused": 0
+        },
+        "cold_boot_identical": true
+      },
+      "pause": {
+        "refreshes": 854,
+        "stable_pairs": 360,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 155,
+        "changing_scenery": 155,
+        "final": {
+          "mode": 1,
+          "x": 5240,
+          "y": 4998,
+          "yaw": 148,
+          "hp": 91,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "neutral": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "wall": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 11,
+        "changing_scenery": 11,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6902,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 158,
+          "paused": 0
+        }
+      },
+      "restart": {
+        "refreshes": 2798,
+        "stable_pairs": 1353,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 147,
+        "changing_scenery": 147,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "reset": {
+        "refreshes": 214,
+        "stable_pairs": 16,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 14,
+        "changing_scenery": 14,
+        "final": {
+          "mode": 0,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "sound": {
+        "refreshes": 346,
+        "stable_pairs": 127,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 37,
+          "frags": 0,
+          "doors": 0,
+          "shots": 3,
+          "blocks": 0,
+          "paused": 0
+        },
+        "audio_peaks": [
+          13690,
+          17,
+          13686
+        ]
+      }
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "tour": {
+        "refreshes": 2268,
+        "stable_pairs": 1088,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 972,
+        "changing_scenery": 972,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10523,
+          "yaw": 64,
+          "hp": 87,
+          "ammo": 0,
+          "frags": 2,
+          "doors": 14,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "stress": {
+        "refreshes": 7378,
+        "stable_pairs": 3643,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 3525,
+        "changing_scenery": 3511,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10506,
+          "yaw": 64,
+          "hp": 59,
+          "ammo": 0,
+          "frags": 1,
+          "doors": 13,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "showcase": {
+        "refreshes": 4964,
+        "stable_pairs": 2415,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1929,
+        "changing_scenery": 1926,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10948,
+          "yaw": 64,
+          "hp": 67,
+          "ammo": 28,
+          "frags": 12,
+          "doors": 15,
+          "shots": 12,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "pause": {
+        "refreshes": 854,
+        "stable_pairs": 360,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 155,
+        "changing_scenery": 155,
+        "final": {
+          "mode": 1,
+          "x": 5240,
+          "y": 4998,
+          "yaw": 148,
+          "hp": 91,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "neutral": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "wall": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 11,
+        "changing_scenery": 11,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6902,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 158,
+          "paused": 0
+        }
+      },
+      "restart": {
+        "refreshes": 2798,
+        "stable_pairs": 1353,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 147,
+        "changing_scenery": 147,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "reset": {
+        "refreshes": 214,
+        "stable_pairs": 16,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 14,
+        "changing_scenery": 14,
+        "final": {
+          "mode": 0,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "sound": {
+        "refreshes": 346,
+        "stable_pairs": 127,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 37,
+          "frags": 0,
+          "doors": 0,
+          "shots": 3,
+          "blocks": 0,
+          "paused": 0
+        },
+        "audio_peaks": [
+          10603,
+          0,
+          11289
+        ]
+      }
+    },
+    "Mesen 0.9.9": {
+      "tour": {
+        "refreshes": 2268,
+        "stable_pairs": 1088,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 972,
+        "changing_scenery": 972,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10523,
+          "yaw": 64,
+          "hp": 87,
+          "ammo": 0,
+          "frags": 2,
+          "doors": 14,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "stress": {
+        "refreshes": 7378,
+        "stable_pairs": 3643,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 3525,
+        "changing_scenery": 3511,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10506,
+          "yaw": 64,
+          "hp": 59,
+          "ammo": 0,
+          "frags": 1,
+          "doors": 13,
+          "shots": 40,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "showcase": {
+        "refreshes": 4964,
+        "stable_pairs": 2415,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 1929,
+        "changing_scenery": 1926,
+        "final": {
+          "mode": 2,
+          "x": 15236,
+          "y": 10948,
+          "yaw": 64,
+          "hp": 67,
+          "ammo": 28,
+          "frags": 12,
+          "doors": 15,
+          "shots": 12,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "pause": {
+        "refreshes": 854,
+        "stable_pairs": 360,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 155,
+        "changing_scenery": 155,
+        "final": {
+          "mode": 1,
+          "x": 5240,
+          "y": 4998,
+          "yaw": 148,
+          "hp": 91,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "neutral": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "wall": {
+        "refreshes": 311,
+        "stable_pairs": 110,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 11,
+        "changing_scenery": 11,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6902,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 158,
+          "paused": 0
+        }
+      },
+      "restart": {
+        "refreshes": 2798,
+        "stable_pairs": 1353,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 147,
+        "changing_scenery": 147,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "reset": {
+        "refreshes": 214,
+        "stable_pairs": 16,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 14,
+        "changing_scenery": 14,
+        "final": {
+          "mode": 0,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "paused": 0
+        }
+      },
+      "sound": {
+        "refreshes": 346,
+        "stable_pairs": 127,
+        "missed": 0,
+        "late": 0,
+        "peak_sprites_per_line": 8,
+        "moving_views": 0,
+        "changing_scenery": 0,
+        "final": {
+          "mode": 1,
+          "x": 7552,
+          "y": 6528,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 37,
+          "frags": 0,
+          "doors": 0,
+          "shots": 3,
+          "blocks": 0,
+          "paused": 0
+        },
+        "audio_peaks": [
+          15742,
+          0,
+          15665
+        ]
+      }
+    }
+  }
+}

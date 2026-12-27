@@ -1,63 +1,85 @@
-# Nesdoom: E1M1 on a stock NTSC NES
+# Nesdoom · Hangar on the NES
 
-A playable native 6502 demake of **Hangar**, the first map from DOOM. Load the generated iNES cartridge in an NES emulator: **Start** to enter, **Up/Down** to walk/back up, **Left/Right** to turn, **A** to fire, **B** to use a nearby door or the level exit. **Start** also restarts after a clear or death. Silent by design.
+A playable 6502 demake of **E1M1, Hangar**, built from the shareware DOOM map. Walk up the computer-room stairs, fight guards above and below you, open the four doors, ride the secret lift and reach the exit. The cartridge also plays an NES arrangement of the level music.
 
-**Claim:** a stock NES configuration can run *this reduced, interactive E1M1* at one simulation and scene upload per NTSC refresh on the tested routes. It is not a DOS executable port, cannot load arbitrary WADs, and does not validate any third party's footage. No physical console was available.
+**The renderer is new NES code.** It uses the level’s lines, sector floors and ceilings, including diagonal walls. A build tool turns the map and assets into cartridge data. During play the NES CPU moves the player and enemies, handles collisions, projects the geometry and selects tiles and sprites. The MMC3 cartridge provides banking, RAM and a scanline interrupt. There is no second processor or video player.
 
-## What actually runs on the cartridge?
+[Build](#build) · [Controls](#controls) · [Renderer](docs/ENGINE.md) · [Recording](docs/VIDEO.md) · [Reproduce the tests](docs/VERIFY.md) · [Console checklist](docs/BOARD.md)
 
-* Mapper 0 / NROM-256: 32 KiB PRG ROM and 8 KiB CHR ROM. No mapper CPU, expansion RAM or host renderer. All mutable game state fits in the NES's internal 2 KiB plus the PPU's internal memory. Standard PPU scrolling, CHR and sprite DMA are used.
-* Each tick reads controller port 1, integrates fixed-point player position and yaw, blocks collisions against the map, updates four switchable door regions, checks hits against living enemies, and computes wall visibility and depth from the new viewpoint. Projection casts 16 new wall rays, each covering two eight-pixel tile columns, capped at 32 grid crossings. The 256 x 128 playfield has a coarse horizontal projection; this is not 256 independent wall rays. Floor samples in the lowest three tile rows move with the actual camera in world space. Hiding the lower overscan/border area provides time to stream the view to the PPU; there is no video decoder or stored frame sequence.
-* The build converter reads the user's **shareware v1.9 E1M1** (467 vertices, 475 linedefs, 85 sector records, 138 things). Its one-sided boundaries become a 75 x 47 grid with 64 source units per cell; 1,098 open/door cells are connected. Player spawn and orientation, four doors, exit line location and 12 nearby enemy placements come from the map. Menu logo, pistol, enemy shapes, four reduced wall texture composites, and floor pattern come from supplied WAD art. All CPU rendering, controls and game rules here are newly written.
-* Geometry is flattened and snapped: no sector heights, true slopes/stairs, BSP, lifts, scripted original specials, all original objects, original enemy AI, original textures in full perspective, sound, or later levels. Enemies are stationary targets with line-of-sight/short-range damage; their silhouette uses three sprite scales. Wall shading uses pattern tiles rather than Doom's original texture column renderer. Expect coarse edges, simplified visibility, and occasional unchanged pictures during small camera movements.
+## Watch the height change
 
-## Build it yourself
+In the [controller replay](verify/sector_route.py), seven 16-unit steps take the player's feet from −8 to +104 and the camera from +32 to +144. From the third step the guards are 48 units below you. Higher up the stairs, two guards stand 32 units above you. Turn around on the landing and look back down.
 
-Requirements: Python 3, Pillow (this build used **13.0.0**), GNU Make, [cc65](https://github.com/cc65/cc65) tools ca65 and ld65 (tested commit 568b49d4794efd9e65b376452a2ea2883dde4363). Use your own shareware DOOM1.WAD: expected SHA-256 **1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771**. The original DOS files, WAD, music, generated assets and ROM are not committed. DOOM and its game data belong to their respective owners.
+The lift is the clearest test. From refresh 5,927 through 6,000, **X, Y, facing and tilt stay fixed**. The moving floor carries the player up 152 map units. The guard opposite stays at −48 and disappears behind the rising lip.
 
-From the repository root:
+![Measured heights from the displayed pages of the NTSC replay. Seven steps raise the eye 112 units, the first door opens 72 units and the lift rises 152 units.](docs/heights.svg)
+
+The first plot samples each settled tread. The other two use time. [Read the 2,492 displayed views](evidence/mmc3/ntsc/views.csv) or [check the pixels before annotation](evidence/mmc3/ntsc/capture.json). The video’s diagrams and controller indicator are added beside the capture. The ROM draws the entire game window and HUD.
+
+## Build
+
+Use GNU Make, Python 3.12, [ca65 and ld65](https://github.com/cc65/cc65) on your PATH, and your own **shareware DOOM1.WAD v1.9**. A ZIP containing the WAD, including a nested directory, also works. On Linux, `sh verify/tools.sh asm` can build the [tested assembler and linker](docs/VERIFY.md#tools) under `build/tools`.
+
 ```sh
-make WAD=/path/to/DOOM1.WAD
-# An owner-provided ZIP containing DOOM1.WAD is also accepted.
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export PATH="$PWD/build/tools:$PATH"
+export WAD=/path/to/DOOM1.WAD
+make
 sha256sum build/Nesdoom.nes
 ```
-Verified ROM: **d97157c40204d4772c80a89213c274f822a03a86eee540407d8f7220d850d2bd**, 40,976 bytes. The clean source needs no commercially distributed binary to inspect, but does require the specified WAD to reproduce this exact cartridge. No DOS source/executable, known soundtrack or additional network assets are linked into it.
 
-## Proof, replay and independent tests
+Replace the WAD path with your local file, for example `export WAD=/path/to/doom-box.zip`. Run make from the repository root. The default build writes **`build/Nesdoom.nes`** and an identical copy in `build/sectors/`. Open the complete image in a mapper 4 emulator with normal CPU timing and sprite limits.
 
-**Measured:** Nestopia reported 60.09881390 Hz. The 2,268-frame boot-to-clear replay produced 2,265 NMIs after initialization, 2,265 updates and 2,265 publications; none missed. Of 1,944 moving-camera ticks, 1,924 changed scenery pixels even with the gun, crosshair and HUD masked out. The longest stretch was 1,185 consecutive changing transitions (19.7 s). The 7,378-frame stress run also dropped no publications, though 6,555/7,053 moving-camera ticks changed that masked region. Two fresh Nestopia runs matched state and picture for every frame. FCEUmm independently reached the same clear with health 83, 40 shots, one frag, three opened doors and the exact same position and heading. A separate backward-input test registered 158 blocked attempts and no displacement across its final 100 frames. Worst observed end-of-upload margin on the recorded tour was only 502 CPU cycles.
+| Target | Output under `build/` |
+| --- | --- |
+| `make` | NTSC game, `Nesdoom.nes` |
+| `make sectors-pal` | PAL game, `sectors-pal/Nesdoom.nes` |
+| `make replays` | `Hangar.fm2` and `Hangar-29.fm2` alongside each region’s game |
+| `make sectors-test sectors-test-pal` | [Self-running TV checks](docs/BOARD.md) in `sectors-test/` and `sectors-test-pal/` |
+| `make chips` | Headerless PRG and CHR images for both regions |
+| `make check-map` | Exhaustive host check of the horizontal portal traversal |
+| `make lab` | Original [Sector Nine test range](docs/NROM.md) with no WAD required |
 
-See [measured results](evidence/results.json). The tour is a controller byte stream only, generated by [route.py](verify/route.py); it is not embedded in the ROM. Interact differently and the world changes accordingly. The [headless frontend](verify/headless.c) passes input to a genuine libretro emulator, hashes its video callback, and **only reads** state from its exposed NES system RAM. It cannot move the player by editing memory. The capture is a continuous cold power-on through level clear, not a cut scene.
+Download the [verified input movies](replays/) or generate them locally. Use the matching regional ROM and movie in FCEUX with **New PPU**. Select the game, then play the movie from power-on. The short replay clears the level with 19 kills. The longer route clears all 29 enemies. Only the separate diagnostic ROM drives itself.
 
-Build the two open-source cores locally. Commits tested:
-- [Nestopia UE](https://github.com/libretro/nestopia) d071ee07c39b5501bb7de5122beae05e11649fc6
-- [FCEUmm](https://github.com/libretro/libretro-fceumm) b931a1e327064cd62df9f46ef9263172b8f58ef5
+## Controls
 
-```sh
-mkdir -p deps build
-git clone https://github.com/libretro/nestopia deps/nestopia
-git -C deps/nestopia checkout d071ee07c39b5501bb7de5122beae05e11649fc6
-git clone https://github.com/libretro/libretro-fceumm deps/fceumm
-git -C deps/fceumm checkout b931a1e327064cd62df9f46ef9263172b8f58ef5
-make -C deps/nestopia/libretro -j4
-make -C deps/fceumm -j4
-INC=deps/nestopia/libretro/libretro-common/include
-cc -std=c99 -O2 -I"$INC" verify/headless.c "$PWD/deps/nestopia/libretro/nestopia_libretro.so" -o build/nestopia-check
-cc -std=c99 -O2 -I"$INC" verify/headless.c "$PWD/deps/fceumm/fceumm_libretro.so" -o build/fceumm-check
-make verify WAD=/path/to/DOOM1.WAD FRONTEND=build/nestopia-check OTHER_FRONTEND=build/fceumm-check
-```
+| Controller 1 | Action |
+| --- | --- |
+| Start | Enter, pause on the automap, resume, or restart after death or exit |
+| Up / Down | Walk forward / back up |
+| Left / Right | Turn |
+| Hold B with the D-pad | Run or turn faster |
+| Tap B with the D-pad released | Use the facing door at `B //` or the exit at `B GO` |
+| A | Fire the pistol with vertical auto-aim |
+| Select + Up / Down | Look up / down by shifting the horizon. Release Select to level out |
+| Tap Select in play | Cycle music and effects, effects alone, and silence |
 
-The fresh-boot test checks a clear, three open doors on the tour, a confirmed hit, health loss and deterministic frame-for-frame core output. Separate inputs verify no-input stability, solid-wall collision and hardware reset. The stress route adds 360° sweeps at seven locations. These are tested routes, **not** an exhaustive bound on every legal trajectory. Different cores can have different palette, power-on RAM contents and first-NMI alignment. For the second core compare the final game state and cadence, not screenshot hashes. For pixel change counts, scenery_hash excludes the gun/crosshair screen-space region as well as the HUD.
+## What was tested
 
-Record an uncut movie from the first core with the native pixels (nearest-neighbor enlargement only):
-```sh
-build/nestopia-check build/Nesdoom.nes build/tour.pad build/capture.csv - | \
-  ffmpeg -f rawvideo -pix_fmt rgb24 -s 256x240 -framerate 60098814/1000000 -i - \
-  -an -vf 'scale=768:720:flags=neighbor' -c:v libx264 -preset veryfast -crf 17 \
-  -pix_fmt yuv420p -movflags +faststart Nesdoom-boot-and-play.mp4
-```
-There is **no audio stream** or copied DOOM music. The honest limitation is movement granularity: publishing 60.10 new views/s does not mean every pair of neighboring frames differs. See the counted comparisons and longest uninterrupted streak in the JSON.
+**Emulator-validated. A physical console test is still open.** The NTSC recording uses Nestopia 2.0.0 at 60.0988 Hz. It averaged **19.225 completed gameplay views per second** on this route. A view took two to seven refreshes in the capture. Repeated turns in a particularly dense [staircase stress test](evidence/mmc3/ntsc/overlook.json) averaged 8.16 views/s and occasionally took nine refreshes. The controller is polled every refresh, including while the CPU draws. Some views repeat when nothing moves.
 
-## Optional cycle observer
+| Hardware target | Configuration |
+| --- | --- |
+| NES | Standard NTSC 2A03 / 2C02 or PAL 2A07 / 2C07, normal clock |
+| Cartridge | NES 2.0, MMC3 mapper 4, vertical mirroring |
+| Memory | 512 KiB PRG ROM, 16 KiB CHR ROM, 8 KiB volatile cartridge RAM, 2 KiB internal CPU RAM |
+| Picture | 256 × 240 output, 256 × 176 play area, 32 independently projected strips, 8 sprites per scanline |
 
-The ROM also writes phase numbers to reserved RAM $004A: 1=frame logic entry, 2=before walls/floor, 3=before sprites, 4=ready/wait for sprite zero, 5=begin PPU publish, 6=end PPU publish. Nestopia's optional [one-line RAM write observer](verify/nestopia-cycle-observer.patch) logs that phase and its emulated CPU cycle within the frame; it does not alter the emulated machine. Use an **unmodified** core for the acceptance run and movie. See [timing notes](evidence/timing.json); host speed is not an NES benchmark. No physical-cartridge or PAL result is claimed.
+The [NTSC](evidence/mmc3/ntsc/result.json) and [PAL](evidence/mmc3/pal/result.json) tests cover 11 controller routes on Nestopia, FCEUmm and Mesen. FCEUX separately played the four FM2 movies. The [timing check](docs/VERIFY.md#timing) measures when PPU writes finish. The [hardware checklist](docs/BOARD.md) includes a diagnostic cartridge and a place to record a bench result.
+
+## Scope and provenance
+
+The earlier [mapper 0 versions](docs/NROM.md) use a flattened grid and remain buildable. The default build uses a convex portal traversal, variable-height sectors and a sampled collision map. Both engines are project-specific 6502 implementations. Neither id’s DOOM engine nor the Wolfenstein 3D engine is linked.
+
+This is one adapted level. Expect 8-pixel strips, stepped projection, reduced textures, up to two visible world actors at once, a single weapon, simplified enemy behavior and a subset of map actions. The game has one floor and ceiling per sector. Looking vertically is a horizon shift. Independent eye height drives the perspective on steps, falls and moving floors. The converter targets this particular IWAD.
+
+| SHA-256 | Digest |
+| --- | --- |
+| Input DOOM1.WAD | `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771` |
+| NTSC, 540,688 bytes | `31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408` |
+| PAL, 540,688 bytes | `14f8edc50784b7a2f22e99432a8b6067afb83dffe8da50b2dee79dc861405f16` |
+
+The source distribution excludes the IWAD, DOS files, generated graphics, music data, ROMs and video. DOOM and its game data belong to their respective owners. Build locally with your own copy.

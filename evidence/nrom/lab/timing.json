@@ -1,0 +1,34 @@
+{
+  "rom_sha256": "c710b2435ee232590d9fc4a22b52e7208315846e01c3124dffaca67716dbb9d3",
+  "cycle_reference": "NTSC vblank start",
+  "frame_cycles": 29780,
+  "ppu_deadline": 2273,
+  "routes": {
+    "clear": {
+      "clean_trace_identical": true,
+      "tails": 919,
+      "completions": 918,
+      "latest_left_ready": 24755,
+      "latest_right_ready": 25638,
+      "min_ready_to_blank": 1913,
+      "max_tail_duration": 2026,
+      "latest_tail": 29580,
+      "cycles_to_vblank": 200,
+      "latest_nmi_ppu_done": 2130,
+      "cycles_to_ppu_deadline": 143
+    },
+    "sweeps": {
+      "clean_trace_identical": true,
+      "tails": 2317,
+      "completions": 2316,
+      "latest_left_ready": 25117,
+      "latest_right_ready": 26746,
+      "min_ready_to_blank": 807,
+      "max_tail_duration": 2026,
+      "latest_tail": 29580,
+      "cycles_to_vblank": 200,
+      "latest_nmi_ppu_done": 2132,
+      "cycles_to_ppu_deadline": 141
+    }
+  }
+}

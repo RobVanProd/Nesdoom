@@ -1,0 +1,3 @@
+-r ../requirements.txt
+# Extra package for measuring raw video and preparing the annotated cuts.
+numpy==2.3.5

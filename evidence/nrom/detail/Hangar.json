@@ -1,0 +1,25 @@
+{
+  "frames_checked": 4956,
+  "rom_sha256": "c138a71193fcd962caf5d9d2facc1a09ae24724e0087cb42101f9d033d95d6b5",
+  "fm2_sha256": "c6a8be17e0ce29eb80ed13edafde297befca16c1000b02df32d4da2d09270872",
+  "state_matches": true,
+  "final": {
+    "frame": 4963,
+    "mode": 2,
+    "keys": 0,
+    "x": 15236,
+    "y": 10948,
+    "yaw": 64,
+    "hp": 67,
+    "ammo": 28,
+    "frags": 12,
+    "doors": 15,
+    "shots": 12,
+    "blocks": 0,
+    "late": 0,
+    "missed": 0,
+    "pub": 2415,
+    "paused": 0,
+    "busy": 2
+  }
+}

@@ -4,16 +4,74 @@ LD65 ?= ld65
 BUILD ?= build
 WAD ?= DOOM1.WAD
 
-.PHONY: all verify
-all: $(BUILD)/Nesdoom.nes
+# All variants get independent tables, a symbol file and a linker map.
+# Regenerate them on every build to prevent mixing IWADs or regions.
+MMC3 = sectors sectors-pal sectors-test sectors-test-pal
+NROM = detail pal lab classic testcart testcart-pal
+CARTS = $(MMC3) $(NROM)
+DIAGS = sectors-test sectors-test-pal testcart testcart-pal
+FRONTENDS = $(foreach v,FRONTEND OTHER_FRONTEND THIRD_FRONTEND,$(if $($(v)),"$($(v))"))
+.PHONY: all $(CARTS) verify $(addprefix verify-,$(CARTS))
+.PHONY: replays chips nrom-replays nrom-chips check-map
 
-$(BUILD)/tables.inc: $(WAD) src/convert.py
-	mkdir -p "$(BUILD)"
-	$(PYTHON) src/convert.py "$(WAD)" "$(BUILD)"
+all: sectors
+	cp "$(BUILD)/sectors/Nesdoom.nes" "$(BUILD)/Nesdoom.nes"
 
-$(BUILD)/Nesdoom.nes: $(BUILD)/tables.inc src/game.s src/cart.cfg
-	$(CA65) -I "$(BUILD)" --bin-include-dir "$(BUILD)" --debug-info -o "$(BUILD)/game.o" src/game.s
-	$(LD65) -C src/cart.cfg -m "$(BUILD)/game.map" -Ln "$(BUILD)/game.lbl" -o "$@" "$(BUILD)/game.o"
+$(CARTS): DIR = $(BUILD)/$@
+$(CARTS): REGION = $(if $(filter pal %-pal,$@),-D PAL)
+$(CARTS): TEST = $(if $(filter $(DIAGS),$@),-D DIAGNOSTIC)
+$(CARTS): IS_MMC3 = $(filter $(MMC3),$@)
+$(CARTS): SRC = $(if $(IS_MMC3),src/portals/main.s,$(if $(filter classic,$@),src/game.s,src/detail.s))
+$(CARTS): CONFIG = $(if $(IS_MMC3),src/portals/cart.cfg,src/cart.cfg)
+$(CARTS): DEFINES = $(if $(IS_MMC3),-D SECTORS,$(if $(filter-out classic,$@),-D DETAIL))
+$(CARTS):
+	mkdir -p "$(DIR)"
+	$(if $(IS_MMC3),\
+		$(PYTHON) src/build_sectors.py "$(WAD)" "$(DIR)",\
+		$(PYTHON) src/convert.py $(if $(filter lab,$@),--lab,"$(WAD)") "$(DIR)" $(if $(filter-out classic,$@),--detail))
+	$(if $(TEST),$(PYTHON) verify/testcart.py "$(DIR)" --generate)
+	$(CA65) $(DEFINES) $(REGION) $(TEST) -I src -I "$(DIR)" --bin-include-dir "$(DIR)" \
+		-g -o "$(DIR)/game.o" $(SRC)
+	$(LD65) -C $(CONFIG) -m "$(DIR)/game.map" -Ln "$(DIR)/game.lbl" \
+		-o "$(DIR)/Nesdoom.nes" "$(DIR)/game.o"
 
-verify: all
-	$(PYTHON) verify/validation.py "$(BUILD)" "$(FRONTEND)" $(if $(OTHER_FRONTEND),"$(OTHER_FRONTEND)")
+verify: verify-sectors
+verify-sectors: sectors
+verify-sectors-pal: sectors-pal
+verify-sectors verify-sectors-pal:
+	$(PYTHON) verify/sector_verify.py "$(BUILD)/$<" $(FRONTENDS)
+
+verify-detail: detail
+verify-pal: pal
+verify-lab: lab
+verify-detail verify-pal verify-lab:
+	$(PYTHON) verify/detail.py "$(BUILD)/$<" $(FRONTENDS)
+
+verify-classic: classic
+	$(PYTHON) verify/validation.py "$(BUILD)/classic" "$(FRONTEND)" $(if $(OTHER_FRONTEND),"$(OTHER_FRONTEND)")
+
+verify-testcart: testcart detail
+verify-testcart-pal: testcart-pal pal
+verify-sectors-test: sectors-test sectors
+verify-sectors-test-pal: sectors-test-pal sectors-pal
+$(addprefix verify-,$(DIAGS)):
+	$(PYTHON) verify/testcart.py "$(BUILD)/$<" $(FRONTENDS)
+
+# Hardware-independent check of every walk position and all 256 headings.
+check-map: sectors
+	$(CC) -std=c11 -Wall -O3 $(OPENMP) verify/portal_check.c -o "$(BUILD)/portal-check"
+	"$(BUILD)/portal-check" "$(BUILD)/sectors/Nesdoom.nes"
+
+replays: sectors sectors-pal
+nrom-replays: detail pal
+replays nrom-replays:
+	$(PYTHON) verify/fm2.py "$(BUILD)/$</Nesdoom.nes" "$(BUILD)/$</Hangar.fm2"
+	$(PYTHON) verify/fm2.py "$(BUILD)/$(word 2,$^)/Nesdoom.nes" "$(BUILD)/$(word 2,$^)/Hangar.fm2"
+	$(if $(filter replays,$@),$(PYTHON) verify/fm2.py "$(BUILD)/sectors/Nesdoom.nes" "$(BUILD)/sectors/Hangar-29.fm2" --full)
+	$(if $(filter replays,$@),$(PYTHON) verify/fm2.py "$(BUILD)/sectors-pal/Nesdoom.nes" "$(BUILD)/sectors-pal/Hangar-29.fm2" --full)
+
+chips: sectors sectors-pal
+nrom-chips: detail pal
+chips nrom-chips:
+	$(PYTHON) verify/cartridge.py "$(BUILD)/$</Nesdoom.nes" --split
+	$(PYTHON) verify/cartridge.py "$(BUILD)/$(word 2,$^)/Nesdoom.nes" --split

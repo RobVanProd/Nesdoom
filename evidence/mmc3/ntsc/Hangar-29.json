@@ -1,0 +1,20 @@
+{
+  "name": "Hangar-29.mp4",
+  "sha256": "9fbc1b549e20298ac1e89aba84ebd6037abe34908de02a115cef187d8c60b1a4",
+  "seconds": 172.36613,
+  "frame_rate": 60.098813990076245,
+  "dimensions": [
+    1024,
+    960
+  ],
+  "frames_compared": 10359,
+  "mean_rgb_error": 1.9323,
+  "worst_frame_mean_rgb_error": 5.9814,
+  "audio_correlation": 0.998952,
+  "intervals_from_source_refreshes": [
+    [
+      0,
+      10359
+    ]
+  ]
+}

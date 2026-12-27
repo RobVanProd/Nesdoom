@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="498" viewBox="0 0 1500 498" role="img" aria-labelledby="title desc">
+<title id="title">Hangar heights measured on displayed NES pages</title>
+<desc id="desc">Seven steps raise the eye from 32 to 144. The first door opens from 0 to 72 and permits passage at 56. The lift raises the eye from -8 to 144 without a turn or tilt.</desc>
+<rect width="1500" height="498" fill="#0b1014"/>
+<g font-family="Liberation Sans, Arial, sans-serif">
+<text x="32.0" y="46.0" font-size="31" fill="#f4f3ed" font-weight="700" text-anchor="start">E1M1   /   Height in map units</text>
+<path d="M791.0 36.0L829.0 36.0" stroke="#77e6da" stroke-width="4"/>
+<text x="842.0" y="43.0" font-size="22" fill="#77e6da" font-weight="700" text-anchor="start">Camera</text>
+<path d="M977.0 36.0L1015.0 36.0" stroke="#ffb849" stroke-width="4"/>
+<text x="1028.0" y="43.0" font-size="22" fill="#ffb849" font-weight="700" text-anchor="start">Floor or door</text>
+<path d="M1224.0 36.0L1262.0 36.0" stroke="#ff8c74" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="1275.0" y="43.0" font-size="22" fill="#ff8c74" font-weight="700" text-anchor="start">Minimum opening</text>
+<rect x="22" y="77" width="474" height="399" rx="10" fill="#151e24"/>
+<text x="47.0" y="123.0" font-size="33" fill="#f4f3ed" font-weight="700" text-anchor="start">Seven steps</text>
+<text x="47.0" y="157.0" font-size="21" fill="#b4c3ce" font-weight="400" text-anchor="start">The eye rises 112 units in seven steps</text>
+<path d="M93.0 395.0L465.0 395.0" stroke="#33434d" stroke-width="1"/>
+<text x="79.0" y="402.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">−8</text>
+<path d="M93.0 343.2L465.0 343.2" stroke="#33434d" stroke-width="1"/>
+<text x="79.0" y="350.2" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">32</text>
+<path d="M93.0 291.3L465.0 291.3" stroke="#33434d" stroke-width="1"/>
+<text x="79.0" y="298.3" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">72</text>
+<path d="M93.0 249.8L465.0 249.8" stroke="#33434d" stroke-width="1"/>
+<text x="79.0" y="256.8" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">104</text>
+<path d="M93.0 198.0L465.0 198.0" stroke="#33434d" stroke-width="1"/>
+<text x="79.0" y="205.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">144</text>
+<text x="93.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="start">Lower floor</text>
+<text x="465.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">Upper landing</text>
+<path d="M93.0 395.0H146.1V374.3H199.3V353.5H252.4V332.8H305.6V312.1H358.7V291.3H411.9V270.6H465.0V249.8" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="93.0" cy="395.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="146.1" cy="374.3" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="199.3" cy="353.5" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="252.4" cy="332.8" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="305.6" cy="312.1" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="358.7" cy="291.3" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="411.9" cy="270.6" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="465.0" cy="249.8" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<path d="M93.0 343.2H146.1V322.4H199.3V301.7H252.4V280.9H305.6V260.2H358.7V239.5H411.9V218.7H465.0V198.0" fill="none" stroke="#77e6da" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="93.0" cy="343.2" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="146.1" cy="322.4" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="199.3" cy="301.7" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="252.4" cy="280.9" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="305.6" cy="260.2" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="358.7" cy="239.5" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="411.9" cy="218.7" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="465.0" cy="198.0" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<rect x="513" y="77" width="474" height="399" rx="10" fill="#151e24"/>
+<text x="538.0" y="123.0" font-size="33" fill="#f4f3ed" font-weight="700" text-anchor="start">Rising door</text>
+<text x="538.0" y="157.0" font-size="21" fill="#b4c3ce" font-weight="400" text-anchor="start">The player waits at the first door</text>
+<path d="M584.0 395.0L956.0 395.0" stroke="#33434d" stroke-width="1"/>
+<text x="570.0" y="402.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">0</text>
+<path d="M584.0 329.3L956.0 329.3" stroke="#33434d" stroke-width="1"/>
+<text x="570.0" y="336.3" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">24</text>
+<path d="M584.0 263.7L956.0 263.7" stroke="#33434d" stroke-width="1"/>
+<text x="570.0" y="270.7" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">48</text>
+<path d="M584.0 198.0L956.0 198.0" stroke="#33434d" stroke-width="1"/>
+<text x="570.0" y="205.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">72</text>
+<text x="584.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="start">Use door</text>
+<text x="956.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.21 s</text>
+<path d="M584.0 241.8L956.0 241.8" stroke="#ff8c74" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="590.0" y="230.8" font-size="21" fill="#ff8c74" font-weight="700" text-anchor="start">56 to pass</text>
+<path d="M584.0 395.0H594.2V395.0H604.4V395.0H624.8V373.1H640.1V373.1H660.4V351.2H675.7V351.2H691.0V329.3H706.3V329.3H726.7V307.4H742.0V285.6H762.4V285.6H777.6V263.7H798.0V263.7H818.4V241.8H833.7V219.9H854.1V219.9H874.5V198.0H889.8V198.0H905.0V198.0H920.3V198.0H940.7V198.0H956.0V198.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="584.0" cy="395.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="956.0" cy="198.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<rect x="1004" y="77" width="474" height="399" rx="10" fill="#151e24"/>
+<text x="1029.0" y="123.0" font-size="33" fill="#f4f3ed" font-weight="700" text-anchor="start">Lift ride</text>
+<text x="1029.0" y="157.0" font-size="21" fill="#b4c3ce" font-weight="400" text-anchor="start">Fixed X, Y, heading and tilt</text>
+<path d="M1075.0 395.0L1447.0 395.0" stroke="#33434d" stroke-width="1"/>
+<text x="1061.0" y="402.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">−48</text>
+<path d="M1075.0 354.0L1447.0 354.0" stroke="#33434d" stroke-width="1"/>
+<text x="1061.0" y="361.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">−8</text>
+<path d="M1075.0 296.5L1447.0 296.5" stroke="#33434d" stroke-width="1"/>
+<text x="1061.0" y="303.5" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">48</text>
+<path d="M1075.0 239.0L1447.0 239.0" stroke="#33434d" stroke-width="1"/>
+<text x="1061.0" y="246.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">104</text>
+<path d="M1075.0 198.0L1447.0 198.0" stroke="#33434d" stroke-width="1"/>
+<text x="1061.0" y="205.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">144</text>
+<text x="1075.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="start">Bottom</text>
+<text x="1447.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.21 s</text>
+<path d="M1075.0 395.0H1090.3V386.8H1105.6V378.6H1115.8V378.6H1131.1V370.4H1146.3V362.2H1156.5V362.2H1171.8V354.0H1187.1V345.8H1197.3V345.8H1212.6V337.5H1222.8V329.3H1238.1V329.3H1253.4V321.1H1263.5V312.9H1278.8V312.9H1289.0V304.7H1304.3V304.7H1319.6V296.5H1329.8V288.3H1345.1V288.3H1360.4V280.1H1375.7V271.9H1385.8V263.7H1401.1V263.7H1411.3V255.5H1426.6V255.5H1436.8V247.2H1447.0V239.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1075.0" cy="395.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="1447.0" cy="239.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
+<path d="M1075.0 354.0H1090.3V345.8H1105.6V337.5H1115.8V337.5H1131.1V329.3H1146.3V321.1H1156.5V321.1H1171.8V312.9H1187.1V304.7H1197.3V304.7H1212.6V296.5H1222.8V288.3H1238.1V288.3H1253.4V280.1H1263.5V271.9H1278.8V271.9H1289.0V263.7H1304.3V263.7H1319.6V255.5H1329.8V247.2H1345.1V247.2H1360.4V239.0H1375.7V230.8H1385.8V222.6H1401.1V222.6H1411.3V214.4H1426.6V214.4H1436.8V206.2H1447.0V198.0" fill="none" stroke="#77e6da" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1075.0" cy="354.0" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+<circle cx="1447.0" cy="198.0" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
+</g></svg>

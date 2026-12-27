@@ -1,0 +1,20 @@
+{
+  "rom_sha256": {
+    "classic": "d97157c40204d4772c80a89213c274f822a03a86eee540407d8f7220d850d2bd",
+    "detail": "c138a71193fcd962caf5d9d2facc1a09ae24724e0087cb42101f9d033d95d6b5"
+  },
+  "input_sha256": "5b057caf1e4a3a3496a08ed0f5a7af0a2a1030a07d5242c02f78252bca0c4074",
+  "refreshes": 2890,
+  "matching_camera_samples": 1306,
+  "final": {
+    "x": 15236,
+    "y": 10948,
+    "yaw": 64,
+    "hp": 83,
+    "ammo": 35,
+    "frags": 5,
+    "doors": 14,
+    "shots": 5,
+    "mode": 2
+  }
+}

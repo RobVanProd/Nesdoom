@@ -1,0 +1,20 @@
+{
+  "name": "Hangar-uncut.mp4",
+  "sha256": "05f67517775eab9ab3a4fcd5abcff36c059bfdda0d1081b58b82cd0de3c89690",
+  "seconds": 128.571589,
+  "frame_rate": 60.098813990076245,
+  "dimensions": [
+    1024,
+    960
+  ],
+  "frames_compared": 7727,
+  "mean_rgb_error": 1.8113,
+  "worst_frame_mean_rgb_error": 5.1712,
+  "audio_correlation": 0.999,
+  "intervals_from_source_refreshes": [
+    [
+      0,
+      7727
+    ]
+  ]
+}

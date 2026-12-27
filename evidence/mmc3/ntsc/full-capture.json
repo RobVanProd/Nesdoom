@@ -1,0 +1,283 @@
+{
+  "refreshes": 10359,
+  "completed_views": 3587,
+  "first_view": 99,
+  "view_rate": 21.007,
+  "gap_histogram": {
+    "2": 1605,
+    "3": 1211,
+    "4": 528,
+    "5": 160,
+    "6": 70,
+    "7": 12
+  },
+  "pixel_changes": 2904,
+  "sprite_peak": 8,
+  "input_backlog": 7,
+  "last": {
+    "mode": 2,
+    "x": 29900,
+    "y": 21772,
+    "yaw": 128,
+    "hp": 81,
+    "ammo": 31,
+    "frags": 29,
+    "doors": 15,
+    "shots": 29,
+    "blocks": 0,
+    "games": 1,
+    "items": 7
+  },
+  "errors": {
+    "late": 0,
+    "missed": 0,
+    "fault": 0,
+    "bad": 0
+  },
+  "mob_steps": 164,
+  "reused_spans": 973,
+  "stairs": {
+    "floor_units": [
+      -8,
+      8,
+      24,
+      40,
+      56,
+      72,
+      88,
+      104
+    ],
+    "camera_units": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144
+    ],
+    "ascent_frames": [
+      474,
+      579,
+      602,
+      618,
+      1076,
+      1095,
+      1220,
+      1240
+    ],
+    "descent_frames": [
+      1790,
+      1811,
+      1830,
+      1852,
+      1870,
+      1891,
+      1912,
+      1997
+    ],
+    "look_down": [
+      1716,
+      1772
+    ],
+    "below": {
+      "enemy_floor": -8,
+      "player_floor": 40,
+      "enemy_ids": [
+        4,
+        5
+      ],
+      "first_visible": 708,
+      "views": 36
+    },
+    "above": {
+      "enemy_floor": 104,
+      "player_floor": 72,
+      "enemy_ids": [
+        3,
+        15
+      ],
+      "first_visible": 1095,
+      "views": 32
+    }
+  },
+  "movers": {
+    "door_1": {
+      "intermediate": [
+        2884,
+        2928
+      ],
+      "heights": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72
+      ]
+    },
+    "door_2": {
+      "intermediate": [
+        4965,
+        5010
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_3": {
+      "intermediate": [
+        6364,
+        6409
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_4": {
+      "intermediate": [
+        9941,
+        9985
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "lowering_wall": [
+      96,
+      80,
+      64,
+      48,
+      40,
+      24,
+      16,
+      0,
+      -16,
+      -24,
+      -32,
+      -40
+    ],
+    "lift": {
+      "cycles": 2,
+      "ride_heights": [
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "stationary": [
+        7083,
+        7157
+      ],
+      "camera": {
+        "show_x": 34508,
+        "show_y": 14540,
+        "show_yaw": 0,
+        "show_pitch": 0
+      },
+      "eye_heights": [
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144
+      ]
+    }
+  },
+  "map_views": 0,
+  "rom_sha256": "31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408",
+  "region": "NTSC",
+  "board": "MMC3 (mapper 4)",
+  "mirroring": "vertical",
+  "prg_sha256": "ee6e35ba440541872ad39abfa326cd7738a9ffb6b630595902a1635eebf084b1",
+  "chr_sha256": "05850600552fc6e7c8ec7c171cb3d2b95704820aa8a67703a4524c32007d05b9",
+  "prg_rom_kib": 512,
+  "chr_rom_kib": 16,
+  "cart_ram_kib": 8,
+  "sprite_zero_hit_xy": [
+    80,
+    221
+  ],
+  "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz",
+  "fps": 60.0988139,
+  "seconds": 172.36613,
+  "rgb_size": [
+    256,
+    240
+  ],
+  "audio_peak": [
+    -16280,
+    21430
+  ],
+  "play_views": 3498,
+  "play_view_rate": 20.85,
+  "sha256": {
+    "replay.pad": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e",
+    "trace.csv": "bb054876996e99a0034a41a568ee5d18c0d6a44631cd7274028292797ba0d625",
+    "raw.rgb": "a089b9cfcea88c23f77b83965c57229110fd8fa9a243486f01909eea3a3a29db",
+    "sound.s16": "e27811ad1e5b6cf259f37b0d4d3a7fac0725bd90f61c0aec6773bc772fb5399b"
+  }
+}
