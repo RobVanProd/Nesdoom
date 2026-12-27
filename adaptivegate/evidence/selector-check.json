@@ -1,0 +1,74 @@
+{
+  "slow-offset-closed-fce-ram": {
+    "local_callbacks": 84,
+    "adaptive_callbacks": 24,
+    "delta_callbacks": 6,
+    "delta_native_decodes": 1,
+    "delta_cached_reuses": 5,
+    "selected_rays": 2688,
+    "outer_global_callbacks": 6
+  },
+  "slow-offset-closed-ram": {
+    "local_callbacks": 84,
+    "adaptive_callbacks": 24,
+    "delta_callbacks": 6,
+    "delta_native_decodes": 1,
+    "delta_cached_reuses": 5,
+    "selected_rays": 2688,
+    "outer_global_callbacks": 6
+  },
+  "slow-offset-open-fce-ram": {
+    "local_callbacks": 282,
+    "adaptive_callbacks": 54,
+    "delta_callbacks": 12,
+    "delta_native_decodes": 4,
+    "delta_cached_reuses": 8,
+    "selected_rays": 9024,
+    "outer_global_callbacks": 12
+  },
+  "slow-offset-open-ram": {
+    "local_callbacks": 282,
+    "adaptive_callbacks": 54,
+    "delta_callbacks": 12,
+    "delta_native_decodes": 4,
+    "delta_cached_reuses": 8,
+    "selected_rays": 9024,
+    "outer_global_callbacks": 12
+  },
+  "slow-south-closed-fce-ram": {
+    "local_callbacks": 84,
+    "adaptive_callbacks": 24,
+    "delta_callbacks": 6,
+    "delta_native_decodes": 1,
+    "delta_cached_reuses": 5,
+    "selected_rays": 2688,
+    "outer_global_callbacks": 6
+  },
+  "slow-south-closed-ram": {
+    "local_callbacks": 84,
+    "adaptive_callbacks": 24,
+    "delta_callbacks": 6,
+    "delta_native_decodes": 1,
+    "delta_cached_reuses": 5,
+    "selected_rays": 2688,
+    "outer_global_callbacks": 6
+  },
+  "slow-south-open-fce-ram": {
+    "local_callbacks": 282,
+    "adaptive_callbacks": 54,
+    "delta_callbacks": 12,
+    "delta_native_decodes": 4,
+    "delta_cached_reuses": 8,
+    "selected_rays": 9024,
+    "outer_global_callbacks": 12
+  },
+  "slow-south-open-ram": {
+    "local_callbacks": 282,
+    "adaptive_callbacks": 54,
+    "delta_callbacks": 12,
+    "delta_native_decodes": 4,
+    "delta_cached_reuses": 8,
+    "selected_rays": 9024,
+    "outer_global_callbacks": 12
+  }
+}

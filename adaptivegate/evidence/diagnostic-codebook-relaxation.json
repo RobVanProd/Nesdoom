@@ -1,0 +1,811 @@
+{
+  "palette_audit": {
+    "nestopia": {
+      "palette": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          86,
+          29,
+          0
+        ],
+        [
+          153,
+          78,
+          0
+        ],
+        [
+          234,
+          158,
+          34
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          79,
+          79,
+          79
+        ],
+        [
+          51,
+          53,
+          0
+        ],
+        [
+          56,
+          135,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          42,
+          136
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          100,
+          176,
+          255
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          79,
+          79,
+          79
+        ],
+        [
+          102,
+          102,
+          102
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "uncovered_inferred_pixel_agreement": 1.0,
+      "observed": 8588800
+    },
+    "fceumm": {
+      "palette": [
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          98,
+          22,
+          0
+        ],
+        [
+          172,
+          64,
+          20
+        ],
+        [
+          255,
+          150,
+          56
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          88,
+          88,
+          88
+        ],
+        [
+          68,
+          36,
+          0
+        ],
+        [
+          88,
+          100,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          0,
+          38,
+          142
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          76,
+          160,
+          255
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          88,
+          88,
+          88
+        ],
+        [
+          108,
+          108,
+          108
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "uncovered_inferred_pixel_agreement": 1.0,
+      "observed": 8588800
+    }
+  },
+  "frontier": {
+    "slow-south-closed": {
+      "nestopia": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.2922067661038096,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 424.100103219697,
+              "oracle_band_MSE": 503.0337341308594,
+              "band_regression": 0.1861202822444783,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 424.10010321969696,
+              "oracle_band_MSE": 503.0337341308594,
+              "band_regression": 0.18612028224447852,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.27846575780626515,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 424.100103219697,
+              "oracle_band_MSE": 437.6086090087891,
+              "band_regression": 0.031852163407973144,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 424.10010321969696,
+              "oracle_band_MSE": 437.6086090087891,
+              "band_regression": 0.031852163407973366,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.2645115638020329,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 424.100103219697,
+              "oracle_band_MSE": 429.1427490234375,
+              "band_regression": 0.011890225362968687,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 424.10010321969696,
+              "oracle_band_MSE": 429.1427490234375,
+              "band_regression": 0.01189022536296891,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.24889247568625128,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 424.100103219697,
+              "oracle_band_MSE": 425.81109313964845,
+              "band_regression": 0.004034401092954054,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 424.10010321969696,
+              "oracle_band_MSE": 425.81109313964845,
+              "band_regression": 0.004034401092954054,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        }
+      ],
+      "fceumm": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.2376362177127156,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 428.85349526515154,
+              "oracle_band_MSE": 550.6972473144531,
+              "band_regression": 0.28411509616814,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 428.8534952651515,
+              "oracle_band_MSE": 550.6972473144531,
+              "band_regression": 0.28411509616814024,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.2166717919042721,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 428.85349526515154,
+              "oracle_band_MSE": 442.5787689208984,
+              "band_regression": 0.032004574539519215,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 428.8534952651515,
+              "oracle_band_MSE": 442.5787689208984,
+              "band_regression": 0.03200457453951944,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.19271384748009635,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 428.85349526515154,
+              "oracle_band_MSE": 428.18689880371096,
+              "band_regression": -0.0015543687268502193,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 428.8534952651515,
+              "oracle_band_MSE": 428.18689880371096,
+              "band_regression": -0.0015543687268501083,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.18377782881702298,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 428.85349526515154,
+              "oracle_band_MSE": 426.8543304443359,
+              "band_regression": -0.004661649824212244,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 428.8534952651515,
+              "oracle_band_MSE": 426.8543304443359,
+              "band_regression": -0.004661649824212133,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        }
+      ]
+    },
+    "slow-south-open": {
+      "nestopia": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.4645264116456822,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 730.1137419201079,
+              "band_regression": 0.13196307342352487,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 730.1137419201079,
+              "band_regression": 0.13196307342352487,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.4564232414762507,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 581.623524983724,
+              "band_regression": -0.09825508668751681,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 581.623524983724,
+              "band_regression": -0.09825508668751681,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.44183326191361494,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 548.2111307779948,
+              "band_regression": -0.15005742139784506,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 548.2111307779948,
+              "band_regression": -0.15005742139784506,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.42601110518186114,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 536.8006141299293,
+              "band_regression": -0.16774820401525792,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 644.9978440656565,
+              "oracle_band_MSE": 536.8006141299293,
+              "band_regression": -0.16774820401525792,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        }
+      ],
+      "fceumm": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.5302223829271624,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 593.9539416486291,
+              "oracle_band_MSE": 674.7404552641369,
+              "band_regression": 0.1360147781682699,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 593.9539416486292,
+              "oracle_band_MSE": 674.7404552641369,
+              "band_regression": 0.13601477816826968,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.5266104881417506,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 593.9539416486291,
+              "oracle_band_MSE": 599.9787408737909,
+              "band_regression": 0.010143546161910821,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 593.9539416486292,
+              "oracle_band_MSE": 599.9787408737909,
+              "band_regression": 0.010143546161910821,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.5156742607827786,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 593.9539416486291,
+              "oracle_band_MSE": 578.9800313313802,
+              "band_regression": -0.02521055803701877,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 593.9539416486292,
+              "oracle_band_MSE": 578.9800313313802,
+              "band_regression": -0.025210558037018993,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.474419365245736,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 593.9539416486291,
+              "oracle_band_MSE": 557.1871337890625,
+              "band_regression": -0.06190178275021374,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 593.9539416486292,
+              "oracle_band_MSE": 557.1871337890625,
+              "band_regression": -0.06190178275021396,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        }
+      ]
+    },
+    "slow-offset-closed": {
+      "nestopia": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.2742868446665576,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 575.6297790527344,
+              "band_regression": 0.12367819161874416,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 575.6297790527344,
+              "band_regression": 0.12367819161874416,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.2657086521915484,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 532.805386352539,
+              "band_regression": 0.04008134187668433,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 532.805386352539,
+              "band_regression": 0.04008134187668433,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.24795190306997894,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 526.4391296386718,
+              "band_regression": 0.027653868365165923,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 526.4391296386718,
+              "band_regression": 0.027653868365165923,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.22418715779099008,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 522.7205108642578,
+              "band_regression": 0.020394808858847036,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 512.2728049242425,
+              "oracle_band_MSE": 522.7205108642578,
+              "band_regression": 0.020394808858847036,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        }
+      ],
+      "fceumm": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.1904312777747904,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 598.1553039550781,
+              "band_regression": 0.16302290980609135,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 598.1553039550781,
+              "band_regression": 0.16302290980609135,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.17659270413135897,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 524.9604644775391,
+              "band_regression": 0.020706567162157574,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 524.9604644775391,
+              "band_regression": 0.020706567162157574,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.15100481776241337,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 514.4834167480469,
+              "band_regression": 0.00033552563504546384,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 514.4834167480469,
+              "band_regression": 0.00033552563504546384,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.13945643752217773,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 512.6319183349609,
+              "band_regression": -0.0032644342042311703,
+              "moves": 10
+            },
+            "retreat": {
+              "baseline_band_MSE": 514.3108522727273,
+              "oracle_band_MSE": 512.6319183349609,
+              "band_regression": -0.0032644342042311703,
+              "moves": 10
+            }
+          },
+          "oracle_poses": 7
+        }
+      ]
+    },
+    "slow-offset-open": {
+      "nestopia": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.45278627870821475,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 698.8559108946608,
+              "oracle_band_MSE": 784.0754641578311,
+              "band_regression": 0.12194152175671524,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 698.855910894661,
+              "oracle_band_MSE": 784.0754641578311,
+              "band_regression": 0.12194152175671502,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.4466132288306789,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 698.8559108946608,
+              "oracle_band_MSE": 640.2467346191406,
+              "band_regression": -0.08386446384990853,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 698.855910894661,
+              "oracle_band_MSE": 640.2467346191406,
+              "band_regression": -0.08386446384990875,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.43223499977743773,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 698.8559108946608,
+              "oracle_band_MSE": 607.5686086018881,
+              "band_regression": -0.13062392528941857,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 698.855910894661,
+              "oracle_band_MSE": 607.5686086018881,
+              "band_regression": -0.1306239252894188,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.41668967092980735,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 698.8559108946608,
+              "oracle_band_MSE": 603.7764987037295,
+              "band_regression": -0.13605009374423493,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 698.855910894661,
+              "oracle_band_MSE": 603.7764987037295,
+              "band_regression": -0.13605009374423505,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        }
+      ],
+      "fceumm": [
+        {
+          "lambda_temporal": 0.0,
+          "oracle_near_RGB_reduction": 0.5281311725294634,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 635.0931872294374,
+              "oracle_band_MSE": 721.1280619303385,
+              "band_regression": 0.13546811150065086,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 635.0931872294371,
+              "oracle_band_MSE": 721.1280619303385,
+              "band_regression": 0.1354681115006513,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 1.0,
+          "oracle_near_RGB_reduction": 0.5245570545626997,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 635.0931872294374,
+              "oracle_band_MSE": 650.7010527111236,
+              "band_regression": 0.024575709195960194,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 635.0931872294371,
+              "oracle_band_MSE": 650.7010527111236,
+              "band_regression": 0.024575709195960638,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 4.0,
+          "oracle_near_RGB_reduction": 0.5191088060277315,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 635.0931872294374,
+              "oracle_band_MSE": 638.3269587925503,
+              "band_regression": 0.0050918064122527085,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 635.0931872294371,
+              "oracle_band_MSE": 638.3269587925503,
+              "band_regression": 0.0050918064122531526,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        },
+        {
+          "lambda_temporal": 16.0,
+          "oracle_near_RGB_reduction": 0.476542482433577,
+          "directions": {
+            "approach": {
+              "baseline_band_MSE": 635.0931872294374,
+              "oracle_band_MSE": 612.0880301339286,
+              "band_regression": -0.03622327802927261,
+              "moves": 21
+            },
+            "retreat": {
+              "baseline_band_MSE": 635.0931872294371,
+              "oracle_band_MSE": 612.0880301339286,
+              "band_regression": -0.03622327802927228,
+              "moves": 21
+            }
+          },
+          "oracle_poses": 47
+        }
+      ]
+    }
+  },
+  "note": "Non-native diagnostic relaxation, top48 codeword dynamic program at each exact held-out source camera pose and screen column, no oracle data emitted to candidate ROM. Tests whether the material vocabulary has headroom beyond radial selection; not a rigorous infeasibility proof. All outside-local pixels locked actual baseline."
+}

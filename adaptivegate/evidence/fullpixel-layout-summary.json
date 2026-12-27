@@ -1,0 +1,104 @@
+{
+  "states": 590,
+  "adaptive_samples": 212,
+  "unchanged_interior_rows": 378,
+  "physical_unique_rows": 578,
+  "capacity_slots": 560,
+  "geometry_x_step": 4,
+  "interior_step": 8,
+  "heading_count": 128,
+  "shared_profile_count": 512,
+  "profiles_SHA256": "a05ebb687af1e4dc3339161cf2429a34e6dfbd7e41197d78cb1629494699c810",
+  "source_dynamic_states": 2,
+  "ramp": 24.0,
+  "smooth": 0.45,
+  "bands": 3,
+  "source_graph_reports": [
+    {
+      "transition_blend_MSE": 233.6370391845703,
+      "neighbor_residual_MSE": 563.375465300025,
+      "distinct_rows": 584
+    },
+    {
+      "transition_blend_MSE": 236.55044555664062,
+      "neighbor_residual_MSE": 531.2224562730246,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 236.70132446289062,
+      "neighbor_residual_MSE": 525.2928965188623,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 237.29734802246094,
+      "neighbor_residual_MSE": 522.3644139359637,
+      "distinct_rows": 588
+    }
+  ],
+  "source_outer_exact_global_width_units": 4,
+  "note": "Adaptive geometry/material radial profiles. Independent source wall/portal rays, no stored complete views or controller path. Constant old codebook, only local position rows.",
+  "fullpixel_assignment": true,
+  "lambda_x": 2.4,
+  "sweeps": 4,
+  "projection_average": [
+    [
+      0.9953376280029681,
+      0.25
+    ],
+    [
+      0.9586234459978612,
+      0.375
+    ],
+    [
+      0.8787982465890032,
+      0.375
+    ]
+  ],
+  "warp": 1.0,
+  "fullpixel_reports": [
+    {
+      "pixel_blended_MSE": 417.33718820345604,
+      "source_x_neighbor_residual_MSE": 523.1841473170689
+    },
+    {
+      "pixel_blended_MSE": 408.8956276602664,
+      "source_x_neighbor_residual_MSE": 437.16625080108645
+    },
+    {
+      "pixel_blended_MSE": 408.2696523472414,
+      "source_x_neighbor_residual_MSE": 426.26825289045064
+    },
+    {
+      "pixel_blended_MSE": 408.17009913396026,
+      "source_x_neighbor_residual_MSE": 422.5237773622785
+    },
+    {
+      "pixel_blended_MSE": 408.1675005880453,
+      "source_x_neighbor_residual_MSE": 421.7204295022147
+    }
+  ],
+  "unchanged_dictionary": true,
+  "rays_sha256": "adb346a4343712adfb6a8f26e49646be29b99b662b83d68b627eb95d39975c33",
+  "packing": {
+    "full_records": 536,
+    "delta_records": 42,
+    "delta_replacements": 1277,
+    "logical_record_bytes": 79479,
+    "physical_index_banks": 10,
+    "bank_used_bytes": [
+      8192,
+      8192,
+      8192,
+      8191,
+      8192,
+      8192,
+      8188,
+      8180,
+      8173,
+      5787
+    ],
+    "all_state_rows_exact": true,
+    "original_all_full_unique_bytes": 83232,
+    "index_free_bytes": 2441
+  }
+}

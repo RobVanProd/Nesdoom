@@ -1,0 +1,8 @@
+{
+  "sha256": "866d80be91286dd8a856dabe48260fc783eb13cd70988fee0fc68fbfd1ae14d8",
+  "reproduction_sha256": "866d80be91286dd8a856dabe48260fc783eb13cd70988fee0fc68fbfd1ae14d8",
+  "byte_exact": true,
+  "rom_bytes": 1310736,
+  "source_anchors_fresh": true,
+  "feather_control_fresh": true
+}

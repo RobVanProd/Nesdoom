@@ -1,0 +1,3986 @@
+{
+  "slow-south-closed:nestopia:approach": {
+    "renderer": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2454,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 369.2658386230469,
+      "native_RGB_jump_RMS": 1.35959342867842,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2466,
+      "from_camera": [
+        1476.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          128,
+          141
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 828.1695556640625,
+      "native_RGB_jump_RMS": 20.862111390038894,
+      "source_RGB_jump_RMS": 20.446288666035304,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2454,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 369.2658386230469,
+      "native_RGB_jump_RMS": 1.35959342867842,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2472,
+      "from_camera": [
+        1485.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1489.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          16,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": false,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 853.7383422851562,
+      "native_RGB_jump_RMS": 19.707758674012755,
+      "source_RGB_jump_RMS": 19.74632750541659,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2460,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          160,
+          151
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          240,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 666.628173828125,
+      "native_RGB_jump_RMS": 17.330730438423444,
+      "source_RGB_jump_RMS": 18.55035969264646,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-closed:nestopia:retreat": {
+    "position": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2520,
+      "from_camera": [
+        1489.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1485.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          16,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": false,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 853.7383422851562,
+      "native_RGB_jump_RMS": 19.707758674012755,
+      "source_RGB_jump_RMS": 19.74632750541659,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2526,
+      "from_camera": [
+        1481.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          128,
+          141
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 828.1695556640625,
+      "native_RGB_jump_RMS": 20.862111390038894,
+      "source_RGB_jump_RMS": 20.446288666035304,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2532,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          240,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          160,
+          151
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 666.628173828125,
+      "native_RGB_jump_RMS": 17.330730438423444,
+      "source_RGB_jump_RMS": 18.55035969264646,
+      "gate_disocclusion": false
+    },
+    "renderer": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2538,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 369.2658386230469,
+      "native_RGB_jump_RMS": 1.35959342867842,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2538,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 369.2658386230469,
+      "native_RGB_jump_RMS": 1.35959342867842,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-closed:fceumm:approach": {
+    "renderer": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2454,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 368.9979553222656,
+      "native_RGB_jump_RMS": 1.1822551548007123,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2466,
+      "from_camera": [
+        1476.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          128,
+          141
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 842.91650390625,
+      "native_RGB_jump_RMS": 21.16517998387918,
+      "source_RGB_jump_RMS": 20.446288666035304,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2454,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 368.9979553222656,
+      "native_RGB_jump_RMS": 1.1822551548007123,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2472,
+      "from_camera": [
+        1485.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1489.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          16,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": false,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 863.438232421875,
+      "native_RGB_jump_RMS": 20.190344075732945,
+      "source_RGB_jump_RMS": 19.74632750541659,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2460,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          160,
+          151
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          240,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 647.0074462890625,
+      "native_RGB_jump_RMS": 16.86154610528189,
+      "source_RGB_jump_RMS": 18.55035969264646,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-closed:fceumm:retreat": {
+    "position": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2520,
+      "from_camera": [
+        1489.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1485.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          16,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": false,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 863.438232421875,
+      "native_RGB_jump_RMS": 20.190344075732945,
+      "source_RGB_jump_RMS": 19.74632750541659,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2526,
+      "from_camera": [
+        1481.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          160,
+          142
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          128,
+          141
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 842.91650390625,
+      "native_RGB_jump_RMS": 21.16517998387918,
+      "source_RGB_jump_RMS": 20.446288666035304,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2532,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          240,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          160,
+          151
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 647.0074462890625,
+      "native_RGB_jump_RMS": 16.86154610528189,
+      "source_RGB_jump_RMS": 18.55035969264646,
+      "gate_disocclusion": false
+    },
+    "renderer": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2538,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 368.9979553222656,
+      "native_RGB_jump_RMS": 1.1822551548007123,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2538,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          96,
+          140
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 368.9979553222656,
+      "native_RGB_jump_RMS": 1.1822551548007123,
+      "source_RGB_jump_RMS": 19.20467520060016,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-open:nestopia:approach": {
+    "renderer": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2464,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 746.508056640625,
+      "native_RGB_jump_RMS": 22.34797476995084,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2464,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 746.508056640625,
+      "native_RGB_jump_RMS": 22.34797476995084,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-open:nestopia:retreat": {
+    "renderer": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2833,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 746.508056640625,
+      "native_RGB_jump_RMS": 22.34797476995084,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2833,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 746.508056640625,
+      "native_RGB_jump_RMS": 22.34797476995084,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1871.442138671875,
+      "native_RGB_jump_RMS": 39.30770539124613,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-open:fceumm:approach": {
+    "renderer": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2464,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 674.20166015625,
+      "native_RGB_jump_RMS": 20.6258189645644,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2464,
+      "from_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 674.20166015625,
+      "native_RGB_jump_RMS": 20.6258189645644,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2470,
+      "from_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-south-open:fceumm:retreat": {
+    "renderer": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2833,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 674.20166015625,
+      "native_RGB_jump_RMS": 20.6258189645644,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2833,
+      "from_camera": [
+        1464.0,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1459.75,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 674.20166015625,
+      "native_RGB_jump_RMS": 20.6258189645644,
+      "source_RGB_jump_RMS": 16.335157539068053,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-south-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1472.5,
+        -2545.0,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2545.0,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          80,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          34,
+          152
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 1936.6241455078125,
+      "native_RGB_jump_RMS": 40.18948345124785,
+      "source_RGB_jump_RMS": 17.791271101092754,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-closed:nestopia:approach": {
+    "renderer": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2589,
+      "from_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2601,
+      "from_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 752.5715942382812,
+      "native_RGB_jump_RMS": 18.989805196894874,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2589,
+      "from_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2601,
+      "from_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 752.5715942382812,
+      "native_RGB_jump_RMS": 18.989805196894874,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2595,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          84,
+          155
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          16,
+          142
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 714.7396850585938,
+      "native_RGB_jump_RMS": 17.532609475475443,
+      "source_RGB_jump_RMS": 22.106746061678702,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-closed:nestopia:retreat": {
+    "position": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2661,
+      "from_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 752.5715942382812,
+      "native_RGB_jump_RMS": 18.989805196894874,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2661,
+      "from_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 752.5715942382812,
+      "native_RGB_jump_RMS": 18.989805196894874,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2667,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          16,
+          142
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          84,
+          155
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 714.7396850585938,
+      "native_RGB_jump_RMS": 17.532609475475443,
+      "source_RGB_jump_RMS": 22.106746061678702,
+      "gate_disocclusion": false
+    },
+    "renderer": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2673,
+      "from_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-closed",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2673,
+      "from_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-closed:fceumm:approach": {
+    "renderer": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2589,
+      "from_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2601,
+      "from_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 718.5345458984375,
+      "native_RGB_jump_RMS": 17.900706766336768,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2589,
+      "from_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2601,
+      "from_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 718.5345458984375,
+      "native_RGB_jump_RMS": 17.900706766336768,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2595,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          84,
+          155
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          225,
+          16,
+          142
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 699.4977416992188,
+      "native_RGB_jump_RMS": 17.341647183897532,
+      "source_RGB_jump_RMS": 22.106746061678702,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-closed:fceumm:retreat": {
+    "position": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2661,
+      "from_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 718.5345458984375,
+      "native_RGB_jump_RMS": 17.900706766336768,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2661,
+      "from_camera": [
+        1481.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1476.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          227,
+          112,
+          145
+        ],
+        0,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          128,
+          132
+        ],
+        2,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 718.5345458984375,
+      "native_RGB_jump_RMS": 17.900706766336768,
+      "source_RGB_jump_RMS": 22.557416433022922,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2667,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          16,
+          142
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          84,
+          155
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 699.4977416992188,
+      "native_RGB_jump_RMS": 17.341647183897532,
+      "source_RGB_jump_RMS": 22.106746061678702,
+      "gate_disocclusion": false
+    },
+    "renderer": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2673,
+      "from_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-closed",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2673,
+      "from_camera": [
+        1464.0,
+        -2515.25,
+        0,
+        0
+      ],
+      "to_camera": [
+        1459.75,
+        -2515.25,
+        0,
+        0
+      ],
+      "from_representation": [
+        "local",
+        [
+          225,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 515.1836547851562,
+      "native_RGB_jump_RMS": 0.0,
+      "source_RGB_jump_RMS": 22.69765747351819,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-open:nestopia:approach": {
+    "renderer": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2740,
+      "from_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 934.5028686523438,
+      "native_RGB_jump_RMS": 25.809282818200195,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2740,
+      "from_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 934.5028686523438,
+      "native_RGB_jump_RMS": 25.809282818200195,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-open:nestopia:retreat": {
+    "renderer": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 934.5028686523438,
+      "native_RGB_jump_RMS": 25.809282818200195,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 934.5028686523438,
+      "native_RGB_jump_RMS": 25.809282818200195,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-open",
+      "core": "nestopia",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2437.6611328125,
+      "native_RGB_jump_RMS": 46.10020611565907,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-open:fceumm:approach": {
+    "renderer": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2740,
+      "from_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 827.0481567382812,
+      "native_RGB_jump_RMS": 23.65144539220859,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2740,
+      "from_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 827.0481567382812,
+      "native_RGB_jump_RMS": 23.65144539220859,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "approach",
+      "callback": 2605,
+      "from_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    }
+  },
+  "slow-offset-open:fceumm:retreat": {
+    "renderer": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 827.0481567382812,
+      "native_RGB_jump_RMS": 23.65144539220859,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "subcell": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "exact_edge": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2827,
+      "from_camera": [
+        1663.75,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1659.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "global",
+        null,
+        null,
+        null,
+        null
+      ],
+      "to_representation": [
+        "local",
+        [
+          230,
+          224,
+          135
+        ],
+        1,
+        0,
+        0
+      ],
+      "old_outer_transfer": true,
+      "position_row_transition": false,
+      "subcell_transition": true,
+      "delta_mode_transition": false,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": true,
+      "source_temporal_MSE": 827.0481567382812,
+      "native_RGB_jump_RMS": 23.65144539220859,
+      "source_RGB_jump_RMS": 16.164593016306117,
+      "gate_disocclusion": false
+    },
+    "position": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    },
+    "delta": {
+      "route": "slow-offset-open",
+      "core": "fceumm",
+      "variant": "candidate",
+      "direction": "retreat",
+      "callback": 2962,
+      "from_camera": [
+        1472.5,
+        -2515.25,
+        0,
+        1
+      ],
+      "to_camera": [
+        1468.25,
+        -2515.25,
+        0,
+        1
+      ],
+      "from_representation": [
+        "local",
+        [
+          231,
+          16,
+          133
+        ],
+        1,
+        0,
+        0
+      ],
+      "to_representation": [
+        "local",
+        [
+          233,
+          1,
+          154
+        ],
+        2,
+        1,
+        0
+      ],
+      "old_outer_transfer": false,
+      "position_row_transition": true,
+      "subcell_transition": true,
+      "delta_mode_transition": true,
+      "dictionary_group_transition": false,
+      "exact_edge_global_transition": false,
+      "source_temporal_MSE": 2409.264892578125,
+      "native_RGB_jump_RMS": 45.87212344097856,
+      "source_RGB_jump_RMS": 16.958826806139186,
+      "gate_disocclusion": false
+    }
+  }
+}

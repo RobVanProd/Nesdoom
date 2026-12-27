@@ -1,0 +1,51 @@
+{
+  "frames": 1257,
+  "fps": 60.0988139,
+  "actual_stock_core": "Nestopia",
+  "rom_sha256": [
+    "4680f3525218124bc8dc53766fcb4c8b48e7ead3640b9a79c3524338e3e318aa",
+    "1417630ba6c0c9baf36b43165c566d2f89f7cc5ab0e9d65b56ac1885ece44921",
+    "866d80be91286dd8a856dabe48260fc783eb13cd70988fee0fc68fbfd1ae14d8"
+  ],
+  "video_sha256": "6c815860d5fe94ea67a44edc6c97090888fbb7270a4eef8141ec54317080434a",
+  "routes": [
+    {
+      "route": "slow-south-closed",
+      "total": 2616,
+      "included_callback_ranges": [
+        [
+          0,
+          149
+        ],
+        [
+          2406,
+          2606
+        ]
+      ],
+      "controller_sha256": "bed8265f7accd4d021e0bddc3d30324e1d07d1e15b7c9be9fd6647fc000c2889"
+    },
+    {
+      "route": "slow-south-open",
+      "total": 2878,
+      "included_callback_ranges": [
+        [
+          2416,
+          2868
+        ]
+      ],
+      "controller_sha256": "bcf0fdb8331a7ecf61a797b710955b574fc9426f893497200adf4caaf170685e"
+    },
+    {
+      "route": "slow-offset-open",
+      "total": 3013,
+      "included_callback_ranges": [
+        [
+          2551,
+          3003
+        ]
+      ],
+      "controller_sha256": "8fe1584cce944409ea68eff2aec232797c47aeda3ad470e6deb9bb1e7f0b6aa0"
+    }
+  ],
+  "note": "Matched actual native emulator pixels, captions and nearest-neighbor scaling only. No original music or external video reproduced."
+}

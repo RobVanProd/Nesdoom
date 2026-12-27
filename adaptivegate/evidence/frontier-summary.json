@@ -1,0 +1,842 @@
+{
+  "audit": {
+    "slow-south-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.13567215956033707,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.16683500235380855,
+            "fixed_band_regression": 0.3194511272838645,
+            "actual_max_jump_regression": 0.36564836518909805,
+            "source_max_temporal_regression": 0.49436862730015463,
+            "outer_regression": 0.0012100471979636929,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.09382716221073384,
+            "fixed_band_regression": 0.3194511272838645,
+            "actual_max_jump_regression": 0.36564836518909805,
+            "source_max_temporal_regression": 0.49436862730015463,
+            "outer_regression": 0.0012100471979636929,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.08716865087539505,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.1606784258803824,
+            "fixed_band_regression": 0.3043434054514118,
+            "actual_max_jump_regression": 0.2614708251325326,
+            "source_max_temporal_regression": 0.39525808962508857,
+            "outer_regression": 0.00048372100104598914,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.09163194510259864,
+            "fixed_band_regression": 0.3043434054514118,
+            "actual_max_jump_regression": 0.2614708251325326,
+            "source_max_temporal_regression": 0.39525808962508857,
+            "outer_regression": 0.00048372100104598914,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-south-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.3413053578997578,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.09153250818191949,
+            "fixed_band_regression": 0.16020486283017155,
+            "actual_max_jump_regression": -0.12933659008938425,
+            "source_max_temporal_regression": -0.14374756068218464,
+            "outer_regression": 0.6493485689876122,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.09153250818191949,
+            "fixed_band_regression": 0.16020486283017155,
+            "actual_max_jump_regression": -0.12933659008938425,
+            "source_max_temporal_regression": -0.14374756068218464,
+            "outer_regression": 0.6493485689876122,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.3790053831002681,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.038317525144928366,
+            "fixed_band_regression": 0.22657781131475718,
+            "actual_max_jump_regression": -0.040746139871099096,
+            "source_max_temporal_regression": 0.011175766594730963,
+            "outer_regression": 0.6122698582372996,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.038317525144928366,
+            "fixed_band_regression": 0.22657781131475718,
+            "actual_max_jump_regression": -0.040746139871099096,
+            "source_max_temporal_regression": 0.011175766594730963,
+            "outer_regression": 0.6122698582372996,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.17889724458363698,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.09185284452090303,
+            "fixed_band_regression": 0.17628255161807505,
+            "actual_max_jump_regression": 0.7892403125853409,
+            "source_max_temporal_regression": 0.3505043416658078,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.04803194239703257,
+            "fixed_band_regression": 0.17628255161807505,
+            "actual_max_jump_regression": 0.7892403125853409,
+            "source_max_temporal_regression": 0.3505043416658078,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.11152683756793702,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.07924433187692426,
+            "fixed_band_regression": 0.15116733120758696,
+            "actual_max_jump_regression": 0.4969442007015752,
+            "source_max_temporal_regression": 0.28942419738136427,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.041799803838617144,
+            "fixed_band_regression": 0.15116733120758696,
+            "actual_max_jump_regression": 0.4969442007015752,
+            "source_max_temporal_regression": 0.28942419738136427,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.3668920042222362,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.15243030843581296,
+            "fixed_band_regression": 0.11990398927562662,
+            "actual_max_jump_regression": 0.016383256429117088,
+            "source_max_temporal_regression": 0.01791437381759642,
+            "outer_regression": 0.7783894663717901,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.15243030843581296,
+            "fixed_band_regression": 0.11990398927562662,
+            "actual_max_jump_regression": 0.016383256429117088,
+            "source_max_temporal_regression": 0.01791437381759642,
+            "outer_regression": 0.7783894663717901,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.42885127940555323,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.11575311425165857,
+            "fixed_band_regression": 0.18155094699777852,
+            "actual_max_jump_regression": 0.0775209784408184,
+            "source_max_temporal_regression": 0.11941112526899578,
+            "outer_regression": 0.7143082165056152,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.11575311425165857,
+            "fixed_band_regression": 0.18155094699777852,
+            "actual_max_jump_regression": 0.0775209784408184,
+            "source_max_temporal_regression": 0.11941112526899578,
+            "outer_regression": 0.7143082165056152,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    }
+  },
+  "fullpixel-audit": {
+    "slow-south-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.13814343691645936,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.13834258433323288,
+            "fixed_band_regression": 0.2648946197926283,
+            "actual_max_jump_regression": 0.10152091007239483,
+            "source_max_temporal_regression": 0.2865987410579216,
+            "outer_regression": 0.0012100471979636929,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.07780317030450812,
+            "fixed_band_regression": 0.2648946197926283,
+            "actual_max_jump_regression": 0.10152091007239483,
+            "source_max_temporal_regression": 0.2865987410579216,
+            "outer_regression": 0.0012100471979636929,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.08932001197990169,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.12299759132144916,
+            "fixed_band_regression": 0.23297157412382408,
+            "actual_max_jump_regression": -0.028858160250002873,
+            "source_max_temporal_regression": 0.15463215635095873,
+            "outer_regression": 0.00048372100104598914,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.07014325958177658,
+            "fixed_band_regression": 0.23297157412382408,
+            "actual_max_jump_regression": -0.028858160250002873,
+            "source_max_temporal_regression": 0.15463215635095873,
+            "outer_regression": 0.00048372100104598914,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-south-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.3456135209066924,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.12482185596987261,
+            "fixed_band_regression": 0.1308938964575026,
+            "actual_max_jump_regression": -0.17546750546539802,
+            "source_max_temporal_regression": -0.22204544576152407,
+            "outer_regression": 0.6450461039843784,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.12482185596987261,
+            "fixed_band_regression": 0.1308938964575026,
+            "actual_max_jump_regression": -0.17546750546539802,
+            "source_max_temporal_regression": -0.22204544576152407,
+            "outer_regression": 0.6450461039843784,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.38182905262553324,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.07191583008157187,
+            "fixed_band_regression": 0.19637138917351327,
+            "actual_max_jump_regression": -0.06716477322250047,
+            "source_max_temporal_regression": -0.0417064093189049,
+            "outer_regression": 0.6086195932256022,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.07191583008157187,
+            "fixed_band_regression": 0.19637138917351327,
+            "actual_max_jump_regression": -0.06716477322250047,
+            "source_max_temporal_regression": -0.0417064093189049,
+            "outer_regression": 0.6086195932256022,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.18711368598704914,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.057669717555407285,
+            "fixed_band_regression": 0.11067882562360243,
+            "actual_max_jump_regression": 0.5615338416101114,
+            "source_max_temporal_regression": 0.18497142558598711,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.030156807512303985,
+            "fixed_band_regression": 0.11067882562360243,
+            "actual_max_jump_regression": 0.5615338416101114,
+            "source_max_temporal_regression": 0.18497142558598711,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.10865065651597139,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.047143195497622026,
+            "fixed_band_regression": 0.08993086166770103,
+            "actual_max_jump_regression": 0.35101045157843025,
+            "source_max_temporal_regression": 0.16057619144578084,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.02486709493855943,
+            "fixed_band_regression": 0.08993086166770103,
+            "actual_max_jump_regression": 0.35101045157843025,
+            "source_max_temporal_regression": 0.16057619144578084,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.37460357310871395,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.20051694632716321,
+            "fixed_band_regression": 0.044047544923566884,
+            "actual_max_jump_regression": 0.01830586628298625,
+            "source_max_temporal_regression": 0.006567071117477674,
+            "outer_regression": 0.7691812204340911,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.20051694632716321,
+            "fixed_band_regression": 0.044047544923566884,
+            "actual_max_jump_regression": 0.01830586628298625,
+            "source_max_temporal_regression": 0.006567071117477674,
+            "outer_regression": 0.7691812204340911,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.4394753508032232,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.1643161478820715,
+            "fixed_band_regression": 0.09944594572757781,
+            "actual_max_jump_regression": 0.09223141986019745,
+            "source_max_temporal_regression": 0.12768617123548642,
+            "outer_regression": 0.706569885776543,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.1643161478820715,
+            "fixed_band_regression": 0.09944594572757781,
+            "actual_max_jump_regression": 0.09223141986019745,
+            "source_max_temporal_regression": 0.12768617123548642,
+            "outer_regression": 0.706569885776543,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    }
+  },
+  "chain-audit": {
+    "slow-south-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.14149848254244835,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.0968574753268201,
+            "fixed_band_regression": 0.1854600607935044,
+            "actual_max_jump_regression": 0.1449480070005178,
+            "source_max_temporal_regression": 0.2539919916583335,
+            "outer_regression": 0.06054224247131623,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.054472154647374316,
+            "fixed_band_regression": 0.1854600607935044,
+            "actual_max_jump_regression": 0.1449480070005178,
+            "source_max_temporal_regression": 0.2539919916583335,
+            "outer_regression": 0.06054224247131623,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.08851817733084422,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.07939861868196463,
+            "fixed_band_regression": 0.1503901090977613,
+            "actual_max_jump_regression": -0.018765130972173805,
+            "source_max_temporal_regression": 0.09406850907719422,
+            "outer_regression": 0.06477831784739352,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.04527956898024499,
+            "fixed_band_regression": 0.1503901090977613,
+            "actual_max_jump_regression": -0.018765130972173805,
+            "source_max_temporal_regression": 0.09406850907719422,
+            "outer_regression": 0.06477831784739352,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-south-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.3284135752241216,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.14632625770869612,
+            "fixed_band_regression": 0.06728139367522856,
+            "actual_max_jump_regression": -0.20386855679682525,
+            "source_max_temporal_regression": -0.2813429579757063,
+            "outer_regression": 0.7953615597827417,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.14632625770869612,
+            "fixed_band_regression": 0.06728139367522856,
+            "actual_max_jump_regression": -0.20386855679682525,
+            "source_max_temporal_regression": -0.2813429579757063,
+            "outer_regression": 0.7953615597827417,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.3619600243954203,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.10249342021816765,
+            "fixed_band_regression": 0.11545466632077073,
+            "actual_max_jump_regression": -0.11704664750942795,
+            "source_max_temporal_regression": -0.142854101693472,
+            "outer_regression": 0.7617191208713245,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.10249342021816765,
+            "fixed_band_regression": 0.11545466632077073,
+            "actual_max_jump_regression": -0.11704664750942795,
+            "source_max_temporal_regression": -0.142854101693472,
+            "outer_regression": 0.7617191208713245,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.16882657002769885,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.04784564013910808,
+            "fixed_band_regression": 0.0918246089330712,
+            "actual_max_jump_regression": 0.6350710288747143,
+            "source_max_temporal_regression": 0.25081596197861966,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.025019573896677638,
+            "fixed_band_regression": 0.0918246089330712,
+            "actual_max_jump_regression": 0.6350710288747143,
+            "source_max_temporal_regression": 0.25081596197861966,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.10287857776286657,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.03974482042949523,
+            "fixed_band_regression": 0.07581764261679824,
+            "actual_max_jump_regression": 0.33459390174859016,
+            "source_max_temporal_regression": 0.18760931656126534,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.02096459971590403,
+            "fixed_band_regression": 0.07581764261679824,
+            "actual_max_jump_regression": 0.33459390174859016,
+            "source_max_temporal_regression": 0.18760931656126534,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.36456908247172815,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.22926349631201914,
+            "fixed_band_regression": 0.009586474878279683,
+            "actual_max_jump_regression": -0.1348889897845008,
+            "source_max_temporal_regression": -0.2566286221170302,
+            "outer_regression": 1.0398193264702305,
+            "hold_p95": 2.799999999999997,
+            "hold_max": 4
+          },
+          "retreat": {
+            "whole_regression": -0.22926349631201914,
+            "fixed_band_regression": 0.009586474878279683,
+            "actual_max_jump_regression": -0.1348889897845008,
+            "source_max_temporal_regression": -0.2566286221170302,
+            "outer_regression": 1.0398193264702305,
+            "hold_p95": 2.849999999999998,
+            "hold_max": 4
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.4192877900102775,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.19138746946649488,
+            "fixed_band_regression": 0.06256510691101269,
+            "actual_max_jump_regression": -0.06106656658790677,
+            "source_max_temporal_regression": -0.15574243383451336,
+            "outer_regression": 0.9693649369776403,
+            "hold_p95": 2.799999999999997,
+            "hold_max": 4
+          },
+          "retreat": {
+            "whole_regression": -0.19138746946649488,
+            "fixed_band_regression": 0.06256510691101269,
+            "actual_max_jump_regression": -0.06106656658790677,
+            "source_max_temporal_regression": -0.15574243383451336,
+            "outer_regression": 0.9693649369776403,
+            "hold_p95": 2.849999999999998,
+            "hold_max": 4
+          }
+        }
+      }
+    }
+  },
+  "fov-audit": {
+    "slow-south-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.13867730823343793,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.10159493871757097,
+            "fixed_band_regression": 0.19453122691146274,
+            "actual_max_jump_regression": 0.14452595955062142,
+            "source_max_temporal_regression": 0.29702176439920347,
+            "outer_regression": 0.06221937914086806,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.057136480117210287,
+            "fixed_band_regression": 0.19453122691146274,
+            "actual_max_jump_regression": 0.14452595955062142,
+            "source_max_temporal_regression": 0.29702176439920347,
+            "outer_regression": 0.06221937914086806,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.09055984428670338,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.08439641807051368,
+            "fixed_band_regression": 0.15985651553870017,
+            "actual_max_jump_regression": -0.022093990711798073,
+            "source_max_temporal_regression": 0.1370146037552289,
+            "outer_regression": 0.0688254060927167,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.04812972186602349,
+            "fixed_band_regression": 0.15985651553870017,
+            "actual_max_jump_regression": -0.022093990711798073,
+            "source_max_temporal_regression": 0.1370146037552289,
+            "outer_regression": 0.0688254060927167,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-south-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.32127579887273394,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.142705566336771,
+            "fixed_band_regression": 0.07845927966275856,
+            "actual_max_jump_regression": -0.08137513608770075,
+            "source_max_temporal_regression": -0.07963927250857827,
+            "outer_regression": 0.6873254143272447,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.142705566336771,
+            "fixed_band_regression": 0.07845927966275856,
+            "actual_max_jump_regression": -0.08137513608770075,
+            "source_max_temporal_regression": -0.07963927250857827,
+            "outer_regression": 0.6873254143272447,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.3597239458785957,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.10132085874129992,
+            "fixed_band_regression": 0.11862432191050454,
+            "actual_max_jump_regression": -0.04022636997669138,
+            "source_max_temporal_regression": 0.002643108125360172,
+            "outer_regression": 0.654543516129056,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.10132085874129992,
+            "fixed_band_regression": 0.11862432191050454,
+            "actual_max_jump_regression": -0.04022636997669138,
+            "source_max_temporal_regression": 0.002643108125360172,
+            "outer_regression": 0.654543516129056,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-closed": {
+      "nestopia": {
+        "near_RGB_reduction": 0.1644760799126227,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.044889270449935514,
+            "fixed_band_regression": 0.08615079017381633,
+            "actual_max_jump_regression": 0.578782499406282,
+            "source_max_temporal_regression": 0.19296702603422267,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.0234736209177,
+            "fixed_band_regression": 0.08615079017381633,
+            "actual_max_jump_regression": 0.578782499406282,
+            "source_max_temporal_regression": 0.19296702603422267,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.10311919949344028,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": 0.03738850858559051,
+            "fixed_band_regression": 0.07132271705557125,
+            "actual_max_jump_regression": 0.3078712905530767,
+            "source_max_temporal_regression": 0.14104600635639275,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": 0.01972169223564646,
+            "fixed_band_regression": 0.07132271705557125,
+            "actual_max_jump_regression": 0.3078712905530767,
+            "source_max_temporal_regression": 0.14104600635639275,
+            "outer_regression": 0.0,
+            "hold_p95": 1.7999999999999998,
+            "hold_max": 2
+          }
+        }
+      }
+    },
+    "slow-offset-open": {
+      "nestopia": {
+        "near_RGB_reduction": 0.36368179685523205,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.2227552449041469,
+            "fixed_band_regression": 0.02452806013605424,
+            "actual_max_jump_regression": 0.039057904843889935,
+            "source_max_temporal_regression": 0.012225073476346493,
+            "outer_regression": 0.8485043145243039,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.2227552449041469,
+            "fixed_band_regression": 0.02452806013605424,
+            "actual_max_jump_regression": 0.039057904843889935,
+            "source_max_temporal_regression": 0.012225073476346493,
+            "outer_regression": 0.8485043145243039,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      },
+      "fceumm": {
+        "near_RGB_reduction": 0.4188497391383391,
+        "stationary_background_changes": 0,
+        "outer_global_exact_mismatches": 0,
+        "directions": {
+          "approach": {
+            "whole_regression": -0.18515767297270957,
+            "fixed_band_regression": 0.07746932696715603,
+            "actual_max_jump_regression": 0.09635700918079548,
+            "source_max_temporal_regression": 0.1071039369594633,
+            "outer_regression": 0.7851001189153688,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          },
+          "retreat": {
+            "whole_regression": -0.18515767297270957,
+            "fixed_band_regression": 0.07746932696715603,
+            "actual_max_jump_regression": 0.09635700918079548,
+            "source_max_temporal_regression": 0.1071039369594633,
+            "outer_regression": 0.7851001189153688,
+            "hold_p95": 2.0,
+            "hold_max": 2
+          }
+        }
+      }
+    }
+  }
+}

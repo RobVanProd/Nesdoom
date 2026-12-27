@@ -1,0 +1,380 @@
+{
+  "total": {
+    "callbacks": 146824,
+    "active_global_sceneries": 135134,
+    "active_local_sceneries": 4244,
+    "nonlocal_scene_mismatches": 0,
+    "nonlocal_wall_mismatches": 0,
+    "cadence_misses": 0
+  },
+  "per_route": {
+    "ammo-hit-fce": {
+      "callbacks": 2949,
+      "active_global_sceneries": 2781,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "ammo-hit": {
+      "callbacks": 2949,
+      "active_global_sceneries": 2781,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "ammo-miss-fce": {
+      "callbacks": 2941,
+      "active_global_sceneries": 2773,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "ammo-miss": {
+      "callbacks": 2941,
+      "active_global_sceneries": 2773,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-hit-fce": {
+      "callbacks": 2011,
+      "active_global_sceneries": 1695,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-hit": {
+      "callbacks": 2011,
+      "active_global_sceneries": 1695,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-miss-fce": {
+      "callbacks": 1570,
+      "active_global_sceneries": 1192,
+      "active_local_sceneries": 257,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-miss": {
+      "callbacks": 1570,
+      "active_global_sceneries": 1192,
+      "active_local_sceneries": 257,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-reset-fce": {
+      "callbacks": 3237,
+      "active_global_sceneries": 2607,
+      "active_local_sceneries": 390,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-reset": {
+      "callbacks": 3237,
+      "active_global_sceneries": 2606,
+      "active_local_sceneries": 390,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-type1-11-fce": {
+      "callbacks": 3194,
+      "active_global_sceneries": 3026,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-type1-11": {
+      "callbacks": 3194,
+      "active_global_sceneries": 3026,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-type1-9-fce": {
+      "callbacks": 2005,
+      "active_global_sceneries": 1837,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "combat-type1-9": {
+      "callbacks": 2005,
+      "active_global_sceneries": 1837,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "health-hit-fce": {
+      "callbacks": 3562,
+      "active_global_sceneries": 3394,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "health-hit": {
+      "callbacks": 3562,
+      "active_global_sceneries": 3394,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "health-miss-fce": {
+      "callbacks": 3554,
+      "active_global_sceneries": 3386,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "health-miss": {
+      "callbacks": 3554,
+      "active_global_sceneries": 3386,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "hud-death-reset-fce": {
+      "callbacks": 4312,
+      "active_global_sceneries": 3475,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "hud-death-reset": {
+      "callbacks": 4312,
+      "active_global_sceneries": 3475,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "occluded-fce": {
+      "callbacks": 1498,
+      "active_global_sceneries": 1192,
+      "active_local_sceneries": 185,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "occluded": {
+      "callbacks": 1498,
+      "active_global_sceneries": 1192,
+      "active_local_sceneries": 185,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-17-fce": {
+      "callbacks": 3438,
+      "active_global_sceneries": 3317,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-17": {
+      "callbacks": 3438,
+      "active_global_sceneries": 3317,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-51-fce": {
+      "callbacks": 3567,
+      "active_global_sceneries": 3446,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-51": {
+      "callbacks": 3567,
+      "active_global_sceneries": 3446,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-93-fce": {
+      "callbacks": 3407,
+      "active_global_sceneries": 3286,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "random-93": {
+      "callbacks": 3407,
+      "active_global_sceneries": 3286,
+      "active_local_sceneries": 0,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "reenter-ammo-fce": {
+      "callbacks": 3067,
+      "active_global_sceneries": 2899,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "reenter-ammo": {
+      "callbacks": 3067,
+      "active_global_sceneries": 2899,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "reset-pickup-fce": {
+      "callbacks": 7125,
+      "active_global_sceneries": 6791,
+      "active_local_sceneries": 94,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "reset-pickup": {
+      "callbacks": 7125,
+      "active_global_sceneries": 6790,
+      "active_local_sceneries": 94,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "revealed-fce": {
+      "callbacks": 1514,
+      "active_global_sceneries": 1346,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "revealed": {
+      "callbacks": 1514,
+      "active_global_sceneries": 1346,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "stationary-peek-fce": {
+      "callbacks": 1691,
+      "active_global_sceneries": 1375,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "stationary-peek": {
+      "callbacks": 1691,
+      "active_global_sceneries": 1375,
+      "active_local_sceneries": 195,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "stress-fce": {
+      "callbacks": 5471,
+      "active_global_sceneries": 5213,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "stress": {
+      "callbacks": 5471,
+      "active_global_sceneries": 5213,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "tour-fce": {
+      "callbacks": 4183,
+      "active_global_sceneries": 3925,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "tour": {
+      "callbacks": 4183,
+      "active_global_sceneries": 3925,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "wait-visible-away-fce": {
+      "callbacks": 2673,
+      "active_global_sceneries": 2505,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "wait-visible-away": {
+      "callbacks": 2673,
+      "active_global_sceneries": 2505,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "wait-visible-fce": {
+      "callbacks": 2673,
+      "active_global_sceneries": 2505,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "wait-visible": {
+      "callbacks": 2673,
+      "active_global_sceneries": 2505,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "zig-fce": {
+      "callbacks": 3770,
+      "active_global_sceneries": 3602,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    },
+    "zig": {
+      "callbacks": 3770,
+      "active_global_sceneries": 3602,
+      "active_local_sceneries": 47,
+      "nonlocal_scene_mismatches": 0,
+      "nonlocal_wall_mismatches": 0,
+      "cadence_misses": 0
+    }
+  }
+}

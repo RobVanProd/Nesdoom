@@ -1,0 +1,97 @@
+{
+  "states": 590,
+  "adaptive_samples": 212,
+  "unchanged_interior_rows": 378,
+  "physical_unique_rows": 590,
+  "capacity_slots": 560,
+  "geometry_x_step": 4,
+  "interior_step": 8,
+  "heading_count": 128,
+  "shared_profile_count": 512,
+  "profiles_SHA256": "a05ebb687af1e4dc3339161cf2429a34e6dfbd7e41197d78cb1629494699c810",
+  "source_dynamic_states": 2,
+  "ramp": 24.0,
+  "smooth": 0.45,
+  "bands": 3,
+  "source_graph_reports": [
+    {
+      "transition_blend_MSE": 233.6370391845703,
+      "neighbor_residual_MSE": 563.375465300025,
+      "distinct_rows": 584
+    },
+    {
+      "transition_blend_MSE": 236.55044555664062,
+      "neighbor_residual_MSE": 531.2224562730246,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 236.70132446289062,
+      "neighbor_residual_MSE": 525.2928965188623,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 237.29734802246094,
+      "neighbor_residual_MSE": 522.3644139359637,
+      "distinct_rows": 588
+    }
+  ],
+  "source_outer_exact_global_width_units": 4,
+  "note": "Adaptive geometry/material radial profiles. Independent source wall/portal rays, no stored complete views or controller path. Constant old codebook, only local position rows.",
+  "fullpixel_assignment": true,
+  "chain_DP": true,
+  "lambda_x": 4.0,
+  "sweeps": 2,
+  "projection_average": [
+    [
+      0.9953376280029681,
+      0.25
+    ],
+    [
+      0.9586234459978612,
+      0.375
+    ],
+    [
+      0.8787982465890032,
+      0.375
+    ]
+  ],
+  "warp": 1.0,
+  "fullpixel_reports": [
+    {
+      "pixel_blended_MSE": 408.1675005880453,
+      "source_x_neighbor_residual_MSE": 421.7204295022147
+    },
+    {
+      "pixel_blended_MSE": 443.3551554421247,
+      "source_x_neighbor_residual_MSE": 368.8606104442051
+    },
+    {
+      "pixel_blended_MSE": 452.52419017048203,
+      "source_x_neighbor_residual_MSE": 364.11480266026086
+    }
+  ],
+  "unchanged_dictionary": true,
+  "rays_sha256": "48cce7ceb3a5ec43400cf29bfd2eec0d215ac367f393bd22daa68416a051fe88",
+  "packing": {
+    "full_records": 548,
+    "delta_records": 42,
+    "delta_replacements": 1179,
+    "logical_record_bytes": 81096,
+    "physical_index_banks": 10,
+    "bank_used_bytes": [
+      8192,
+      8189,
+      8182,
+      8181,
+      8192,
+      8192,
+      8189,
+      8189,
+      8172,
+      7418
+    ],
+    "all_state_rows_exact": true,
+    "original_all_full_unique_bytes": 84960,
+    "index_free_bytes": 824
+  }
+}

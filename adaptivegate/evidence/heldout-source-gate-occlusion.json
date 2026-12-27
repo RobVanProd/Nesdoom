@@ -1,0 +1,172 @@
+{
+  "nestopia": {
+    "source_impassable_crossings": 0,
+    "closed_door_crossings": 0,
+    "real_blocked_closed_gate_attempts": 41,
+    "open_gate_crossings": [
+      {
+        "frame": 2680,
+        "line": 151,
+        "from": [
+          1533.25,
+          -2526.0
+        ],
+        "to": [
+          1537.5,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2684,
+        "line": 152,
+        "from": [
+          1550.25,
+          -2526.0
+        ],
+        "to": [
+          1554.5,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2783,
+        "line": 152,
+        "from": [
+          1554.5,
+          -2526.0
+        ],
+        "to": [
+          1550.25,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2979,
+        "line": 151,
+        "from": [
+          1537.5,
+          -2526.0
+        ],
+        "to": [
+          1533.25,
+          -2526.0
+        ]
+      }
+    ],
+    "moving_segments": 1117,
+    "gate_open_callback": 2666,
+    "stationary_source_pose": [
+      1490.75,
+      -2526.0,
+      0
+    ],
+    "revealed_source_door_pixels": 35200,
+    "baseline_MSE_matrix": [
+      [
+        755.8342140151515,
+        2023.0226609848485
+      ],
+      [
+        2914.3071117424242,
+        2018.763778409091
+      ]
+    ],
+    "candidate_MSE_matrix": [
+      [
+        402.6330776515152,
+        2668.3154640151515
+      ],
+      [
+        4529.340179924243,
+        974.6626799242424
+      ]
+    ],
+    "candidate_correct_open_and_closed_RGB": true,
+    "note": "rows actual closed/open, columns exact source closed/open on independently identified door-revealed pixels"
+  },
+  "fceumm": {
+    "source_impassable_crossings": 0,
+    "closed_door_crossings": 0,
+    "real_blocked_closed_gate_attempts": 41,
+    "open_gate_crossings": [
+      {
+        "frame": 2680,
+        "line": 151,
+        "from": [
+          1533.25,
+          -2526.0
+        ],
+        "to": [
+          1537.5,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2684,
+        "line": 152,
+        "from": [
+          1550.25,
+          -2526.0
+        ],
+        "to": [
+          1554.5,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2783,
+        "line": 152,
+        "from": [
+          1554.5,
+          -2526.0
+        ],
+        "to": [
+          1550.25,
+          -2526.0
+        ]
+      },
+      {
+        "frame": 2979,
+        "line": 151,
+        "from": [
+          1537.5,
+          -2526.0
+        ],
+        "to": [
+          1533.25,
+          -2526.0
+        ]
+      }
+    ],
+    "moving_segments": 1117,
+    "gate_open_callback": 2666,
+    "stationary_source_pose": [
+      1490.75,
+      -2526.0,
+      0
+    ],
+    "revealed_source_door_pixels": 35200,
+    "baseline_MSE_matrix": [
+      [
+        617.1841193181818,
+        2625.445653409091
+      ],
+      [
+        2157.2721212121214,
+        2161.0651893939394
+      ]
+    ],
+    "candidate_MSE_matrix": [
+      [
+        426.39017992424243,
+        3315.879971590909
+      ],
+      [
+        3623.7067708333334,
+        847.7435321969697
+      ]
+    ],
+    "candidate_correct_open_and_closed_RGB": true,
+    "note": "rows actual closed/open, columns exact source closed/open on independently identified door-revealed pixels"
+  }
+}

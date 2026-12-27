@@ -1,0 +1,99 @@
+{
+  "states": 590,
+  "adaptive_samples": 212,
+  "unchanged_interior_rows": 378,
+  "physical_unique_rows": 590,
+  "capacity_slots": 560,
+  "geometry_x_step": 4,
+  "interior_step": 8,
+  "heading_count": 128,
+  "shared_profile_count": 512,
+  "profiles_SHA256": "a05ebb687af1e4dc3339161cf2429a34e6dfbd7e41197d78cb1629494699c810",
+  "source_dynamic_states": 2,
+  "ramp": 24.0,
+  "smooth": 0.45,
+  "bands": 3,
+  "source_graph_reports": [
+    {
+      "transition_blend_MSE": 233.6370391845703,
+      "neighbor_residual_MSE": 563.375465300025,
+      "distinct_rows": 584
+    },
+    {
+      "transition_blend_MSE": 236.55044555664062,
+      "neighbor_residual_MSE": 531.2224562730246,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 236.70132446289062,
+      "neighbor_residual_MSE": 525.2928965188623,
+      "distinct_rows": 588
+    },
+    {
+      "transition_blend_MSE": 237.29734802246094,
+      "neighbor_residual_MSE": 522.3644139359637,
+      "distinct_rows": 588
+    }
+  ],
+  "source_outer_exact_global_width_units": 4,
+  "note": "Adaptive geometry/material radial profiles. Independent source wall/portal rays, no stored complete views or controller path. Constant old codebook, only local position rows.",
+  "fov_factorized": true,
+  "projection_source_cosines": [
+    0.9953376280029681,
+    0.9586234459978612,
+    0.8787982465890032
+  ],
+  "projection_zone_weights": [
+    0.25,
+    0.375,
+    0.375
+  ],
+  "projection_map_bytes": 1152,
+  "projection_reports": [
+    {
+      "source_blend_MSE": 502.67547607421875,
+      "x_neighbor_residual_MSE": 424.0001525878906,
+      "nonidentity_center": 0,
+      "nonidentity_outer": 0
+    },
+    {
+      "source_blend_MSE": 489.8069763183594,
+      "x_neighbor_residual_MSE": 430.7298583984375,
+      "nonidentity_center": 171,
+      "nonidentity_outer": 200
+    },
+    {
+      "source_blend_MSE": 488.516357421875,
+      "x_neighbor_residual_MSE": 431.7027893066406,
+      "nonidentity_center": 164,
+      "nonidentity_outer": 206
+    }
+  ],
+  "lambda_x": 3.2,
+  "rounds": 2,
+  "rays_sha256": "c7059a99a554582acbb1b411a6ee1307353ffc2ed10d3aed4335d490ca65229b",
+  "mapping_SHA256": "7df0326fcb52b6f7570643f985dd48d7a6ee72eb1b3ec47cc313db0d0d08441d",
+  "unchanged_dictionary": true,
+  "packing": {
+    "full_records": 548,
+    "delta_records": 42,
+    "delta_replacements": 1521,
+    "logical_record_bytes": 81481,
+    "physical_index_banks": 10,
+    "bank_used_bytes": [
+      8192,
+      8191,
+      8189,
+      8189,
+      8192,
+      8192,
+      8191,
+      8190,
+      8189,
+      7766
+    ],
+    "all_state_rows_exact": true,
+    "original_all_full_unique_bytes": 84960,
+    "index_free_bytes": 439
+  }
+}

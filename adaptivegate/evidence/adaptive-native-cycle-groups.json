@@ -1,0 +1,142 @@
+{
+  "slow-south-closed": {
+    "global": {
+      "callbacks": 2412,
+      "logic_max": 20230,
+      "min_to_publish": 1589,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 83,
+      "logic_max": 7081,
+      "min_to_publish": 14742,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 1,
+      "logic_max": 13589,
+      "min_to_publish": 8232,
+      "publication_max": 5991
+    }
+  },
+  "slow-south-open": {
+    "global": {
+      "callbacks": 2476,
+      "logic_max": 20230,
+      "min_to_publish": 1589,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 278,
+      "logic_max": 9713,
+      "min_to_publish": 12110,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 4,
+      "logic_max": 14339,
+      "min_to_publish": 7483,
+      "publication_max": 5991
+    }
+  },
+  "slow-offset-open": {
+    "global": {
+      "callbacks": 2611,
+      "logic_max": 20230,
+      "min_to_publish": 1589,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 278,
+      "logic_max": 9735,
+      "min_to_publish": 12089,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 4,
+      "logic_max": 13522,
+      "min_to_publish": 8302,
+      "publication_max": 5991
+    }
+  },
+  "combat-type1-9": {
+    "global": {
+      "callbacks": 1838,
+      "logic_max": 21225,
+      "min_to_publish": 602,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 45,
+      "logic_max": 10395,
+      "min_to_publish": 11424,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 2,
+      "logic_max": 14718,
+      "min_to_publish": 7105,
+      "publication_max": 5991
+    }
+  },
+  "combat-type1-11": {
+    "global": {
+      "callbacks": 3027,
+      "logic_max": 20955,
+      "min_to_publish": 868,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 45,
+      "logic_max": 9234,
+      "min_to_publish": 12593,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 2,
+      "logic_max": 13852,
+      "min_to_publish": 7973,
+      "publication_max": 5991
+    }
+  },
+  "tour": {
+    "global": {
+      "callbacks": 3925,
+      "logic_max": 20230,
+      "min_to_publish": 1589,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 45,
+      "logic_max": 9189,
+      "min_to_publish": 12635,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 2,
+      "logic_max": 14689,
+      "min_to_publish": 7140,
+      "publication_max": 5991
+    }
+  },
+  "stress": {
+    "global": {
+      "callbacks": 5213,
+      "logic_max": 20195,
+      "min_to_publish": 1624,
+      "publication_max": 6969
+    },
+    "local": {
+      "callbacks": 45,
+      "logic_max": 9239,
+      "min_to_publish": 12586,
+      "publication_max": 5991
+    },
+    "delta_decode": {
+      "callbacks": 2,
+      "logic_max": 13594,
+      "min_to_publish": 8225,
+      "publication_max": 5991
+    }
+  }
+}
