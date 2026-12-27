@@ -130,3 +130,7 @@ See scrollroom/README.md for V23 native camera reprojection control.
 ## V29 native live-ray mixture (research only)
 
 See [sentinelgate/README.md](sentinelgate/README.md). V29 integrates real live original geometric rays with the local source strip renderer in the same 6502 loop. Both candidate variants preserve the existing hardware limits; V29A passes the full native gameplay/publication panel and selected original-ray actual pixels, but fails the strict visual seam gate. V29B demonstrates a measured fidelity/transfer tradeoff rather than a promotion. Main remains unchanged.
+
+## V30 unified global material quality (research)
+
+See [worldmaterial/README.md](worldmaterial/README.md). A single shared source-derived world material/geometry cache improves the actual whole-Hangar native RGB comparison by about 23% on both stock cores, preserves every source geometry parent and original world state, and passes all prior native gameplay/deadline checks. The earlier local atlas seam is gone. Source floor error and coarse closed-gate subcell motion remain explicit limitations. Same standard MMC5 1 MiB PRG/256 KiB CHR; separate research branch.

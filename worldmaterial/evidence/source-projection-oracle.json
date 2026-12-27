@@ -1,0 +1,2475 @@
+{
+  "tasks": 176,
+  "RGB_MSE_mean": 0.11220999400724065,
+  "RGB_MSE_max": 18.34895896911621,
+  "exact_pixels": 168917,
+  "pixels": 168960,
+  "category_count_exact": 176,
+  "central_category_exact": 176,
+  "cases": [
+    {
+      "task": 549035,
+      "kind": 0,
+      "pose": [
+        1104,
+        -3280,
+        118,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 296199,
+      "kind": 0,
+      "pose": [
+        1264,
+        -2960,
+        119,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 766411,
+      "kind": 0,
+      "pose": [
+        2864,
+        -3536,
+        198,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 547598,
+      "kind": 0,
+      "pose": [
+        944,
+        -3280,
+        177,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 466572,
+      "kind": 0,
+      "pose": [
+        2224,
+        -3184,
+        233,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 389520,
+      "kind": 0,
+      "pose": [
+        3024,
+        -3088,
+        79,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 502411,
+      "kind": 0,
+      "pose": [
+        2928,
+        -3216,
+        223,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 809579,
+      "kind": 0,
+      "pose": [
+        1552,
+        -3632,
+        160,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 963572,
+      "kind": 0,
+      "pose": [
+        2736,
+        -4464,
+        104,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 476163,
+      "kind": 0,
+      "pose": [
+        -272,
+        -3216,
+        209,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 755799,
+      "kind": 0,
+      "pose": [
+        1584,
+        -3536,
+        106,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 144541,
+      "kind": 0,
+      "pose": [
+        1680,
+        -2480,
+        15,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 732508,
+      "kind": 0,
+      "pose": [
+        1520,
+        -3504,
+        114,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 418010,
+      "kind": 0,
+      "pose": [
+        144,
+        -3152,
+        141,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 607403,
+      "kind": 0,
+      "pose": [
+        1424,
+        -3344,
+        153,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 540259,
+      "kind": 0,
+      "pose": [
+        112,
+        -3280,
+        166,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 655633,
+      "kind": 0,
+      "pose": [
+        976,
+        -3408,
+        52,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 643503,
+      "kind": 0,
+      "pose": [
+        2672,
+        -3376,
+        252,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 777728,
+      "kind": 0,
+      "pose": [
+        1904,
+        -3568,
+        15,
+        15
+      ],
+      "RGB_MSE": 18.34895896911621,
+      "exact_pixels": 938,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 290347,
+      "kind": 0,
+      "pose": [
+        2960,
+        -2928,
+        245,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 598038,
+      "kind": 0,
+      "pose": [
+        48,
+        -3344,
+        52,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 263402,
+      "kind": 0,
+      "pose": [
+        1264,
+        -2768,
+        140,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 312646,
+      "kind": 0,
+      "pose": [
+        1264,
+        -2992,
+        224,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 800799,
+      "kind": 0,
+      "pose": [
+        2448,
+        -3600,
+        240,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 640097,
+      "kind": 0,
+      "pose": [
+        2320,
+        -3376,
+        190,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 337850,
+      "kind": 0,
+      "pose": [
+        1840,
+        -3024,
+        64,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 813339,
+      "kind": 0,
+      "pose": [
+        1968,
+        -3632,
+        92,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 511527,
+      "kind": 0,
+      "pose": [
+        336,
+        -3248,
+        79,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 125838,
+      "kind": 0,
+      "pose": [
+        1936,
+        -2416,
+        78,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 216656,
+      "kind": 0,
+      "pose": [
+        1744,
+        -2672,
+        175,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 837393,
+      "kind": 0,
+      "pose": [
+        2416,
+        -3696,
+        141,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 103874,
+      "kind": 0,
+      "pose": [
+        1680,
+        -2352,
+        106,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 448782,
+      "kind": 0,
+      "pose": [
+        176,
+        -3184,
+        99,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 742824,
+      "kind": 0,
+      "pose": [
+        2704,
+        -3504,
+        242,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 555627,
+      "kind": 0,
+      "pose": [
+        1936,
+        -3280,
+        54,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 392447,
+      "kind": 0,
+      "pose": [
+        3344,
+        -3088,
+        138,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 660227,
+      "kind": 0,
+      "pose": [
+        1488,
+        -3408,
+        226,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 242191,
+      "kind": 0,
+      "pose": [
+        2416,
+        -2704,
+        108,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 920111,
+      "kind": 0,
+      "pose": [
+        2992,
+        -4272,
+        55,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 139366,
+      "kind": 0,
+      "pose": [
+        2256,
+        -2448,
+        27,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 839436,
+      "kind": 0,
+      "pose": [
+        3024,
+        -3696,
+        244,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 142218,
+      "kind": 0,
+      "pose": [
+        1424,
+        -2480,
+        133,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 800308,
+      "kind": 0,
+      "pose": [
+        2416,
+        -3600,
+        89,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 737992,
+      "kind": 0,
+      "pose": [
+        2160,
+        -3504,
+        82,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 481617,
+      "kind": 0,
+      "pose": [
+        432,
+        -3216,
+        31,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 442340,
+      "kind": 0,
+      "pose": [
+        3120,
+        -3152,
+        42,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 644370,
+      "kind": 0,
+      "pose": [
+        2832,
+        -3376,
+        39,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 131431,
+      "kind": 0,
+      "pose": [
+        2480,
+        -2416,
+        170,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 1559,
+      "kind": 0,
+      "pose": [
+        1744,
+        -2128,
+        43,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 932090,
+      "kind": 0,
+      "pose": [
+        2800,
+        -4336,
+        57,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 605846,
+      "kind": 0,
+      "pose": [
+        1168,
+        -3344,
+        224,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 400059,
+      "kind": 0,
+      "pose": [
+        1104,
+        -3120,
+        74,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 821183,
+      "kind": 0,
+      "pose": [
+        1040,
+        -3664,
+        92,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 166444,
+      "kind": 0,
+      "pose": [
+        1424,
+        -2544,
+        102,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 917359,
+      "kind": 0,
+      "pose": [
+        2736,
+        -4272,
+        128,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 693936,
+      "kind": 0,
+      "pose": [
+        2384,
+        -3440,
+        165,
+        15
+      ],
+      "RGB_MSE": 1.399999976158142,
+      "exact_pixels": 939,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 966136,
+      "kind": 0,
+      "pose": [
+        2896,
+        -4464,
+        212,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 853603,
+      "kind": 0,
+      "pose": [
+        2064,
+        -3824,
+        105,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 509001,
+      "kind": 0,
+      "pose": [
+        16,
+        -3248,
+        113,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 532763,
+      "kind": 0,
+      "pose": [
+        2928,
+        -3248,
+        114,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 409450,
+      "kind": 0,
+      "pose": [
+        2256,
+        -3120,
+        233,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 564376,
+      "kind": 0,
+      "pose": [
+        2992,
+        -3280,
+        177,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 738137,
+      "kind": 0,
+      "pose": [
+        2160,
+        -3504,
+        227,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 843138,
+      "kind": 0,
+      "pose": [
+        2160,
+        -3728,
+        196,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 877614,
+      "kind": 1,
+      "pose": [
+        3056,
+        -3952,
+        79,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 982831,
+      "kind": 1,
+      "pose": [
+        3056,
+        -4528,
+        189,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 858129,
+      "kind": 1,
+      "pose": [
+        2992,
+        -3824,
+        138,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 873793,
+      "kind": 1,
+      "pose": [
+        2992,
+        -3920,
+        159,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 855652,
+      "kind": 1,
+      "pose": [
+        2768,
+        -3824,
+        12,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 167177,
+      "kind": 1,
+      "pose": [
+        1488,
+        -2544,
+        217,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 236182,
+      "kind": 1,
+      "pose": [
+        1936,
+        -2704,
+        152,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 820313,
+      "kind": 1,
+      "pose": [
+        2992,
+        -3632,
+        69,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 787084,
+      "kind": 1,
+      "pose": [
+        3056,
+        -3568,
+        69,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 869034,
+      "kind": 1,
+      "pose": [
+        2864,
+        -3888,
+        254,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 907161,
+      "kind": 1,
+      "pose": [
+        3024,
+        -4208,
+        177,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 167257,
+      "kind": 1,
+      "pose": [
+        1520,
+        -2544,
+        1,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 845800,
+      "kind": 1,
+      "pose": [
+        3024,
+        -3728,
+        105,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 143015,
+      "kind": 1,
+      "pose": [
+        1520,
+        -2480,
+        15,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 191565,
+      "kind": 1,
+      "pose": [
+        1872,
+        -2608,
+        145,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 851795,
+      "kind": 1,
+      "pose": [
+        2896,
+        -3792,
+        239,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 161451,
+      "kind": 1,
+      "pose": [
+        2096,
+        -2512,
+        130,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 920580,
+      "kind": 1,
+      "pose": [
+        3024,
+        -4272,
+        190,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 156460,
+      "kind": 1,
+      "pose": [
+        1616,
+        -2512,
+        109,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 139724,
+      "kind": 1,
+      "pose": [
+        2288,
+        -2448,
+        122,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 876922,
+      "kind": 1,
+      "pose": [
+        2992,
+        -3952,
+        63,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 862770,
+      "kind": 1,
+      "pose": [
+        2864,
+        -3856,
+        237,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 159742,
+      "kind": 1,
+      "pose": [
+        1936,
+        -2512,
+        126,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 868428,
+      "kind": 1,
+      "pose": [
+        2800,
+        -3888,
+        255,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 895000,
+      "kind": 1,
+      "pose": [
+        2928,
+        -4144,
+        203,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 888940,
+      "kind": 1,
+      "pose": [
+        2992,
+        -4048,
+        182,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 847884,
+      "kind": 1,
+      "pose": [
+        2992,
+        -3760,
+        92,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 147399,
+      "kind": 1,
+      "pose": [
+        1904,
+        -2480,
+        122,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 209796,
+      "kind": 1,
+      "pose": [
+        2352,
+        -2640,
+        135,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 847502,
+      "kind": 1,
+      "pose": [
+        2960,
+        -3760,
+        66,
+        0
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 914080,
+      "kind": 1,
+      "pose": [
+        3088,
+        -4240,
+        73,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 869947,
+      "kind": 1,
+      "pose": [
+        2960,
+        -3888,
+        185,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 49756,
+      "kind": 2,
+      "pose": [
+        2248,
+        -2184,
+        236,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 723662,
+      "kind": 2,
+      "pose": [
+        3224,
+        -3464,
+        8,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 17626,
+      "kind": 2,
+      "pose": [
+        2424,
+        -2120,
+        205,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 847249,
+      "kind": 2,
+      "pose": [
+        2160,
+        -3760,
+        138,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 360230,
+      "kind": 2,
+      "pose": [
+        1864,
+        -3064,
+        186,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 248424,
+      "kind": 2,
+      "pose": [
+        1744,
+        -2736,
+        34,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 915051,
+      "kind": 2,
+      "pose": [
+        3216,
+        -4240,
+        18,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 222642,
+      "kind": 2,
+      "pose": [
+        2168,
+        -2680,
+        103,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 20333,
+      "kind": 2,
+      "pose": [
+        1712,
+        -2160,
+        112,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 86570,
+      "kind": 2,
+      "pose": [
+        1832,
+        -2280,
+        133,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 146838,
+      "kind": 2,
+      "pose": [
+        1872,
+        -2480,
+        55,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 40966,
+      "kind": 2,
+      "pose": [
+        1800,
+        -2200,
+        165,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 925136,
+      "kind": 2,
+      "pose": [
+        2760,
+        -4312,
+        190,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 628348,
+      "kind": 2,
+      "pose": [
+        840,
+        -3384,
+        130,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 81332,
+      "kind": 2,
+      "pose": [
+        2376,
+        -2264,
+        156,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 231321,
+      "kind": 2,
+      "pose": [
+        1704,
+        -2712,
+        14,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 591785,
+      "kind": 2,
+      "pose": [
+        2712,
+        -3304,
+        178,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 448921,
+      "kind": 2,
+      "pose": [
+        176,
+        -3184,
+        194,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 702878,
+      "kind": 2,
+      "pose": [
+        776,
+        -3480,
+        112,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 50137,
+      "kind": 2,
+      "pose": [
+        2280,
+        -2184,
+        186,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 63238,
+      "kind": 2,
+      "pose": [
+        2256,
+        -2224,
+        190,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 35932,
+      "kind": 2,
+      "pose": [
+        2424,
+        -2168,
+        146,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 98652,
+      "kind": 2,
+      "pose": [
+        2056,
+        -2312,
+        166,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 68718,
+      "kind": 2,
+      "pose": [
+        1680,
+        -2256,
+        194,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 758313,
+      "kind": 2,
+      "pose": [
+        1880,
+        -3528,
+        90,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 813607,
+      "kind": 2,
+      "pose": [
+        2008,
+        -3640,
+        80,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 330839,
+      "kind": 2,
+      "pose": [
+        1096,
+        -3016,
+        188,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 45575,
+      "kind": 2,
+      "pose": [
+        2024,
+        -2200,
+        243,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 549113,
+      "kind": 2,
+      "pose": [
+        1096,
+        -3272,
+        187,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 84064,
+      "kind": 2,
+      "pose": [
+        1672,
+        -2280,
+        122,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 2805,
+      "kind": 2,
+      "pose": [
+        1776,
+        -2128,
+        225,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 619163,
+      "kind": 2,
+      "pose": [
+        2936,
+        -3352,
+        129,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 906616,
+      "kind": 2,
+      "pose": [
+        2960,
+        -4208,
+        248,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 518556,
+      "kind": 2,
+      "pose": [
+        1160,
+        -3240,
+        71,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 124596,
+      "kind": 2,
+      "pose": [
+        1816,
+        -2424,
+        161,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 947344,
+      "kind": 2,
+      "pose": [
+        2872,
+        -4408,
+        128,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 146348,
+      "kind": 2,
+      "pose": [
+        1832,
+        -2488,
+        3,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 34582,
+      "kind": 2,
+      "pose": [
+        2352,
+        -2160,
+        181,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 368952,
+      "kind": 2,
+      "pose": [
+        3304,
+        -3048,
+        244,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 179763,
+      "kind": 2,
+      "pose": [
+        1776,
+        -2576,
+        57,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 959971,
+      "kind": 2,
+      "pose": [
+        3144,
+        -4440,
+        27,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 918648,
+      "kind": 2,
+      "pose": [
+        2808,
+        -4280,
+        191,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 274799,
+      "kind": 2,
+      "pose": [
+        1168,
+        -2896,
+        0,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 248745,
+      "kind": 2,
+      "pose": [
+        1736,
+        -2744,
+        100,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 984913,
+      "kind": 2,
+      "pose": [
+        3248,
+        -4528,
+        227,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 152405,
+      "kind": 2,
+      "pose": [
+        2376,
+        -2488,
+        226,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 959632,
+      "kind": 2,
+      "pose": [
+        3128,
+        -4440,
+        56,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 799979,
+      "kind": 2,
+      "pose": [
+        2376,
+        -3608,
+        41,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 805965,
+      "kind": 0,
+      "pose": [
+        3216,
+        -3600,
+        54,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 77608,
+      "kind": 0,
+      "pose": [
+        2192,
+        -2256,
+        67,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 978761,
+      "kind": 0,
+      "pose": [
+        3312,
+        -4496,
+        36,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 276587,
+      "kind": 0,
+      "pose": [
+        1328,
+        -2896,
+        252,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 748155,
+      "kind": 0,
+      "pose": [
+        752,
+        -3536,
+        38,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 984009,
+      "kind": 0,
+      "pose": [
+        3184,
+        -4528,
+        103,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 540548,
+      "kind": 0,
+      "pose": [
+        144,
+        -3280,
+        163,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 890384,
+      "kind": 0,
+      "pose": [
+        2320,
+        -4080,
+        65,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 421254,
+      "kind": 0,
+      "pose": [
+        528,
+        -3152,
+        165,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 264644,
+      "kind": 0,
+      "pose": [
+        2704,
+        -2768,
+        102,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 731429,
+      "kind": 0,
+      "pose": [
+        1392,
+        -3504,
+        147,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 277010,
+      "kind": 0,
+      "pose": [
+        1520,
+        -2896,
+        151,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 834980,
+      "kind": 0,
+      "pose": [
+        2064,
+        -3696,
+        124,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 571720,
+      "kind": 0,
+      "pose": [
+        272,
+        -3312,
+        59,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 885651,
+      "kind": 0,
+      "pose": [
+        2960,
+        -4016,
+        121,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 167933,
+      "kind": 0,
+      "pose": [
+        1584,
+        -2544,
+        77,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 362062,
+      "kind": 0,
+      "pose": [
+        2096,
+        -3056,
+        37,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 776599,
+      "kind": 0,
+      "pose": [
+        1744,
+        -3568,
+        202,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 738374,
+      "kind": 0,
+      "pose": [
+        2192,
+        -3504,
+        200,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 838467,
+      "kind": 0,
+      "pose": [
+        2544,
+        -3696,
+        191,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 669571,
+      "kind": 0,
+      "pose": [
+        2640,
+        -3408,
+        162,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 753355,
+      "kind": 0,
+      "pose": [
+        1264,
+        -3536,
+        158,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 825734,
+      "kind": 0,
+      "pose": [
+        2032,
+        -3664,
+        171,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 372164,
+      "kind": 0,
+      "pose": [
+        720,
+        -3088,
+        53,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 216222,
+      "kind": 0,
+      "pose": [
+        1712,
+        -2672,
+        213,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 776130,
+      "kind": 0,
+      "pose": [
+        1680,
+        -3568,
+        253,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 382614,
+      "kind": 0,
+      "pose": [
+        1872,
+        -3088,
+        143,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 208026,
+      "kind": 0,
+      "pose": [
+        2192,
+        -2640,
+        128,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 834431,
+      "kind": 0,
+      "pose": [
+        1936,
+        -3696,
+        131,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 756238,
+      "kind": 0,
+      "pose": [
+        1616,
+        -3536,
+        241,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 262621,
+      "kind": 0,
+      "pose": [
+        2896,
+        -2736,
+        138,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    },
+    {
+      "task": 503004,
+      "kind": 0,
+      "pose": [
+        3024,
+        -3216,
+        32,
+        15
+      ],
+      "RGB_MSE": 0.0,
+      "exact_pixels": 960,
+      "categorical_patch_counts_equal": true,
+      "source_center_categories_equal": true
+    }
+  ]
+}

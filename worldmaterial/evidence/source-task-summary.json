@@ -1,0 +1,47 @@
+{
+  "cells": 3146,
+  "center_directions": 805376,
+  "source_projection_tasks": 1000162,
+  "direct": 744260,
+  "gate": 31322,
+  "phase": 224580,
+  "held_whole_cells": 632,
+  "texture_count": 146,
+  "texture_bytes": 4082880,
+  "layout_dtype": [
+    [
+      "x",
+      "<i2"
+    ],
+    [
+      "y",
+      "<i2"
+    ],
+    [
+      "yaw",
+      "|u1"
+    ],
+    [
+      "door",
+      "|u1"
+    ],
+    [
+      "app",
+      "<u2"
+    ],
+    [
+      "cell",
+      "<u2"
+    ],
+    [
+      "phase",
+      "|u1"
+    ],
+    [
+      "kind",
+      "|u1"
+    ]
+  ],
+  "uses_actual_source_material": true,
+  "note": "All center directions plus original gate distinct variants and exact quarter-cell phase anchors. No controller-driven samples. Texture and source arrays not for repository distribution."
+}

@@ -1,0 +1,35 @@
+{
+  "CHR_byte_exact": true,
+  "CHR_SHA256": "5d714d1ae186e82ed34d599448d5283ba4fe3d105c4ebefbed24b7394fdf9ea0",
+  "actual_gate_phase_use_pickup_banks": {
+    "119": {
+      "sha256": "8bf521542add701918cf147c6571de46d108423612c453c1afe813d6a9eb9ff1",
+      "exact": true
+    },
+    "120": {
+      "sha256": "96cc0b8f25b5da1bbf338bb73a7cc30342fc06582be34475f7d24fdd44c7ee66",
+      "exact": true
+    },
+    "121": {
+      "sha256": "15cf416a9fdfe5951a426dbbbac7a7bdb3765e9ee5977fda9e429f9674bd0954",
+      "exact": true
+    },
+    "122": {
+      "sha256": "0eaf5e594aa1292c06abad84376270960e25a19ddcb08d353ea7ae6187d86d97",
+      "exact": true
+    },
+    "123": {
+      "sha256": "ecccc186a4389eb684e6b6c52677dad0eeabcca528ba99145c7fe94e62b23361",
+      "exact": true
+    },
+    "124": {
+      "sha256": "5ce771f782799d36ec16be0c9e14d9295f2c62064f9ad307cc2171b642e78d84",
+      "exact": true
+    },
+    "125": {
+      "sha256": "fab6192a8486ef4f1a222aa9333ae468404e5d07960a2b7c01c8b48140f760d2",
+      "exact": true
+    }
+  },
+  "note": "Banks 119\u2013125 contain the actual previous use/pickup/gate/phase data. Banks 126\u2013127 are fixed program code including unused placeholder gate bank entries, and intentionally change with native material bank selection."
+}

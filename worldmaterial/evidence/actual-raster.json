@@ -1,0 +1,70 @@
+{
+  "profile_PRG_bytes_exact": 133632,
+  "all_plane_meta_exact": true,
+  "per_core": {
+    "nestopia": {
+      "train_frames": 143,
+      "test_frames": 426,
+      "pixels": 14966722,
+      "mismatches": 0,
+      "exact_fraction": 1.0,
+      "variant_pixels": 6974704,
+      "variant_mismatches": 0,
+      "extra_physical_art_bank_pixels": 2744352,
+      "extra_bank_mismatches": 0,
+      "actual_variant_columns": 8427,
+      "actual_extra_bank_columns": 3351,
+      "worst": [],
+      "palette_RGB": [
+        "000000",
+        "561d00",
+        "994e00",
+        "ea9e22",
+        "000000",
+        "4f4f4f",
+        "333500",
+        "388700",
+        "000000",
+        "002a88",
+        "155fd9",
+        "64b0ff",
+        "000000",
+        "4f4f4f",
+        "666666",
+        "ffffff"
+      ]
+    },
+    "fceumm": {
+      "train_frames": 143,
+      "test_frames": 426,
+      "pixels": 14966722,
+      "mismatches": 0,
+      "exact_fraction": 1.0,
+      "variant_pixels": 6974704,
+      "variant_mismatches": 0,
+      "extra_physical_art_bank_pixels": 2744352,
+      "extra_bank_mismatches": 0,
+      "actual_variant_columns": 8427,
+      "actual_extra_bank_columns": 3351,
+      "worst": [],
+      "palette_RGB": [
+        "101010",
+        "621600",
+        "ac4014",
+        "ff9638",
+        "101010",
+        "585858",
+        "442400",
+        "586400",
+        "101010",
+        "00268e",
+        "205cdc",
+        "4ca0ff",
+        "101010",
+        "585858",
+        "6c6c6c",
+        "ffffff"
+      ]
+    }
+  }
+}

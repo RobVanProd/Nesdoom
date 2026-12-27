@@ -1,0 +1,279 @@
+{
+  "per_route": {
+    "combat-type1-9-fce": {
+      "callbacks": 2005,
+      "active": 1885,
+      "native_rays": 60320,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 30088,
+      "variant_callbacks": 1546,
+      "unique_variant_profiles": 142
+    },
+    "combat-type1-9": {
+      "callbacks": 2005,
+      "active": 1885,
+      "native_rays": 60320,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 30088,
+      "variant_callbacks": 1546,
+      "unique_variant_profiles": 142
+    },
+    "computer-fce": {
+      "callbacks": 1857,
+      "active": 1737,
+      "native_rays": 55584,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 32737,
+      "variant_callbacks": 1655,
+      "unique_variant_profiles": 157
+    },
+    "computer": {
+      "callbacks": 1857,
+      "active": 1737,
+      "native_rays": 55584,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 32737,
+      "variant_callbacks": 1655,
+      "unique_variant_profiles": 157
+    },
+    "near-blue-fce": {
+      "callbacks": 1210,
+      "active": 1090,
+      "native_rays": 34880,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 24725,
+      "variant_callbacks": 1047,
+      "unique_variant_profiles": 108
+    },
+    "near-blue": {
+      "callbacks": 1210,
+      "active": 1090,
+      "native_rays": 34880,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 24725,
+      "variant_callbacks": 1047,
+      "unique_variant_profiles": 108
+    },
+    "near-wall-fce": {
+      "callbacks": 2160,
+      "active": 2040,
+      "native_rays": 65280,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 38658,
+      "variant_callbacks": 1936,
+      "unique_variant_profiles": 268
+    },
+    "near-wall": {
+      "callbacks": 2160,
+      "active": 2040,
+      "native_rays": 65280,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 38658,
+      "variant_callbacks": 1936,
+      "unique_variant_profiles": 268
+    },
+    "pool-fce": {
+      "callbacks": 3967,
+      "active": 3847,
+      "native_rays": 123104,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 51362,
+      "variant_callbacks": 3273,
+      "unique_variant_profiles": 309
+    },
+    "pool": {
+      "callbacks": 3967,
+      "active": 3847,
+      "native_rays": 123104,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 51362,
+      "variant_callbacks": 3273,
+      "unique_variant_profiles": 309
+    },
+    "slow-offset-closed-fce": {
+      "callbacks": 2751,
+      "active": 2631,
+      "native_rays": 84192,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 44064,
+      "variant_callbacks": 2441,
+      "unique_variant_profiles": 276
+    },
+    "slow-offset-closed": {
+      "callbacks": 2751,
+      "active": 2631,
+      "native_rays": 84192,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 44064,
+      "variant_callbacks": 2441,
+      "unique_variant_profiles": 276
+    },
+    "slow-offset-open-fce": {
+      "callbacks": 3013,
+      "active": 2893,
+      "native_rays": 92576,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 45356,
+      "variant_callbacks": 2637,
+      "unique_variant_profiles": 297
+    },
+    "slow-offset-open": {
+      "callbacks": 3013,
+      "active": 2893,
+      "native_rays": 92576,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 45356,
+      "variant_callbacks": 2637,
+      "unique_variant_profiles": 297
+    },
+    "slow-south-closed-fce": {
+      "callbacks": 2616,
+      "active": 2496,
+      "native_rays": 79872,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 42073,
+      "variant_callbacks": 2210,
+      "unique_variant_profiles": 275
+    },
+    "slow-south-closed": {
+      "callbacks": 2616,
+      "active": 2496,
+      "native_rays": 79872,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 42073,
+      "variant_callbacks": 2210,
+      "unique_variant_profiles": 275
+    },
+    "slow-south-open-fce": {
+      "callbacks": 2878,
+      "active": 2758,
+      "native_rays": 88256,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 43744,
+      "variant_callbacks": 2390,
+      "unique_variant_profiles": 287
+    },
+    "slow-south-open": {
+      "callbacks": 2878,
+      "active": 2758,
+      "native_rays": 88256,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 43744,
+      "variant_callbacks": 2390,
+      "unique_variant_profiles": 287
+    },
+    "stress-fce": {
+      "callbacks": 5471,
+      "active": 5260,
+      "native_rays": 168320,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 71033,
+      "variant_callbacks": 4370,
+      "unique_variant_profiles": 455
+    },
+    "stress": {
+      "callbacks": 5471,
+      "active": 5260,
+      "native_rays": 168320,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 71033,
+      "variant_callbacks": 4370,
+      "unique_variant_profiles": 455
+    },
+    "tour-fce": {
+      "callbacks": 4183,
+      "active": 3972,
+      "native_rays": 127104,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 52843,
+      "variant_callbacks": 3241,
+      "unique_variant_profiles": 437
+    },
+    "tour": {
+      "callbacks": 4183,
+      "active": 3972,
+      "native_rays": 127104,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 52843,
+      "variant_callbacks": 3241,
+      "unique_variant_profiles": 437
+    },
+    "zig-fce": {
+      "callbacks": 3770,
+      "active": 3650,
+      "native_rays": 116800,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 50620,
+      "variant_callbacks": 3076,
+      "unique_variant_profiles": 303
+    },
+    "zig": {
+      "callbacks": 3770,
+      "active": 3650,
+      "native_rays": 116800,
+      "original_geometry_parent_mismatches": 0,
+      "actual_plane_meta_mismatches": 0,
+      "actual_bottom_selector_byte_mismatches": 0,
+      "material_variant_rays": 50620,
+      "variant_callbacks": 3076,
+      "unique_variant_profiles": 303
+    }
+  },
+  "totals": {
+    "callbacks": 71762,
+    "active": 68518,
+    "native_rays": 2192576,
+    "original_geometry_parent_mismatches": 0,
+    "actual_plane_meta_mismatches": 0,
+    "actual_bottom_selector_byte_mismatches": 0,
+    "material_variant_rays": 1054606,
+    "variant_callbacks": 59644
+  },
+  "failed": []
+}

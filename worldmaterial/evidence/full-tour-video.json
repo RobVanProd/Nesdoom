@@ -1,0 +1,10 @@
+{
+  "actual_native_callbacks": 4183,
+  "final_mode": 2,
+  "final_hp": 79,
+  "source_ROM_SHA256": "23d520901978ef55a92389b866926e0770233823fe8b1eeff969f6881181bb17",
+  "video_SHA256": "04e0cb25359f7740769fb9a7da0143722fc7e246efbeb14c9f34be8c9d05c237",
+  "native_hz": 60.0988139,
+  "audio_streams": 0,
+  "full_boot_to_exit": true
+}

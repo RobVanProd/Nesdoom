@@ -1,0 +1,346 @@
+{
+  "slow-south-closed": {
+    "approach": {
+      "moving_segments": 17,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 11,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    },
+    "retreat": {
+      "moving_segments": 28,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    }
+  },
+  "slow-south-closed-fce": {
+    "approach": {
+      "moving_segments": 17,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 11,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    },
+    "retreat": {
+      "moving_segments": 28,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    }
+  },
+  "slow-south-open": {
+    "approach": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2515,
+          "line": 151,
+          "from": [
+            1532.0,
+            -2545.0
+          ],
+          "to": [
+            1536.25,
+            -2545.0
+          ]
+        },
+        {
+          "callback": 2527,
+          "line": 152,
+          "from": [
+            1549.0,
+            -2545.0
+          ],
+          "to": [
+            1553.25,
+            -2545.0
+          ]
+        }
+      ],
+      "held_gate_open": true
+    },
+    "retreat": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2770,
+          "line": 152,
+          "from": [
+            1553.25,
+            -2545.0
+          ],
+          "to": [
+            1549.0,
+            -2545.0
+          ]
+        },
+        {
+          "callback": 2782,
+          "line": 151,
+          "from": [
+            1536.25,
+            -2545.0
+          ],
+          "to": [
+            1532.0,
+            -2545.0
+          ]
+        }
+      ],
+      "held_gate_open": true
+    }
+  },
+  "slow-south-open-fce": {
+    "approach": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2515,
+          "line": 151,
+          "from": [
+            1532.0,
+            -2545.0
+          ],
+          "to": [
+            1536.25,
+            -2545.0
+          ]
+        },
+        {
+          "callback": 2527,
+          "line": 152,
+          "from": [
+            1549.0,
+            -2545.0
+          ],
+          "to": [
+            1553.25,
+            -2545.0
+          ]
+        }
+      ],
+      "held_gate_open": true
+    },
+    "retreat": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2770,
+          "line": 152,
+          "from": [
+            1553.25,
+            -2545.0
+          ],
+          "to": [
+            1549.0,
+            -2545.0
+          ]
+        },
+        {
+          "callback": 2782,
+          "line": 151,
+          "from": [
+            1536.25,
+            -2545.0
+          ],
+          "to": [
+            1532.0,
+            -2545.0
+          ]
+        }
+      ],
+      "held_gate_open": true
+    }
+  },
+  "slow-offset-closed": {
+    "approach": {
+      "moving_segments": 17,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 11,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    },
+    "retreat": {
+      "moving_segments": 28,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    }
+  },
+  "slow-offset-closed-fce": {
+    "approach": {
+      "moving_segments": 17,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 11,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    },
+    "retreat": {
+      "moving_segments": 28,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [],
+      "held_gate_open": false
+    }
+  },
+  "slow-offset-open": {
+    "approach": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2650,
+          "line": 151,
+          "from": [
+            1532.0,
+            -2515.25
+          ],
+          "to": [
+            1536.25,
+            -2515.25
+          ]
+        },
+        {
+          "callback": 2662,
+          "line": 152,
+          "from": [
+            1549.0,
+            -2515.25
+          ],
+          "to": [
+            1553.25,
+            -2515.25
+          ]
+        }
+      ],
+      "held_gate_open": true
+    },
+    "retreat": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2905,
+          "line": 152,
+          "from": [
+            1553.25,
+            -2515.25
+          ],
+          "to": [
+            1549.0,
+            -2515.25
+          ]
+        },
+        {
+          "callback": 2917,
+          "line": 151,
+          "from": [
+            1536.25,
+            -2515.25
+          ],
+          "to": [
+            1532.0,
+            -2515.25
+          ]
+        }
+      ],
+      "held_gate_open": true
+    }
+  },
+  "slow-offset-open-fce": {
+    "approach": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2650,
+          "line": 151,
+          "from": [
+            1532.0,
+            -2515.25
+          ],
+          "to": [
+            1536.25,
+            -2515.25
+          ]
+        },
+        {
+          "callback": 2662,
+          "line": 152,
+          "from": [
+            1549.0,
+            -2515.25
+          ],
+          "to": [
+            1553.25,
+            -2515.25
+          ]
+        }
+      ],
+      "held_gate_open": true
+    },
+    "retreat": {
+      "moving_segments": 70,
+      "source_wall_crossings": 0,
+      "closed_gate_crossings": 0,
+      "blocked_attempts": 0,
+      "open_gate_crossings": [
+        {
+          "callback": 2905,
+          "line": 152,
+          "from": [
+            1553.25,
+            -2515.25
+          ],
+          "to": [
+            1549.0,
+            -2515.25
+          ]
+        },
+        {
+          "callback": 2917,
+          "line": 151,
+          "from": [
+            1536.25,
+            -2515.25
+          ],
+          "to": [
+            1532.0,
+            -2515.25
+          ]
+        }
+      ],
+      "held_gate_open": true
+    }
+  }
+}

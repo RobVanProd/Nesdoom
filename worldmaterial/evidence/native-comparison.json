@@ -1,0 +1,1906 @@
+{
+  "tour": {
+    "nestopia": {
+      "V18": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2383.0481118197263
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1750.009164525963
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2038.3868563115407
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1319.6792426469547
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 2461.859722568599
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5410.215673716705
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5597.35741684288
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1616.3426102989556
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1973.4795454545454
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 633.4573484759464,
+        "native_max_jump": 50.98270797729492,
+        "max_excess_jump": 42.252570152282715,
+        "actual_distinct_moving_intervals": 93,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2552.2485419064037
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 2059.8304025037173
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2367.4797809422967
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1688.5217302524527
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1732.73223040761
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5442.390586435788
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5598.5098745696905
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1946.0657481426256
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 2176.160378787879
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 656.0627655314507,
+        "native_max_jump": 45.72429656982422,
+        "max_excess_jump": 35.56280326843262,
+        "actual_distinct_moving_intervals": 97,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2539.3869115111765
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 2055.241390724529
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2365.5785048780044
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1673.2178545311192
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1729.6117389480921
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5383.422291452687
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5536.063283488377
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1943.3133494671865
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1482.6875757575758
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 656.3363094151578,
+        "native_max_jump": 45.72429656982422,
+        "max_excess_jump": 35.56280326843262,
+        "actual_distinct_moving_intervals": 97,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2141.6767486233994
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1584.974018648375
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 1967.2900998678685
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1166.8839872657452
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1208.2852241765652
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5413.310237459737
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5598.5098745696905
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1459.0117036478262
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1964.475303030303
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 573.1750259399414,
+        "native_max_jump": 41.87435531616211,
+        "max_excess_jump": 33.1442174911499,
+        "actual_distinct_moving_intervals": 95,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 1948.981676003243
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1328.9714042197868
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 1631.813826518607
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 998.5359031438485
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1210.4239324047012
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5409.708246393079
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5598.5098745696905
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1193.9507112739825
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1971.3687121212122
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 574.2755129092208,
+        "native_max_jump": 43.45011520385742,
+        "max_excess_jump": 33.1442174911499,
+        "actual_distinct_moving_intervals": 99,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      }
+    },
+    "fceumm": {
+      "V18": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2490.1158192090397
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1844.7094381947352
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2017.0873429807414
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1510.7132697011398
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 2105.812740809653
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5858.869784081573
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 6056.723138572346
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1721.3623231476765
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1987.0698484848485
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 605.9943138193861,
+        "native_max_jump": 49.57527542114258,
+        "max_excess_jump": 40.84513759613037,
+        "actual_distinct_moving_intervals": 93,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2580.6356430997153
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 2054.1398766047682
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2293.441935454677
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1745.7137474555184
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1352.8721164722442
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5884.4720510859515
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 6057.296754905711
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1941.5284196504267
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 2107.0512121212123
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 626.4326180431331,
+        "native_max_jump": 47.33134460449219,
+        "max_excess_jump": 36.803016662597656,
+        "actual_distinct_moving_intervals": 97,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2566.2676674858126
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 2049.6819130585613
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 2292.5610927092384
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1729.1562286127976
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 1350.0267511794711
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5814.960668655008
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 5983.685258089581
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1938.8094246065234
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1332.3593560606062
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 627.065512113482,
+        "native_max_jump": 47.33134460449219,
+        "max_excess_jump": 36.803016662597656,
+        "actual_distinct_moving_intervals": 97,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 2115.2734278512385
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1520.939535728537
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 1836.8203613705473
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 1163.4677850417938
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 718.0318025195053
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5851.662286297307
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 6057.296754905711
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1391.6148869284968
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1873.5153030303031
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 553.2692202986958,
+        "native_max_jump": 43.112083435058594,
+        "max_excess_jump": 32.89536952972412,
+        "actual_distinct_moving_intervals": 95,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 108,
+        "metrics": {
+          "all": {
+            "pixels": 3795824,
+            "MSE": 1925.5009206608806
+          },
+          "wall": {
+            "pixels": 2851866,
+            "MSE": 1271.1157908541286
+          },
+          "near_wall": {
+            "pixels": 1473280,
+            "MSE": 1563.551834908051
+          },
+          "far_wall": {
+            "pixels": 682359,
+            "MSE": 965.5977313017537
+          },
+          "ceiling": {
+            "pixels": 356869,
+            "MSE": 702.5033518368551
+          },
+          "source_floor": {
+            "pixels": 587089,
+            "MSE": 5847.680775260083
+          },
+          "matched_floor": {
+            "pixels": 554252,
+            "MSE": 6057.296754905711
+          },
+          "matched_wall": {
+            "pixels": 2725532,
+            "MSE": 1132.5953098330895
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1882.3428787878788
+          }
+        },
+        "moving_intervals": 107,
+        "source_temporal_MSE": 552.6929269238053,
+        "native_max_jump": 41.62550735473633,
+        "max_excess_jump": 32.89536952972412,
+        "actual_distinct_moving_intervals": 99,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      }
+    }
+  },
+  "zig": {
+    "nestopia": {
+      "V18": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2228.0107700270114
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1603.2910708169368
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1870.7834971700522
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 1325.8050541497594
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 2473.881384056201
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5290.515753251411
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 5440.074092133232
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1500.4030813168583
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1973.4795454545454
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 581.6789595683416,
+        "native_max_jump": 44.99039077758789,
+        "max_excess_jump": 33.865224838256836,
+        "actual_distinct_moving_intervals": 83,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2551.8458425047056
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 2054.272603900089
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 2140.693949002867
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 2248.160053586614
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 2150.871804081007
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5308.6602036636
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 5441.346630349997
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1974.115796626687
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 2176.160378787879
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 604.8381274938583,
+        "native_max_jump": 48.16073226928711,
+        "max_excess_jump": 35.3919620513916,
+        "actual_distinct_moving_intervals": 85,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2537.80059339293
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 2049.378953199029
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 2138.8025147439544
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 2231.974430629307
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 2146.872182395449
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5242.489022005684
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 5372.1814647767615
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1971.211673553639
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1482.6875757575758
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 605.1430149475733,
+        "native_max_jump": 48.16073226928711,
+        "max_excess_jump": 35.3919620513916,
+        "actual_distinct_moving_intervals": 85,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2082.2138053855697
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1494.3252630314162
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1850.1178676782722
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 1094.6061730002407
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1689.873510087587
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5296.094303522859
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 5441.346630349997
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1414.7617363067711
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1964.475303030303
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 524.2254441976547,
+        "native_max_jump": 47.474891662597656,
+        "max_excess_jump": 36.3497257232666,
+        "actual_distinct_moving_intervals": 84,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 1904.5072196715155
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1261.0559885608818
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1538.5184760281604
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 921.9192878746078
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1717.0005135977704
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5293.396564873094
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 5441.346630349997
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1174.4508384763028
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1971.3687121212122
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 530.6484874089559,
+        "native_max_jump": 49.44695281982422,
+        "max_excess_jump": 38.321786880493164,
+        "actual_distinct_moving_intervals": 89,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      }
+    },
+    "fceumm": {
+      "V18": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2325.277501961338
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1636.0714855148874
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1800.192999609709
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 1466.7024444630438
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 2141.3628897476788
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5946.137919873798
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 6119.117307770448
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1537.7859270391284
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1987.0698484848485
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 570.4138652880987,
+        "native_max_jump": 44.82734680175781,
+        "max_excess_jump": 33.70218086242676,
+        "actual_distinct_moving_intervals": 83,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2635.434752909738
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 2069.9868567801855
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 2109.0077718341295
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 2325.5342237225645
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1814.8590503349758
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5962.504957793608
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 6119.788108355831
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1992.4733369516714
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 2107.0512121212123
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 595.4505374034246,
+        "native_max_jump": 51.166587829589844,
+        "max_excess_jump": 34.14761924743652,
+        "actual_distinct_moving_intervals": 85,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2619.7445339773026
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 2065.2329538740887
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 2108.131488701591
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 2308.022727812858
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1811.2120655968508
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5884.5028667470715
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 6038.256814537858
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1989.60445886618
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1332.3593560606062
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 596.155950586001,
+        "native_max_jump": 51.166587829589844,
+        "max_excess_jump": 34.14761924743652,
+        "actual_distinct_moving_intervals": 85,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 2105.503689022902
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1447.9291227366934
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1786.5895339870597
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 1071.344192734085
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1203.4068975342518
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5946.877987243469
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 6119.788108355831
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1367.3584323924363
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1873.5153030303031
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 515.4254106283188,
+        "native_max_jump": 45.906124114990234,
+        "max_excess_jump": 34.78095817565918,
+        "actual_distinct_moving_intervals": 84,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 99,
+        "metrics": {
+          "all": {
+            "pixels": 3475943,
+            "MSE": 1944.3241875178428
+          },
+          "wall": {
+            "pixels": 2674332,
+            "MSE": 1236.468257493834
+          },
+          "near_wall": {
+            "pixels": 1480946,
+            "MSE": 1534.5735982270792
+          },
+          "far_wall": {
+            "pixels": 645186,
+            "MSE": 867.4049969052852
+          },
+          "ceiling": {
+            "pixels": 278428,
+            "MSE": 1229.4290576618253
+          },
+          "source_floor": {
+            "pixels": 523183,
+            "MSE": 5943.094332193516
+          },
+          "matched_floor": {
+            "pixels": 500413,
+            "MSE": 6119.788108355831
+          },
+          "matched_wall": {
+            "pixels": 2583138,
+            "MSE": 1149.1072371407697
+          },
+          "near_gate": {
+            "pixels": 70400,
+            "MSE": 1882.3428787878788
+          }
+        },
+        "moving_intervals": 96,
+        "source_temporal_MSE": 526.3479617436727,
+        "native_max_jump": 48.228694915771484,
+        "max_excess_jump": 37.10352897644043,
+        "actual_distinct_moving_intervals": 89,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      }
+    }
+  },
+  "near-wall": {
+    "nestopia": {
+      "V18": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1389.3457274962911
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1079.0157342881246
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1088.7188774778435
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 1086.6421306115135
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1450.301610308292
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 3868.7184714551836
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 3937.8310092124384
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1041.0978239937144
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 361.94216165342533,
+        "native_max_jump": 42.667205810546875,
+        "max_excess_jump": 27.09743881225586,
+        "actual_distinct_moving_intervals": 221,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1702.1517338355939
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1475.706775428554
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1267.688350065968
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 2070.9061283859937
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1436.4621906797593
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 3885.8798189583104
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 3937.8331092721282
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1450.2303690171689
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 426.7909285938823,
+        "native_max_jump": 43.58963394165039,
+        "max_excess_jump": 28.45065975189209,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1702.1517338355939
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1475.706775428554
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1267.688350065968
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 2070.9061283859937
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1436.4621906797593
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 3885.8798189583104
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 3937.8331092721282
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1450.2303690171689
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 426.7909285938823,
+        "native_max_jump": 43.58963394165039,
+        "max_excess_jump": 28.45065975189209,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1273.2311804911985
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 977.5313069010309
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 982.1703137310717
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 1050.2481085716395
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1139.543090333404
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 3867.294385620996
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 3937.8331092721282
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 936.6567692119273
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 333.3116226996575,
+        "native_max_jump": 40.274681091308594,
+        "max_excess_jump": 27.9212703704834,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1205.939180242805
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 890.8983352604619
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 902.7947225081153
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 910.1158346941679
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1148.4337095294975
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 3867.1177656424384
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 3937.8331092721282
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 853.0311597636652
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 343.99709046637264,
+        "native_max_jump": 43.45011520385742,
+        "max_excess_jump": 27.880348205566406,
+        "actual_distinct_moving_intervals": 262,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      }
+    },
+    "fceumm": {
+      "V18": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1537.4388412011522
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1258.2462528623773
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1237.8956041560227
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 1338.2825280881534
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1136.27688316206
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 4318.697477936059
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 4392.412948556048
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1231.4410332797063
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 346.66074919533895,
+        "native_max_jump": 43.052467346191406,
+        "max_excess_jump": 27.48270034790039,
+        "actual_distinct_moving_intervals": 221,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1832.0635101191501
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1639.6475292518257
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1403.736699879637
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 2330.821366646866
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1067.8728202889579
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 4337.824859187509
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 4392.393904963001
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1622.4775824137773
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 418.2469098684671,
+        "native_max_jump": 43.9376220703125,
+        "max_excess_jump": 30.468955039978027,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1832.0635101191501
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1639.6475292518257
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1403.736699879637
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 2330.821366646866
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 1067.8728202889579
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 4337.824859187509
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 4392.393904963001
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1622.4775824137773
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 418.2469098684671,
+        "native_max_jump": 43.9376220703125,
+        "max_excess_jump": 30.468955039978027,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1351.3371296262674
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1108.1523121975786
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1089.3197324423888
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 1234.0062022437396
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 551.2851428803662
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 4318.062181944976
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 4392.393904963001
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 1077.0221618910032
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 329.82183777869164,
+        "native_max_jump": 43.112083435058594,
+        "max_excess_jump": 30.7586727142334,
+        "actual_distinct_moving_intervals": 258,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 288,
+        "metrics": {
+          "all": {
+            "pixels": 10134448,
+            "MSE": 1285.6717401875267
+          },
+          "wall": {
+            "pixels": 7990299,
+            "MSE": 1022.8508959009753
+          },
+          "near_wall": {
+            "pixels": 6077445,
+            "MSE": 1024.7270873423508
+          },
+          "far_wall": {
+            "pixels": 885486,
+            "MSE": 1075.198158224222
+          },
+          "ceiling": {
+            "pixels": 1172881,
+            "MSE": 564.9050221917938
+          },
+          "source_floor": {
+            "pixels": 971268,
+            "MSE": 4318.192911396923
+          },
+          "matched_floor": {
+            "pixels": 932037,
+            "MSE": 4392.393904963001
+          },
+          "matched_wall": {
+            "pixels": 7797695,
+            "MSE": 991.3948617721861
+          }
+        },
+        "moving_intervals": 286,
+        "source_temporal_MSE": 341.50375412894294,
+        "native_max_jump": 41.42667770385742,
+        "max_excess_jump": 28.084157943725586,
+        "actual_distinct_moving_intervals": 262,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      }
+    }
+  },
+  "slow-offset-open": {
+    "nestopia": {
+      "V18": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2311.9550211027017
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1688.593917763807
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1757.9723277220958
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1781.144838725924
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1892.5010605471155
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 3758.9494414238516
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 3801.416450849558
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1428.3180572603947
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2320.5078076216714
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 636.4880031104227,
+        "native_max_jump": 62.831912994384766,
+        "max_excess_jump": 45.58060836791992,
+        "actual_distinct_moving_intervals": 195,
+        "hold_p95_ticks": 1.75,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2517.9222312382776
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 2045.6828663655785
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 2311.5040629088994
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1898.4202735987299
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1880.3132334598627
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 3768.070259191226
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 3801.4168457940264
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1855.6150633248646
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2505.992118916437
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 662.53668931387,
+        "native_max_jump": 52.981483459472656,
+        "max_excess_jump": 37.693620681762695,
+        "actual_distinct_moving_intervals": 197,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 1792.5066292158235
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1617.0389001893843
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1776.006221563222
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1439.3638618479906
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1471.744757297321
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 2297.3766888240993
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 2304.159581778559
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1650.5050312580286
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 1586.563647842057
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 591.4778502380964,
+        "native_max_jump": 52.371219635009766,
+        "max_excess_jump": 33.15185737609863,
+        "actual_distinct_moving_intervals": 161,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2267.8288466885165
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1704.1218279502689
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 2039.1991438660032
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1551.2636598506815
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1510.2834081886647
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 3758.40275851142
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 3801.4168457940264
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1494.2544247317455
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2281.5173094582187
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 589.715579727321,
+        "native_max_jump": 45.37835693359375,
+        "max_excess_jump": 30.09049415588379,
+        "actual_distinct_moving_intervals": 197,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2218.8747831392116
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1616.6269719923184
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1941.7363059287832
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1452.668653243349
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1516.3593818159156
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 3759.9425650652656
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 3801.4168457940264
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1402.5181615331182
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2273.6524563820017
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 604.8812375114959,
+        "native_max_jump": 47.06181335449219,
+        "max_excess_jump": 30.29933738708496,
+        "actual_distinct_moving_intervals": 201,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      }
+    },
+    "fceumm": {
+      "V18": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2421.7313487646747
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1688.941422818799
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1743.1274768398528
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1752.7327227246674
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1728.281742949015
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 4219.180105488518
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 4268.384692794476
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1432.143223779573
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2444.5788797061523
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 586.5163587551673,
+        "native_max_jump": 58.868980407714844,
+        "max_excess_jump": 41.61767578125,
+        "actual_distinct_moving_intervals": 195,
+        "hold_p95_ticks": 1.75,
+        "stationary_background_changes": 0
+      },
+      "V21": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2511.299319660123
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1870.5923981938397
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 2136.3160097248565
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1719.8854157822914
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1604.8080256314909
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 4227.364203764893
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 4268.381111390684
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1713.8494768126009
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2500.5350757575757
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 609.4666265839512,
+        "native_max_jump": 49.56050109863281,
+        "max_excess_jump": 33.285966873168945,
+        "actual_distinct_moving_intervals": 197,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V28": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 1665.2248215832294
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1442.7999340437498
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1765.6382129763942
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1185.8165021428863
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1192.834123476729
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 2336.8699262423115
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 2346.9140576084887
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1474.0546921932637
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 1428.1774093204774
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 560.6284550787176,
+        "native_max_jump": 49.56050109863281,
+        "max_excess_jump": 30.34113883972168,
+        "actual_distinct_moving_intervals": 161,
+        "hold_p95_ticks": 2.0,
+        "stationary_background_changes": 0
+      },
+      "V30A": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2247.753832100317
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1532.7483509458734
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1891.501616826937
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1343.3776154724303
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1120.703928108337
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 4218.383236027425
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 4268.381111390684
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1342.8507751864222
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2267.0256083562904
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 549.9545773256173,
+        "native_max_jump": 43.562156677246094,
+        "max_excess_jump": 30.7586727142334,
+        "actual_distinct_moving_intervals": 197,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      },
+      "V30B": {
+        "samples": 502,
+        "metrics": {
+          "all": {
+            "pixels": 17667248,
+            "MSE": 2204.3417796969097
+          },
+          "wall": {
+            "pixels": 10144098,
+            "MSE": 1447.8419523680996
+          },
+          "near_wall": {
+            "pixels": 3138761,
+            "MSE": 1833.159330173063
+          },
+          "far_wall": {
+            "pixels": 5559480,
+            "MSE": 1239.8094162283762
+          },
+          "ceiling": {
+            "pixels": 2444493,
+            "MSE": 1154.9651899187274
+          },
+          "source_floor": {
+            "pixels": 5078657,
+            "MSE": 4220.46570100455
+          },
+          "matched_floor": {
+            "pixels": 4955971,
+            "MSE": 4268.381111390684
+          },
+          "matched_wall": {
+            "pixels": 8407440,
+            "MSE": 1239.3019129881786
+          },
+          "near_gate": {
+            "pixels": 13939200,
+            "MSE": 2260.59242194674
+          }
+        },
+        "moving_intervals": 206,
+        "source_temporal_MSE": 562.5455330413522,
+        "native_max_jump": 44.21807861328125,
+        "max_excess_jump": 28.084157943725586,
+        "actual_distinct_moving_intervals": 201,
+        "hold_p95_ticks": 1.0,
+        "stationary_background_changes": 0
+      }
+    }
+  }
+}

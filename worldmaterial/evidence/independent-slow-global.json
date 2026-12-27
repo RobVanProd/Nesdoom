@@ -1,0 +1,2042 @@
+{
+  "slow-south-closed": {
+    "nestopia": {
+      "V21": {
+        "near_RGB_MSE": 983.2637155647383,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 477.67962107938877,
+              "maximum_source_temporal_MSE": 768.5091552734375,
+              "max_native_jump": 18.909862518310547,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 424.10010681152346,
+              "maximum_source_temporal_MSE": 571.3037109375,
+              "max_native_jump": 15.276342391967773,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 669.9064331054688,
+              "maximum_source_temporal_MSE": 768.5091552734375,
+              "max_native_jump": 18.909862518310547,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 452.04937947591145,
+              "maximum_source_temporal_MSE": 559.2050170898438,
+              "max_native_jump": 10.153964042663574,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 515.6870128086636,
+              "maximum_source_temporal_MSE": 847.2157592773438,
+              "max_native_jump": 20.872724533081055,
+              "max_excess_jump": 0.28696250915527344,
+              "actual_distinct_intervals": 18
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 424.10010681152346,
+              "maximum_source_temporal_MSE": 571.3037109375,
+              "max_native_jump": 15.276342391967773,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 747.4762725830078,
+              "maximum_source_temporal_MSE": 847.2157592773438,
+              "max_native_jump": 20.872724533081055,
+              "max_excess_jump": 0.28696250915527344,
+              "actual_distinct_intervals": 4
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 477.05546951293945,
+              "maximum_source_temporal_MSE": 559.2050170898438,
+              "max_native_jump": 11.77115535736084,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 849.8622038567493,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 557.373301786535,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.862112045288086,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 12,
+              "MSE_regression": 0.16683500235380855
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 559.5793640136719,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.862112045288086,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 6,
+              "MSE_regression": 0.3194511272838645
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 717.5686645507812,
+              "maximum_source_temporal_MSE": 768.5091552734375,
+              "max_native_jump": 18.909862518310547,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": 0.07114759478329802
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 536.0139200846354,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.862112045288086,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 10,
+              "MSE_regression": 0.18574196630038342
+            },
+            "near_hold_p95_ticks": 3.5,
+            "near_hold_max_ticks": 5
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 564.0724618094308,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.872724533081055,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 23,
+              "MSE_regression": 0.09382716221073384
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 559.5793640136719,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.862112045288086,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 6,
+              "MSE_regression": 0.3194511272838645
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 771.3073883056641,
+              "maximum_source_temporal_MSE": 847.2157592773438,
+              "max_native_jump": 20.872724533081055,
+              "max_excess_jump": 0.28696250915527344,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": 0.03188210328109076
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 529.533307393392,
+              "maximum_source_temporal_MSE": 853.7383422851562,
+              "max_native_jump": 20.862112045288086,
+              "max_excess_jump": 0.41582298278808594,
+              "actual_distinct_intervals": 19,
+              "MSE_regression": 0.11000363948039626
+            },
+            "near_hold_p95_ticks": 3.5,
+            "near_hold_max_ticks": 5
+          }
+        },
+        "near_RGB_gain": 0.13567215956033707
+      },
+      "V30": {
+        "near_RGB_MSE": 925.1160743801653,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 462.944045122932,
+              "maximum_source_temporal_MSE": 666.6209106445312,
+              "max_native_jump": 14.389189720153809,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7,
+              "MSE_regression": -0.030848240758438727
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 409.2384521484375,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 8.425704956054688,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.035042798679819076
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 544.6540374755859,
+              "maximum_source_temporal_MSE": 666.6209106445312,
+              "max_native_jump": 14.389189720153809,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": -0.1869699848219898
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 452.04937947591145,
+              "maximum_source_temporal_MSE": 559.2050170898438,
+              "max_native_jump": 10.153964042663574,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 504.92247881208147,
+              "maximum_source_temporal_MSE": 801.9340209960938,
+              "max_native_jump": 20.275896072387695,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": -0.020874161515050726
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 409.2384521484375,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 8.425704956054688,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.035042798679819076
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 672.1245346069336,
+              "maximum_source_temporal_MSE": 801.9340209960938,
+              "max_native_jump": 20.275896072387695,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": -0.10080820052747075
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 477.05546951293945,
+              "maximum_source_temporal_MSE": 559.2050170898438,
+              "max_native_jump": 11.77115535736084,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        },
+        "near_RGB_gain": 0.059137381217383655
+      }
+    },
+    "fceumm": {
+      "V21": {
+        "near_RGB_MSE": 937.2101893939393,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 477.8222458783318,
+              "maximum_source_temporal_MSE": 795.6806030273438,
+              "max_native_jump": 19.72394371032715,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 428.85350036621094,
+              "maximum_source_temporal_MSE": 618.837646484375,
+              "max_native_jump": 16.77817726135254,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 707.2591247558594,
+              "maximum_source_temporal_MSE": 795.6806030273438,
+              "max_native_jump": 19.72394371032715,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 447.2306620279948,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 9.169861793518066,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 508.70723942347934,
+              "maximum_source_temporal_MSE": 846.6491088867188,
+              "max_native_jump": 20.862178802490234,
+              "max_excess_jump": 0.2764167785644531,
+              "actual_distinct_intervals": 18
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 428.85350036621094,
+              "maximum_source_temporal_MSE": 618.837646484375,
+              "max_native_jump": 16.77817726135254,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 761.2011260986328,
+              "maximum_source_temporal_MSE": 846.6491088867188,
+              "max_native_jump": 20.862178802490234,
+              "max_excess_jump": 0.2764167785644531,
+              "actual_distinct_intervals": 4
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 466.6249249776204,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 10.62494945526123,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 855.5148415977961,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 554.5979721966912,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 12,
+              "MSE_regression": 0.1606784258803824
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 559.3722351074218,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 6,
+              "MSE_regression": 0.3043434054514118
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 721.3440246582031,
+              "maximum_source_temporal_MSE": 795.6806030273438,
+              "max_native_jump": 19.72394371032715,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": 0.019914765903099152
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 532.365165201823,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 10,
+              "MSE_regression": 0.190359271852651
+            },
+            "near_hold_p95_ticks": 3.5,
+            "near_hold_max_ticks": 5
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 555.3210732596261,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 23,
+              "MSE_regression": 0.09163194510259864
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 559.3722351074218,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 6,
+              "MSE_regression": 0.3043434054514118
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 768.2435760498047,
+              "maximum_source_temporal_MSE": 846.6491088867188,
+              "max_native_jump": 20.862178802490234,
+              "max_excess_jump": 0.2764167785644531,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": 0.009251759764553169
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 519.8339894612631,
+              "maximum_source_temporal_MSE": 863.438232421875,
+              "max_native_jump": 21.165180206298828,
+              "max_excess_jump": 0.7188911437988281,
+              "actual_distinct_intervals": 19,
+              "MSE_regression": 0.11402962344155654
+            },
+            "near_hold_p95_ticks": 3.5,
+            "near_hold_max_ticks": 5
+          }
+        },
+        "near_RGB_gain": 0.08716865087539505
+      },
+      "V30": {
+        "near_RGB_MSE": 866.1342355371901,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 459.7858312270221,
+              "maximum_source_temporal_MSE": 676.9524536132812,
+              "max_native_jump": 14.748461723327637,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7,
+              "MSE_regression": -0.03774712208753528
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 410.0644104003906,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 8.850590705871582,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.043812374038630364
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 553.9496002197266,
+              "maximum_source_temporal_MSE": 676.9524536132812,
+              "max_native_jump": 14.748461723327637,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": -0.21676570746125634
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 447.2306620279948,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 9.169861793518066,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 497.7074672154018,
+              "maximum_source_temporal_MSE": 831.0875854492188,
+              "max_native_jump": 20.56605339050293,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": -0.02162299129169787
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 410.0644104003906,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 8.850590705871582,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.043812374038630364
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 684.2027206420898,
+              "maximum_source_temporal_MSE": 831.0875854492188,
+              "max_native_jump": 20.56605339050293,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": -0.10115382494398184
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 466.6249249776204,
+              "maximum_source_temporal_MSE": 547.5853881835938,
+              "max_native_jump": 10.62494945526123,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        },
+        "near_RGB_gain": 0.07583779461756768
+      }
+    }
+  },
+  "slow-south-open": {
+    "nestopia": {
+      "V21": {
+        "near_RGB_MSE": 2286.815847107438,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 644.2828303745815,
+              "maximum_source_temporal_MSE": 3153.981201171875,
+              "max_native_jump": 53.87774658203125,
+              "max_excess_jump": 39.310994148254395,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 644.9978506905692,
+              "maximum_source_temporal_MSE": 2185.61962890625,
+              "max_native_jump": 45.14684295654297,
+              "max_excess_jump": 26.738359451293945,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1977.3437635633682,
+              "maximum_source_temporal_MSE": 3153.981201171875,
+              "max_native_jump": 53.87774658203125,
+              "max_excess_jump": 39.310994148254395,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 447.6017090844326,
+              "maximum_source_temporal_MSE": 624.0299072265625,
+              "max_native_jump": 17.490873336791992,
+              "max_excess_jump": 3.5605125427246094,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 644.2828303745815,
+              "maximum_source_temporal_MSE": 3153.981201171875,
+              "max_native_jump": 53.87774658203125,
+              "max_excess_jump": 39.310994148254395,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 644.9978506905692,
+              "maximum_source_temporal_MSE": 2185.61962890625,
+              "max_native_jump": 45.14684295654297,
+              "max_excess_jump": 26.738359451293945,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1977.3437635633682,
+              "maximum_source_temporal_MSE": 3153.981201171875,
+              "max_native_jump": 53.87774658203125,
+              "max_excess_jump": 39.310994148254395,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 447.6017090844326,
+              "maximum_source_temporal_MSE": 624.0299072265625,
+              "max_native_jump": 17.490873336791992,
+              "max_excess_jump": 3.5605125427246094,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 1506.313345959596,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 585.3100069318499,
+              "maximum_source_temporal_MSE": 2058.486083984375,
+              "max_native_jump": 41.26364517211914,
+              "max_excess_jump": 24.8615665435791,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.09153250818191949
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 748.3296428862072,
+              "maximum_source_temporal_MSE": 1871.442138671875,
+              "max_native_jump": 39.30770492553711,
+              "max_excess_jump": 21.516433715820312,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.16020486283017155
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1095.844753689236,
+              "maximum_source_temporal_MSE": 2058.486083984375,
+              "max_native_jump": 41.26364517211914,
+              "max_excess_jump": 24.8615665435791,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.4457995752269115
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 509.98520822994044,
+              "maximum_source_temporal_MSE": 1506.2349853515625,
+              "max_native_jump": 34.68082046508789,
+              "max_excess_jump": 19.343791961669922,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.13937279031644678
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 585.3100069318499,
+              "maximum_source_temporal_MSE": 2058.486083984375,
+              "max_native_jump": 41.26364517211914,
+              "max_excess_jump": 24.8615665435791,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.09153250818191949
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 748.3296428862072,
+              "maximum_source_temporal_MSE": 1871.442138671875,
+              "max_native_jump": 39.30770492553711,
+              "max_excess_jump": 21.516433715820312,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.16020486283017155
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1095.844753689236,
+              "maximum_source_temporal_MSE": 2058.486083984375,
+              "max_native_jump": 41.26364517211914,
+              "max_excess_jump": 24.8615665435791,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.4457995752269115
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 509.98520822994044,
+              "maximum_source_temporal_MSE": 1506.2349853515625,
+              "max_native_jump": 34.68082046508789,
+              "max_excess_jump": 19.343791961669922,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.13937279031644678
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          }
+        },
+        "near_RGB_gain": 0.3413053578997578
+      },
+      "V30": {
+        "near_RGB_MSE": 2064.579134527089,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 591.3018995012555,
+              "maximum_source_temporal_MSE": 2731.9619140625,
+              "max_native_jump": 49.91793441772461,
+              "max_excess_jump": 35.2667760848999,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.08223241156763905
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 592.046388171968,
+              "maximum_source_temporal_MSE": 1758.3951416015625,
+              "max_native_jump": 41.055809020996094,
+              "max_excess_jump": 22.64732551574707,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.0820955642904988
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1559.518263075087,
+              "maximum_source_temporal_MSE": 2731.9619140625,
+              "max_native_jump": 49.91793441772461,
+              "max_excess_jump": 35.2667760848999,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.2113064547437713
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 448.45030487560837,
+              "maximum_source_temporal_MSE": 624.0299072265625,
+              "max_native_jump": 17.490873336791992,
+              "max_excess_jump": 3.5605125427246094,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0018958725446145408
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 591.3018995012555,
+              "maximum_source_temporal_MSE": 2731.9619140625,
+              "max_native_jump": 49.91793441772461,
+              "max_excess_jump": 35.2667760848999,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.08223241156763905
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 592.046388171968,
+              "maximum_source_temporal_MSE": 1758.3951416015625,
+              "max_native_jump": 41.055809020996094,
+              "max_excess_jump": 22.64732551574707,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.0820955642904988
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1559.518263075087,
+              "maximum_source_temporal_MSE": 2731.9619140625,
+              "max_native_jump": 49.91793441772461,
+              "max_excess_jump": 35.2667760848999,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.2113064547437713
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 448.45030487560837,
+              "maximum_source_temporal_MSE": 624.0299072265625,
+              "max_native_jump": 17.490873336791992,
+              "max_excess_jump": 3.5605125427246094,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0018958725446145408
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        },
+        "near_RGB_gain": 0.09718172666218539
+      }
+    },
+    "fceumm": {
+      "V21": {
+        "near_RGB_MSE": 2261.394802571166,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 588.7217228480748,
+              "maximum_source_temporal_MSE": 2714.239013671875,
+              "max_native_jump": 49.672340393066406,
+              "max_excess_jump": 35.0211820602417,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 593.9539300827753,
+              "maximum_source_temporal_MSE": 1915.2200927734375,
+              "max_native_jump": 41.896610260009766,
+              "max_excess_jump": 23.488126754760742,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1755.0785183376736,
+              "maximum_source_temporal_MSE": 2714.239013671875,
+              "max_native_jump": 49.672340393066406,
+              "max_excess_jump": 35.0211820602417,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 416.63629400534705,
+              "maximum_source_temporal_MSE": 578.7822265625,
+              "max_native_jump": 15.78792667388916,
+              "max_excess_jump": 1.8575658798217773,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 588.7217228480748,
+              "maximum_source_temporal_MSE": 2714.239013671875,
+              "max_native_jump": 49.672340393066406,
+              "max_excess_jump": 35.0211820602417,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 593.9539300827753,
+              "maximum_source_temporal_MSE": 1915.2200927734375,
+              "max_native_jump": 41.896610260009766,
+              "max_excess_jump": 23.488126754760742,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1755.0785183376736,
+              "maximum_source_temporal_MSE": 2714.239013671875,
+              "max_native_jump": 49.672340393066406,
+              "max_excess_jump": 35.0211820602417,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 416.63629400534705,
+              "maximum_source_temporal_MSE": 578.7822265625,
+              "max_native_jump": 15.78792667388916,
+              "max_excess_jump": 1.8575658798217773,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 1404.3139990817263,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 566.1633634294782,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.038317525144928366
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 728.5307115827288,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.22657781131475718
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1044.0235934787327,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.4051413754026334
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 495.6593950615555,
+              "maximum_source_temporal_MSE": 1381.070556640625,
+              "max_native_jump": 34.30997085571289,
+              "max_excess_jump": 19.447277069091797,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.18966926835998166
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 566.1633634294782,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.038317525144928366
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 728.5307115827288,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.22657781131475718
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1044.0235934787327,
+              "maximum_source_temporal_MSE": 1936.6241455078125,
+              "max_native_jump": 40.189483642578125,
+              "max_excess_jump": 22.398212432861328,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.4051413754026334
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 495.6593950615555,
+              "maximum_source_temporal_MSE": 1381.070556640625,
+              "max_native_jump": 34.30997085571289,
+              "max_excess_jump": 19.447277069091797,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.18966926835998166
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          }
+        },
+        "near_RGB_gain": 0.3790053831002681
+      },
+      "V30": {
+        "near_RGB_MSE": 2032.3070500459137,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 548.8192901611328,
+              "maximum_source_temporal_MSE": 2520.284912109375,
+              "max_native_jump": 47.677703857421875,
+              "max_excess_jump": 33.02654552459717,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.06777808791206985
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 547.8262561616443,
+              "maximum_source_temporal_MSE": 1554.525634765625,
+              "max_native_jump": 38.45576858520508,
+              "max_excess_jump": 20.047285079956055,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.07766204007557032
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1437.1634792751736,
+              "maximum_source_temporal_MSE": 2520.284912109375,
+              "max_native_jump": 47.677703857421875,
+              "max_excess_jump": 33.02654552459717,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.18114006623681655
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 417.7521147180776,
+              "maximum_source_temporal_MSE": 578.7822265625,
+              "max_native_jump": 15.78792667388916,
+              "max_excess_jump": 1.8575658798217773,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.002678164933744842
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 548.8192901611328,
+              "maximum_source_temporal_MSE": 2520.284912109375,
+              "max_native_jump": 47.677703857421875,
+              "max_excess_jump": 33.02654552459717,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.06777808791206985
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 547.8262561616443,
+              "maximum_source_temporal_MSE": 1554.525634765625,
+              "max_native_jump": 38.45576858520508,
+              "max_excess_jump": 20.047285079956055,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.07766204007557032
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1437.1634792751736,
+              "maximum_source_temporal_MSE": 2520.284912109375,
+              "max_native_jump": 47.677703857421875,
+              "max_excess_jump": 33.02654552459717,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.18114006623681655
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 417.7521147180776,
+              "maximum_source_temporal_MSE": 578.7822265625,
+              "max_native_jump": 15.78792667388916,
+              "max_excess_jump": 1.8575658798217773,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.002678164933744842
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        },
+        "near_RGB_gain": 0.10130374062272707
+      }
+    }
+  },
+  "slow-offset-closed": {
+    "nestopia": {
+      "V21": {
+        "near_RGB_MSE": 859.6079545454545,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 578.3211634018842,
+              "maximum_source_temporal_MSE": 1114.0057373046875,
+              "max_native_jump": 24.164308547973633,
+              "max_excess_jump": 1.5890121459960938,
+              "actual_distinct_intervals": 7
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 512.2727905273438,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 10.613333702087402,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 824.4864196777344,
+              "maximum_source_temporal_MSE": 1114.0057373046875,
+              "max_native_jump": 24.164308547973633,
+              "max_excess_jump": 1.5890121459960938,
+              "actual_distinct_intervals": 2
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 545.4991292317708,
+              "maximum_source_temporal_MSE": 693.491943359375,
+              "max_native_jump": 13.000988006591797,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 671.4635402134487,
+              "maximum_source_temporal_MSE": 1497.419189453125,
+              "max_native_jump": 30.49698829650879,
+              "max_excess_jump": 6.806056976318359,
+              "actual_distinct_intervals": 18
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 512.2727905273438,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 10.613333702087402,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 1110.981948852539,
+              "maximum_source_temporal_MSE": 1497.419189453125,
+              "max_native_jump": 30.49698829650879,
+              "max_excess_jump": 6.806056976318359,
+              "actual_distinct_intervals": 4
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 598.2104721069336,
+              "maximum_source_temporal_MSE": 756.626953125,
+              "max_native_jump": 15.557107925415039,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 705.8264600550964,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 631.4416073069852,
+              "maximum_source_temporal_MSE": 1114.0057373046875,
+              "max_native_jump": 24.164308547973633,
+              "max_excess_jump": 1.5890121459960938,
+              "actual_distinct_intervals": 11,
+              "MSE_regression": 0.09185284452090303
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 602.5775451660156,
+              "maximum_source_temporal_MSE": 752.5715942382812,
+              "max_native_jump": 18.989805221557617,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.17628255161807505
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 914.3727111816406,
+              "maximum_source_temporal_MSE": 1114.0057373046875,
+              "max_native_jump": 24.164308547973633,
+              "max_excess_jump": 1.5890121459960938,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": 0.10902094850639266
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 593.717460123698,
+              "maximum_source_temporal_MSE": 752.5715942382812,
+              "max_native_jump": 18.989805221557617,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": 0.08839304832591255
+            },
+            "near_hold_p95_ticks": 4.199999999999996,
+            "near_hold_max_ticks": 6
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 703.7152382986886,
+              "maximum_source_temporal_MSE": 1497.419189453125,
+              "max_native_jump": 30.49698829650879,
+              "max_excess_jump": 6.806056976318359,
+              "actual_distinct_intervals": 22,
+              "MSE_regression": 0.04803194239703257
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 602.5775451660156,
+              "maximum_source_temporal_MSE": 752.5715942382812,
+              "max_native_jump": 18.989805221557617,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.17628255161807505
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 1155.9250946044922,
+              "maximum_source_temporal_MSE": 1497.419189453125,
+              "max_native_jump": 30.49698829650879,
+              "max_excess_jump": 6.806056976318359,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": 0.040453533739564396
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 628.3469289143881,
+              "maximum_source_temporal_MSE": 756.626953125,
+              "max_native_jump": 18.989805221557617,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.05037768179034385
+            },
+            "near_hold_p95_ticks": 4.199999999999996,
+            "near_hold_max_ticks": 6
+          }
+        },
+        "near_RGB_gain": 0.17889724458363698
+      },
+      "V30": {
+        "near_RGB_MSE": 824.8631095041322,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 561.5822574391085,
+              "maximum_source_temporal_MSE": 851.25,
+              "max_native_jump": 18.395620346069336,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7,
+              "MSE_regression": -0.028943962320714056
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 510.09222412109375,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 4.913974761962891,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.004256650844182697
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 682.2057189941406,
+              "maximum_source_temporal_MSE": 851.25,
+              "max_native_jump": 18.395620346069336,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": -0.17256888323182662
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 545.4991292317708,
+              "maximum_source_temporal_MSE": 693.491943359375,
+              "max_native_jump": 13.000988006591797,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 639.977316720145,
+              "maximum_source_temporal_MSE": 1113.25146484375,
+              "max_native_jump": 24.843103408813477,
+              "max_excess_jump": 1.1521720886230469,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": -0.04689193322886098
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 510.09222412109375,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 4.913974761962891,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.004256650844182697
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 890.5783843994141,
+              "maximum_source_temporal_MSE": 1113.25146484375,
+              "max_native_jump": 24.843103408813477,
+              "max_excess_jump": 1.1521720886230469,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": -0.19838626962460149
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 598.2104721069336,
+              "maximum_source_temporal_MSE": 756.626953125,
+              "max_native_jump": 15.557107925415039,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        },
+        "near_RGB_gain": 0.04041940847289471
+      }
+    },
+    "fceumm": {
+      "V21": {
+        "near_RGB_MSE": 753.4430303030304,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 577.1204905790441,
+              "maximum_source_temporal_MSE": 1178.853515625,
+              "max_native_jump": 25.396671295166016,
+              "max_excess_jump": 2.8213748931884766,
+              "actual_distinct_intervals": 7
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 514.31083984375,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 11.958166122436523,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 867.1005554199219,
+              "maximum_source_temporal_MSE": 1178.853515625,
+              "max_native_jump": 25.396671295166016,
+              "max_excess_jump": 2.8213748931884766,
+              "actual_distinct_intervals": 2
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 538.4564819335938,
+              "maximum_source_temporal_MSE": 659.9481201171875,
+              "max_native_jump": 11.735358238220215,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 664.2802625383649,
+              "maximum_source_temporal_MSE": 1567.88671875,
+              "max_native_jump": 31.470684051513672,
+              "max_excess_jump": 7.779752731323242,
+              "actual_distinct_intervals": 18
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 514.31083984375,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 11.958166122436523,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 1158.2358856201172,
+              "maximum_source_temporal_MSE": 1567.88671875,
+              "max_native_jump": 31.470684051513672,
+              "max_excess_jump": 7.779752731323242,
+              "actual_distinct_intervals": 4
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 581.9543253580729,
+              "maximum_source_temporal_MSE": 711.130126953125,
+              "max_native_jump": 14.048681259155273,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 669.41391184573,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 622.8540182674633,
+              "maximum_source_temporal_MSE": 1178.853515625,
+              "max_native_jump": 25.396671295166016,
+              "max_excess_jump": 2.8213748931884766,
+              "actual_distinct_intervals": 11,
+              "MSE_regression": 0.07924433187692426
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 592.0578369140625,
+              "maximum_source_temporal_MSE": 718.5345458984375,
+              "max_native_jump": 17.900707244873047,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.15116733120758696
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 939.1756286621094,
+              "maximum_source_temporal_MSE": 1178.853515625,
+              "max_native_jump": 25.396671295166016,
+              "max_excess_jump": 2.8213748931884766,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": 0.08312193181249072
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 580.677803548177,
+              "maximum_source_temporal_MSE": 718.5345458984375,
+              "max_native_jump": 17.900707244873047,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": 0.07841176219657875
+            },
+            "near_hold_p95_ticks": 4.199999999999996,
+            "near_hold_max_ticks": 6
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 692.0470472063337,
+              "maximum_source_temporal_MSE": 1567.88671875,
+              "max_native_jump": 31.470684051513672,
+              "max_excess_jump": 7.779752731323242,
+              "actual_distinct_intervals": 22,
+              "MSE_regression": 0.041799803838617144
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 592.0578369140625,
+              "maximum_source_temporal_MSE": 718.5345458984375,
+              "max_native_jump": 17.900707244873047,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.15116733120758696
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 1194.273422241211,
+              "maximum_source_temporal_MSE": 1567.88671875,
+              "max_native_jump": 31.470684051513672,
+              "max_excess_jump": 7.779752731323242,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": 0.03111415996388267
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 608.3426513671875,
+              "maximum_source_temporal_MSE": 718.5345458984375,
+              "max_native_jump": 17.900707244873047,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.04534432490535756
+            },
+            "near_hold_p95_ticks": 4.199999999999996,
+            "near_hold_max_ticks": 6
+          }
+        },
+        "near_RGB_gain": 0.11152683756793702
+      },
+      "V30": {
+        "near_RGB_MSE": 697.3350671487603,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 17,
+              "source_temporal_MSE": 557.0363051470588,
+              "maximum_source_temporal_MSE": 880.1243896484375,
+              "max_native_jump": 19.163970947265625,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 7,
+              "MSE_regression": -0.03480067985774382
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 510.04063720703124,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 5.055037975311279,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.008302766159889008
+            },
+            "cell_boundary": {
+              "moves": 2,
+              "source_temporal_MSE": 696.3849792480469,
+              "maximum_source_temporal_MSE": 880.1243896484375,
+              "max_native_jump": 19.163970947265625,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 2,
+              "MSE_regression": -0.1968809443204662
+            },
+            "within_cell": {
+              "moves": 15,
+              "source_temporal_MSE": 538.4564819335938,
+              "maximum_source_temporal_MSE": 659.9481201171875,
+              "max_native_jump": 11.735358238220215,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 5,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.099999999999998,
+            "near_hold_max_ticks": 7
+          },
+          "retreat": {
+            "whole": {
+              "moves": 28,
+              "source_temporal_MSE": 628.8990718296596,
+              "maximum_source_temporal_MSE": 1129.9891357421875,
+              "max_native_jump": 25.244321823120117,
+              "max_excess_jump": 2.133148193359375,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": -0.05326244463971541
+            },
+            "fixed_band": {
+              "moves": 10,
+              "source_temporal_MSE": 510.04063720703124,
+              "maximum_source_temporal_MSE": 557.2522583007812,
+              "max_native_jump": 5.055037975311279,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 1,
+              "MSE_regression": -0.008302766159889008
+            },
+            "cell_boundary": {
+              "moves": 4,
+              "source_temporal_MSE": 910.5675506591797,
+              "maximum_source_temporal_MSE": 1129.9891357421875,
+              "max_native_jump": 25.244321823120117,
+              "max_excess_jump": 2.133148193359375,
+              "actual_distinct_intervals": 4,
+              "MSE_regression": -0.21383237908255304
+            },
+            "within_cell": {
+              "moves": 24,
+              "source_temporal_MSE": 581.9543253580729,
+              "maximum_source_temporal_MSE": 711.130126953125,
+              "max_native_jump": 14.048681259155273,
+              "max_excess_jump": 0.0,
+              "actual_distinct_intervals": 14,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 6.5,
+            "near_hold_max_ticks": 7
+          }
+        },
+        "near_RGB_gain": 0.07446875330667502
+      }
+    }
+  },
+  "slow-offset-open": {
+    "nestopia": {
+      "V21": {
+        "near_RGB_MSE": 2505.992118916437,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 685.939739554269,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.981483459472656,
+              "max_excess_jump": 37.693620681762695,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 698.8559090750558,
+              "maximum_source_temporal_MSE": 2394.760498046875,
+              "max_native_jump": 45.35710906982422,
+              "max_excess_jump": 28.398283004760742,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 2103.1290147569443,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.981483459472656,
+              "max_excess_jump": 37.693620681762695,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 476.8462399342021,
+              "maximum_source_temporal_MSE": 629.3549194335938,
+              "max_native_jump": 17.384841918945312,
+              "max_excess_jump": 1.7143287658691406,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 685.939739554269,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.981483459472656,
+              "max_excess_jump": 37.693620681762695,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 698.8559090750558,
+              "maximum_source_temporal_MSE": 2394.760498046875,
+              "max_native_jump": 45.35710906982422,
+              "max_excess_jump": 28.398283004760742,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 2103.1290147569443,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.981483459472656,
+              "max_excess_jump": 37.693620681762695,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 476.8462399342021,
+              "maximum_source_temporal_MSE": 629.3549194335938,
+              "max_native_jump": 17.384841918945312,
+              "max_excess_jump": 1.7143287658691406,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 1586.563647842057,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 581.3817334856305,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.371219635009766,
+              "max_excess_jump": 33.15185737609863,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.15243030843581296
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 782.6515205019996,
+              "maximum_source_temporal_MSE": 2437.6611328125,
+              "max_native_jump": 46.10020446777344,
+              "max_excess_jump": 29.14137840270996,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.11990398927562662
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1259.7372266981338,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.371219635009766,
+              "max_excess_jump": 33.15185737609863,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.40101761810189285
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 481.2964967821465,
+              "maximum_source_temporal_MSE": 1366.4598388671875,
+              "max_native_jump": 33.3570556640625,
+              "max_excess_jump": 17.038393020629883,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.009332687300959819
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 581.3817334856305,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.371219635009766,
+              "max_excess_jump": 33.15185737609863,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.15243030843581296
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 782.6515205019996,
+              "maximum_source_temporal_MSE": 2437.6611328125,
+              "max_native_jump": 46.10020446777344,
+              "max_excess_jump": 29.14137840270996,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.11990398927562662
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1259.7372266981338,
+              "maximum_source_temporal_MSE": 3082.73876953125,
+              "max_native_jump": 52.371219635009766,
+              "max_excess_jump": 33.15185737609863,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.40101761810189285
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 481.2964967821465,
+              "maximum_source_temporal_MSE": 1366.4598388671875,
+              "max_native_jump": 33.3570556640625,
+              "max_excess_jump": 17.038393020629883,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.009332687300959819
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          }
+        },
+        "near_RGB_gain": 0.3668920042222362
+      },
+      "V30": {
+        "near_RGB_MSE": 2273.6524563820017,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 627.4586072649274,
+              "maximum_source_temporal_MSE": 2447.657470703125,
+              "max_native_jump": 47.06181335449219,
+              "max_excess_jump": 30.29933738708496,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.08525695322353422
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 626.5559706914993,
+              "maximum_source_temporal_MSE": 1578.250244140625,
+              "max_native_jump": 37.29579544067383,
+              "max_excess_jump": 20.41875648498535,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.10345471426183739
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1648.2757636176216,
+              "maximum_source_temporal_MSE": 2447.657470703125,
+              "max_native_jump": 47.06181335449219,
+              "max_excess_jump": 30.29933738708496,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.21627453567887256
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 476.8462399342021,
+              "maximum_source_temporal_MSE": 629.3549194335938,
+              "max_native_jump": 17.384841918945312,
+              "max_excess_jump": 1.7143287658691406,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 627.4586072649274,
+              "maximum_source_temporal_MSE": 2447.657470703125,
+              "max_native_jump": 47.06181335449219,
+              "max_excess_jump": 30.29933738708496,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.08525695322353422
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 626.5559706914993,
+              "maximum_source_temporal_MSE": 1578.250244140625,
+              "max_native_jump": 37.29579544067383,
+              "max_excess_jump": 20.41875648498535,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.10345471426183739
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1648.2757636176216,
+              "maximum_source_temporal_MSE": 2447.657470703125,
+              "max_native_jump": 47.06181335449219,
+              "max_excess_jump": 30.29933738708496,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.21627453567887256
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 476.8462399342021,
+              "maximum_source_temporal_MSE": 629.3549194335938,
+              "max_native_jump": 17.384841918945312,
+              "max_excess_jump": 1.7143287658691406,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        },
+        "near_RGB_gain": 0.09271364454046904
+      }
+    },
+    "fceumm": {
+      "V21": {
+        "near_RGB_MSE": 2500.5350757575757,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 620.8202811104911,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 33.285966873168945,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 635.0932064964658,
+              "maximum_source_temporal_MSE": 2152.260986328125,
+              "max_native_jump": 42.57190704345703,
+              "max_excess_jump": 25.613080978393555,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1855.0591430664062,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 33.285966873168945,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 438.71946541207734,
+              "maximum_source_temporal_MSE": 581.0210571289062,
+              "max_native_jump": 15.700898170471191,
+              "max_excess_jump": 0.3443870544433594,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 620.8202811104911,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 33.285966873168945,
+              "actual_distinct_intervals": 70
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 635.0932064964658,
+              "maximum_source_temporal_MSE": 2152.260986328125,
+              "max_native_jump": 42.57190704345703,
+              "max_excess_jump": 25.613080978393555,
+              "actual_distinct_intervals": 21
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1855.0591430664062,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 33.285966873168945,
+              "actual_distinct_intervals": 9
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 438.71946541207734,
+              "maximum_source_temporal_MSE": 581.0210571289062,
+              "max_native_jump": 15.700898170471191,
+              "max_excess_jump": 0.3443870544433594,
+              "actual_distinct_intervals": 61
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        }
+      },
+      "V28": {
+        "near_RGB_MSE": 1428.1774093204774,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 548.9584001813616,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 30.34113883972168,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.11575311425165857
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 750.3949795677548,
+              "maximum_source_temporal_MSE": 2409.264892578125,
+              "max_native_jump": 45.87212371826172,
+              "max_excess_jump": 28.913297653198242,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.18155094699777852
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1166.4210510253906,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 30.34113883972168,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.37122163711864153
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 457.8573533355213,
+              "maximum_source_temporal_MSE": 1438.238525390625,
+              "max_native_jump": 34.43037796020508,
+              "max_excess_jump": 18.11171531677246,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.043622153636306615
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 548.9584001813616,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 30.34113883972168,
+              "actual_distinct_intervals": 52,
+              "MSE_regression": -0.11575311425165857
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 750.3949795677548,
+              "maximum_source_temporal_MSE": 2409.264892578125,
+              "max_native_jump": 45.87212371826172,
+              "max_excess_jump": 28.913297653198242,
+              "actual_distinct_intervals": 18,
+              "MSE_regression": 0.18155094699777852
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1166.4210510253906,
+              "maximum_source_temporal_MSE": 2810.285400390625,
+              "max_native_jump": 49.56050109863281,
+              "max_excess_jump": 30.34113883972168,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.37122163711864153
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 457.8573533355213,
+              "maximum_source_temporal_MSE": 1438.238525390625,
+              "max_native_jump": 34.43037796020508,
+              "max_excess_jump": 18.11171531677246,
+              "actual_distinct_intervals": 43,
+              "MSE_regression": 0.043622153636306615
+            },
+            "near_hold_p95_ticks": 2.0,
+            "near_hold_max_ticks": 2
+          }
+        },
+        "near_RGB_gain": 0.42885127940555323
+      },
+      "V30": {
+        "near_RGB_MSE": 2260.59242194674,
+        "stationary_background_changes": 0,
+        "directions": {
+          "approach": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 575.2205732073103,
+              "maximum_source_temporal_MSE": 2212.865966796875,
+              "max_native_jump": 44.21807861328125,
+              "max_excess_jump": 26.966773986816406,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.07345073814536862
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 578.6589152018229,
+              "maximum_source_temporal_MSE": 1560.2713623046875,
+              "max_native_jump": 36.77998733520508,
+              "max_excess_jump": 19.8211612701416,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.08885985665941298
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1500.394748263889,
+              "maximum_source_temporal_MSE": 2212.865966796875,
+              "max_native_jump": 44.21807861328125,
+              "max_excess_jump": 26.966773986816406,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.1911876481826118
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 438.71946541207734,
+              "maximum_source_temporal_MSE": 581.0210571289062,
+              "max_native_jump": 15.700898170471191,
+              "max_excess_jump": 0.3443870544433594,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          },
+          "retreat": {
+            "whole": {
+              "moves": 70,
+              "source_temporal_MSE": 575.2205732073103,
+              "maximum_source_temporal_MSE": 2212.865966796875,
+              "max_native_jump": 44.21807861328125,
+              "max_excess_jump": 26.966773986816406,
+              "actual_distinct_intervals": 70,
+              "MSE_regression": -0.07345073814536862
+            },
+            "fixed_band": {
+              "moves": 21,
+              "source_temporal_MSE": 578.6589152018229,
+              "maximum_source_temporal_MSE": 1560.2713623046875,
+              "max_native_jump": 36.77998733520508,
+              "max_excess_jump": 19.8211612701416,
+              "actual_distinct_intervals": 21,
+              "MSE_regression": -0.08885985665941298
+            },
+            "cell_boundary": {
+              "moves": 9,
+              "source_temporal_MSE": 1500.394748263889,
+              "maximum_source_temporal_MSE": 2212.865966796875,
+              "max_native_jump": 44.21807861328125,
+              "max_excess_jump": 26.966773986816406,
+              "actual_distinct_intervals": 9,
+              "MSE_regression": -0.1911876481826118
+            },
+            "within_cell": {
+              "moves": 61,
+              "source_temporal_MSE": 438.71946541207734,
+              "maximum_source_temporal_MSE": 581.0210571289062,
+              "max_native_jump": 15.700898170471191,
+              "max_excess_jump": 0.3443870544433594,
+              "actual_distinct_intervals": 61,
+              "MSE_regression": 0.0
+            },
+            "near_hold_p95_ticks": 1.0,
+            "near_hold_max_ticks": 1
+          }
+        },
+        "near_RGB_gain": 0.09595652392044174
+      }
+    }
+  }
+}

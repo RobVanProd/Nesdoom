@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "base": {
+      "original_ROM_SHA256": "60d4dc5835745b3c70bda0c0fbe8fd86e7c282043c6643bc216a9c436997a734",
+      "fresh_ROM_SHA256": "60d4dc5835745b3c70bda0c0fbe8fd86e7c282043c6643bc216a9c436997a734",
+      "byte_exact": true,
+      "rom_bytes": 1310736
+    },
+    "candidate": {
+      "original_ROM_SHA256": "23d520901978ef55a92389b866926e0770233823fe8b1eeff969f6881181bb17",
+      "fresh_ROM_SHA256": "23d520901978ef55a92389b866926e0770233823fe8b1eeff969f6881181bb17",
+      "byte_exact": true,
+      "rom_bytes": 1310736
+    }
+  },
+  "all_nine_source_projection_arrays_exact": true,
+  "fresh_source_material_selection_arrays_exact": true,
+  "fresh_base_control_arrays_exact": true,
+  "independent_full_source_export_projection_fit_variant_selection_and_native_repack": true,
+  "immutable_compaction_prerequisite_V27_verified_earlier": true
+}

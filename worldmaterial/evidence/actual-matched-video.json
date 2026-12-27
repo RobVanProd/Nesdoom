@@ -1,0 +1,73 @@
+{
+  "frames": 1362,
+  "native_fps": 60.0988139,
+  "actual_stock_core": "Nestopia",
+  "rom_sha256": {
+    "V21 original global": "4680f3525218124bc8dc53766fcb4c8b48e7ead3640b9a79c3524338e3e318aa",
+    "V28 local experiment": "866d80be91286dd8a856dabe48260fc783eb13cd70988fee0fc68fbfd1ae14d8",
+    "V30 unified materials": "23d520901978ef55a92389b866926e0770233823fe8b1eeff969f6881181bb17"
+  },
+  "video_sha256": "dbb7771958b472059b85bea8d6a65fb954441a985e562332b150eeb9b69532fc",
+  "routes": [
+    {
+      "route": "near-wall",
+      "actual_input_callbacks": 2160,
+      "included_callback_ranges": [
+        [
+          0,
+          143
+        ],
+        [
+          120,
+          360
+        ]
+      ],
+      "controller_sha256": "502d919b067b3b804b2d70dc73b4bcfef9c33db5f3a095a707970d091416ad4f"
+    },
+    {
+      "route": "near-blue",
+      "actual_input_callbacks": 1210,
+      "included_callback_ranges": [
+        [
+          710,
+          970
+        ]
+      ],
+      "controller_sha256": "80e815a47c2e8e30658fdcc7ac595e5ae28039bc30472089c0671fb6b9e33e81"
+    },
+    {
+      "route": "pool",
+      "actual_input_callbacks": 3967,
+      "included_callback_ranges": [
+        [
+          3710,
+          3966
+        ]
+      ],
+      "controller_sha256": "462a92d4806ec33d7e2c24f44fd9f8df0fb572e24a1e42fc30278f8a19cd7ae4"
+    },
+    {
+      "route": "slow-offset-open",
+      "actual_input_callbacks": 3013,
+      "included_callback_ranges": [
+        [
+          2550,
+          2801
+        ]
+      ],
+      "controller_sha256": "8fe1584cce944409ea68eff2aec232797c47aeda3ad470e6deb9bb1e7f0b6aa0"
+    },
+    {
+      "route": "tour",
+      "actual_input_callbacks": 4183,
+      "included_callback_ranges": [
+        [
+          2340,
+          2570
+        ]
+      ],
+      "controller_sha256": "9c8653b558095374a413d1f8019b25298ec3a1d87f23d7b54a6fe629320ab23c"
+    }
+  ],
+  "note": "Actual read-only emulator pixel output, nearest-neighbor scaling/captions, disclosed travel cuts. Silent; no source rendered background or music."
+}

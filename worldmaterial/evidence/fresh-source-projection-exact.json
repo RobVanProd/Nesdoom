@@ -1,0 +1,47 @@
+{
+  "tasks.bin": {
+    "original": "a604d6a5ece147974e36cbb9e028c55ddde9c950c74cda515cd238189c2d2afd",
+    "recompiled": "a604d6a5ece147974e36cbb9e028c55ddde9c950c74cda515cd238189c2d2afd",
+    "exact": true
+  },
+  "states.npy": {
+    "original": "0d99787df5e7cc8db866f681a1d587917e299ae7edc955bb3f14916625fe07dd",
+    "recompiled": "0d99787df5e7cc8db866f681a1d587917e299ae7edc955bb3f14916625fe07dd",
+    "exact": true
+  },
+  "center-index.npy": {
+    "original": "8aed2ec3d2bc96d7f10b755d1abfedd5dad11df56a149cdabf6c0868f1bb8139",
+    "recompiled": "8aed2ec3d2bc96d7f10b755d1abfedd5dad11df56a149cdabf6c0868f1bb8139",
+    "exact": true
+  },
+  "held-cells.npy": {
+    "original": "56594f35e9331e478dd925548c5dcb02aa23829f8b2149b4ee28836d0c886d6f",
+    "recompiled": "56594f35e9331e478dd925548c5dcb02aa23829f8b2149b4ee28836d0c886d6f",
+    "exact": true
+  },
+  "source.rgb": {
+    "original": "eeb694a21f4ed61014d2c1d6ba96a9e7afb4b65505ea9723830209b14bc3df8c",
+    "recompiled": "eeb694a21f4ed61014d2c1d6ba96a9e7afb4b65505ea9723830209b14bc3df8c",
+    "exact": true
+  },
+  "source-mask.bin": {
+    "original": "53e84af943bedd07c7735e1516d97fc9d56570c5af4f10ef3281a630d4e83932",
+    "recompiled": "53e84af943bedd07c7735e1516d97fc9d56570c5af4f10ef3281a630d4e83932",
+    "exact": true
+  },
+  "source-meta.bin": {
+    "original": "64cf12069b5f53aa6e444e72da372d8d6e8570d2ad49fd849c39eb8c4c608dae",
+    "recompiled": "64cf12069b5f53aa6e444e72da372d8d6e8570d2ad49fd849c39eb8c4c608dae",
+    "exact": true
+  },
+  "textures.rgb": {
+    "original": "8830a1d28ce06ddd1923fde50ec71106b12d60df1ccca5f354d7ec21e43d93b3",
+    "recompiled": "8830a1d28ce06ddd1923fde50ec71106b12d60df1ccca5f354d7ec21e43d93b3",
+    "exact": true
+  },
+  "source.txt": {
+    "original": "c983c18f3c1d29024f29b9b517ab70398ef9b3fa6e7029a539cac2902b4c8f75",
+    "recompiled": "c983c18f3c1d29024f29b9b517ab70398ef9b3fa6e7029a539cac2902b4c8f75",
+    "exact": true
+  }
+}

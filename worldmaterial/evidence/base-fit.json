@@ -1,0 +1,76 @@
+{
+  "groups": 3710,
+  "assets": 6168,
+  "source_projection_factors": [
+    [
+      0.9953376280029681,
+      0.25
+    ],
+    [
+      0.9586234459978612,
+      0.375
+    ],
+    [
+      0.8787982465890032,
+      0.375
+    ]
+  ],
+  "changes": 38266,
+  "base_refit": {
+    "train": {
+      "floor": {
+        "tiles": 1258074,
+        "original_MSE": 5385.537409652005,
+        "candidate_MSE": 5385.537409652005,
+        "reduction": 0.0
+      },
+      "ceiling": {
+        "tiles": 1022571,
+        "original_MSE": 2047.0382906769923,
+        "candidate_MSE": 1058.5722592296443,
+        "reduction": 0.482876180650458
+      },
+      "wall": {
+        "tiles": 8944709,
+        "original_MSE": 1727.9339478349423,
+        "candidate_MSE": 843.3817265891748,
+        "reduction": 0.511913214248779
+      },
+      "all": {
+        "tiles": 11225354,
+        "original_MSE": 2166.926131474441,
+        "candidate_MSE": 1372.043501261607,
+        "reduction": 0.36682497786483015
+      }
+    },
+    "held": {
+      "floor": {
+        "tiles": 325923,
+        "original_MSE": 5262.455426724708,
+        "candidate_MSE": 5262.455426724708,
+        "reduction": 0.0
+      },
+      "ceiling": {
+        "tiles": 248743,
+        "original_MSE": 2082.922925107726,
+        "candidate_MSE": 1087.0159363323678,
+        "reduction": 0.47812954419513676
+      },
+      "wall": {
+        "tiles": 2312286,
+        "original_MSE": 1824.1862931436183,
+        "candidate_MSE": 891.2375946876232,
+        "reduction": 0.5114327971669197
+      },
+      "all": {
+        "tiles": 2886952,
+        "original_MSE": 2234.6433831363847,
+        "candidate_MSE": 1401.5955505894742,
+        "reduction": 0.3727878187783612
+      }
+    }
+  },
+  "eligible_positive_gain": 2684,
+  "train_tiles": 11225354,
+  "held_tiles": 2886952
+}

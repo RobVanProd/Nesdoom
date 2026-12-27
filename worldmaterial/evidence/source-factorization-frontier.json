@@ -1,0 +1,406 @@
+{
+  "frontier": [
+    {
+      "feasible": true,
+      "profiles": 6232,
+      "dense_palettes": 31,
+      "dense_extra_banks": 0,
+      "art_extra_banks": 0,
+      "block_banks": 23,
+      "block_available": 35,
+      "block_records": 36597,
+      "run_counts": [
+        2167,
+        6217,
+        5675,
+        4512,
+        5741,
+        4546,
+        4155,
+        3584
+      ],
+      "reclaimed_banks_remaining": 12,
+      "record_logical_bytes": 182816,
+      "added_profiles": 64,
+      "source_rays": 43535,
+      "cells": 1576,
+      "training_gain": 1007943014.2670828
+    },
+    {
+      "feasible": true,
+      "profiles": 6296,
+      "dense_palettes": 33,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 0,
+      "block_banks": 24,
+      "block_available": 34,
+      "block_records": 37135,
+      "run_counts": [
+        2217,
+        6334,
+        5774,
+        4559,
+        5824,
+        4605,
+        4197,
+        3625
+      ],
+      "reclaimed_banks_remaining": 10,
+      "record_logical_bytes": 185328,
+      "added_profiles": 128,
+      "source_rays": 57606,
+      "cells": 2208,
+      "training_gain": 1253120612.167878
+    },
+    {
+      "feasible": true,
+      "profiles": 6360,
+      "dense_palettes": 36,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 0,
+      "block_banks": 24,
+      "block_available": 34,
+      "block_records": 37784,
+      "run_counts": [
+        2263,
+        6465,
+        5886,
+        4626,
+        5928,
+        4681,
+        4253,
+        3682
+      ],
+      "reclaimed_banks_remaining": 10,
+      "record_logical_bytes": 188458,
+      "added_profiles": 192,
+      "source_rays": 76196,
+      "cells": 2495,
+      "training_gain": 1401485684.3326046
+    },
+    {
+      "feasible": true,
+      "profiles": 6424,
+      "dense_palettes": 36,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 0,
+      "block_banks": 24,
+      "block_available": 34,
+      "block_records": 38523,
+      "run_counts": [
+        2311,
+        6590,
+        6019,
+        4694,
+        6032,
+        4770,
+        4333,
+        3774
+      ],
+      "reclaimed_banks_remaining": 10,
+      "record_logical_bytes": 192160,
+      "added_profiles": 256,
+      "source_rays": 102104,
+      "cells": 2710,
+      "training_gain": 1513084116.8968546
+    },
+    {
+      "feasible": true,
+      "profiles": 6552,
+      "dense_palettes": 37,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 0,
+      "block_banks": 26,
+      "block_available": 34,
+      "block_records": 40042,
+      "run_counts": [
+        2399,
+        6818,
+        6232,
+        4897,
+        6246,
+        4967,
+        4541,
+        3942
+      ],
+      "reclaimed_banks_remaining": 8,
+      "record_logical_bytes": 199948,
+      "added_profiles": 384,
+      "source_rays": 155872,
+      "cells": 2905,
+      "training_gain": 1652734056.9421659
+    },
+    {
+      "feasible": true,
+      "profiles": 6680,
+      "dense_palettes": 40,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 1,
+      "block_banks": 26,
+      "block_available": 33,
+      "block_records": 41016,
+      "run_counts": [
+        2473,
+        6973,
+        6382,
+        5025,
+        6365,
+        5085,
+        4663,
+        4050
+      ],
+      "reclaimed_banks_remaining": 7,
+      "record_logical_bytes": 204864,
+      "added_profiles": 512,
+      "source_rays": 174873,
+      "cells": 2963,
+      "training_gain": 1710416004.4445868
+    },
+    {
+      "feasible": true,
+      "profiles": 6808,
+      "dense_palettes": 40,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 1,
+      "block_banks": 27,
+      "block_available": 33,
+      "block_records": 41873,
+      "run_counts": [
+        2533,
+        7131,
+        6509,
+        5125,
+        6491,
+        5185,
+        4751,
+        4148
+      ],
+      "reclaimed_banks_remaining": 6,
+      "record_logical_bytes": 209140,
+      "added_profiles": 640,
+      "source_rays": 189675,
+      "cells": 2996,
+      "training_gain": 1748260473.8533123
+    },
+    {
+      "feasible": true,
+      "profiles": 6936,
+      "dense_palettes": 40,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 1,
+      "block_banks": 27,
+      "block_available": 33,
+      "block_records": 42780,
+      "run_counts": [
+        2600,
+        7301,
+        6653,
+        5241,
+        6625,
+        5298,
+        4820,
+        4242
+      ],
+      "reclaimed_banks_remaining": 6,
+      "record_logical_bytes": 213606,
+      "added_profiles": 768,
+      "source_rays": 210146,
+      "cells": 3010,
+      "training_gain": 1777153146.2074602
+    },
+    {
+      "feasible": true,
+      "profiles": 7064,
+      "dense_palettes": 43,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 1,
+      "block_banks": 28,
+      "block_available": 33,
+      "block_records": 43945,
+      "run_counts": [
+        2666,
+        7491,
+        6839,
+        5385,
+        6791,
+        5467,
+        4928,
+        4378
+      ],
+      "reclaimed_banks_remaining": 5,
+      "record_logical_bytes": 219520,
+      "added_profiles": 896,
+      "source_rays": 236604,
+      "cells": 3025,
+      "training_gain": 1798061864.4231408
+    },
+    {
+      "feasible": true,
+      "profiles": 7192,
+      "dense_palettes": 43,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 2,
+      "block_banks": 28,
+      "block_available": 32,
+      "block_records": 45030,
+      "run_counts": [
+        2732,
+        7668,
+        7012,
+        5523,
+        6966,
+        5577,
+        5067,
+        4485
+      ],
+      "reclaimed_banks_remaining": 4,
+      "record_logical_bytes": 224930,
+      "added_profiles": 1024,
+      "source_rays": 268224,
+      "cells": 3025,
+      "training_gain": 1811915632.9744236
+    },
+    {
+      "feasible": true,
+      "profiles": 7320,
+      "dense_palettes": 45,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 2,
+      "block_banks": 29,
+      "block_available": 32,
+      "block_records": 45867,
+      "run_counts": [
+        2802,
+        7774,
+        7129,
+        5627,
+        7068,
+        5693,
+        5191,
+        4583
+      ],
+      "reclaimed_banks_remaining": 3,
+      "record_logical_bytes": 229218,
+      "added_profiles": 1152,
+      "source_rays": 291637,
+      "cells": 3025,
+      "training_gain": 1820556586.2016206
+    },
+    {
+      "feasible": true,
+      "profiles": 7424,
+      "dense_palettes": 46,
+      "dense_extra_banks": 1,
+      "art_extra_banks": 2,
+      "block_banks": 30,
+      "block_available": 32,
+      "block_records": 46584,
+      "run_counts": [
+        2846,
+        7874,
+        7226,
+        5722,
+        7153,
+        5789,
+        5296,
+        4678
+      ],
+      "reclaimed_banks_remaining": 2,
+      "record_logical_bytes": 232970,
+      "added_profiles": 1256,
+      "source_rays": 323634,
+      "cells": 3076,
+      "training_gain": 1825094820.27798
+    }
+  ],
+  "selected": {
+    "feasible": true,
+    "profiles": 7424,
+    "dense_palettes": 46,
+    "dense_extra_banks": 1,
+    "art_extra_banks": 2,
+    "block_banks": 30,
+    "block_available": 32,
+    "block_records": 46584,
+    "run_counts": [
+      2846,
+      7874,
+      7226,
+      5722,
+      7153,
+      5789,
+      5296,
+      4678
+    ],
+    "reclaimed_banks_remaining": 2,
+    "record_logical_bytes": 232970
+  },
+  "selected_profiles": 1256,
+  "changed_direct_rays": 323634,
+  "affected_world_cells": 3076,
+  "source_sufficient_statistic_scores": {
+    "train": {
+      "all": {
+        "tiles": 11225354,
+        "original_MSE": 2166.9261314405576,
+        "new_MSE": 1199.8780951490078,
+        "reduction": 0.4462764199759144
+      },
+      "wall": {
+        "tiles": 8944709,
+        "original_MSE": 1727.9339477995393,
+        "new_MSE": 636.2333739182188,
+        "reduction": 0.6317953155973127
+      },
+      "ceiling": {
+        "tiles": 1022571,
+        "original_MSE": 2047.038289517648,
+        "new_MSE": 980.5963565114605,
+        "reduction": 0.5209682390735728
+      },
+      "floor": {
+        "tiles": 1258074,
+        "original_MSE": 5385.537410543705,
+        "new_MSE": 5385.537410543705,
+        "reduction": 0.0
+      }
+    },
+    "heldout": {
+      "all": {
+        "tiles": 2886952,
+        "original_MSE": 2234.6433828195454,
+        "new_MSE": 1218.5945879727133,
+        "reduction": 0.45468051084054395
+      },
+      "wall": {
+        "tiles": 2312286,
+        "original_MSE": 1824.1862926989168,
+        "new_MSE": 670.4913556657777,
+        "reduction": 0.6324435950706693
+      },
+      "ceiling": {
+        "tiles": 248743,
+        "original_MSE": 2082.9229242394695,
+        "new_MSE": 1015.108154746271,
+        "reduction": 0.5126520799530238
+      },
+      "floor": {
+        "tiles": 325923,
+        "original_MSE": 5262.455427735849,
+        "new_MSE": 5262.455427735849,
+        "reduction": 0.0
+      }
+    }
+  },
+  "unchanged_native_geometry_parent": true,
+  "gate_phase_states_unchanged": true,
+  "variant_phase_distribution": {
+    "4": 859,
+    "2": 97,
+    "1": 104,
+    "0": 117,
+    "3": 79
+  },
+  "selected_source_material_count": 22,
+  "selected_parent_count": 474
+}

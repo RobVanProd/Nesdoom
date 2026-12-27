@@ -1,0 +1,87 @@
+[
+  {
+    "route": "near-blue",
+    "i": 975,
+    "pose": [
+      1073.0,
+      -2897.75,
+      224,
+      0
+    ],
+    "score": {
+      "near": 35200,
+      "far": 0,
+      "blue": 0,
+      "broad": 0,
+      "gate": 0
+    }
+  },
+  {
+    "route": "slow-south-closed",
+    "i": 1521,
+    "pose": [
+      -6.5,
+      -3246.25,
+      0,
+      0
+    ],
+    "score": {
+      "near": 0,
+      "far": 24379,
+      "blue": 0,
+      "broad": 159148544,
+      "gate": 0
+    }
+  },
+  {
+    "route": "computer",
+    "i": 1833,
+    "pose": [
+      2088.75,
+      -2631.375,
+      253,
+      1
+    ],
+    "score": {
+      "near": 11881,
+      "far": 10507,
+      "blue": 11747,
+      "broad": 289484800,
+      "gate": 0
+    }
+  },
+  {
+    "route": "pool",
+    "i": 3965,
+    "pose": [
+      2252.0,
+      -3169.5,
+      127,
+      11
+    ],
+    "score": {
+      "near": 0,
+      "far": 17904,
+      "blue": 0,
+      "broad": 514166400,
+      "gate": 0
+    }
+  },
+  {
+    "route": "slow-south-closed",
+    "i": 2431,
+    "pose": [
+      1430.0,
+      -2545.0,
+      0,
+      0
+    ],
+    "score": {
+      "near": 35200,
+      "far": 0,
+      "blue": 0,
+      "broad": 0,
+      "gate": 35200
+    }
+  }
+]
