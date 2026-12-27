@@ -1,0 +1,38 @@
+{
+  "pilot": {
+    "actual_matched_completed_views": 1130,
+    "physical_columns": 36160,
+    "native_unsupported_views": 0,
+    "expected_phase_masks_exact": 36160,
+    "physical_wall_tiles": 556634,
+    "physical_wall_changes": 0,
+    "category_changes": 0,
+    "common_floor_tiles": 69158,
+    "common_floor_differences": 0,
+    "upper_floor_delta_writes": 34425,
+    "common_ceiling_tiles": 18517,
+    "common_ceiling_differences": 0,
+    "upper_ceiling_delta_writes": 6951,
+    "G_profile_plane_values": 70905,
+    "G_profile_plane_values_exact": 70905,
+    "examples": []
+  },
+  "fce": {
+    "actual_matched_completed_views": 1126,
+    "physical_columns": 36032,
+    "native_unsupported_views": 0,
+    "expected_phase_masks_exact": 36032,
+    "physical_wall_tiles": 556172,
+    "physical_wall_changes": 0,
+    "category_changes": 0,
+    "common_floor_tiles": 67179,
+    "common_floor_differences": 0,
+    "upper_floor_delta_writes": 33120,
+    "common_ceiling_tiles": 19362,
+    "common_ceiling_differences": 0,
+    "upper_ceiling_delta_writes": 8087,
+    "G_profile_plane_values": 69528,
+    "G_profile_plane_values_exact": 69528,
+    "examples": []
+  }
+}

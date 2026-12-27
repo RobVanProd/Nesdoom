@@ -1,0 +1,41 @@
+{
+  "generic": {
+    "name": "generic",
+    "records": 2344,
+    "record_bytes": 106205,
+    "path_unique": 2074,
+    "path_runs": 29444,
+    "path_bytes": 134368,
+    "directory_bytes": 9216,
+    "maximum_runs": 42,
+    "mode_histogram": {
+      "3": 351998,
+      "1": 20009,
+      "0": 21165,
+      "2": 44
+    }
+  },
+  "specialized": {
+    "name": "specialized",
+    "records": 2864,
+    "record_bytes": 121357,
+    "path_unique": 2122,
+    "path_runs": 31957,
+    "path_bytes": 144804,
+    "directory_bytes": 9216,
+    "maximum_runs": 46,
+    "mode_histogram": {
+      "3": 316299,
+      "1": 55708,
+      "0": 21165,
+      "2": 44
+    }
+  },
+  "raw_counts": {
+    "physical_depth_specialized": 35699
+  },
+  "physical_positions": 24576,
+  "absolute_angle_count": 512,
+  "door_states": 2,
+  "source_only": true
+}

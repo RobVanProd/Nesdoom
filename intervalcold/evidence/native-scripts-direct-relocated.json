@@ -1,0 +1,24 @@
+{
+  "original_nmi": "0xc163",
+  "original_irq": "0xc188",
+  "relocated_nmi": "0xfe00",
+  "relocated_irq": "0xfe25",
+  "routine_bytes": 94,
+  "internal_target_relocations": [
+    [
+      26,
+      "0xc183",
+      "0xfe20"
+    ],
+    [
+      29,
+      "0xc189",
+      "0xfe26"
+    ]
+  ],
+  "original_SHA256": "0c09142713076069ebdfba43e68189e1d812cc9d06c3b7dc794ff43f3ab1de1a",
+  "ROM_SHA256": "1360880986c5135426d3d87a68df39eabcf4abeaa18dd4f150991403b2c35669",
+  "unchanged_original_handler": true,
+  "no_extra_NMI_work": true,
+  "renderer_C000_restore_required": true
+}

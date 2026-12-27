@@ -1,0 +1,338 @@
+{
+  "direct-turn": {
+    "deadline_margin_cpu_cycles": {
+      "count": 403,
+      "min": -34695.5,
+      "p50": 2670.5,
+      "p95": 7290.5,
+      "max": 7292.5
+    },
+    "changed_deadline_margin_cpu_cycles": {
+      "count": 325,
+      "min": -34695.5,
+      "p50": 1787.5,
+      "p95": 5593.3,
+      "max": 5883.5
+    },
+    "actual_same_refresh_changed_count": 189,
+    "iterations": 403,
+    "actual_same_refresh_completion": 267,
+    "spilled_refresh_iterations": 136,
+    "replacement_render": {
+      "count": 403,
+      "min": 216.0,
+      "p50": 16014.0,
+      "p95": 20513.4,
+      "max": 26248.0
+    },
+    "replacement_expand": {
+      "count": 403,
+      "min": 52.0,
+      "p50": 52.0,
+      "p95": 52.0,
+      "max": 52.0
+    },
+    "actual_floor": {
+      "count": 403,
+      "min": 1306.0,
+      "p50": 1306.0,
+      "p95": 2650.0,
+      "max": 2711.0
+    },
+    "logic": {
+      "count": 403,
+      "min": 2584.0,
+      "p50": 18428.0,
+      "p95": 24229.6,
+      "max": 29991.5
+    },
+    "actual_publication": {
+      "count": 403,
+      "min": 670.0,
+      "p50": 5287.0,
+      "p95": 12035.999999999998,
+      "max": 12871.5
+    },
+    "changed_view_render": {
+      "count": 325,
+      "min": 13917.0,
+      "p50": 16905.0,
+      "p95": 20816.2,
+      "max": 26248.0
+    },
+    "changed_render_plus_expand": {
+      "count": 325,
+      "min": 13969.0,
+      "p50": 16957.0,
+      "p95": 20868.2,
+      "max": 26300.0
+    },
+    "exact_reused_pose_render": {
+      "count": 78,
+      "min": 216.0,
+      "p50": 216.0,
+      "p95": 216.0,
+      "max": 216.0
+    },
+    "fresh_publication_same_callback_count": 267,
+    "max_refresh_spill": 2,
+    "hard_comparison_prior_full_Hangar_budget": 11453,
+    "render_expand_under_hard_budget": 0,
+    "first_active_tick": {
+      "callback": 120,
+      "mode": "1",
+      "doors": "0",
+      "yaw": "0",
+      "source_render_cycles": 26248.0,
+      "expand_cycles": 52.0,
+      "publication_cycles": 12099.5,
+      "elapsed_refreshes": 3,
+      "logic_cycles": 29991.5,
+      "start": [
+        120,
+        672
+      ],
+      "finish": [
+        122,
+        4818
+      ]
+    },
+    "open_door_tick": null
+  },
+  "direct-gate": {
+    "deadline_margin_cpu_cycles": {
+      "count": 177,
+      "min": -37347.5,
+      "p50": 7287.5,
+      "p95": 7290.5,
+      "max": 7292.5
+    },
+    "changed_deadline_margin_cpu_cycles": {
+      "count": 25,
+      "min": -37347.5,
+      "p50": -31978.5,
+      "p95": -27601.2,
+      "max": -27587.0
+    },
+    "actual_same_refresh_changed_count": 0,
+    "iterations": 177,
+    "actual_same_refresh_completion": 152,
+    "spilled_refresh_iterations": 25,
+    "replacement_render": {
+      "count": 177,
+      "min": 208.0,
+      "p50": 216.0,
+      "p95": 32415.699999999997,
+      "max": 35607.5
+    },
+    "replacement_expand": {
+      "count": 177,
+      "min": 52.0,
+      "p50": 52.0,
+      "p95": 52.0,
+      "max": 52.0
+    },
+    "actual_floor": {
+      "count": 177,
+      "min": 1306.0,
+      "p50": 2813.0,
+      "p95": 2977.0,
+      "max": 2977.0
+    },
+    "logic": {
+      "count": 177,
+      "min": 2584.0,
+      "p50": 4091.0,
+      "p95": 36935.5,
+      "max": 40354.5
+    },
+    "actual_publication": {
+      "count": 177,
+      "min": 670.0,
+      "p50": 670.0,
+      "p95": 11616.899999999998,
+      "max": 15524.5
+    },
+    "changed_view_render": {
+      "count": 25,
+      "min": 26248.0,
+      "p50": 31860.5,
+      "p95": 34780.299999999996,
+      "max": 35607.5
+    },
+    "changed_render_plus_expand": {
+      "count": 25,
+      "min": 26300.0,
+      "p50": 31912.5,
+      "p95": 34832.299999999996,
+      "max": 35659.5
+    },
+    "exact_reused_pose_render": {
+      "count": 152,
+      "min": 208.0,
+      "p50": 216.0,
+      "p95": 216.0,
+      "max": 216.0
+    },
+    "fresh_publication_same_callback_count": 152,
+    "max_refresh_spill": 2,
+    "hard_comparison_prior_full_Hangar_budget": 11453,
+    "render_expand_under_hard_budget": 0,
+    "first_active_tick": {
+      "callback": 120,
+      "mode": "1",
+      "doors": "0",
+      "yaw": "0",
+      "source_render_cycles": 26248.0,
+      "expand_cycles": 52.0,
+      "publication_cycles": 12099.5,
+      "elapsed_refreshes": 3,
+      "logic_cycles": 29991.5,
+      "start": [
+        120,
+        672
+      ],
+      "finish": [
+        122,
+        4818
+      ]
+    },
+    "open_door_tick": {
+      "callback": 189,
+      "mode": "1",
+      "doors": "1",
+      "yaw": "0",
+      "source_render_cycles": 33784.5,
+      "expand_cycles": 52.0,
+      "publication_cycles": 15124.5,
+      "elapsed_refreshes": 3,
+      "logic_cycles": 37902.5,
+      "start": [
+        189,
+        675
+      ],
+      "finish": [
+        191,
+        7840
+      ]
+    }
+  },
+  "long-native": {
+    "deadline_margin_cpu_cycles": {
+      "count": 1287,
+      "min": -37347.5,
+      "p50": 244.0,
+      "p95": 7288.5,
+      "max": 7290.5
+    },
+    "changed_deadline_margin_cpu_cycles": {
+      "count": 1198,
+      "min": -37347.5,
+      "p50": -1808.5,
+      "p95": 4419.95,
+      "max": 7286.5
+    },
+    "actual_same_refresh_changed_count": 501,
+    "iterations": 1287,
+    "actual_same_refresh_completion": 590,
+    "spilled_refresh_iterations": 697,
+    "replacement_render": {
+      "count": 1287,
+      "min": 216.0,
+      "p50": 17676.0,
+      "p95": 23479.400000000016,
+      "max": 35607.5
+    },
+    "replacement_expand": {
+      "count": 1287,
+      "min": 52.0,
+      "p50": 52.0,
+      "p95": 52.0,
+      "max": 166.5
+    },
+    "actual_floor": {
+      "count": 1287,
+      "min": 1306.0,
+      "p50": 1778.0,
+      "p95": 2875.4,
+      "max": 3232.5
+    },
+    "logic": {
+      "count": 1287,
+      "min": 2584.0,
+      "p50": 20933.0,
+      "p95": 27657.800000000003,
+      "max": 40550.5
+    },
+    "actual_publication": {
+      "count": 1287,
+      "min": 670.0,
+      "p50": 7418.5,
+      "p95": 13779.6,
+      "max": 15524.5
+    },
+    "changed_view_render": {
+      "count": 1198,
+      "min": 13936.0,
+      "p50": 17898.5,
+      "p95": 23732.999999999964,
+      "max": 35607.5
+    },
+    "changed_render_plus_expand": {
+      "count": 1198,
+      "min": 13988.0,
+      "p50": 17950.5,
+      "p95": 23784.999999999964,
+      "max": 35659.5
+    },
+    "exact_reused_pose_render": {
+      "count": 89,
+      "min": 216.0,
+      "p50": 216.0,
+      "p95": 216.0,
+      "max": 216.0
+    },
+    "fresh_publication_same_callback_count": 590,
+    "max_refresh_spill": 2,
+    "hard_comparison_prior_full_Hangar_budget": 11453,
+    "render_expand_under_hard_budget": 0,
+    "first_active_tick": {
+      "callback": 120,
+      "mode": "1",
+      "doors": "0",
+      "yaw": "0",
+      "source_render_cycles": 26248.0,
+      "expand_cycles": 52.0,
+      "publication_cycles": 12099.5,
+      "elapsed_refreshes": 3,
+      "logic_cycles": 29991.5,
+      "start": [
+        120,
+        672
+      ],
+      "finish": [
+        122,
+        4818
+      ]
+    },
+    "open_door_tick": {
+      "callback": 475,
+      "mode": "1",
+      "doors": "1",
+      "yaw": "0",
+      "source_render_cycles": 33784.5,
+      "expand_cycles": 52.0,
+      "publication_cycles": 15124.5,
+      "elapsed_refreshes": 3,
+      "logic_cycles": 38367.5,
+      "start": [
+        475,
+        675
+      ],
+      "finish": [
+        477,
+        7843
+      ]
+    }
+  }
+}

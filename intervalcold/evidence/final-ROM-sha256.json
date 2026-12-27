@@ -1,0 +1,9 @@
+{
+  "native/segment.nes": "ca86e57a11b5c343bd7909c2ebe90bb0bb52fb23c809ab48f015bf620cd5911c",
+  "native/relocated-control.nes": "c6b5559f689d2698d43059aced45ec36d9320448d8f7e7a50d873599723517fc",
+  "native-lut/independent.nes": "c8011871c93c3105d87a9859ea0f7405c3168ffb2625bcbb01851977e148c1b0",
+  "native-exec/independent.nes": "1e79fed8a6275d9ae4de0f8e36961c1b19fa07267c90e86362a9dbc7df7504f9",
+  "native-plane/sparse-plane.nes": "181bc6b3c42ce1e1fc3b2c30d9ce1c7a1ca236dfb483ef9a5369895f1f871480",
+  "native-scripts/compiled-plane.nes": "918d3a6486d95690f383646b91cb25c0fa963a4d4b7278bb6aea66f132893779",
+  "native-scripts-direct/direct-plane.nes": "5ffbf5ff6f880858a4270e13b56f683f35c1ece134cfbf0cc38cebd53d5dae22"
+}

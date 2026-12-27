@@ -1,0 +1,144 @@
+{
+  "pilot": {
+    "actual_columns": 36160,
+    "exact_physical_column_IDs": 36160,
+    "actual_wall_primary_columns": 36087,
+    "actual_floor_masks_exact": 36160,
+    "predicted_depth_clamp_columns": 25,
+    "actual_upper_selector_dictionary_bytes": 542400,
+    "exact_upper_ROM_dictionary_bytes": 542400,
+    "bottom_row15_exact": 25848,
+    "cache_hit_columns": 27059,
+    "cache_miss_columns": 6253,
+    "dirty_ID_checks": 33280,
+    "exact_dirty_ID_flags": 32383,
+    "cache_stats": {
+      "start": {
+        "count": 1,
+        "median": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "p95": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "max": [
+          0,
+          32,
+          32
+        ]
+      },
+      "turn": {
+        "count": 1003,
+        "median": [
+          28.0,
+          4.0,
+          17.0
+        ],
+        "p95": [
+          30.0,
+          9.0,
+          30.0
+        ],
+        "max": [
+          30,
+          32,
+          32
+        ]
+      },
+      "cold": {
+        "count": 37,
+        "median": [
+          0.0,
+          32.0,
+          14.0
+        ],
+        "p95": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "max": [
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "mismatch_examples": []
+  },
+  "fce": {
+    "actual_columns": 36032,
+    "exact_physical_column_IDs": 36032,
+    "actual_wall_primary_columns": 35973,
+    "actual_floor_masks_exact": 36032,
+    "predicted_depth_clamp_columns": 50,
+    "actual_upper_selector_dictionary_bytes": 540480,
+    "exact_upper_ROM_dictionary_bytes": 540480,
+    "bottom_row15_exact": 25922,
+    "cache_hit_columns": 27161,
+    "cache_miss_columns": 5959,
+    "dirty_ID_checks": 33088,
+    "exact_dirty_ID_flags": 32179,
+    "cache_stats": {
+      "start": {
+        "count": 1,
+        "median": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "p95": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "max": [
+          0,
+          32,
+          32
+        ]
+      },
+      "turn": {
+        "count": 999,
+        "median": [
+          28.0,
+          4.0,
+          16.0
+        ],
+        "p95": [
+          30.0,
+          8.099999999999909,
+          30.0
+        ],
+        "max": [
+          32,
+          32,
+          32
+        ]
+      },
+      "cold": {
+        "count": 35,
+        "median": [
+          0.0,
+          32.0,
+          15.0
+        ],
+        "p95": [
+          0.0,
+          32.0,
+          32.0
+        ],
+        "max": [
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "mismatch_examples": []
+  }
+}

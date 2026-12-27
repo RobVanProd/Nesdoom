@@ -181,3 +181,7 @@ V31G remains the recommended full-Hangar fallback.
 ## V36 hardware-first direct physical column research (not qualified)
 
 See [hardwarecolumn/README.md](hardwarecolumn/README.md) for documented 2A03/2C02/MMC5 limits, actual native shared column dictionary and direct ExRAM publication. Primary 55.939Hz, held-out 55.355Hz; 96/94 missing active publications. V31G remains full playable fallback; V35 exact common-plane research variant retained. No main merge.
+
+## V37 native interval compiler (bounded, not qualified)
+
+[Hardware/source interval study](intervalcold/README.md): actual independent MMC5 C000 scalar lookup window, relocated interrupt parity, native executable source visibility intervals and separate exact plane delta scripts. Fast primary57.428Hz, held56.198Hz, still60/76 missing publications. Exact common-plane scripts fit without a whole-column atlas but are too slow; no promotion. V31G full playable fallback.

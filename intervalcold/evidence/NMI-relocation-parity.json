@@ -1,0 +1,34 @@
+{
+  "pilot": {
+    "callbacks": 1480,
+    "raster_and_logic_CSV_exact": 1480,
+    "ram_changed_callbacks": 1217,
+    "ram_different_addresses": [
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "only_interrupt_stack_bytes": true
+  },
+  "fce": {
+    "callbacks": 1480,
+    "raster_and_logic_CSV_exact": 1480,
+    "ram_changed_callbacks": 1217,
+    "ram_different_addresses": [
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "only_interrupt_stack_bytes": true
+  }
+}

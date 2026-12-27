@@ -1,0 +1,29 @@
+{
+  "actual_frames": 700,
+  "native_refresh_hz": 60.0988139,
+  "stock_core": "Nestopia",
+  "included_actual_callback_ranges": [
+    [
+      0,
+      175
+    ],
+    [
+      422,
+      764
+    ],
+    [
+      1446,
+      1626
+    ]
+  ],
+  "actual_controller_callbacks": 2494,
+  "actual_door_open_callback": 481,
+  "actual_gate_cross_callback": 512,
+  "actual_open_turn_callback": 664,
+  "actual_return_callback": 1526,
+  "ROM_sha256": "918d3a6486d95690f383646b91cb25c0fa963a4d4b7278bb6aea66f132893779",
+  "pad_sha256": "38297135638c1264b1c4d2cdcb2f9ca40b1878d95d8d9e1432fa08d122f59a71",
+  "video_sha256": "16fe97738c9a8ac8762d48b06f2f3b103d66e67230880d13edb859305f506fb0",
+  "actual_raster_trace_exact_recapture": true,
+  "note": "Genuine native frames at real native refresh; scene update misses retained. No sped-up gameplay, source-rendered imagery, or audio."
+}

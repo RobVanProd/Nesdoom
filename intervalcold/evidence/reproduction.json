@@ -1,0 +1,71 @@
+{
+  "comparisons": {
+    "compiled": {
+      "count": 5,
+      "exact": 5,
+      "mismatch": []
+    },
+    "data": {
+      "count": 84,
+      "exact": 84,
+      "mismatch": []
+    },
+    "data-lut": {
+      "count": 92,
+      "exact": 92,
+      "mismatch": []
+    },
+    "data-exec": {
+      "count": 103,
+      "exact": 103,
+      "mismatch": []
+    },
+    "data-plane": {
+      "count": 109,
+      "exact": 109,
+      "mismatch": []
+    },
+    "data-scripts": {
+      "count": 106,
+      "exact": 106,
+      "mismatch": []
+    },
+    "data-scripts-direct": {
+      "count": 109,
+      "exact": 109,
+      "mismatch": []
+    },
+    "native": {
+      "count": 4,
+      "exact": 4,
+      "mismatch": []
+    },
+    "native-lut": {
+      "count": 4,
+      "exact": 4,
+      "mismatch": []
+    },
+    "native-exec": {
+      "count": 4,
+      "exact": 4,
+      "mismatch": []
+    },
+    "native-plane": {
+      "count": 5,
+      "exact": 5,
+      "mismatch": []
+    },
+    "native-scripts": {
+      "count": 5,
+      "exact": 5,
+      "mismatch": []
+    },
+    "native-scripts-direct": {
+      "count": 5,
+      "exact": 5,
+      "mismatch": []
+    }
+  },
+  "total_files": 635,
+  "all_exact": true
+}
