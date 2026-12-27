@@ -1,0 +1,30 @@
+{
+  "view-lines.bin": {
+    "bytes": 90604800,
+    "sha256": "f8d01fe677300373603a99d395b8a53be947127a6d10b320615f9f2b9335081a"
+  },
+  "radial-lines.bin": {
+    "bytes": 375060750,
+    "sha256": "196fbfacd4836ddca72a1eb5f18a63f82141f55311a87b04911fd93efebb0ef2"
+  },
+  "center-view-lines.bin": {
+    "bytes": 90604800,
+    "sha256": "061458b51fb1b50d6362d0c602e9eb94e705374160c75f122602fe374217bdaf"
+  },
+  "span-lines.bin": {
+    "bytes": 18201600,
+    "sha256": "ff7740223be09cee62d41487bf864ec641bf95caa4fee0ce8c33984e2051d37e"
+  },
+  "span-source/tasks.bin": {
+    "bytes": 485376,
+    "sha256": "c0fbc64f9fbde23a4ff56a27de6784e0ecdb46c4d94998e608c5099105891de9"
+  },
+  "canonical-keys.npz": {
+    "bytes": 857786,
+    "sha256": "f70ca8d0a905658ef612c427dcbfcd4bbfc34102987058cf616d241c4dbe6ff4"
+  },
+  "continuous-center.npz": {
+    "bytes": 4535461,
+    "sha256": "0c79f50c64114fc9f0be44b924b27b314d8edef677b39ab37b7400ccf4458fe6"
+  }
+}

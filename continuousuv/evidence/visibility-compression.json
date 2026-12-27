@@ -1,0 +1,217 @@
+{
+  "source_world_canonical": {
+    "unique_cyclic_orders": 2094,
+    "sequence_value_count": 52338,
+    "sequence_value_bytes_2": 104676,
+    "row_ref_bytes": 6292,
+    "independent_boundary_angles_bytes": 78671,
+    "mean_run_count": 24.072790845518117,
+    "most_common_orders": [
+      [
+        [
+          16,
+          30,
+          72,
+          76,
+          74,
+          236,
+          234,
+          236,
+          233,
+          235,
+          243,
+          255,
+          245,
+          253,
+          242,
+          244,
+          251,
+          94,
+          232,
+          75,
+          73,
+          17,
+          271,
+          37
+        ],
+        71
+      ],
+      [
+        [
+          16,
+          30,
+          72,
+          76,
+          74,
+          236,
+          234,
+          236,
+          233,
+          235,
+          243,
+          255,
+          245,
+          253,
+          242,
+          244,
+          251,
+          94,
+          232,
+          75,
+          73,
+          17,
+          271,
+          37,
+          39
+        ],
+        40
+      ],
+      [
+        [
+          16,
+          30,
+          72,
+          76,
+          74,
+          236,
+          234,
+          236,
+          233,
+          235,
+          243,
+          255,
+          245,
+          253,
+          242,
+          244,
+          251,
+          94,
+          232,
+          75,
+          73,
+          17,
+          271,
+          37,
+          39,
+          38,
+          36,
+          40,
+          18
+        ],
+        40
+      ]
+    ],
+    "angle_order_dictionary_bytes_with_lengths": 106770,
+    "unique_sector_candidate_lists": null
+  },
+  "sector_visibility": {
+    "used_sectors": 64,
+    "descriptor_lists": {
+      "min": 8.0,
+      "median": 26.0,
+      "p95": 56.849999999999994,
+      "max": 61.0,
+      "mean": 30.75
+    },
+    "total_distinct_entries": 1968,
+    "total_entry_bytes_2": 3936,
+    "note": "Sector PVS union from all source legal center directions; runtime still must find correct nearest visible section and clipping/portal/material."
+  },
+  "joint_existing_profile_and_plane": {
+    "unique_pairs": 32111,
+    "ids_before": 7424,
+    "palette_entries_old": {
+      "min": 11.0,
+      "median": 46.0,
+      "p95": 68.0,
+      "max": 86.0,
+      "mean": 46.048315321042594
+    },
+    "palette_entries_joint": {
+      "min": 14.0,
+      "median": 63.0,
+      "p95": 88.0,
+      "max": 120.0,
+      "mean": 63.328353464717104
+    },
+    "run_counts_before": {
+      "min": 12.0,
+      "median": 60.0,
+      "p95": 87.0,
+      "max": 113.0,
+      "mean": 61.264462809917354
+    },
+    "run_counts_joint": {
+      "min": 14.0,
+      "median": 68.0,
+      "p95": 95.0,
+      "max": 122.0,
+      "mean": 69.3191354100445
+    },
+    "run_count_added": 25340,
+    "max_joint_palette_entries": 120,
+    "codebook_bytes_min_3_per": 96333,
+    "minimum_index_bits": 15,
+    "note": "Primary source wall plane only, not all portal surfaces or actual unsnapped correction."
+  },
+  "plane_factorization": {
+    "material": {
+      "unique_keys": 27,
+      "bits": 5,
+      "joint_profiles": 10819,
+      "joint_profile_index_bits": 14,
+      "raw_joint_16bit_fit": true,
+      "held_profile_majority_accuracy": 0.9559743374208861
+    },
+    "signed_tangent_material": {
+      "unique_keys": 130,
+      "bits": 8,
+      "joint_profiles": 25207,
+      "joint_profile_index_bits": 15,
+      "raw_joint_16bit_fit": true,
+      "held_profile_majority_accuracy": 0.3870339695411392
+    },
+    "material_tangent_U_origin": {
+      "unique_keys": 198,
+      "bits": 8,
+      "joint_profiles": 30366,
+      "joint_profile_index_bits": 15,
+      "raw_joint_16bit_fit": true,
+      "held_profile_majority_accuracy": 0.313896855221519
+    },
+    "material_tangent_UV_origin": {
+      "unique_keys": 273,
+      "bits": 9,
+      "joint_profiles": 31305,
+      "joint_profile_index_bits": 15,
+      "raw_joint_16bit_fit": true,
+      "held_profile_majority_accuracy": 0.3051201542721519
+    },
+    "full_plane": {
+      "unique_keys": 297,
+      "bits": 9,
+      "joint_profiles": 32111,
+      "joint_profile_index_bits": 15,
+      "raw_joint_16bit_fit": true,
+      "held_profile_majority_accuracy": 0.29206635680379744
+    }
+  },
+  "neighbor_coherence": {
+    "pairs": 5848,
+    "same_exact_cyclic_order": 865,
+    "set_symmetric_difference": {
+      "min": 0.0,
+      "median": 2.0,
+      "p95": 9.0,
+      "max": 35.0,
+      "mean": 3.2725718194254445
+    },
+    "intersection_over_union": {
+      "min": 0.08823529411764706,
+      "median": 0.8947368421052632,
+      "p95": 1.0,
+      "max": 1.0,
+      "mean": 0.8738366292264074
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "probe-1/probe.nes": {
+    "sha256": "7dc7e429f9c29ace7b905612ffb789cae5d31baceada84289d3b65b36e52357d",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "probe-4/probe.nes": {
+    "sha256": "1c6152a8a2c6813ac662a1d556dbb58994ace73722c41f248aae46c9409b321c",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "probe-8/probe.nes": {
+    "sha256": "f5cba68312ca6cf6f3a28ab20b231c704d66338e57213280fa5a9d8c36e76d44",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "probe-32/probe.nes": {
+    "sha256": "a888a36428a85e7066c300149f76926e44b823245662ddbfbb8b2ea3969fad24",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "lookup-1/probe.nes": {
+    "sha256": "fffcb690055d9e935299a35e0b4e105718604acd973b292f16d6e5475aea59b9",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "lookup-4/probe.nes": {
+    "sha256": "831d7d65268c1f4315319565c26409e8012124d4570d98373ffacbe834f309a1",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "lookup-8/probe.nes": {
+    "sha256": "0f6ef9d45e02175f9ec46c8fb9a7629223e3c7a0de2ed55ad235665bec9f5da7",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  },
+  "lookup-32/probe.nes": {
+    "sha256": "96f45f24bf320a2c2ef4dfe6747bd5d70be3b9fb8ccfaeacc5cf637eba597492",
+    "bytes": 1310736,
+    "fresh_build_byte_exact": true
+  }
+}

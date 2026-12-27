@@ -1,0 +1,694 @@
+{
+  "quarter_square": {
+    "1": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1885,
+        "extra_logic_cycles": {
+          "count": 1885,
+          "min": 358,
+          "median": 467.0,
+          "p95": 479.0,
+          "max": 480
+        },
+        "aligned_margin_cycles": {
+          "count": 1885,
+          "min": 168,
+          "median": 12166.0,
+          "p95": 16849.0,
+          "max": 18746
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1885,
+          "min": 168,
+          "median": 12166.0,
+          "p95": 16849.0,
+          "max": 18746
+        },
+        "hard_callback1725": {
+          "1": 673,
+          "4": 22327,
+          "5": 22495,
+          "6": 28720
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 1879,
+        "actual_valid_projection_columns": 1575,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1885,
+        "gameplay_mismatched_active_frames": 0,
+        "cadence_mismatched_active_frames": 0,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 1222,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 1223
+        },
+        "first_publication_miss_callback": null,
+        "missed_native_updates_relative_to_parent": 0,
+        "maximum_parent_publication_deficit": 0,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": null
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 1879,
+        "actual_valid_projection_columns": 1575,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1885,
+        "gameplay_mismatched_active_frames": 0,
+        "cadence_mismatched_active_frames": 0,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": null,
+        "missed_native_updates_relative_to_parent": 0,
+        "maximum_parent_publication_deficit": 0,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": null
+      }
+    },
+    "4": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1605,
+        "extra_logic_cycles": {
+          "count": 1605,
+          "min": 511,
+          "median": 947.0,
+          "p95": 995.0,
+          "max": 998
+        },
+        "aligned_margin_cycles": {
+          "count": 1605,
+          "min": 483,
+          "median": 11655.0,
+          "p95": 16420.6,
+          "max": 18277
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1881,
+          "min": 483,
+          "median": 11732.0,
+          "p95": 16366.0,
+          "max": 18277
+        },
+        "hard_callback1725": {
+          "1": 675,
+          "4": 22839,
+          "5": null,
+          "6": null
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 7516,
+        "actual_valid_projection_columns": 6308,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 691,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 692
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 7516,
+        "actual_valid_projection_columns": 6308,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      }
+    },
+    "8": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1605,
+        "extra_logic_cycles": {
+          "count": 1605,
+          "min": 718,
+          "median": 1574.0,
+          "p95": 1686.0,
+          "max": 1689
+        },
+        "aligned_margin_cycles": {
+          "count": 1605,
+          "min": 273,
+          "median": 11088.0,
+          "p95": 15979.6,
+          "max": 18018
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1881,
+          "min": 273,
+          "median": 11158.0,
+          "p95": 15876.0,
+          "max": 18018
+        },
+        "hard_callback1725": {
+          "1": 673,
+          "4": 23044,
+          "5": null,
+          "6": null
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 11496,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 1023,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 1023
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 11496,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      }
+    },
+    "32": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 669,
+        "extra_logic_cycles": {
+          "count": 669,
+          "min": 2688,
+          "median": 4560.0,
+          "p95": 5534.8,
+          "max": 5661
+        },
+        "aligned_margin_cycles": {
+          "count": 669,
+          "min": 350,
+          "median": 7714.0,
+          "p95": 8698.2,
+          "max": 15645
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1833,
+          "min": 56,
+          "median": 7945.0,
+          "p95": 13253.8,
+          "max": 16443
+        },
+        "hard_callback1725": {
+          "1": 672,
+          "4": 14488,
+          "5": 22496,
+          "6": 23157
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 39900,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 669,
+        "gameplay_mismatched_active_frames": 1215,
+        "cadence_mismatched_active_frames": 1216,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 416,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 416
+        },
+        "first_publication_miss_callback": 789,
+        "missed_native_updates_relative_to_parent": 26,
+        "maximum_parent_publication_deficit": 26,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 789
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 39900,
+        "true_finite_normal_frames": 1879,
+        "exact_aligned_gameplay_and_cadence_frames": 669,
+        "gameplay_mismatched_active_frames": 1215,
+        "cadence_mismatched_active_frames": 1216,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 789,
+        "missed_native_updates_relative_to_parent": 26,
+        "maximum_parent_publication_deficit": 26,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 789
+      }
+    }
+  },
+  "factored_LUT": {
+    "1": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1885,
+        "extra_logic_cycles": {
+          "count": 1885,
+          "min": 414,
+          "median": 462.0,
+          "p95": 467.0,
+          "max": 467
+        },
+        "aligned_margin_cycles": {
+          "count": 1885,
+          "min": 182,
+          "median": 12152.0,
+          "p95": 16842.0,
+          "max": 18746
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1885,
+          "min": 182,
+          "median": 12152.0,
+          "p95": 16842.0,
+          "max": 18746
+        },
+        "hard_callback1725": {
+          "1": 675,
+          "4": 22314,
+          "5": 22496,
+          "6": 28721
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 1879,
+        "actual_valid_projection_columns": 1575,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1885,
+        "gameplay_mismatched_active_frames": 0,
+        "cadence_mismatched_active_frames": 0,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 721,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 722
+        },
+        "first_publication_miss_callback": null,
+        "missed_native_updates_relative_to_parent": 0,
+        "maximum_parent_publication_deficit": 0,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": null
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 1879,
+        "actual_valid_projection_columns": 1575,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1885,
+        "gameplay_mismatched_active_frames": 0,
+        "cadence_mismatched_active_frames": 0,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": null,
+        "missed_native_updates_relative_to_parent": 0,
+        "maximum_parent_publication_deficit": 0,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": null
+      }
+    },
+    "4": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1605,
+        "extra_logic_cycles": {
+          "count": 1605,
+          "min": 567,
+          "median": 774.0,
+          "p95": 779.0,
+          "max": 779
+        },
+        "aligned_margin_cycles": {
+          "count": 1605,
+          "min": 693,
+          "median": 11802.0,
+          "p95": 16590.0,
+          "max": 18438
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1883,
+          "min": 217,
+          "median": 11893.0,
+          "p95": 16534.0,
+          "max": 18438
+        },
+        "hard_callback1725": {
+          "1": 673,
+          "4": 22624,
+          "5": null,
+          "6": null
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 7516,
+        "actual_valid_projection_columns": 6308,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 923,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 924
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 1,
+        "maximum_parent_publication_deficit": 1,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 7516,
+        "actual_valid_projection_columns": 6308,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 1,
+        "maximum_parent_publication_deficit": 1,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      }
+    },
+    "8": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1605,
+        "extra_logic_cycles": {
+          "count": 1605,
+          "min": 774,
+          "median": 1193.0,
+          "p95": 1198.0,
+          "max": 1198
+        },
+        "aligned_margin_cycles": {
+          "count": 1605,
+          "min": 483,
+          "median": 11417.0,
+          "p95": 16303.0,
+          "max": 18228
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1881,
+          "min": 483,
+          "median": 11487.0,
+          "p95": 16170.0,
+          "max": 18228
+        },
+        "hard_callback1725": {
+          "1": 673,
+          "4": 22831,
+          "5": null,
+          "6": null
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 11496,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 998,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 999
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 11496,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1605,
+        "gameplay_mismatched_active_frames": 279,
+        "cadence_mismatched_active_frames": 280,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 1725,
+        "missed_native_updates_relative_to_parent": 2,
+        "maximum_parent_publication_deficit": 2,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1725
+      }
+    },
+    "32": {
+      "instrumented_cycle": {
+        "fully_aligned_callbacks": 1545,
+        "extra_logic_cycles": {
+          "count": 1545,
+          "min": 2277,
+          "median": 3289.0,
+          "p95": 3607.0,
+          "max": 3607
+        },
+        "aligned_margin_cycles": {
+          "count": 1545,
+          "min": 1148,
+          "median": 9135.0,
+          "p95": 14672.0,
+          "max": 16877
+        },
+        "observed_any_complete_logic_margin": {
+          "count": 1871,
+          "min": 336,
+          "median": 9212.0,
+          "p95": 14612.5,
+          "max": 16877
+        },
+        "hard_callback1725": {
+          "1": 672,
+          "4": 15946,
+          "5": 22498,
+          "6": 24849
+        },
+        "original_hard_callback1725": {
+          "1": 675,
+          "4": 21852,
+          "5": 22496,
+          "6": 28721
+        }
+      },
+      "nestopia": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 40504,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1545,
+        "gameplay_mismatched_active_frames": 339,
+        "cadence_mismatched_active_frames": 340,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 1016,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 1017
+        },
+        "first_publication_miss_callback": 1665,
+        "missed_native_updates_relative_to_parent": 7,
+        "maximum_parent_publication_deficit": 7,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1665
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "active_native": 1885,
+        "projected_telemetry_frames": 1879,
+        "native_check_exact_matches": 1879,
+        "sampled_native_U_values": 15032,
+        "actual_valid_projection_columns": 40504,
+        "true_finite_normal_frames": 808,
+        "exact_aligned_gameplay_and_cadence_frames": 1545,
+        "gameplay_mismatched_active_frames": 339,
+        "cadence_mismatched_active_frames": 340,
+        "active_all_art_hash_mismatch_on_matching_gameplay_time": {
+          "view_hash": 0,
+          "scenery_hash": 0,
+          "display_hash": 0,
+          "wall_hash": 0,
+          "full_hash": 0
+        },
+        "first_publication_miss_callback": 1665,
+        "missed_native_updates_relative_to_parent": 7,
+        "maximum_parent_publication_deficit": 7,
+        "late_flag_nonzero": 0,
+        "first_bad_frame": 1665
+      }
+    }
+  }
+}

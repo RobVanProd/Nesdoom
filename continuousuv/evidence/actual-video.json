@@ -1,0 +1,31 @@
+{
+  "actual_native_frames": 568,
+  "actual_core": "Nestopia",
+  "actual_native_refresh_hz": 60.0988139,
+  "controller_sha256": "c4ed37dc91dc40d61d3c2d0fdb4fe6dcb14a302faa777ff7e7ed5efc1e6c5cae",
+  "included_callback_ranges": [
+    [
+      0,
+      175
+    ],
+    [
+      719,
+      884
+    ],
+    [
+      1595,
+      1820
+    ]
+  ],
+  "first_native_publication_miss_callbacks": [
+    789,
+    1665
+  ],
+  "rom_hashes": {
+    "V31G qualified fallback": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+    "V33 Q6 32-column shadow": "a888a36428a85e7066c300149f76926e44b823245662ddbfbb8b2ea3969fad24",
+    "V33 LUT 32-column shadow": "96f45f24bf320a2c2ef4dfe6747bd5d70be3b9fb8ccfaeacc5cf637eba597492"
+  },
+  "video_sha256": "b633452c34ab2cf4cf11f73912c9d458f7f3eeaa8087ded269075c52ddd3e6e6",
+  "note": "Real native frame rasters, including actual boot and hard replay. Overlaid native telemetry labels and nearest-neighbor scaling only; no source rendering, no fabricated frame cadence, no gameplay visual improvement."
+}

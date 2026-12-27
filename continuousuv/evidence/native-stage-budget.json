@@ -1,0 +1,129 @@
+{
+  "hardest_callbacks": [
+    {
+      "callback": 1725,
+      "logic": 1152,
+      "render": 8021,
+      "expand": 3033,
+      "floor": 2805,
+      "actors": 6161,
+      "publish": 6225,
+      "margin": 644
+    },
+    {
+      "callback": 1740,
+      "logic": 1152,
+      "render": 7469,
+      "expand": 3033,
+      "floor": 3125,
+      "actors": 6179,
+      "publish": 6082,
+      "margin": 861
+    },
+    {
+      "callback": 1672,
+      "logic": 1022,
+      "render": 7433,
+      "expand": 2901,
+      "floor": 3125,
+      "actors": 5871,
+      "publish": 5666,
+      "margin": 1470
+    },
+    {
+      "callback": 1702,
+      "logic": 1022,
+      "render": 7217,
+      "expand": 3033,
+      "floor": 3125,
+      "actors": 5802,
+      "publish": 6102,
+      "margin": 1617
+    },
+    {
+      "callback": 1665,
+      "logic": 1152,
+      "render": 6461,
+      "expand": 2945,
+      "floor": 3125,
+      "actors": 6426,
+      "publish": 5837,
+      "margin": 1708
+    },
+    {
+      "callback": 1717,
+      "logic": 1152,
+      "render": 7097,
+      "expand": 3033,
+      "floor": 2443,
+      "actors": 6236,
+      "publish": 6068,
+      "margin": 1862
+    },
+    {
+      "callback": 1710,
+      "logic": 1022,
+      "render": 6041,
+      "expand": 3033,
+      "floor": 3125,
+      "actors": 6530,
+      "publish": 6051,
+      "margin": 2065
+    },
+    {
+      "callback": 1747,
+      "logic": 1152,
+      "render": 5801,
+      "expand": 3033,
+      "floor": 3125,
+      "actors": 6172,
+      "publish": 5981,
+      "margin": 2541
+    }
+  ],
+  "stages": {
+    "logic": {
+      "median": 446.0,
+      "p95": 1169.0,
+      "max": 1493,
+      "min": 311
+    },
+    "render": {
+      "median": 4981.0,
+      "p95": 6438.0,
+      "max": 9873,
+      "min": 237
+    },
+    "expand": {
+      "median": 1713.0,
+      "p95": 2285.0,
+      "max": 3033,
+      "min": 57
+    },
+    "floor": {
+      "median": 2389.0,
+      "p95": 3101.0,
+      "max": 3125,
+      "min": 1306
+    },
+    "actors": {
+      "median": 735.0,
+      "p95": 5451.0,
+      "max": 7230,
+      "min": 693
+    },
+    "publish": {
+      "median": 1595.0,
+      "p95": 3668.6,
+      "max": 7064,
+      "min": 661
+    },
+    "margin": {
+      "median": 12579.0,
+      "p95": 17316.6,
+      "max": 19215,
+      "min": 644
+    }
+  },
+  "note": "Actual instrumented V31G full hard route; render includes source cache decode, expand original geometry, floor existing native plane, actors includes pursuit/OAM. Native fresh publication must retain worst-frame reserve, not merely mean budget."
+}

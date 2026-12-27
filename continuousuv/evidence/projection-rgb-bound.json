@@ -1,0 +1,360 @@
+{
+  "counts": {
+    "held_matched_tiles": 483838,
+    "true_line_full_projectable_tiles": 379305,
+    "center_line_full_projectable_tiles": 356026
+  },
+  "methods": {
+    "G": {
+      "nestopia": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 1013.9111644806733,
+          "gradient_MSE": 229.4298228435964,
+          "luma_corr": 0.024106703849267296,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 5.026012237534825
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 1206.7862347056266,
+          "gradient_MSE": 232.2674937233946,
+          "luma_corr": 0.008999875035052736,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 6.887535546652915
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 918.8060153436081,
+          "gradient_MSE": 189.67166069354545,
+          "luma_corr": 0.037439436425170565,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 3.7792145411007563
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 801.2087554396898,
+          "gradient_MSE": 274.77566573389686,
+          "luma_corr": 0.03333113026463843,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 3.3887615874644976
+        }
+      },
+      "fceumm": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 953.9860242477854,
+          "gradient_MSE": 210.30735649122227,
+          "luma_corr": 0.024149989266161978,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 4.527942551963738
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 1159.345525037146,
+          "gradient_MSE": 193.48563562125852,
+          "luma_corr": 0.008904400580512865,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 5.955001118449577
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 836.6828660052461,
+          "gradient_MSE": 184.19608571605679,
+          "luma_corr": 0.03764874604597478,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 3.5834799882682
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 747.78860884894,
+          "gradient_MSE": 272.3380291296548,
+          "luma_corr": 0.03340409606073193,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 3.2584791095160495
+        }
+      }
+    },
+    "true_line_free_pattern": {
+      "nestopia": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 623.0420771001865,
+          "gradient_MSE": 206.47531172623894,
+          "luma_corr": 0.38258829932407,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 8.263641155459059
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 613.9566669373987,
+          "gradient_MSE": 155.62306297149192,
+          "luma_corr": 0.3353282104560423,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 6.129177436230645
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 616.1660385645587,
+          "gradient_MSE": 208.49858223332203,
+          "luma_corr": 0.44601163253310255,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 9.307085021599889
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 647.4123407099838,
+          "gradient_MSE": 291.6859907985238,
+          "luma_corr": 0.38400621503753973,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 10.628952692845345
+        }
+      },
+      "fceumm": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 582.9040257276196,
+          "gradient_MSE": 179.29079929645874,
+          "luma_corr": 0.38300589535440455,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 7.309770909891327
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 596.6619567242689,
+          "gradient_MSE": 133.16281938425965,
+          "luma_corr": 0.3351442392176459,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 5.4212899834992765
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 559.0603777339876,
+          "gradient_MSE": 178.3441804480738,
+          "luma_corr": 0.4471403260242717,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 7.9944456605950585
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 589.2906131079259,
+          "gradient_MSE": 260.1008408746434,
+          "luma_corr": 0.384563425874112,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 9.70391903077873
+        }
+      }
+    },
+    "true_line_G_dictionary": {
+      "nestopia": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 736.5303303998446,
+          "gradient_MSE": 251.67234358400952,
+          "luma_corr": 0.14320897913128336,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 6.7916604204945665
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 756.8423550826768,
+          "gradient_MSE": 254.7856518353248,
+          "luma_corr": 0.12727522615501147,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 8.457028693223894
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 721.4507816985958,
+          "gradient_MSE": 217.13949861669363,
+          "luma_corr": 0.169118425919155,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 5.679481177786269
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 720.5296091385758,
+          "gradient_MSE": 289.93907454024185,
+          "luma_corr": 0.1379670850584192,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 5.32283885208083
+        }
+      },
+      "fceumm": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 676.6843075574883,
+          "gradient_MSE": 230.66370742893284,
+          "luma_corr": 0.14464256658095176,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 6.211311438758944
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 707.5501961215236,
+          "gradient_MSE": 213.71895498999086,
+          "luma_corr": 0.12905580171899897,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 7.3980208574702955
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 643.0835990923683,
+          "gradient_MSE": 207.85821456419325,
+          "luma_corr": 0.1704515321099037,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 5.3458600506974445
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 665.8740169712653,
+          "gradient_MSE": 288.7291159943629,
+          "luma_corr": 0.13892877445843924,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 5.256824947216037
+        }
+      }
+    },
+    "center_line_free_pattern": {
+      "nestopia": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 694.452180275216,
+          "gradient_MSE": 210.67094435534207,
+          "luma_corr": 0.35939719799679853,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 8.186362561565028
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 723.0822683209991,
+          "gradient_MSE": 166.1258686320225,
+          "luma_corr": 0.30444157826317786,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 6.26362338023568
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 679.8943883110612,
+          "gradient_MSE": 207.96007395305892,
+          "luma_corr": 0.4210843456969441,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 9.012710500399454
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 663.4356827384032,
+          "gradient_MSE": 290.97854825411986,
+          "luma_corr": 0.3762911373596199,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 10.4606022719297
+        }
+      },
+      "fceumm": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 650.9980882030762,
+          "gradient_MSE": 183.20759531082717,
+          "luma_corr": 0.3598350024189721,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 7.236438335894452
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 701.5532896339861,
+          "gradient_MSE": 142.21678415643856,
+          "luma_corr": 0.3043148568810049,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 5.537017191090684
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 617.798457727593,
+          "gradient_MSE": 178.47472223762855,
+          "luma_corr": 0.4222038685419854,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 7.726012919151616
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 605.6985194303348,
+          "gradient_MSE": 259.9360264554198,
+          "luma_corr": 0.3768417499114411,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 9.55083635844544
+        }
+      }
+    },
+    "center_line_G_dictionary": {
+      "nestopia": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 797.1803454875392,
+          "gradient_MSE": 250.89776433434332,
+          "luma_corr": 0.13472462377301875,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 6.7006769391950405
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 848.2335327195677,
+          "gradient_MSE": 254.6641036696941,
+          "luma_corr": 0.11555356581012925,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 8.35998327943077
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 777.0816073269563,
+          "gradient_MSE": 215.03194124536722,
+          "luma_corr": 0.16036934480977255,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 5.55577545954563
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 734.465409138885,
+          "gradient_MSE": 289.7219344152759,
+          "luma_corr": 0.13540463424254445,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 5.283669929975912
+        }
+      },
+      "fceumm": {
+        "all": {
+          "tiles": 483838,
+          "RGB_MSE": 735.8198508591719,
+          "gradient_MSE": 230.12035846709023,
+          "luma_corr": 0.1360369796046186,
+          "source_edge": 9.095782430663776,
+          "predicted_edge": 6.129181966962599
+        },
+        "near": {
+          "tiles": 209309,
+          "RGB_MSE": 797.9578517885041,
+          "gradient_MSE": 213.91557069930104,
+          "luma_corr": 0.11713018613689308,
+          "source_edge": 3.8770410165114733,
+          "predicted_edge": 7.317479074187267
+        },
+        "mid": {
+          "tiles": 153256,
+          "RGB_MSE": 694.9573532194498,
+          "gradient_MSE": 206.0046998567756,
+          "luma_corr": 0.16161340389519535,
+          "source_edge": 10.554849338586255,
+          "predicted_edge": 5.227197696378934
+        },
+        "far": {
+          "tiles": 121273,
+          "RGB_MSE": 680.2128370430248,
+          "gradient_MSE": 288.5643456389458,
+          "luma_corr": 0.1363471933948697,
+          "source_edge": 16.259114788758417,
+          "predicted_edge": 5.21812355482069
+        }
+      }
+    }
+  },
+  "note": "Native palette and G shared wall-row pattern choices are evaluated against real sealed source pixels. Pixel predictions use exact source texture, world U/V and perspective depth on one wall plane, true or exact center identity. Other source wall layers and unavailable finite projections fall back to V31G. This is an optimistic host bound, not a native implementation."
+}

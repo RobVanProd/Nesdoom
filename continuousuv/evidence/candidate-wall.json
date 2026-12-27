@@ -1,0 +1,133 @@
+{
+  "held_exact_view_center_primary": {
+    "samples": 40425,
+    "same_original_wall_section": 36168,
+    "same_original_material": 38115,
+    "source_visibility_change": 4257
+  },
+  "sector_material_PVS": {
+    "primary_sections": 318,
+    "sector_texture_lists": 467,
+    "list_lengths": {
+      "count": 467,
+      "mean": 4.537473233404711,
+      "p50": 2.0,
+      "p95": 15.0,
+      "max": 34.0
+    },
+    "entries": 2119,
+    "source_lists_two_byte_entries": 4238,
+    "profile_prior_bytes_dense": 14848,
+    "sector_count": 64
+  },
+  "profile_hint": {
+    "held_tex_match": 36556,
+    "held_samples": 40425,
+    "seen_profiles": 40031,
+    "median_depth_error": {
+      "count": 40425,
+      "mean": 49.917612294537385,
+      "p50": 25.10833740234375,
+      "p95": 168.23358154296724,
+      "max": 1698.398193359375
+    },
+    "log8_depth_hint_error": {
+      "count": 40425,
+      "mean": 65.71642258634668,
+      "p50": 32.65025329589844,
+      "p95": 233.8169677734368,
+      "max": 1694.398193359375
+    }
+  },
+  "candidate_list_actual_per_held_ray": {
+    "count": 40425,
+    "mean": 13.660803957946815,
+    "p50": 13.0,
+    "p95": 31.0,
+    "max": 34.0
+  },
+  "candidate_intersections_actual_per_held_ray": {
+    "count": 39152,
+    "mean": 0.9967562321209644,
+    "p50": 1.0,
+    "p95": 2.0,
+    "max": 3.0
+  },
+  "selection": {
+    "oracle_tex_depth": {
+      "sample": 40425,
+      "valid_candidate": 39825,
+      "actual_section_in_list": 39772,
+      "exact_section": 39772,
+      "world_U_within_2": 39773,
+      "world_U_within_8": 39779,
+      "U_error_on_any_valid_selection": {
+        "count": 39825,
+        "mean": 0.04108486929693898,
+        "p50": 1.2715659067907836e-06,
+        "p95": 7.596812315568966e-06,
+        "max": 63.17258592836697
+      }
+    },
+    "profile_tex_depth": {
+      "sample": 40425,
+      "valid_candidate": 36656,
+      "actual_section_in_list": 36058,
+      "exact_section": 35884,
+      "world_U_within_2": 35892,
+      "world_U_within_8": 35926,
+      "U_error_on_any_valid_selection": {
+        "count": 36656,
+        "mean": 0.4747967425993802,
+        "p50": 1.4506063621411158e-06,
+        "p95": 1.1323789721018329e-05,
+        "max": 63.999920147031844
+      }
+    },
+    "oracle_tex_profile_depth": {
+      "sample": 40425,
+      "valid_candidate": 39825,
+      "actual_section_in_list": 39772,
+      "exact_section": 39576,
+      "world_U_within_2": 39585,
+      "world_U_within_8": 39621,
+      "U_error_on_any_valid_selection": {
+        "count": 39825,
+        "mean": 0.15186301803961122,
+        "p50": 1.2907516975246836e-06,
+        "p95": 8.31357124297936e-06,
+        "max": 63.999920147031844
+      }
+    },
+    "profile_tex_quant_depth": {
+      "sample": 40425,
+      "valid_candidate": 36656,
+      "actual_section_in_list": 36058,
+      "exact_section": 35868,
+      "world_U_within_2": 35875,
+      "world_U_within_8": 35910,
+      "U_error_on_any_valid_selection": {
+        "count": 36656,
+        "mean": 0.49439890539294573,
+        "p50": 1.4524852041120084e-06,
+        "p95": 1.138800867295231e-05,
+        "max": 63.999920147031844
+      }
+    },
+    "profile_tex_depth8unit": {
+      "sample": 40425,
+      "valid_candidate": 36656,
+      "actual_section_in_list": 36058,
+      "exact_section": 35886,
+      "world_U_within_2": 35894,
+      "world_U_within_8": 35929,
+      "U_error_on_any_valid_selection": {
+        "count": 36656,
+        "mean": 0.47310309110353876,
+        "p50": 1.450224310417525e-06,
+        "p95": 1.1293615955310088e-05,
+        "max": 63.999920147031844
+      }
+    }
+  }
+}

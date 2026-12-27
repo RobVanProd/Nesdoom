@@ -1,0 +1,35 @@
+{
+  "cols": 4,
+  "physical_line": 367,
+  "world_endpoints": [
+    1664,
+    -2048,
+    2496,
+    -2048
+  ],
+  "normal_gridY": 32,
+  "tangent_gridX": 2464,
+  "source_width": 256,
+  "probe_bank": [
+    101,
+    102
+  ],
+  "probe_code_segment": "8000..BFFF",
+  "renderer_cpu_address": "0xcd42",
+  "switch_cpu_address": "0xc1c1",
+  "call_operand_address": "0xc0e5",
+  "fixed_trampoline_address": "0xfd00",
+  "fixed_trampoline_bytes": 21,
+  "rom_sha256": "831d7d65268c1f4315319565c26409e8012124d4570d98373ffacbe834f309a1",
+  "parent_sha256": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+  "slope_bits": 6,
+  "angle_quarter_tick": true,
+  "real_player_position_integer_world_units": true,
+  "finite_true_normal_distance_max": 511,
+  "far_fold_explicit": true,
+  "factored_lookup_U_error_bound": 1,
+  "original_art_physics_gameplay_bytes_unchanged": true,
+  "actual_visibility_free_one_fixed_line_probe": true,
+  "slope_invalid_sentinel": 128,
+  "probe_output_ram": "0626..062F"
+}

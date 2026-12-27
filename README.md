@@ -143,3 +143,15 @@ The [V31 source-world floor gradient/material dictionary](planematerial/README.m
 ## V32 source-wall texture research (not promoted)
 
 The [V32 wall descriptor and subcell phase frontier](wallmaterial/README.md) retains V31G as qualified baseline. Native wall dictionary, physical capacity relocation, actual source material phase variants, and transition guard are measured controls; the global visual/temporal target was not met. See source-only evidence and true native video provenance.
+
+## V33 continuous source-world wall projection (research only)
+
+[Continuous physical wall coordinate research](continuousuv/README.md)
+records the actual source linedef/portal identity, continuous U/V/depth,
+and a strong offline original-texture projection bound using the
+existing V31G CHR dictionary. The two actual native shadow arithmetic
+kernels are measured in both stock cores, miss the hard deadline when
+appended to V31G, and are not promoted. V31G remains the best qualified
+playable ROM. The next architecture should replace the geometry
+cache and expand stage with bounded physical segment/portal projection,
+not another atlas or palette adjustment.
