@@ -1,0 +1,60 @@
+{
+  "pilot": {
+    "moving_segments": 68,
+    "closed_or_impassable_crossings": [],
+    "legitimate_open_line_crossings": [
+      {
+        "tick": 138,
+        "line": 151
+      },
+      {
+        "tick": 142,
+        "line": 152
+      },
+      {
+        "tick": 565,
+        "line": 152
+      },
+      {
+        "tick": 569,
+        "line": 151
+      }
+    ],
+    "min_closed_or_wall_clearance": 22.5,
+    "actual_extent": [
+      1520.0,
+      1600.75,
+      -2518.25,
+      -2454.5
+    ]
+  },
+  "fce": {
+    "moving_segments": 68,
+    "closed_or_impassable_crossings": [],
+    "legitimate_open_line_crossings": [
+      {
+        "tick": 138,
+        "line": 151
+      },
+      {
+        "tick": 142,
+        "line": 152
+      },
+      {
+        "tick": 565,
+        "line": 152
+      },
+      {
+        "tick": 569,
+        "line": 151
+      }
+    ],
+    "min_closed_or_wall_clearance": 22.5,
+    "actual_extent": [
+      1520.0,
+      1600.75,
+      -2518.25,
+      -2454.5
+    ]
+  }
+}

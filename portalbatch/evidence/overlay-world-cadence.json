@@ -1,0 +1,68 @@
+{
+  "nestopia": {
+    "callbacks": 2335,
+    "active_callbacks": 2215,
+    "active_publications": 1289,
+    "actual_active_publication_hz": 34.973982445643344,
+    "matching_original_simulation_ticks": 1405,
+    "compared_original_simulation_ticks": 1405,
+    "original_state_mismatched_ticks": [],
+    "active_completed_OAM_frames": 1289,
+    "exact_OAM_frames": 1289,
+    "actual_completed_moving_transitions": 1198,
+    "actual_distinct_moving_scene_transitions": 1198,
+    "published_moving_refresh_interval": {
+      "count": 1198,
+      "p50": 2.0,
+      "p95": 3.0,
+      "max": 4
+    },
+    "closed_yaws": 256,
+    "open_yaws": 256,
+    "actual_x_extent": [
+      1520.0,
+      1600.75
+    ],
+    "actual_y_extent": [
+      -2492.75,
+      -2480.0
+    ],
+    "unsupported_completed_frames": 0
+  },
+  "fceumm": {
+    "callbacks": 2335,
+    "active_callbacks": 2215,
+    "active_publications": 1289,
+    "actual_active_publication_hz": 34.973982445643344,
+    "matching_original_simulation_ticks": 1404,
+    "compared_original_simulation_ticks": 1404,
+    "original_state_mismatched_ticks": [],
+    "active_completed_OAM_frames": 1289,
+    "exact_OAM_frames": 1289,
+    "actual_completed_moving_transitions": 1198,
+    "actual_distinct_moving_scene_transitions": 1198,
+    "published_moving_refresh_interval": {
+      "count": 1198,
+      "p50": 2.0,
+      "p95": 3.0,
+      "max": 4
+    },
+    "closed_yaws": 256,
+    "open_yaws": 256,
+    "actual_x_extent": [
+      1520.0,
+      1600.75
+    ],
+    "actual_y_extent": [
+      -2492.75,
+      -2480.0
+    ],
+    "unsupported_completed_frames": 0
+  },
+  "dual_core_active_simulation_alignment": {
+    "compared_active_ticks": 1289,
+    "exact_active_ticks": 1289,
+    "mismatch": [],
+    "note": "Cold boot title sim offsets differ by one. Equal active simulation sequence, not same-refresh proof."
+  }
+}

@@ -166,3 +166,14 @@ plane and temporal controls regress and the actual scene publishes only
 18.29Hz on the extended route. V31G remains the qualified full map.
 Source, actual native timing, independent original-source geometry and
 reproducibility evidence record the decisive portal-work blocker.
+
+### V35 source visibility path programs (research; not promoted)
+
+[Bounded physical portal-path programs and actual native evidence](portalbatch/README.md).
+Two native experiments preserve V31G game physics and real source texture
+coordinates locally. The faster candidate reaches38.676Hz actual primary
+scene publication vs V34 18.289Hz; the separately factored common-plane
+candidate restores all shared V31G plane selectors exactly but runs34.974Hz.
+Native source wall fidelity improves in both, but actual full 60Hz,
+temporal behavior and exact arbitrary source visibility still fail.
+V31G remains the recommended full-Hangar fallback.

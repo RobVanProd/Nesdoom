@@ -1,0 +1,49 @@
+{
+  "pilot": {
+    "native_geometric_program_columns": 41248,
+    "exact_native_geometric_program_columns": 41248,
+    "wall_source_runs": 52522,
+    "native_invalid_normal_angle_runs": 0,
+    "native_wall_selector_tiles": 640889,
+    "exact_wall_selector_tiles": 640889,
+    "true_source_finite_line_runs": 50328,
+    "true_source_nonfinite_line_runs": 2194,
+    "actual_source_completed_views": 1289,
+    "actual_finite_U_world_units_p50_p95_max": [
+      0.9165151464153638,
+      5.966543922385367,
+      43.463054239048915
+    ],
+    "actual_finite_art_depth_band_world_units_error_p50_p95_max": [
+      8.363127404020169,
+      112.0,
+      720.6625829523027
+    ],
+    "finite_source_phase_mismatches": 14164,
+    "finite_source_phase_comparisons": 50328
+  },
+  "fce": {
+    "native_geometric_program_columns": 41248,
+    "exact_native_geometric_program_columns": 41248,
+    "wall_source_runs": 52522,
+    "native_invalid_normal_angle_runs": 0,
+    "native_wall_selector_tiles": 640889,
+    "exact_wall_selector_tiles": 640889,
+    "true_source_finite_line_runs": 50328,
+    "true_source_nonfinite_line_runs": 2194,
+    "actual_source_completed_views": 1289,
+    "actual_finite_U_world_units_p50_p95_max": [
+      0.9165151464153638,
+      5.966543922385367,
+      43.463054239048915
+    ],
+    "actual_finite_art_depth_band_world_units_error_p50_p95_max": [
+      8.363127404020169,
+      112.0,
+      720.6625829523027
+    ],
+    "finite_source_phase_mismatches": 14164,
+    "finite_source_phase_comparisons": 50328
+  },
+  "mismatch_examples": []
+}

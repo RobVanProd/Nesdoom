@@ -1,0 +1,38 @@
+{
+  "0": {
+    "callback": 120,
+    "cycles": {
+      "path_decode_and_setup": 4624.0,
+      "actual_physical_profiles": 4134.0,
+      "opaque_bottom_copy": 1887.0,
+      "total_render_marker2_to7": 11638.0,
+      "unattributed": 993.0
+    },
+    "counts": {
+      "path_decode_and_setup": 1,
+      "actual_physical_profiles": 1,
+      "opaque_bottom_copy": 1
+    },
+    "note": "Instrumented separate ROM, marks incur 12 cycles each; cross-refresh estimates \u00b11 cycle/refresh."
+  },
+  "1": {
+    "callback": 189,
+    "cycles": {
+      "path_decode_and_setup": 5363.0,
+      "actual_physical_profiles": 21792.0,
+      "opaque_bottom_copy": 89.0,
+      "mixed_program_plane_base": 17131.5,
+      "mixed_wall_span_copy": 8192.5,
+      "total_render_marker2_to7": 60324.0,
+      "unattributed": 7756.0
+    },
+    "counts": {
+      "path_decode_and_setup": 1,
+      "actual_physical_profiles": 48,
+      "opaque_bottom_copy": 1,
+      "mixed_program_plane_base": 24,
+      "mixed_wall_span_copy": 47
+    },
+    "note": "Instrumented separate ROM, marks incur 12 cycles each; cross-refresh estimates \u00b11 cycle/refresh."
+  }
+}

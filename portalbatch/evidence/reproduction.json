@@ -1,0 +1,31 @@
+{
+  "initial": {
+    "files": 86,
+    "exact": 86,
+    "mismatch": [],
+    "ROM_sha256": "1a963c518abb115af707ef8a55d203f2309fd5a30179b759d833d9dea4522a47"
+  },
+  "fast": {
+    "files": 90,
+    "exact": 90,
+    "mismatch": [],
+    "ROM_sha256": "89402cea580520311d219ff6251a719869833379fe0c8f95fbe5d245fe228c4a"
+  },
+  "batch": {
+    "files": 90,
+    "exact": 90,
+    "mismatch": [],
+    "ROM_sha256": "5a141c1a7e1f97a963045332a12e02b903a27e944f4af0458c9e7f07116c1894"
+  },
+  "overlay": {
+    "files": 101,
+    "exact": 101,
+    "mismatch": [],
+    "ROM_sha256": "0d81d3356310f40d55d4dce5203e6e489f75788a8100c6deb8772d3e13ffeb88"
+  },
+  "source_geometry_paths": {
+    "files": 5,
+    "exact": 5,
+    "mismatch": []
+  }
+}

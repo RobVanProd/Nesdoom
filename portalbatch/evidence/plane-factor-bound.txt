@@ -1,0 +1,1 @@
+{'reusable_G_plane_profiles': 182, 'shared_plane_only_templates': 1265, 'distinct_geometry_to_G_plane_pairs': 8895, 'max_G_plane_pairs_per_geometry': 58, 'median_pairs': 2.0, 'unique_G_absolute_angle_profile_rows': 76, 'G_direct_rows_bytes': 19456, 'mapping_bytes': 26685, 'template_bytes': 22770, 'source_only': True}
