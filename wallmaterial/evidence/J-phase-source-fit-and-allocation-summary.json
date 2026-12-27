@@ -1,0 +1,74 @@
+{
+  "proposed_patch_slots": 905,
+  "retargeted_existing_patch_slots": 41,
+  "selected_art_profiles": 17,
+  "rolled_back": 864,
+  "native_pairwise_transition_guard": "all original identical-parent output phases exact, all other pairs <= 105% original RGB jump magnitude on both native core palettes",
+  "original_map_and_runtime_resolver_unchanged": true,
+  "all_actual_geometry_and_nonwall_preserved": true,
+  "physical": {
+    "feasible": true,
+    "profiles": 7441,
+    "dense_palettes": 46,
+    "dense_extra_banks": 1,
+    "art_extra_banks": 2,
+    "block_banks": 30,
+    "block_available": 32,
+    "block_records": 46584,
+    "run_counts": [
+      2846,
+      7874,
+      7226,
+      5722,
+      7153,
+      5789,
+      5296,
+      4678
+    ],
+    "reclaimed_banks_remaining": 2,
+    "record_logical_bytes": 232970
+  },
+  "source_heldout": {
+    "all": {
+      "tiles": 483838,
+      "base_MSE": 944.1726362956196,
+      "new_MSE": 943.9681050268891,
+      "reduction": 0.0002166248637885948
+    },
+    "near": {
+      "tiles": 209309,
+      "base_MSE": 1143.9759494336124,
+      "new_MSE": 1143.5108045998977,
+      "reduction": 0.00040660368248568446
+    },
+    "mid": {
+      "tiles": 153256,
+      "base_MSE": 836.8197794866106,
+      "new_MSE": 836.8093524886465,
+      "reduction": 1.246026709667003e-05
+    },
+    "far": {
+      "tiles": 121273,
+      "base_MSE": 734.99038378287,
+      "new_MSE": 734.99038378287,
+      "reduction": 0.0
+    },
+    "changed": {
+      "tiles": 505,
+      "base_MSE": 805.8699644183168,
+      "new_MSE": 609.9100769647278,
+      "reduction": 0.24316564223240966
+    },
+    "all_existing_patch": {
+      "tiles": 30659,
+      "base_MSE": 1337.6937685508333,
+      "new_MSE": 1334.4660152809943,
+      "reduction": 0.0024129239036045913
+    }
+  },
+  "phase_output_retarget_count": 41,
+  "rollback_reason_counts": {
+    "identical original parent: no artificial phase jump": 831,
+    "pairwise native RGB step would exceed prior step": 33
+  }
+}

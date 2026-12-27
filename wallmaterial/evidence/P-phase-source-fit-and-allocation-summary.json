@@ -1,0 +1,172 @@
+{
+  "selected_art_profiles": 768,
+  "retargeted_existing_patch_slots": 905,
+  "original_patch_phase_words_unchanged": true,
+  "original_map_state_words_unchanged": true,
+  "original_resolver_and_patch_count_unchanged": true,
+  "exact_prior_geometry_and_plane_bottom_parent": true,
+  "existing_patch_train_samples": 8825,
+  "existing_patch_held_samples": 2463,
+  "actual_train_updated": 4587,
+  "actual_held_updated": 1183,
+  "physical": {
+    "feasible": true,
+    "profiles": 8192,
+    "dense_palettes": 46,
+    "dense_extra_banks": 1,
+    "art_extra_banks": 3,
+    "block_banks": 30,
+    "block_available": 31,
+    "block_records": 46584,
+    "run_counts": [
+      2846,
+      7874,
+      7226,
+      5722,
+      7153,
+      5789,
+      5296,
+      4678
+    ],
+    "reclaimed_banks_remaining": 1,
+    "record_logical_bytes": 232970
+  },
+  "heldout": {
+    "all": {
+      "tiles": 483838,
+      "base_MSE": 944.1726362956196,
+      "new_MSE": 942.2345268457624,
+      "reduction": 0.00205270665061974
+    },
+    "near": {
+      "tiles": 209309,
+      "base_MSE": 1143.9759494336124,
+      "new_MSE": 1140.053913114104,
+      "reduction": 0.003428425502695509
+    },
+    "mid": {
+      "tiles": 153256,
+      "base_MSE": 836.8197794866106,
+      "new_MSE": 836.152870850081,
+      "reduction": 0.0007969561103573497
+    },
+    "far": {
+      "tiles": 121273,
+      "base_MSE": 734.99038378287,
+      "new_MSE": 734.8699674494735,
+      "reduction": 0.00016383388960383716
+    },
+    "existing_patch": {
+      "tiles": 30659,
+      "base_MSE": 1337.6937685508333,
+      "new_MSE": 1307.1080106983268,
+      "reduction": 0.02286454386764558
+    },
+    "changed": {
+      "tiles": 15947,
+      "base_MSE": 1355.763697717439,
+      "new_MSE": 1296.9608743023766,
+      "reduction": 0.0433724722929687
+    },
+    "changed_near": {
+      "tiles": 9236,
+      "base_MSE": 1620.4870648819835,
+      "new_MSE": 1531.6047057708965,
+      "reduction": 0.05484916296913489
+    }
+  },
+  "per_row_source_fit": [
+    {
+      "row": 0,
+      "eligible_groups": 1732,
+      "changed": 651,
+      "training_phase_feature_gain": 3226936.697928161
+    },
+    {
+      "row": 1,
+      "eligible_groups": 1758,
+      "changed": 774,
+      "training_phase_feature_gain": 3559159.4987069094
+    },
+    {
+      "row": 2,
+      "eligible_groups": 1854,
+      "changed": 659,
+      "training_phase_feature_gain": 3967014.8341802354
+    },
+    {
+      "row": 3,
+      "eligible_groups": 2123,
+      "changed": 813,
+      "training_phase_feature_gain": 4835125.725391637
+    },
+    {
+      "row": 4,
+      "eligible_groups": 2420,
+      "changed": 1247,
+      "training_phase_feature_gain": 4900653.003023827
+    },
+    {
+      "row": 5,
+      "eligible_groups": 2774,
+      "changed": 1365,
+      "training_phase_feature_gain": 5692810.3538483605
+    },
+    {
+      "row": 6,
+      "eligible_groups": 3144,
+      "changed": 1976,
+      "training_phase_feature_gain": 5357303.12372035
+    },
+    {
+      "row": 7,
+      "eligible_groups": 3288,
+      "changed": 1778,
+      "training_phase_feature_gain": 4721841.737901356
+    },
+    {
+      "row": 8,
+      "eligible_groups": 3303,
+      "changed": 1133,
+      "training_phase_feature_gain": 4336176.629162644
+    },
+    {
+      "row": 9,
+      "eligible_groups": 2686,
+      "changed": 1267,
+      "training_phase_feature_gain": 4672676.199685566
+    },
+    {
+      "row": 10,
+      "eligible_groups": 2075,
+      "changed": 739,
+      "training_phase_feature_gain": 3958350.7555822753
+    },
+    {
+      "row": 11,
+      "eligible_groups": 2500,
+      "changed": 638,
+      "training_phase_feature_gain": 4521642.508398717
+    },
+    {
+      "row": 12,
+      "eligible_groups": 2458,
+      "changed": 449,
+      "training_phase_feature_gain": 4037819.7967134207
+    },
+    {
+      "row": 13,
+      "eligible_groups": 2390,
+      "changed": 410,
+      "training_phase_feature_gain": 3899887.6828847574
+    },
+    {
+      "row": 14,
+      "eligible_groups": 2136,
+      "changed": 366,
+      "training_phase_feature_gain": 4013050.4074835787
+    }
+  ],
+  "phase_output_retarget_count": 905,
+  "rollback_reason_counts": {}
+}

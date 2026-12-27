@@ -1,0 +1,60 @@
+{
+  "actual_frames": 860,
+  "fps": 60.0988139,
+  "core": "Nestopia",
+  "actual_same_input": true,
+  "source_ROM_sha256": {
+    "V31G original": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+    "V32P phase jump rejected": "d10be000a950868dbfea11d86e8009e16fae41329137de2e7c365efbbf0ce107",
+    "V32J guarded rollback": "6016f5edb2dc7fd4cbb1a1357a6794c889bc6dbf5b92fe12a247c5d2eca80d4d"
+  },
+  "video_SHA256": "135bbb0c2368a8e5d90c03b9e424b2b7d026f43969b0299123e6f45e6e79eb48",
+  "routes": [
+    {
+      "route": "near-wall",
+      "actual_input_callbacks": 2160,
+      "included_callback_ranges": [
+        [
+          1791,
+          1951
+        ],
+        [
+          2069,
+          2159
+        ]
+      ],
+      "controller_sha256": "502d919b067b3b804b2d70dc73b4bcfef9c33db5f3a095a707970d091416ad4f"
+    },
+    {
+      "route": "near-blue",
+      "actual_input_callbacks": 1210,
+      "included_callback_ranges": [
+        [
+          834,
+          994
+        ],
+        [
+          959,
+          1119
+        ]
+      ],
+      "controller_sha256": "80e815a47c2e8e30658fdcc7ac595e5ae28039bc30472089c0671fb6b9e33e81"
+    },
+    {
+      "route": "stress",
+      "actual_input_callbacks": 5471,
+      "included_callback_ranges": [
+        [
+          2309,
+          2469
+        ],
+        [
+          3342,
+          3502
+        ]
+      ],
+      "controller_sha256": "96121ff4c117674c8426ef3dbcd30ea35630b057949aab4b66b42f1503a6a768"
+    }
+  ],
+  "note": "Actual genuine native raster; captions/scaling only, cuts disclosed; silent. Rejected experimental alternatives, V31G maintained."
+}

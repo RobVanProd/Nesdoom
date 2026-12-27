@@ -1,0 +1,38 @@
+{
+  "combat-type1-9-fce": {
+    "callbacks": 2005,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  },
+  "combat-type1-9": {
+    "callbacks": 2005,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  },
+  "stress-fce": {
+    "callbacks": 5471,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  },
+  "stress": {
+    "callbacks": 5471,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  },
+  "tour-fce": {
+    "callbacks": 4183,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  },
+  "tour": {
+    "callbacks": 4183,
+    "all_actual_trace_columns_exact": true,
+    "full_actual_RGB_hash_exact": true,
+    "geometry_and_bottom_bytes_exact": true
+  }
+}

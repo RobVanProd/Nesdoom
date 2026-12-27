@@ -1,0 +1,77 @@
+{
+  "candidate_ROM_sha256": "4a698171f27f7bfaa66c3f653bb79b7d2c0ce7d91e5e24d28d6bbde55d0a7c50",
+  "actual_ROM_profiles_decoded": 7424,
+  "all_original_nonwall_ROM_art_and_selectors_exact": true,
+  "changed_wall_CHR_patterns": 495,
+  "changed_CHR_bytes": 4098,
+  "all_actual_geometry_meta_and_bottom_plane_phase_exact": true,
+  "per_route": {
+    "combat-type1-9-fce": {
+      "active": 1885,
+      "actual_native_rays": 60320,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 180960,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 424113
+    },
+    "combat-type1-9": {
+      "active": 1885,
+      "actual_native_rays": 60320,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 180960,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 424113
+    },
+    "stress-fce": {
+      "active": 5260,
+      "actual_native_rays": 168320,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 504960,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 1026835
+    },
+    "stress": {
+      "active": 5260,
+      "actual_native_rays": 168320,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 504960,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 1026835
+    },
+    "tour-fce": {
+      "active": 3972,
+      "actual_native_rays": 127104,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 381312,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 785106
+    },
+    "tour": {
+      "active": 3972,
+      "actual_native_rays": 127104,
+      "original_geometry_parent_exact": true,
+      "actual_geometry_plane_meta_exact": true,
+      "physical_parent_profile_variants": 0,
+      "actual_bottom_bytes": 381312,
+      "actual_actual_floor_ceiling_selector_exact": true,
+      "changed_wall_selector_values": 785106
+    }
+  },
+  "totals": {
+    "active": 22234,
+    "actual_native_rays": 711488,
+    "physical_parent_profile_variants": 0,
+    "actual_bottom_bytes": 2134464,
+    "changed_wall_selector_values": 4472108
+  }
+}

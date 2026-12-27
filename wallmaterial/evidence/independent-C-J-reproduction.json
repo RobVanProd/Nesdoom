@@ -1,0 +1,26 @@
+{
+  "C ROM": {
+    "sha256": "4a698171f27f7bfaa66c3f653bb79b7d2c0ce7d91e5e24d28d6bbde55d0a7c50",
+    "independent_exact": true
+  },
+  "A ROM": {
+    "sha256": "e5034c200d3ed3f0540c3f0a239b1f584c925d3cbb8a490f8aecd3266db8ded3",
+    "independent_exact": true
+  },
+  "B ROM": {
+    "sha256": "6805898dcc824fe9388fa83549de59d049073276dfbc9117d1eff1346f840081",
+    "independent_exact": true
+  },
+  "P source selection": {
+    "sha256": "e65ca5de6aa91aea47231a2676f309502fc2815000dac0a0497097518cc2c812",
+    "independent_exact": true
+  },
+  "J source selection": {
+    "sha256": "3d55b377ceff628b17f65187b04cb78ce1ee63b0df63ee18e1b9b4c7b296b4eb",
+    "independent_exact": true
+  },
+  "J ROM": {
+    "sha256": "6016f5edb2dc7fd4cbb1a1357a6794c889bc6dbf5b92fe12a247c5d2eca80d4d",
+    "independent_exact": true
+  }
+}

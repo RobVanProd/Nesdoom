@@ -1,0 +1,20 @@
+{
+  "eligible_groups": 6986,
+  "actual_train_samples": 115629,
+  "actual_held_samples": 27961,
+  "center_train_rays": 457318,
+  "center_held_rays": 111928,
+  "legal_cells": 3146,
+  "source_world_near_16_U_mid_8_far_4": true,
+  "source_world_depth_bands": [
+    64,
+    128,
+    256,
+    384,
+    640
+  ],
+  "train_cells": 2514,
+  "held_cells": 632,
+  "mean_actual_train_support": 16.551531634697966,
+  "note": "Source geometry metadata can select all map directions; no held-out pixel colors or controller paths enter group ranking. Groups preserve old native ID and source U/depth; no screen-column phase."
+}

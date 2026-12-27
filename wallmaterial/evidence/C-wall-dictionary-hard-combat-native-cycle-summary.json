@@ -1,0 +1,10 @@
+{
+  "combat-type1-9": {
+    "callbacks": 1885,
+    "logic_max_cycles": 21177,
+    "publication_max_cycles": 7064,
+    "min_to_publish_cycles": 644,
+    "floor_median_cycles": 2389,
+    "late": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent_sha256": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+  "candidate_sha256": "6d944c2f01c5a0e618cbd7469e404e3877d45795a4562b81d2ffb37ec6963642",
+  "original_profile_capacity": 7424,
+  "new_profile_capacity": 8192,
+  "physical_fixed_tail_bytes": 546,
+  "only_three_LDA_operands_changed": true,
+  "all_table_pages_aligned": true,
+  "all_actual_indices_under_182": true,
+  "unchanged_mapper_and_CPU_code_length": true,
+  "locations": [
+    {
+      "row": 15,
+      "opcode_CPU_address": "0xcf5c",
+      "old_table_CPU_address": "0xbd00",
+      "new_table_CPU_address": "0xfd00",
+      "used_entries": 182,
+      "cycle_identical": true
+    },
+    {
+      "row": 16,
+      "opcode_CPU_address": "0xcf62",
+      "old_table_CPU_address": "0xbe00",
+      "new_table_CPU_address": "0xfe00",
+      "used_entries": 182,
+      "cycle_identical": true
+    },
+    {
+      "row": 17,
+      "opcode_CPU_address": "0xcf68",
+      "old_table_CPU_address": "0xbf00",
+      "new_table_CPU_address": "0xff00",
+      "used_entries": 182,
+      "cycle_identical": true
+    }
+  ]
+}

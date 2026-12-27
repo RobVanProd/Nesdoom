@@ -1,0 +1,1026 @@
+{
+  "relocation-panel/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "d53ac0c4dd533096b5935979ade17e539753507677acc7b2e16bda3eef0317a4"
+  },
+  "relocation-panel/combat-type1-9-fce.csv": {
+    "bytes": 404071,
+    "sha256": "bb0c72d0801c83914256c98f2ac4a82932e18e4e5a7f75c9c29cbd0f3ad09e43"
+  },
+  "relocation-panel/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "relocation-panel/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "b4eda60b5080e02a9e910687868e203ba97a463c7054100338dd2bbd37d003e4"
+  },
+  "relocation-panel/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "62e268978d38adf736276d5f94d6d322310cb32c0e06cd2aaee520c42a5745d8"
+  },
+  "relocation-panel/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "relocation-panel/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "92a3d8276a2549e33b780c49d8bc07bf1f02b51a964054a03c174d402dd6bd40"
+  },
+  "relocation-panel/stress-fce.csv": {
+    "bytes": 1107974,
+    "sha256": "cf4ea4ee34b2088027c46bcfd68f49fa771bcfb54a88ee04ccea0ed9732417f0"
+  },
+  "relocation-panel/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "relocation-panel/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "1c2a2afbfb7528fd82a6c34bc79139d569b93db22508e1d9b1b6526198290bd9"
+  },
+  "relocation-panel/stress.csv": {
+    "bytes": 1107869,
+    "sha256": "19ba7559f952ca9d38e9e7a820fcafd29771f4848a591cd4052ef3ca0890ddc8"
+  },
+  "relocation-panel/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "relocation-panel/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "d1d4a6347e165b28acddb0727c6286c5c29de6af8d283c9ec8e3bce2bdaeba64"
+  },
+  "relocation-panel/tour-fce.csv": {
+    "bytes": 846871,
+    "sha256": "b98c74219a4132ba0e812f594f76a623ce1e2e40550851e6889ea026648b0f23"
+  },
+  "relocation-panel/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "relocation-panel/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "57ca8999baba14afb8fe970e01fcf7956c008de3bfa6a9389c8e33b31c4eefee"
+  },
+  "relocation-panel/tour.csv": {
+    "bytes": 846766,
+    "sha256": "301a3066f63a99976bc995b50d1f7b2eb7a5b57e00b712b6316e6ae6102ac824"
+  },
+  "relocation-panel/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "relocation-cycles/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "62e268978d38adf736276d5f94d6d322310cb32c0e06cd2aaee520c42a5745d8"
+  },
+  "relocation-cycles/combat-type1-9.log": {
+    "bytes": 244327,
+    "sha256": "620b8bad505626b600e99c18efe6d58004db9346154c49dfdbedee348af62115"
+  },
+  "relocation-cycles/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "quick-visual/computer-fceumm-A.csv": {
+    "bytes": 373529,
+    "sha256": "aed144cd526e5692e53d258716648f7f48f097d700860655f593ff561a5a044b"
+  },
+  "quick-visual/computer-fceumm-B.csv": {
+    "bytes": 373529,
+    "sha256": "90d5e686db88d3eea939a4caff45003ddceec89a9f992629978705138fbf8b56"
+  },
+  "quick-visual/computer-fceumm-C.csv": {
+    "bytes": 373529,
+    "sha256": "e2abeba92bc890b4279f82e918ab3cb7d0f1deeeb656cad47ffac956a2c3d900"
+  },
+  "quick-visual/computer-fceumm-G.csv": {
+    "bytes": 373529,
+    "sha256": "ab8c9454740593f449beb425677ac077d6f08bde324de60f2c36daa667451da7"
+  },
+  "quick-visual/computer-nestopia-A.csv": {
+    "bytes": 373424,
+    "sha256": "49e91ccce84d1dd4a58c1f4f70416aa1878f5b247cd490074a7a0d22b3cba74b"
+  },
+  "quick-visual/computer-nestopia-B.csv": {
+    "bytes": 373424,
+    "sha256": "782c02ba8c7ad30b0cfd711551d45713a74079b09ac5a00171694b9cb3bb9f91"
+  },
+  "quick-visual/computer-nestopia-C.csv": {
+    "bytes": 373424,
+    "sha256": "4c9169c63b9eef6029e33a67f9fa55ac3962cceceb1cff7e3be3fcf1bf78968e"
+  },
+  "quick-visual/computer-nestopia-G.csv": {
+    "bytes": 373424,
+    "sha256": "2c4171b4bd0f60a0dc6be6f90b0c088e0652ec365c1dac1789004eb6392be3f4"
+  },
+  "quick-visual/near-blue-fceumm-A.csv": {
+    "bytes": 242634,
+    "sha256": "126f23619c0b6a2fc47d02e2de59c81c7f657c67f0a22e4ed2efebf05746b9c0"
+  },
+  "quick-visual/near-blue-fceumm-B.csv": {
+    "bytes": 242634,
+    "sha256": "65d44caddf0692d5fd45b5804b314b02012429257daa01893b5f1aa590aadaf5"
+  },
+  "quick-visual/near-blue-fceumm-C.csv": {
+    "bytes": 242634,
+    "sha256": "6ccea48614966068f314066e0bdab185e9641d6bc2e9b5c08332c1a738ca3844"
+  },
+  "quick-visual/near-blue-fceumm-G.csv": {
+    "bytes": 242634,
+    "sha256": "cc55e3a94605be37f3626ba3bb9699c74e106dbf95a1b62407d1a9d0f5e0c65d"
+  },
+  "quick-visual/near-blue-nestopia-A.csv": {
+    "bytes": 242529,
+    "sha256": "cb375340e26f48981d4c0bbfe0554588ccf20fd848eaee2566e4f47363c1280a"
+  },
+  "quick-visual/near-blue-nestopia-B.csv": {
+    "bytes": 242529,
+    "sha256": "c87917df1ba178b39edc7fc93873d9ec4c344e4bca245874eccb11192a7ed46a"
+  },
+  "quick-visual/near-blue-nestopia-C.csv": {
+    "bytes": 242529,
+    "sha256": "171519abd94f23e2d421b3bc16237fd4ac84312594041c89ec8475bda62e9a0c"
+  },
+  "quick-visual/near-blue-nestopia-G.csv": {
+    "bytes": 242529,
+    "sha256": "2d4c13b957f990d2ab2185318c6a56013c676ac30b49eff8e7812b093ed26eb5"
+  },
+  "quick-visual/near-wall-fceumm-A.csv": {
+    "bytes": 435576,
+    "sha256": "c8026f171605fd77cbbdc835c95ebf52b12074e0774152bbae0e7d4110799e41"
+  },
+  "quick-visual/near-wall-fceumm-B.csv": {
+    "bytes": 435576,
+    "sha256": "edf4a0a9765501f48e5956cdde76115a3e8af20f3e6e7af3738bfd75ab8b2e18"
+  },
+  "quick-visual/near-wall-fceumm-C.csv": {
+    "bytes": 435576,
+    "sha256": "a78d804db526159301ecdc58d04fd48548577f047e547dced8dec82d1260292b"
+  },
+  "quick-visual/near-wall-fceumm-G.csv": {
+    "bytes": 435576,
+    "sha256": "7d5f1f22044357ef57361d49f70a2713d12cd720a0be251dc1648ee081c656c6"
+  },
+  "quick-visual/near-wall-nestopia-A.csv": {
+    "bytes": 435471,
+    "sha256": "dad9f2fa27ae699038251276ed8fe6e325787f04e146cfa7ae012a58935788fa"
+  },
+  "quick-visual/near-wall-nestopia-B.csv": {
+    "bytes": 435471,
+    "sha256": "22894e2c9cd8eb4d7842cc1c78033633bdd6ddf713e975358e8a11867204be3e"
+  },
+  "quick-visual/near-wall-nestopia-C.csv": {
+    "bytes": 435471,
+    "sha256": "e824f6e84ec4cefe986aa7421a95e2ac9da879144b1690cd8d60582164463403"
+  },
+  "quick-visual/near-wall-nestopia-G.csv": {
+    "bytes": 435471,
+    "sha256": "5d718eba629f6e883e3234fbece8dca05b4b346638ac86340a3247a21040ba21"
+  },
+  "quick-visual/pool-fceumm-A.csv": {
+    "bytes": 805365,
+    "sha256": "2873258e4eed00722140c082a262cebb84cb98cb2896462d19b46841219ec09f"
+  },
+  "quick-visual/pool-fceumm-B.csv": {
+    "bytes": 805365,
+    "sha256": "ab82088e965b5b068911890b25871952b62ac45acf810c5e6c0217ed0ab08b1a"
+  },
+  "quick-visual/pool-fceumm-C.csv": {
+    "bytes": 805365,
+    "sha256": "d79d59a7c21f01f99fa1a8e36d9914fe78cb4927074aa19039286033d599d81b"
+  },
+  "quick-visual/pool-fceumm-G.csv": {
+    "bytes": 805365,
+    "sha256": "5a1866126304867a8e827586b3ac905e003f2c746cfcfa3468bc9c5e84ef49c4"
+  },
+  "quick-visual/pool-nestopia-A.csv": {
+    "bytes": 805260,
+    "sha256": "8f6eb536a39564d10d4bf7d864ab46d9150941c2ffdf293219727d6de1750224"
+  },
+  "quick-visual/pool-nestopia-B.csv": {
+    "bytes": 805260,
+    "sha256": "4d5813330b4c81b39ba9500736dedeabed272912d118f223dcacb463f853ab4a"
+  },
+  "quick-visual/pool-nestopia-C.csv": {
+    "bytes": 805260,
+    "sha256": "e4df84239401ddb1d0abd2fe7733387727c0d53cf92cbd1c45f55af968d0ba37"
+  },
+  "quick-visual/pool-nestopia-G.csv": {
+    "bytes": 805260,
+    "sha256": "a49aa05e1bb3178ae9cd97ded027b26d1cd9c697bab4fdbeb821eb071b796b62"
+  },
+  "broad/one/stress-fceumm-C.csv": {
+    "bytes": 1107974,
+    "sha256": "f034ea3075a3bc0132648a245af3e6820992fcd1976802ca47f93317ff37c194"
+  },
+  "broad/one/stress-fceumm-G.csv": {
+    "bytes": 1107974,
+    "sha256": "cf4ea4ee34b2088027c46bcfd68f49fa771bcfb54a88ee04ccea0ed9732417f0"
+  },
+  "broad/one/stress-nestopia-C.csv": {
+    "bytes": 1107869,
+    "sha256": "8c1902b35c3ee26b8f28e35fca19f47303791b082f28ab14bcdcf1f276d76964"
+  },
+  "broad/one/stress-nestopia-G.csv": {
+    "bytes": 1107869,
+    "sha256": "19ba7559f952ca9d38e9e7a820fcafd29771f4848a591cd4052ef3ca0890ddc8"
+  },
+  "broad/one/tour-fceumm-C.csv": {
+    "bytes": 846871,
+    "sha256": "dc10265bf03a5a93c606dd4080cfb8bc4d21520e06b59028a81d49369fe5d427"
+  },
+  "broad/one/tour-fceumm-G.csv": {
+    "bytes": 846871,
+    "sha256": "b98c74219a4132ba0e812f594f76a623ce1e2e40550851e6889ea026648b0f23"
+  },
+  "broad/one/tour-nestopia-C.csv": {
+    "bytes": 846766,
+    "sha256": "b5e5a8246c42728a5e85806cb5cda6f51ac2c9ce9bc41b434bba87af9f17c36d"
+  },
+  "broad/one/tour-nestopia-G.csv": {
+    "bytes": 846766,
+    "sha256": "301a3066f63a99976bc995b50d1f7b2eb7a5b57e00b712b6316e6ae6102ac824"
+  },
+  "broad/one/zig-fceumm-C.csv": {
+    "bytes": 765132,
+    "sha256": "8ed9b9a1403cd8a3305e608b58cd5d69f01cc23242a070925c9c6671d38dbce2"
+  },
+  "broad/one/zig-fceumm-G.csv": {
+    "bytes": 765132,
+    "sha256": "9a2920e7a7660889bf7b8743ad1bd5260c64df5d9b70684c1e411e7dc25ca563"
+  },
+  "broad/one/zig-nestopia-C.csv": {
+    "bytes": 765027,
+    "sha256": "6516f841a1a1830be38de0ef5ee88a69a54e9fa127776607355e034a6a7ce878"
+  },
+  "broad/one/zig-nestopia-G.csv": {
+    "bytes": 765027,
+    "sha256": "f297998a095fe5263a20578439ce4f0461426101bf9eb317a945902d84de252c"
+  },
+  "broad/two/computer-fceumm-C.csv": {
+    "bytes": 373529,
+    "sha256": "e2abeba92bc890b4279f82e918ab3cb7d0f1deeeb656cad47ffac956a2c3d900"
+  },
+  "broad/two/computer-fceumm-G.csv": {
+    "bytes": 373529,
+    "sha256": "ab8c9454740593f449beb425677ac077d6f08bde324de60f2c36daa667451da7"
+  },
+  "broad/two/computer-nestopia-C.csv": {
+    "bytes": 373424,
+    "sha256": "4c9169c63b9eef6029e33a67f9fa55ac3962cceceb1cff7e3be3fcf1bf78968e"
+  },
+  "broad/two/computer-nestopia-G.csv": {
+    "bytes": 373424,
+    "sha256": "2c4171b4bd0f60a0dc6be6f90b0c088e0652ec365c1dac1789004eb6392be3f4"
+  },
+  "broad/two/near-blue-fceumm-C.csv": {
+    "bytes": 242634,
+    "sha256": "6ccea48614966068f314066e0bdab185e9641d6bc2e9b5c08332c1a738ca3844"
+  },
+  "broad/two/near-blue-fceumm-G.csv": {
+    "bytes": 242634,
+    "sha256": "cc55e3a94605be37f3626ba3bb9699c74e106dbf95a1b62407d1a9d0f5e0c65d"
+  },
+  "broad/two/near-blue-nestopia-C.csv": {
+    "bytes": 242529,
+    "sha256": "171519abd94f23e2d421b3bc16237fd4ac84312594041c89ec8475bda62e9a0c"
+  },
+  "broad/two/near-blue-nestopia-G.csv": {
+    "bytes": 242529,
+    "sha256": "2d4c13b957f990d2ab2185318c6a56013c676ac30b49eff8e7812b093ed26eb5"
+  },
+  "broad/two/near-wall-fceumm-C.csv": {
+    "bytes": 435576,
+    "sha256": "a78d804db526159301ecdc58d04fd48548577f047e547dced8dec82d1260292b"
+  },
+  "broad/two/near-wall-fceumm-G.csv": {
+    "bytes": 435576,
+    "sha256": "7d5f1f22044357ef57361d49f70a2713d12cd720a0be251dc1648ee081c656c6"
+  },
+  "broad/two/near-wall-nestopia-C.csv": {
+    "bytes": 435471,
+    "sha256": "e824f6e84ec4cefe986aa7421a95e2ac9da879144b1690cd8d60582164463403"
+  },
+  "broad/two/near-wall-nestopia-G.csv": {
+    "bytes": 435471,
+    "sha256": "5d718eba629f6e883e3234fbece8dca05b4b346638ac86340a3247a21040ba21"
+  },
+  "broad/two/pool-fceumm-C.csv": {
+    "bytes": 805365,
+    "sha256": "d79d59a7c21f01f99fa1a8e36d9914fe78cb4927074aa19039286033d599d81b"
+  },
+  "broad/two/pool-fceumm-G.csv": {
+    "bytes": 805365,
+    "sha256": "5a1866126304867a8e827586b3ac905e003f2c746cfcfa3468bc9c5e84ef49c4"
+  },
+  "broad/two/pool-nestopia-C.csv": {
+    "bytes": 805260,
+    "sha256": "e4df84239401ddb1d0abd2fe7733387727c0d53cf92cbd1c45f55af968d0ba37"
+  },
+  "broad/two/pool-nestopia-G.csv": {
+    "bytes": 805260,
+    "sha256": "a49aa05e1bb3178ae9cd97ded027b26d1cd9c697bab4fdbeb821eb071b796b62"
+  },
+  "broad/three/slow-offset-closed-fceumm-C.csv": {
+    "bytes": 555455,
+    "sha256": "c94ecca0ef7854c708dc698d50b1a2b3a973ad67c320d5a2dae4f19e23918c6d"
+  },
+  "broad/three/slow-offset-closed-fceumm-G.csv": {
+    "bytes": 555455,
+    "sha256": "6f2638703ff2611223fd5948e650e66efeeb6847cf58e0f7fa996c108add2da4"
+  },
+  "broad/three/slow-offset-closed-nestopia-C.csv": {
+    "bytes": 555350,
+    "sha256": "4100970daa5a8be36bd26333cc2cfaf441a969b0a72f113b1cf8847d9c85b739"
+  },
+  "broad/three/slow-offset-closed-nestopia-G.csv": {
+    "bytes": 555350,
+    "sha256": "5a767b1076e40cab4cd8f588bdf32c228f0337705ef8486735909cebcd133006"
+  },
+  "broad/three/slow-offset-open-fceumm-C.csv": {
+    "bytes": 608011,
+    "sha256": "341502bbb7e482fd142fe6ca127fcad1fc3848f545789c4e2f0189a46a8a471b"
+  },
+  "broad/three/slow-offset-open-fceumm-G.csv": {
+    "bytes": 608011,
+    "sha256": "64af171a50a6e4d61e834bdd1ab0eef0a3df49691e07344c5dbbccf7f7180e56"
+  },
+  "broad/three/slow-offset-open-nestopia-C.csv": {
+    "bytes": 607906,
+    "sha256": "f0ed464c53b61f149fa6d74c69e1bf306988841618bc04d258908e6b6778218b"
+  },
+  "broad/three/slow-offset-open-nestopia-G.csv": {
+    "bytes": 607906,
+    "sha256": "30d04ed5a672941512ad8e6dc0178ccacdaf4128a062e11af829990ccfd2fdfb"
+  },
+  "broad/three/slow-south-closed-fceumm-C.csv": {
+    "bytes": 528035,
+    "sha256": "8cf44a27cdf5870bb17a71c763f8cbc10728d160d97989baba47ae0a39fe2acd"
+  },
+  "broad/three/slow-south-closed-fceumm-G.csv": {
+    "bytes": 528035,
+    "sha256": "50be79fbe6d1859dc4a6111e259de2ff4b9b50619894e94ac7338025361de579"
+  },
+  "broad/three/slow-south-closed-nestopia-C.csv": {
+    "bytes": 527930,
+    "sha256": "d0b2aee5660ffa9e14659a77b83c783a817d7f94d9529f940e1671784edc0ee3"
+  },
+  "broad/three/slow-south-closed-nestopia-G.csv": {
+    "bytes": 527930,
+    "sha256": "f1af577708e1007b7ba649c2be0c5aa608e7f0792d27f5d780cd2c80eb1477f6"
+  },
+  "broad/three/slow-south-open-fceumm-C.csv": {
+    "bytes": 580590,
+    "sha256": "cbd992ef807cf1fb5ac9a00079c833b5d9bfe038b27c7d79fe98b857de9043a2"
+  },
+  "broad/three/slow-south-open-fceumm-G.csv": {
+    "bytes": 580590,
+    "sha256": "50c3732d1da65a6a722db8f72bcc745a5c47b465a0500c372771db304f8659ed"
+  },
+  "broad/three/slow-south-open-nestopia-C.csv": {
+    "bytes": 580485,
+    "sha256": "5276214239bfc97877ada4a04d95a26ff44ef774147798a76913976d429410ed"
+  },
+  "broad/three/slow-south-open-nestopia-G.csv": {
+    "bytes": 580485,
+    "sha256": "f2f6656f9cee125e6bb8bf6f0449c53aee1e6bdc7ee617b804a345a54f605237"
+  },
+  "contrast-visual/near-wall-fceumm-C.csv": {
+    "bytes": 435576,
+    "sha256": "a78d804db526159301ecdc58d04fd48548577f047e547dced8dec82d1260292b"
+  },
+  "contrast-visual/near-wall-fceumm-G.csv": {
+    "bytes": 435576,
+    "sha256": "7d5f1f22044357ef57361d49f70a2713d12cd720a0be251dc1648ee081c656c6"
+  },
+  "contrast-visual/near-wall-fceumm-H.csv": {
+    "bytes": 435576,
+    "sha256": "d30ae63fc9de2102d36ecb12638aae385880c67d29b18dff3cfdf303ca9e6b7a"
+  },
+  "contrast-visual/near-wall-nestopia-C.csv": {
+    "bytes": 435471,
+    "sha256": "e824f6e84ec4cefe986aa7421a95e2ac9da879144b1690cd8d60582164463403"
+  },
+  "contrast-visual/near-wall-nestopia-G.csv": {
+    "bytes": 435471,
+    "sha256": "5d718eba629f6e883e3234fbece8dca05b4b346638ac86340a3247a21040ba21"
+  },
+  "contrast-visual/near-wall-nestopia-H.csv": {
+    "bytes": 435471,
+    "sha256": "ca1444d2d4a27e11fb6f3c0b102b140d6597f930dc26b32bec0d629f97b2f757"
+  },
+  "contrast-visual/pool-fceumm-C.csv": {
+    "bytes": 805365,
+    "sha256": "d79d59a7c21f01f99fa1a8e36d9914fe78cb4927074aa19039286033d599d81b"
+  },
+  "contrast-visual/pool-fceumm-G.csv": {
+    "bytes": 805365,
+    "sha256": "5a1866126304867a8e827586b3ac905e003f2c746cfcfa3468bc9c5e84ef49c4"
+  },
+  "contrast-visual/pool-fceumm-H.csv": {
+    "bytes": 805365,
+    "sha256": "d1bf7fb3484198ba249579d955de1bad37313573fc72a461930d290b16c8e9c2"
+  },
+  "contrast-visual/pool-nestopia-C.csv": {
+    "bytes": 805260,
+    "sha256": "e4df84239401ddb1d0abd2fe7733387727c0d53cf92cbd1c45f55af968d0ba37"
+  },
+  "contrast-visual/pool-nestopia-G.csv": {
+    "bytes": 805260,
+    "sha256": "a49aa05e1bb3178ae9cd97ded027b26d1cd9c697bab4fdbeb821eb071b796b62"
+  },
+  "contrast-visual/pool-nestopia-H.csv": {
+    "bytes": 805260,
+    "sha256": "fdc3b65d3c0f125b3892129a2486554a4be7adf42e66fede6106c10f21d818c9"
+  },
+  "phase-visual/near-blue-fceumm-C.csv": {
+    "bytes": 242634,
+    "sha256": "6ccea48614966068f314066e0bdab185e9641d6bc2e9b5c08332c1a738ca3844"
+  },
+  "phase-visual/near-blue-fceumm-E.csv": {
+    "bytes": 242635,
+    "sha256": "18d71c26856b2894d6ed01a3d564576be74731e0d7241f30049a86f20a973bfb"
+  },
+  "phase-visual/near-blue-fceumm-G.csv": {
+    "bytes": 242634,
+    "sha256": "cc55e3a94605be37f3626ba3bb9699c74e106dbf95a1b62407d1a9d0f5e0c65d"
+  },
+  "phase-visual/near-blue-nestopia-C.csv": {
+    "bytes": 242529,
+    "sha256": "171519abd94f23e2d421b3bc16237fd4ac84312594041c89ec8475bda62e9a0c"
+  },
+  "phase-visual/near-blue-nestopia-E.csv": {
+    "bytes": 242530,
+    "sha256": "4610e730ab26ea5a3b3116dabc39a183a6fe9e7b0fb1c512bd36537bbdfe4e4d"
+  },
+  "phase-visual/near-blue-nestopia-G.csv": {
+    "bytes": 242529,
+    "sha256": "2d4c13b957f990d2ab2185318c6a56013c676ac30b49eff8e7812b093ed26eb5"
+  },
+  "phase-visual/near-wall-fceumm-C.csv": {
+    "bytes": 435576,
+    "sha256": "a78d804db526159301ecdc58d04fd48548577f047e547dced8dec82d1260292b"
+  },
+  "phase-visual/near-wall-fceumm-E.csv": {
+    "bytes": 435576,
+    "sha256": "f3c8b845bbf107b42f08f506e6678f8031fbaa87c608b475eb7772ee0297166a"
+  },
+  "phase-visual/near-wall-fceumm-G.csv": {
+    "bytes": 435576,
+    "sha256": "7d5f1f22044357ef57361d49f70a2713d12cd720a0be251dc1648ee081c656c6"
+  },
+  "phase-visual/near-wall-nestopia-C.csv": {
+    "bytes": 435471,
+    "sha256": "e824f6e84ec4cefe986aa7421a95e2ac9da879144b1690cd8d60582164463403"
+  },
+  "phase-visual/near-wall-nestopia-E.csv": {
+    "bytes": 435471,
+    "sha256": "8667e5a7a74113989e6402cb65f59f44c1ca6e67ef1da7b66f8493a846ce832a"
+  },
+  "phase-visual/near-wall-nestopia-G.csv": {
+    "bytes": 435471,
+    "sha256": "5d718eba629f6e883e3234fbece8dca05b4b346638ac86340a3247a21040ba21"
+  },
+  "phase-visual/pool-fceumm-C.csv": {
+    "bytes": 805365,
+    "sha256": "d79d59a7c21f01f99fa1a8e36d9914fe78cb4927074aa19039286033d599d81b"
+  },
+  "phase-visual/pool-fceumm-E.csv": {
+    "bytes": 805367,
+    "sha256": "7d88240346e0a6c71b9c39b3416a8d49286c86aa03f1eb581ad5ab060ce6f02b"
+  },
+  "phase-visual/pool-fceumm-G.csv": {
+    "bytes": 805365,
+    "sha256": "5a1866126304867a8e827586b3ac905e003f2c746cfcfa3468bc9c5e84ef49c4"
+  },
+  "phase-visual/pool-nestopia-C.csv": {
+    "bytes": 805260,
+    "sha256": "e4df84239401ddb1d0abd2fe7733387727c0d53cf92cbd1c45f55af968d0ba37"
+  },
+  "phase-visual/pool-nestopia-E.csv": {
+    "bytes": 805262,
+    "sha256": "fbe58c2a3756f822b4d3955b60b5ed171027460f84cc4eb21ec05554fcae95a3"
+  },
+  "phase-visual/pool-nestopia-G.csv": {
+    "bytes": 805260,
+    "sha256": "a49aa05e1bb3178ae9cd97ded027b26d1cd9c697bab4fdbeb821eb071b796b62"
+  },
+  "phase-visual/stress-fceumm-C.csv": {
+    "bytes": 1107974,
+    "sha256": "f034ea3075a3bc0132648a245af3e6820992fcd1976802ca47f93317ff37c194"
+  },
+  "phase-visual/stress-fceumm-E.csv": {
+    "bytes": 1107975,
+    "sha256": "0c15bb75183f2ec9b20f7878f936b71b08f6819047c4fd660c8d3b4a831a7536"
+  },
+  "phase-visual/stress-fceumm-G.csv": {
+    "bytes": 1107974,
+    "sha256": "cf4ea4ee34b2088027c46bcfd68f49fa771bcfb54a88ee04ccea0ed9732417f0"
+  },
+  "phase-visual/stress-nestopia-C.csv": {
+    "bytes": 1107869,
+    "sha256": "8c1902b35c3ee26b8f28e35fca19f47303791b082f28ab14bcdcf1f276d76964"
+  },
+  "phase-visual/stress-nestopia-E.csv": {
+    "bytes": 1107870,
+    "sha256": "101d21a5baba956ee3bfe6df2fe30e8e59a25b9de7e0e461bee027dea84888f0"
+  },
+  "phase-visual/stress-nestopia-G.csv": {
+    "bytes": 1107869,
+    "sha256": "19ba7559f952ca9d38e9e7a820fcafd29771f4848a591cd4052ef3ca0890ddc8"
+  },
+  "phase-guard-visual/near-blue-fceumm-G.csv": {
+    "bytes": 242634,
+    "sha256": "cc55e3a94605be37f3626ba3bb9699c74e106dbf95a1b62407d1a9d0f5e0c65d"
+  },
+  "phase-guard-visual/near-blue-fceumm-J.csv": {
+    "bytes": 242634,
+    "sha256": "0ce534255532def2577891e274d07a49323dd226c028d70adfb2fe4e33ccce11"
+  },
+  "phase-guard-visual/near-blue-fceumm-P.csv": {
+    "bytes": 242635,
+    "sha256": "73f459388968fec05bca88934adf139d79c48f41e153b67adbf234cc101653e1"
+  },
+  "phase-guard-visual/near-blue-nestopia-G.csv": {
+    "bytes": 242529,
+    "sha256": "2d4c13b957f990d2ab2185318c6a56013c676ac30b49eff8e7812b093ed26eb5"
+  },
+  "phase-guard-visual/near-blue-nestopia-J.csv": {
+    "bytes": 242529,
+    "sha256": "fbc78d9559ab188b573f9e7af0e5057754bdd01d0fc1023b6f47f26c44ae3098"
+  },
+  "phase-guard-visual/near-blue-nestopia-P.csv": {
+    "bytes": 242530,
+    "sha256": "911ff24ae6e44722303ece750fbaf4c2c7d8140694c933effc4f9120f65099e3"
+  },
+  "phase-guard-visual/near-wall-fceumm-G.csv": {
+    "bytes": 435576,
+    "sha256": "7d5f1f22044357ef57361d49f70a2713d12cd720a0be251dc1648ee081c656c6"
+  },
+  "phase-guard-visual/near-wall-fceumm-J.csv": {
+    "bytes": 435576,
+    "sha256": "8e7b74df428d436041b07a3a913cbe449d643cc42cc499c2897a9bed8f9cc8d2"
+  },
+  "phase-guard-visual/near-wall-fceumm-P.csv": {
+    "bytes": 435576,
+    "sha256": "2acde32a895d014ce0787978782a2538e77904f925a384492123803e37135794"
+  },
+  "phase-guard-visual/near-wall-nestopia-G.csv": {
+    "bytes": 435471,
+    "sha256": "5d718eba629f6e883e3234fbece8dca05b4b346638ac86340a3247a21040ba21"
+  },
+  "phase-guard-visual/near-wall-nestopia-J.csv": {
+    "bytes": 435471,
+    "sha256": "6dc87aacbc08de90c1738ad42eced81fab0ae7668f63f1addab34312760eab6d"
+  },
+  "phase-guard-visual/near-wall-nestopia-P.csv": {
+    "bytes": 435471,
+    "sha256": "0f9d9c916cb16312e77bd6ac7fba95a114f08278bce089cc24e870152b2a7dfe"
+  },
+  "phase-guard-visual/stress-fceumm-G.csv": {
+    "bytes": 1107974,
+    "sha256": "cf4ea4ee34b2088027c46bcfd68f49fa771bcfb54a88ee04ccea0ed9732417f0"
+  },
+  "phase-guard-visual/stress-fceumm-J.csv": {
+    "bytes": 1107974,
+    "sha256": "b713c4bee6358e02c5dd203fc8646be711e722e9d5351b0202887d117674dc61"
+  },
+  "phase-guard-visual/stress-fceumm-P.csv": {
+    "bytes": 1107975,
+    "sha256": "e51ff8a8328a25ea8a8d7e4ce0b0d649d02fa35531964d72f6018135288ff006"
+  },
+  "phase-guard-visual/stress-nestopia-G.csv": {
+    "bytes": 1107869,
+    "sha256": "19ba7559f952ca9d38e9e7a820fcafd29771f4848a591cd4052ef3ca0890ddc8"
+  },
+  "phase-guard-visual/stress-nestopia-J.csv": {
+    "bytes": 1107869,
+    "sha256": "171edd57afbfe9afc601a34c104ec4e5b1f1bb9e17867401b16324fd129b4a2c"
+  },
+  "phase-guard-visual/stress-nestopia-P.csv": {
+    "bytes": 1107870,
+    "sha256": "3605d8862fb5c22fe7be3d96b590a48bf11c487be669d05de1f3922859aa8643"
+  },
+  "phase-native/C/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "2cf8aef040fe2d56e275e60fd5374b7e45ea0475b078294a07d0f3bae2992205"
+  },
+  "phase-native/C/combat-type1-9-fce.csv": {
+    "bytes": 404071,
+    "sha256": "a61e9ee92cf58176af7ac7e086788cbac5562f76952903523b2eb7d5944d80ed"
+  },
+  "phase-native/C/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "phase-native/C/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "f6842b5d2c9102ce93fc169c8a88170df230cd6ba2f0732551bd4e4e81f7b03b"
+  },
+  "phase-native/C/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "72c5d3cf6ede80c0dceede734482be552c761cb77aa9ffa2a913d960c693040b"
+  },
+  "phase-native/C/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "phase-native/C/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "e66e6c1ab48de85976e961f95cbd4bf6f1f301b41197358cd8a842c47899ae71"
+  },
+  "phase-native/C/stress-fce.csv": {
+    "bytes": 1107974,
+    "sha256": "f034ea3075a3bc0132648a245af3e6820992fcd1976802ca47f93317ff37c194"
+  },
+  "phase-native/C/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "phase-native/C/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "ed33678ed1ca313ce015b41727fef040641634a56d2a45996ba1a867345a380b"
+  },
+  "phase-native/C/stress.csv": {
+    "bytes": 1107869,
+    "sha256": "8c1902b35c3ee26b8f28e35fca19f47303791b082f28ab14bcdcf1f276d76964"
+  },
+  "phase-native/C/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "phase-native/C/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "e488182d4c8b46d057d00a0d8ad3c54a9cf0cef61e17af866421b3de1177d516"
+  },
+  "phase-native/C/tour-fce.csv": {
+    "bytes": 846871,
+    "sha256": "dc10265bf03a5a93c606dd4080cfb8bc4d21520e06b59028a81d49369fe5d427"
+  },
+  "phase-native/C/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "phase-native/C/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "447a3661271224e199dc20ea40b55f9be6a89e5b24a163ad2299e6f5e289f553"
+  },
+  "phase-native/C/tour.csv": {
+    "bytes": 846766,
+    "sha256": "b5e5a8246c42728a5e85806cb5cda6f51ac2c9ce9bc41b434bba87af9f17c36d"
+  },
+  "phase-native/C/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "phase-native/expanded/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "a952f29aa011b4d8bdbce57ad2c6d485f9caa006dd9059c36130ef7a759e3c1e"
+  },
+  "phase-native/expanded/combat-type1-9-fce.csv": {
+    "bytes": 404142,
+    "sha256": "cdf15542d5916319d21ba6ecadcd748d60b25a177a55a4e65bf81b09da3a4d1c"
+  },
+  "phase-native/expanded/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "phase-native/expanded/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "3209074274d2d0280a9118b65d5df361093011d62d6202ef3998a8750064c559"
+  },
+  "phase-native/expanded/combat-type1-9.csv": {
+    "bytes": 404037,
+    "sha256": "b8950ba1352acf7b2871b4f122684e77af2334e0fd35324a59d4f2e9414ec105"
+  },
+  "phase-native/expanded/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "phase-native/expanded/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "7588dc0aa9154723f4664de6e04058c3fb3e3b6e358f4d408f05884048de7c51"
+  },
+  "phase-native/expanded/stress-fce.csv": {
+    "bytes": 1108175,
+    "sha256": "5327347d6eb6d0907ad228d3590503e4b3583b1ace4c990ee98ccd1ac0a5e159"
+  },
+  "phase-native/expanded/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "phase-native/expanded/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "11ca0e0eba7813f87ad0bf9a247d2f023dbf2d0eca7ac5d672e0440397c257ed"
+  },
+  "phase-native/expanded/stress.csv": {
+    "bytes": 1108070,
+    "sha256": "e7c897ad324ab2f617a9b285ee76e62d61567231f93be09c5d30af6b8b3cc05b"
+  },
+  "phase-native/expanded/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "phase-native/expanded/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "4fd0f0f3938871ef51f31da5587ccdd5bc11939ef7878c80d75c5c6bd274d07d"
+  },
+  "phase-native/expanded/tour-fce.csv": {
+    "bytes": 847037,
+    "sha256": "4c8635cc767d1042a0538894afe8f402aaca5cdffeb33361721b6ab72c3e6daf"
+  },
+  "phase-native/expanded/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "phase-native/expanded/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "efc652220b19896f43f64da5c225b7c1424e414ae938ce021c6e8e1353fee6f4"
+  },
+  "phase-native/expanded/tour.csv": {
+    "bytes": 846932,
+    "sha256": "a251845b677251dff8338834a14ac70f3a6a8f52a6a2c3aa2bd92e6ad275074e"
+  },
+  "phase-native/expanded/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "phase-native/E/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "a3622a12f753c2570cc84494667c1dc68b5e33872b9123253f97dd47b5adc430"
+  },
+  "phase-native/E/combat-type1-9-fce.csv": {
+    "bytes": 404072,
+    "sha256": "7c5686e422533118a1697aa9027ec17b00c479da59901c0fb611ea26c08eaf1c"
+  },
+  "phase-native/E/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "phase-native/E/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "d29b30a0296c7d5813790958e9b1e64711fd4bf275670ae1dc2e6313327c9a0d"
+  },
+  "phase-native/E/combat-type1-9.csv": {
+    "bytes": 403967,
+    "sha256": "0d6ce015479e2778fb2dd6e3a4cbb20534d94d62df8c7a51013a066f1c671018"
+  },
+  "phase-native/E/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "phase-native/E/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "5a68274ffd9e4e2f37556e741cd6c142be3bec98783478810dedb22fd87c1c06"
+  },
+  "phase-native/E/stress-fce.csv": {
+    "bytes": 1107975,
+    "sha256": "0c15bb75183f2ec9b20f7878f936b71b08f6819047c4fd660c8d3b4a831a7536"
+  },
+  "phase-native/E/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "phase-native/E/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "9eff34f59e253a40b4424862aaf587ccf758f076e1b18552a0794d70acc7572b"
+  },
+  "phase-native/E/stress.csv": {
+    "bytes": 1107870,
+    "sha256": "101d21a5baba956ee3bfe6df2fe30e8e59a25b9de7e0e461bee027dea84888f0"
+  },
+  "phase-native/E/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "phase-native/E/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "e6f2dad54dfcee1307aa3b1194232df4af48387435c465b21845d493a68cc0fa"
+  },
+  "phase-native/E/tour-fce.csv": {
+    "bytes": 846872,
+    "sha256": "2fa25e340786088bdec605b096a6f4a7e6d685235a92e95b264f21a6e38f4870"
+  },
+  "phase-native/E/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "phase-native/E/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "c7927043ce24acf190a076444d2cdc44d63f0d5bcfa6673b42711f732b88dcd3"
+  },
+  "phase-native/E/tour.csv": {
+    "bytes": 846767,
+    "sha256": "e71324189e37c7312d1af26764ff136a69040cbab7b6f6b38a19fd010ee4b6d4"
+  },
+  "phase-native/E/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "phase-native/P/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "c18dba101a04591f2ab606ac1d8c22371af8e1e9d14195e4218cf50d58f1c2d4"
+  },
+  "phase-native/P/combat-type1-9-fce.csv": {
+    "bytes": 404072,
+    "sha256": "150003bc386163465974b042daa3ea2f979101bd503800153bd2146bce9d6ef2"
+  },
+  "phase-native/P/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "phase-native/P/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "3e0c175cb095f406b5214198fd1fc75bb250a52331bf1ee025b1cd5cb02fb5a4"
+  },
+  "phase-native/P/combat-type1-9.csv": {
+    "bytes": 403967,
+    "sha256": "2612d92618cac9b48224eb223f09f9609870a8056a85c66bc94927186ce32616"
+  },
+  "phase-native/P/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "phase-native/P/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "33f98c91c68d6e927f968e05537b5e0f9bd24ca9aa91721d6c62eb3051d0776a"
+  },
+  "phase-native/P/stress-fce.csv": {
+    "bytes": 1107975,
+    "sha256": "e51ff8a8328a25ea8a8d7e4ce0b0d649d02fa35531964d72f6018135288ff006"
+  },
+  "phase-native/P/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "phase-native/P/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "6a1be12fc1b9da55870ecafef212448b485d4dacc70a8551c46800f2d710a11e"
+  },
+  "phase-native/P/stress.csv": {
+    "bytes": 1107870,
+    "sha256": "3605d8862fb5c22fe7be3d96b590a48bf11c487be669d05de1f3922859aa8643"
+  },
+  "phase-native/P/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "phase-native/P/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "da4dee2321ad56d934b90715fe86cfa17aa80405dd83a84ff454beb32b7eaeb2"
+  },
+  "phase-native/P/tour-fce.csv": {
+    "bytes": 846872,
+    "sha256": "138494a988a6a86699c18f6a1e1c1d3710ae899ba4f5f95ef121921476c233eb"
+  },
+  "phase-native/P/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "phase-native/P/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "1633344e639dc08a0c7c3fa10695db8eab98d2bc95a64913e86ed70c06ed6cd0"
+  },
+  "phase-native/P/tour.csv": {
+    "bytes": 846767,
+    "sha256": "88595e015a9ec1627f8451b1ad4243019e5bb65ecc21177c921620d13f48090f"
+  },
+  "phase-native/P/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "phase-native/J/combat-type1-9-fce-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "5527cd02fa2280d45077c7fcb62614de5c69ff01ff7bc11099248779e51ab919"
+  },
+  "phase-native/J/combat-type1-9-fce.csv": {
+    "bytes": 404071,
+    "sha256": "494a59519fe8acbaaf550c537d210a13c1be79473285d8894a00f86ea47f808f"
+  },
+  "phase-native/J/combat-type1-9-fce.log": {
+    "bytes": 93,
+    "sha256": "b22047af23fe9509eb1cc2cf3106ae6e93c404fd15b218844cc63579187a5fa9"
+  },
+  "phase-native/J/combat-type1-9-ram.bin": {
+    "bytes": 4106240,
+    "sha256": "29e2a81f5366e09414c393ecd54df963f9cc815f15cacfd2cbb7f2cda68e1fe9"
+  },
+  "phase-native/J/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "19e4fdc4c6e33dbbac2be99e3c960a94d792491abfca465911668b6033a29de1"
+  },
+  "phase-native/J/combat-type1-9.log": {
+    "bytes": 93,
+    "sha256": "94acd77443dbee84423a3ae3ecd7fd18a9a2db4c83f82f55d12fdd7e60feb411"
+  },
+  "phase-native/J/stress-fce-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "cdaa250b6c6f73dd12e3ae493048f26dee4acd5c7443f5cb2c16a800f8612aba"
+  },
+  "phase-native/J/stress-fce.csv": {
+    "bytes": 1107974,
+    "sha256": "b713c4bee6358e02c5dd203fc8646be711e722e9d5351b0202887d117674dc61"
+  },
+  "phase-native/J/stress-fce.log": {
+    "bytes": 93,
+    "sha256": "8acf6e80ecc6a706694b1c1e28667857e2bc37f7d0b9409f9815e1560bd7ffea"
+  },
+  "phase-native/J/stress-ram.bin": {
+    "bytes": 11204608,
+    "sha256": "ceb628b9877d6c1972bdf0238eee8c470cdacd39c6589f8164ef095133ea984e"
+  },
+  "phase-native/J/stress.csv": {
+    "bytes": 1107869,
+    "sha256": "171edd57afbfe9afc601a34c104ec4e5b1f1bb9e17867401b16324fd129b4a2c"
+  },
+  "phase-native/J/stress.log": {
+    "bytes": 93,
+    "sha256": "0e64107d6db96a66050578afb8c6e29eb63695ee1ce5e720752dd0891f4c82b2"
+  },
+  "phase-native/J/tour-fce-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "882146e68c14353a050f7fe4287a6c58ffe306dda5a1e83338382c926e86057d"
+  },
+  "phase-native/J/tour-fce.csv": {
+    "bytes": 846871,
+    "sha256": "08d56dbcc20b0cdd03d55c8db783e041861ed4394cfb2fc9a6a44076f18a125a"
+  },
+  "phase-native/J/tour-fce.log": {
+    "bytes": 93,
+    "sha256": "17d5acf91cdb41a092df80d2efc7d370eebbd3f1c157968daca18b1e48248b78"
+  },
+  "phase-native/J/tour-ram.bin": {
+    "bytes": 8566784,
+    "sha256": "46668c848775350f81e2922b7478877a13bc2a6923a2ec1cf9cbeb9b49585acf"
+  },
+  "phase-native/J/tour.csv": {
+    "bytes": 846766,
+    "sha256": "f63b5ec2a6276617bc80f314ae1a7aa082530afe460e367bdbece09aa5ff1758"
+  },
+  "phase-native/J/tour.log": {
+    "bytes": 93,
+    "sha256": "5daca81cc0bb43bfe860a06917e1fe0a174995b8e11cd6d55bd87b3122fb75e3"
+  },
+  "phase-cycles/C/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "72c5d3cf6ede80c0dceede734482be552c761cb77aa9ffa2a913d960c693040b"
+  },
+  "phase-cycles/C/combat-type1-9.log": {
+    "bytes": 244327,
+    "sha256": "620b8bad505626b600e99c18efe6d58004db9346154c49dfdbedee348af62115"
+  },
+  "phase-cycles/C/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase-cycles/expanded/combat-type1-9.csv": {
+    "bytes": 404037,
+    "sha256": "b8950ba1352acf7b2871b4f122684e77af2334e0fd35324a59d4f2e9414ec105"
+  },
+  "phase-cycles/expanded/combat-type1-9.log": {
+    "bytes": 244514,
+    "sha256": "1106eae94ffd953d6b3d1f3c81800db8cbd983cb27a482fbf11a90cfac2f33af"
+  },
+  "phase-cycles/expanded/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase-cycles/E/combat-type1-9.csv": {
+    "bytes": 403967,
+    "sha256": "0d6ce015479e2778fb2dd6e3a4cbb20534d94d62df8c7a51013a066f1c671018"
+  },
+  "phase-cycles/E/combat-type1-9.log": {
+    "bytes": 244328,
+    "sha256": "438bf844f39fefc2b387e41d646f1e64d665f99dd0d78603a894d801a015d8df"
+  },
+  "phase-cycles/E/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase-cycles/P/combat-type1-9.csv": {
+    "bytes": 403967,
+    "sha256": "2612d92618cac9b48224eb223f09f9609870a8056a85c66bc94927186ce32616"
+  },
+  "phase-cycles/P/combat-type1-9.log": {
+    "bytes": 244328,
+    "sha256": "9d8a1e4f705b252c4a5c06020dc27b3f8d071179e363914e0d96c8ec3ac4aad8"
+  },
+  "phase-cycles/P/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase-cycles/J/combat-type1-9.csv": {
+    "bytes": 403966,
+    "sha256": "19e4fdc4c6e33dbbac2be99e3c960a94d792491abfca465911668b6033a29de1"
+  },
+  "phase-cycles/J/combat-type1-9.log": {
+    "bytes": 244327,
+    "sha256": "16dc6bec4082858c502f6b63e20f436fef578f39b8b519cd43879f5aa211628f"
+  },
+  "phase-cycles/J/combat-type1-9.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

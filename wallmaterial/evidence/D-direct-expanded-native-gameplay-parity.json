@@ -1,0 +1,109 @@
+{
+  "per_route": {
+    "combat-type1-9": {
+      "nestopia": {
+        "callbacks": 2005,
+        "non_title": 1885,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 2005,
+        "non_title": 1887,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "stress": {
+      "nestopia": {
+        "callbacks": 5471,
+        "non_title": 5351,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 5471,
+        "non_title": 5353,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    },
+    "tour": {
+      "nestopia": {
+        "callbacks": 4183,
+        "non_title": 4063,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      },
+      "fceumm": {
+        "callbacks": 4183,
+        "non_title": 4065,
+        "world_mismatches": 0,
+        "exact": {
+          "OAM": true,
+          "items": true,
+          "actor_phase": true,
+          "actor_health": true,
+          "actor_nodes": true,
+          "HUD_face": true
+        }
+      }
+    }
+  },
+  "corresponding_non_title_callbacks_two_cores": 22604,
+  "all_world_states_and_OAM_exact": true,
+  "actual_motion_RGB_distinct_hash_counts": {
+    "nestopia": {
+      "turn_callbacks": 6630,
+      "turn_distinct_scene_hash": 6242,
+      "translation_callbacks": 4204,
+      "translation_distinct_scene_hash": 3997,
+      "stationary_callbacks": 279,
+      "stationary_distinct_scene_hash": 2
+    },
+    "fceumm": {
+      "turn_callbacks": 6630,
+      "turn_distinct_scene_hash": 6242,
+      "translation_callbacks": 4204,
+      "translation_distinct_scene_hash": 3997,
+      "stationary_callbacks": 279,
+      "stationary_distinct_scene_hash": 2
+    }
+  },
+  "note": "Actual native scenery RGB hashes exclude the central gun/HUD portions according to the authentic frontend. One measured callback offset, identical actual input. A changing camera can still map to the same coarse pixels; native 60Hz publication is not a claim of distinct RGB on every tick."
+}

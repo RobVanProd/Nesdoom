@@ -1,0 +1,31 @@
+{
+  "cells": 3146,
+  "live_angular_states": 805376,
+  "center_wall_descriptor_keys": 4320,
+  "minimum_key_bits": 13,
+  "raw_bitpacked_center_descriptor_bytes": 1308736,
+  "native_existing_direct_rows": 320,
+  "separate_dense_palette_groups": 33,
+  "separate_dense_palette_bytes": 16896,
+  "separate_compressed_run_records": null,
+  "separate_run_bytes": null,
+  "separate_run_physical_banks": null,
+  "separate_compressed_ref_bytes": 361728,
+  "separate_dense_ref_bytes": 81920,
+  "same_material_depth_wall_runs": {
+    "median": 12.0,
+    "p95": 29.0,
+    "max": 32,
+    "mean": 12.779613497298156
+  },
+  "valid_wall_columns": {
+    "mean": 31.87448347107438
+  },
+  "descriptor_runs": {
+    "median": 23.0,
+    "p95": 30.0,
+    "mean": 21.75998167315639
+  },
+  "V31G_reclaimed_bank_bytes": 16384,
+  "warning": "Separate center descriptor alone is not true unsnapped world U and does not solve phase popping; same-material depth runs are only an optimistic physical surface grouping estimate, because actual source linedef identities must be exported for a true geometry/world-U solver. Independent full sidecar with existing row index/tuple compression is a storage bound, not implemented runtime."
+}

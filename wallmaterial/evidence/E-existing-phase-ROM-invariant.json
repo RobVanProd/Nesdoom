@@ -1,0 +1,8 @@
+{
+  "ROM_sha256": "97c6d209d73a240301f394a59775b5d4d6f0e16a05097592352a6747179f65e0",
+  "input_sha256": "2e8d52b91b82eeafaacc96b8eabbbc8acc7a29ec49bad20fa5374c720fcdedc8",
+  "changed_existing_phase_outputs": 1026,
+  "prior_exact_geometry_parent_verified": true,
+  "physical_changed_bytes": 2044,
+  "all_other_PRG_and_CHR_bytes_exact": true
+}

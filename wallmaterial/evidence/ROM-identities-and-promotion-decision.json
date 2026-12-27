@@ -1,0 +1,62 @@
+{
+  "V31G": {
+    "sha256": "cf4e3ef41a63d161ef28d66432380e50b5f56cb980b17592bb2ac20ed46f9b3c",
+    "bytes": 1310736,
+    "recommended": true,
+    "status": "qualified retained baseline"
+  },
+  "A": {
+    "sha256": "e5034c200d3ed3f0540c3f0a239b1f584c925d3cbb8a490f8aecd3266db8ded3",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "B": {
+    "sha256": "6805898dcc824fe9388fa83549de59d049073276dfbc9117d1eff1346f840081",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "C": {
+    "sha256": "4a698171f27f7bfaa66c3f653bb79b7d2c0ce7d91e5e24d28d6bbde55d0a7c50",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "H": {
+    "sha256": "f5cc0041392e8cea89503ff3fc1d6c387c72deb79cda693063bc38a5696dae27",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "R": {
+    "sha256": "6d944c2f01c5a0e618cbd7469e404e3877d45795a4562b81d2ffb37ec6963642",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "capacity-only exact image control"
+  },
+  "D": {
+    "sha256": "7359b6266f73f075cead35a0c05698b8178c5c6aa9d330fcbdc6122bbab59c55",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "E": {
+    "sha256": "97c6d209d73a240301f394a59775b5d4d6f0e16a05097592352a6747179f65e0",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "P": {
+    "sha256": "d10be000a950868dbfea11d86e8009e16fae41329137de2e7c365efbbf0ce107",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  },
+  "J": {
+    "sha256": "6016f5edb2dc7fd4cbb1a1357a6794c889bc6dbf5b92fe12a247c5d2eca80d4d",
+    "bytes": 1310736,
+    "recommended": false,
+    "status": "rejected/non-promoted research candidate"
+  }
+}

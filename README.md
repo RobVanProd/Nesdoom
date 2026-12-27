@@ -138,3 +138,8 @@ See [worldmaterial/README.md](worldmaterial/README.md). A single shared source-d
 ## V31 shared source floor research
 
 The [V31 source-world floor gradient/material dictionary](planematerial/README.md) is the integrated successor to V30B. Same standard MMC5 cartridge and preserved original source geometry/live controller simulation; source-derived palette-specific plane patterns, not another view atlas. Optional ceiling refit is separately rejected; see actual dual-core evidence and reproduction.
+
+
+## V32 source-wall texture research (not promoted)
+
+The [V32 wall descriptor and subcell phase frontier](wallmaterial/README.md) retains V31G as qualified baseline. Native wall dictionary, physical capacity relocation, actual source material phase variants, and transition guard are measured controls; the global visual/temporal target was not met. See source-only evidence and true native video provenance.
