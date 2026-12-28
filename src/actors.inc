@@ -1,6 +1,6 @@
-; All sprites use 8x16 mode. OAM entry zero lives on the lower HUD rule.
-; It has exactly one opaque pixel, behind the background at (80,221).
-; Keep scanline 222 free of sprites. The hit delays PPUMASK until the
+; All sprites use 8x16 mode. Sprite zero has a single opaque pixel at
+; x=80, y=217 on MMC3 or y=221 on NROM. Keep the following scanline
+; free of sprites. The hit delays the PPUMASK write until the
 ; evaluation window, with secondary OAM still pointing to row zero. This
 ; prevents OAM corruption on re-enable, even with variable polling phase.
 hideSprites:
@@ -14,7 +14,7 @@ hideSprites:
  dex
  bpl :-
 .ifdef SECTORS
- .repeat 11,I
+ .repeat 13,I
  lda #GUTTER
  sta oam+4*(25+I)+1
  lda #2
@@ -26,16 +26,15 @@ hideSprites:
  rts
 
 .ifdef SECTORS
-; The PPU clips the left eight pixels. Eleven 8x16 sprites clip the
-; right eight to keep the other nametable out of the picture. They
-; stop above the HUD. The bottom gun row has two transparent cells
-; that can be omitted where it meets the portrait.
+; The PPU clips the left eight pixels. Thirteen 8x16 sprites mask the
+; right edge through the end of the HUD. Omit two transparent cells
+; on the gun's bottom row so the use cue fits on every scanline.
 trim:
  lda #255
  sta oam+72
  sta oam+88
- .repeat 11,I
- lda #15+16*I
+ .repeat 13,I
+ lda #7+16*I
  sta oam+4*(25+I)
  .endrepeat
  rts
@@ -45,15 +44,22 @@ trim:
 ; flash positions on firing. A sector page also reserves the right
 ; gutter ahead of all world sprites in OAM priority order.
 staticOam:
+ .ifdef SECTORS
+ .byte 201,MARKER,$20,80
+ .byte 255,DOOR_PROMPT,1,120,255,DOOR_PROMPT+2,1,128
+ .repeat 4
+ .byte 255,1,0,0
+ .endrepeat
+ .else
  .byte 205,MARKER,$20,80
  .repeat 6,I
  .byte 189+16*(I/3),PORTRAIT+I*2,0,116+8*(I .mod 3)
  .endrepeat
+ .endif
  .byte 99,SIGHT,3,124
  .repeat 15,I
- .if .defined(SECTORS) .and (I >= 10)
- ; The bottom row is the firing hand, which uses the portrait palette.
- .byte 175,PISTOL+I*2,0,108+8*(I .mod 5)
+ .if .defined(SECTORS)
+ .byte 159+16*(I/5),PISTOL+I*2,2,108+8*(I .mod 5)
  .else
  .byte 143+16*(I/5),PISTOL+I*2,2,108+8*(I .mod 5)
  .endif
@@ -61,7 +67,7 @@ staticOam:
  .byte 255,FLASH,3,120,255,FLASH+2,3,128
 sizeofStatic=*-staticOam
 .ifdef SECTORS
-worldOam=sizeofStatic+11*4
+worldOam=sizeofStatic+13*4
 .assert worldOam=actorBytes, error, "world OAM base"
 .else
 worldOam=sizeofStatic
@@ -102,7 +108,11 @@ sprites:
  sta oam+34+4*I
  .endrepeat
  .repeat 3,R
+ .ifdef SECTORS
+ lda #159+16*R
+ .else
  lda #143+16*R
+ .endif
  .repeat 5,I
  sta oam+32+20*R+4*I
  .endrepeat
@@ -353,7 +363,7 @@ mobnext:
  cmp #9
  bcc @idle
  .ifdef SECTORS
- ldx #143
+ ldx #167
  .else
  ldx #135
  .endif
@@ -375,41 +385,42 @@ mobnext:
 sway: .byte 108,109,110,111,111,111,110,109,108,107,106,105,105,105,106,107
 
 .ifdef SECTORS
-; Both DMA pages are persistent. Paint the current expression on
-; the one we just acquired, even when the injury is several views old.
+; Flash red on damage. Hide the use cue outside gameplay.
 expression:
+ lda #255
+ sta oam+4
+ sta oam+8
  lda hp
  cmp lastHP
  sta lastHP
  bcs @age
  lda #10
  sta hurt
- bne portrait
+ bne prompt
 @age:
  lda hp
- beq portrait
+ beq prompt
  lda hurt
- beq portrait
+ beq prompt
  dec hurt
-portrait:
- lda hurt
- beq @normal
- ldx #5
- ldy #20
-: lda hurtTiles,x
- sta oam+5,y
- tya
- sec
- sbc #4
- tay
- dex
- bpl :-
- rts
-@normal:
- .repeat 6,I
- lda #PORTRAIT+I*2
- sta oam+5+I*4
- .endrepeat
+prompt:
+ lda mode
+ cmp #1
+ bne @done
+ lda useLine
+ beq @done
+ cmp #5
+ lda #DOOR_PROMPT
+ bcc :+
+ lda #EXIT_PROMPT
+: sta oam+5
+ clc
+ adc #2
+ sta oam+9
+ lda #199
+ sta oam+4
+ sta oam+8
+@done:
  rts
 
 .else
@@ -484,6 +495,27 @@ meta:
  stx oamidx
  rts
 
+.ifdef SECTORS
+statusLeft:
+ ldy #0
+ ldx hp
+ jsr statusNumber
+ ldx ammo
+ jmp statusNumber
+statusRight:
+ ldy #4
+ ldx armor
+ jsr statusNumber
+ ldx frags
+statusNumber:
+ lda tens,x
+ sta digits,y
+ iny
+ lda ones,x
+ sta digits,y
+ iny
+ rts
+.else
 statusLeft:
  ldy #0
  ldx ammo
@@ -495,14 +527,6 @@ statusRight:
  ldx frags
  jsr statusNumber
  ldx #0
-.ifdef SECTORS
- lda useLine
- beq @icon
- ldx #4
- cmp #5
- bne @icon
- ldx #8
-.else
  lda hitwall+16
  cmp #$c0
  bcc @exit
@@ -525,7 +549,6 @@ statusRight:
  cmp #3
  bcs @icon
  ldx #8
-.endif
 @icon:
  lda icons,x
  sta digits+6
@@ -551,7 +574,6 @@ statusNumber:
  iny
  rts
 
-.ifndef SECTORS
 ; Only the current half is changed before its corresponding transfer.
 message:
  lda mode

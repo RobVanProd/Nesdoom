@@ -87,7 +87,7 @@ rasterize:
  lda pitch
  asl a
  sta decoded
- lda #22
+ lda #20
  sec
  sbc decoded
  sta horizon
@@ -100,14 +100,16 @@ rasterize:
  lda #0
  sta pIndex
  sta useLine
- ldx #31
-strip_init:
+ ; The renderer seeds every aperture on every view. Straight-line
+ ; stores avoid the counter and indexed stores in this hot loop.
  lda #0
- sta topClip,x
- lda #44
- sta bottomClip,x
- dex
- bpl strip_init
+ .repeat 32,I
+ sta topClip+I
+ .endrepeat
+ lda #50
+ .repeat 32,I
+ sta bottomClip+I
+ .endrepeat
 nextStrip:
  ldy pIndex
  cpy spanCount
@@ -226,7 +228,7 @@ markSolid:
  sta capMode
  lda #0
  sta previousTop
- lda #44
+ lda #50
  sta previousBottom
  lda #1
  sta mass
@@ -383,7 +385,7 @@ solidBand:
  lda bottomRim,y
  sta decoded
  ldy clipMax
- cpy #44
+ cpy #50
  beq @checkUse
  dey
  tya
@@ -466,7 +468,7 @@ fillBand:
  sbc nextClip
  bcs fillTail
  tay
- lda fillJump+22-256,y
+ lda fillJump+25-256,y
  sta jumpTo
  ldy runStart
  lda decoded
@@ -507,26 +509,26 @@ relief:
 
 ; Two short unrolled loops live on one CPU page, so each span
 ; need only set the low byte of its indirect jump. The count is
-; start minus end, from -22 through -1. An empty run skips the jump.
+; start minus end, from -25 through -1. An empty run skips the jump.
 .align $100
 copyWall:
- .repeat 22
+ .repeat 25
  lda (texturePtr),y
  sta (columnPtr),y
  iny
  .endrepeat
  jmp copyTail
 fillSolid:
- .repeat 22
+ .repeat 25
  sta (columnPtr),y
  iny
  .endrepeat
  jmp fillTail
 .assert >copyWall = >(*-1), error, "span kernels cross page boundary"
-copyJump: .repeat 22,I
+copyJump: .repeat 25,I
  .byte <(copyWall+5*I)
 .endrepeat
-fillJump: .repeat 22,I
+fillJump: .repeat 25,I
  .byte <(fillSolid+3*I)
 .endrepeat
 

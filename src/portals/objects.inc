@@ -28,15 +28,13 @@ binRow: .repeat 11,I
 actorOctant=phasekey
 projectActors:
  lda #255
- ldx #31
-: sta actDepth,x
- dex
- bpl :-
+ .repeat 32,I
+ sta actDepth+I
+ .endrepeat
  lda #0
- ldx #31
-: sta actFlags,x
- dex
- bpl :-
+ .repeat 32,I
+ sta actFlags+I
+ .endrepeat
  lda mode
  cmp #1
  beq :+
@@ -254,7 +252,8 @@ testActor:
  bcc @hide
  cmp cutFloor
  bcs @hide
- cmp #30
+ ; Allow actors as low as the first weapon row at y=160.
+ cmp #38
  bcs @hide
  sta actCenter,x
  lda cutTop
@@ -393,7 +392,7 @@ drawActor:
  asl a
  asl a
  clc
- adc #15
+ adc #7
  sta my
  lda mheight
  asl a
@@ -410,16 +409,16 @@ drawActor:
  asl a
  asl a
  clc
- adc #15
+ adc #7
  sta clipMin
  lda actBottom,x
  asl a
  asl a
  clc
- adc #15
- cmp #135
+ adc #7
+ cmp #159
  bcc :+
- lda #135
+ lda #159
 : sta clipMax
  ; Remove hidden rows of a large sprite rather than painting them
  ; through a ledge. Keep the muzzle rows free for the weapon.

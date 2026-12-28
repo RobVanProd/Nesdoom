@@ -219,17 +219,66 @@
       nav button {
         border: 1px solid transparent;
         border-radius: 6px;
-        flex: 1;
+        flex: 1 1 auto;
+        white-space: nowrap;
         background: transparent;
         color: var(--muted);
         font-size: 14px;
-        padding: 8px 5px;
+        padding: 8px 3px;
         min-height: 38px;
       }
       nav button[aria-pressed="true"] {
         background: var(--button);
         color: var(--ink);
         border-color: var(--line);
+      }
+      #point {
+        margin-top: 12px;
+      }
+      #point > div {
+        display: grid;
+        grid-template-columns: 88px 1fr 66px;
+        align-items: center;
+        gap: 12px;
+        margin: 5px 0;
+      }
+      #point label {
+        font-size: 14px;
+        font-weight: 620;
+      }
+      #compass {
+        font: 600 13px var(--mono);
+        color: var(--amber);
+      }
+      #point input {
+        min-width: 0;
+        margin: 0;
+        width: 100%;
+        height: 36px;
+        accent-color: var(--mint);
+        cursor: pointer;
+      }
+      #point input[type="number"] {
+        background: #0b0f15;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--ink);
+        text-align: center;
+        font: 600 16px var(--mono);
+        cursor: text;
+      }
+      #point input:focus-visible {
+        outline: 2px solid var(--amber);
+      }
+      #point > .point-actions {
+        grid-template-columns: 0.88fr 1fr 1.15fr;
+        gap: 6px;
+        margin: 14px 0 0;
+      }
+      .point-actions button {
+        min-height: 44px;
+        padding: 8px 3px;
+        font-size: 14px;
       }
       #message {
         margin: 24px 0 0;
@@ -766,6 +815,48 @@
           margin-top: 10px;
         }
       }
+      @media (max-width: 1000px), (max-height: 540px) {
+        nav {
+          gap: 2px;
+        }
+        nav button {
+          font-size: 12px;
+          padding-inline: 2px;
+        }
+        #point > div {
+          grid-template-columns: 73px 1fr 59px;
+          gap: 8px;
+        }
+        #point input {
+          height: 33px;
+        }
+        #point label,
+        .point-actions button {
+          font-size: 13px;
+        }
+        .point-actions button {
+          min-height: 39px;
+        }
+        #point > .point-actions {
+          margin-top: 9px;
+        }
+        #point {
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 375px), (orientation: landscape) and (max-height: 540px) and (max-width: 730px) {
+        nav {
+          gap: 0;
+          padding: 2px;
+        }
+        nav button {
+          font-size: 11px;
+          padding-inline: 1px;
+        }
+        .point-actions button {
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -814,6 +905,7 @@
           <nav aria-label="Choose how to play">
             <button data-mode="free" aria-pressed="true">Free play</button>
             <button data-mode="door" aria-pressed="false">Door test</button>
+            <button data-mode="stairs" aria-pressed="false">Pick view</button>
             <button data-mode="corridor" aria-pressed="false">Corridor</button>
             <button data-mode="tour" aria-pressed="false">Heights</button>
           </nav>
@@ -822,6 +914,55 @@
               <h2 id="title">Play Hangar</h2>
               <p id="description">Use a keyboard or the controls below. Start enters the level.</p>
             </div>
+            <form id="point" hidden aria-label="Choose a position on the stairs">
+              <div>
+                <label for="step">Step</label>
+                <input
+                  type="range"
+                  aria-label="Step slider"
+                  id="stepRange"
+                  min="0"
+                  max="7"
+                  value="5"
+                  step="1"
+                />
+                <input id="step" type="number" min="0" max="7" value="5" step="1" required />
+              </div>
+              <div>
+                <label for="yaw">
+                  Facing
+                  <span id="compass"></span>
+                </label>
+                <input
+                  type="range"
+                  aria-label="Facing slider"
+                  id="yawRange"
+                  min="0"
+                  max="255"
+                  value="128"
+                  step="1"
+                />
+                <input id="yaw" type="number" min="0" max="255" value="128" step="1" required />
+              </div>
+              <div>
+                <label for="tilt">Look</label>
+                <input
+                  type="range"
+                  aria-label="Look slider"
+                  id="tiltRange"
+                  min="-10"
+                  max="10"
+                  value="0"
+                  step="1"
+                />
+                <input id="tilt" type="number" min="-10" max="10" value="0" step="1" required />
+              </div>
+              <div class="point-actions">
+                <button class="primary" type="submit" id="quick">Go there</button>
+                <button type="button" id="watch">Watch walk</button>
+                <button type="button" id="fromHere">Take control</button>
+              </div>
+            </form>
             <div class="actions" id="actions" hidden>
               <button id="action" class="primary">Start game</button>
               <button id="restart" hidden>Restart</button>
@@ -910,6 +1051,13 @@
           controller recordings. Choosing a mode starts a new run.
         </p>
         <p>
+          Pick view starts a walk from power-on. Choose a step from 0 at the foot to 7 at the top.
+          Facing goes clockwise from east at 0 to south at 64, west at 128 and north at 192. Look
+          ranges from −10 down to +10 up. Go there advances the controller inputs silently. Watch
+          walk runs the same inputs at normal speed. At the end the player checks position, sector,
+          eye height, facing and look against the displayed page. Take control to keep playing.
+        </p>
+        <p>
           Save the controller bytes as an FM2 file to play from power-on with your NTSC ROM in FCEUX
           with New PPU. The file contains only your button presses and movie metadata. It stays on
           your device.
@@ -925,7 +1073,7 @@
         </p>
         <p>
           <a
-            href="https://github.com/Robvanprod/nesdoom/tree/fidelity/verify/play"
+            href="https://github.com/Robvanprod/nesdoom/tree/compact-hud/verify/play"
             target="_blank"
             rel="noopener noreferrer"
           >

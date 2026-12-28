@@ -150,7 +150,7 @@ textured:
  sbc nextClip
  bcs copyTail
  tay
- lda copyJump+22-256,y
+ lda copyJump+25-256,y
  sta jumpTo
  ldy runStart
  jmp (jumpTo)
@@ -171,7 +171,7 @@ copyTail:
  ; Lock the hazard rail to the last whole row on the door. A repeated
  ; texture alone can put it outside the slab at fractional heights.
  lda clipMax
- cmp #44
+ cmp #50
  bcs @return
  sec
  sbc clipMin

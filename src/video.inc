@@ -131,23 +131,31 @@ initGame:
  sta front
  rts
 
-; For each half, X is 0 or 16. The 32-byte row pitch and page-aligned
-; buffer guarantee no indexed read crosses a page, even at column 31.
-; On NTSC, the final column of the first burst straddles vblank.
+; Buffers use 32-byte strides so the indexed reads never cross a
+; page. The two regions split their transfers at different rows.
+.ifdef SECTORS
+ FIRST_ROW=1
+ VIEW_ROWS=25
+ ATTR_ROWS=7
+.else
+ FIRST_ROW=2
+ VIEW_ROWS=22
+ ATTR_ROWS=6
+.endif
 .macro pushColumns begin, count, lastRows
  ldy dest
  .repeat count,I
  sty $2006
- lda #$40+begin+I
+ lda #32*FIRST_ROW+begin+I
  ora half
  sta $2006
- .repeat 22,R
+ .repeat VIEW_ROWS,R
  .if I+1 < count .or R < lastRows
-.ifdef SECTORS
+ .ifdef SECTORS
  lda columns+128*(begin+I)+R,x
-.else
+ .else
  lda viewh+32*R+begin+I,x
-.endif
+ .endif
  sta $2007
  .endif
  .endrepeat
@@ -187,7 +195,13 @@ sendHalf:
 .else
  ldx half
 .endif
-.ifdef PAL
+.ifdef SECTORS
+ .ifdef PAL
+ pushColumns 0,11,18
+ .else
+ pushColumns 0,12,9
+ .endif
+.elseif .defined(PAL)
  pushColumns 0,10,22
 .else
  pushColumns 0,11,12
@@ -217,26 +231,49 @@ sendHalf:
  rts
 
 ; Rendering stays disabled across the interrupt. Neither the PPU address
-; nor its vertical increment changes. Finish the last ten tiles of column
-; 10, then stream five more columns, the HUD and the palette selections.
-; The split keeps the pre-vblank burst inside even a PAL lower border.
+; nor its vertical increment changes. The MMC3 path finishes 132 PAL
+; or 116 NTSC tiles, followed by four digits and 28 attribute bytes.
+; Keep the pre-vblank burst short enough even on a PAL lower border.
 finishHalf:
 .ifdef SECTORS
  ldx copyOffset
+ .ifdef PAL
+ .repeat 7,R
+ lda columns+128*10+18+R,x
+ sta $2007
+ .endrepeat
+ pushColumns 11,5,25
+ .else
+ .repeat 16,R
+ lda columns+128*11+9+R,x
+ sta $2007
+ .endrepeat
+ pushColumns 12,4,25
+ .endif
+ ; All four counters now fit the same tile row. Send two pairs.
+ lda front
+ sta $2000
+ ldx attrOffset
+ .repeat 2,I
+ lda destAttr
+ sta $2006
+ lda hudLeft+I,x
+ sta $2006
+ lda queuedDigits+I*2,x
+ sta $2007
+ lda queuedDigits+I*2+1,x
+ sta $2007
+ .endrepeat
+ ldx copyOffset
 .else
  ldx half
-.endif
 .ifdef PAL
  ; PAL has fewer CPU cycles from sprite zero to vblank, but a much
  ; longer vblank. Complete six full columns before the attribute writes.
  pushColumns 10,6,22
 .else
  .repeat 10,R
-.ifdef SECTORS
- lda columns+128*10+12+R,x
-.else
  lda viewh+32*(12+R)+10,x
-.endif
  sta $2007
  .endrepeat
  pushColumns 11,5,22
@@ -264,23 +301,15 @@ finishHalf:
  adc #1
  sta $2006
  .endif
-.ifdef SECTORS
- lda queuedDigits+I,x
- sta $2007
- lda queuedDigits+8+I,x
-.else
  lda digits+I,x
  sta $2007
  lda digits+8+I,x
-.endif
  sta $2007
  .endrepeat
  lda front
  sta $2000
-.ifdef SECTORS
- ldx copyOffset
 .endif
- .repeat 6,R
+ .repeat ATTR_ROWS,R
  lda destAttr
  sta $2006
  lda #$c0+8*R
@@ -302,8 +331,12 @@ finishHalf:
  .endrepeat
  .endrepeat
  rts
+.ifdef SECTORS
+hudLeft: .byte $44,$4c,0,0,$54,$59
+.else
 hudLeft: .byte 3,0,0,0,20
 hudRight:.byte 10,0,0,0,27
+.endif
 
 nmi:
  pha
@@ -421,7 +454,7 @@ nmi:
  ; transfer routine in advance of the sprite-zero hit.
  lda mode
  beq :+
- lda #192
+ lda #208
  sta hudIRQ
  sta $c000
  sta $c001

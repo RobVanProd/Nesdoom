@@ -241,7 +241,7 @@ fixture:
  sta lampY
  lda pitch
  clc
- adc #11
+ adc #12
  sec
  sbc lampY
  sta lampY
@@ -270,7 +270,7 @@ fixture:
  lda lampH
  sta decoded
 @vertical:
- cpy #22
+ cpy #25
  bcs @skip
  lda (columnPtr),y
  cmp #CEILING

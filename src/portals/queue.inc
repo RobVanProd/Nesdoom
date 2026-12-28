@@ -1,5 +1,5 @@
 ; The CPU can project the next view while the preceding one is on its
-; way to the PPU. Each RAM page holds four pairs of 22-byte columns.
+; way to the PPU. Each RAM page holds four pairs of 25-byte columns.
 ; A page crossing would spoil the fixed transfer time.
 submitView:
  lda queued
@@ -14,8 +14,6 @@ submitView:
  ldx #7
 : lda digits,x
  sta queuedDigits,x
- lda digits+8,x
- sta queuedDigits+8,x
  dex
  bpl :-
  lda actorBank
@@ -39,16 +37,15 @@ irq:
  sta $e000
  lda hudIRQ
  beq @transfer
- ; The left end of the top dashboard rule lives in R0. Even the
- ; first background prefetch can complete before R1 changes here.
+ ; Both R1 patterns draw a blank first scanline so a prefetch
+ ; from the old bank cannot leave a seam at the split.
  lda #1
  sta $8000
  lda #HUD_BANK
  sta $8001
  lda bankSelect
  sta $8000
- ; The first row of the dashboard is black in both banks. Restore
- ; undimmed colors here while the playfield is off screen.
+ ; Restore normal colors and cancel horizontal motion for the HUD.
  lda #$1e
  sta $2001
  lda #0
@@ -57,7 +54,7 @@ irq:
  sta hudIRQ
  lda front
  sta $2000
- lda #26
+ lda #6
  sta $c000
  sta $c001
  sta $e001
@@ -212,7 +209,7 @@ follow: .byte 0,1,2,4,7,8,8,8
 
 ; This runs after the HUD split. DMA has already copied the active
 ; page to OAM. Correct only world-object X positions for the next
-; refresh. Gun, reticle, border, map, portrait and text stay fixed.
+; refresh. Gun, reticle, border, map and status text stay fixed.
 prepScroll:
  lda queued
  beq @settle

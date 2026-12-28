@@ -684,7 +684,7 @@ finishText:
  sta columnPtr
  lda screenHi,x
  sta columnPtr+1
- ldy #8
+ ldy #9
  lda #0
  sta (columnPtr),y
  iny

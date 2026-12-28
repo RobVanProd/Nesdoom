@@ -1,0 +1,53 @@
+{
+  "name": "Nesdoom-60s.mp4",
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
+  "sha256": "659da8da25f324e3efec9c886ae6ae824917cb7f32c6ae85502b6130e64a0364",
+  "seconds": 60,
+  "hz": 30,
+  "frames": 1800,
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "cuts": [
+    {
+      "source": "corridor",
+      "first_refresh": 1718,
+      "output_frames": 120
+    },
+    {
+      "source": "open",
+      "first_refresh": 789,
+      "output_frames": 435
+    },
+    {
+      "source": "tour",
+      "first_refresh": 501,
+      "output_frames": 795
+    },
+    {
+      "source": "tour",
+      "first_refresh": 5478,
+      "output_frames": 315
+    },
+    {
+      "source": "tour",
+      "first_refresh": 7447,
+      "output_frames": 135
+    }
+  ],
+  "audio": "Emulator PCM at 48 kHz, right window on the door test, 16 ms fades",
+  "audio_correlation": 0.99904,
+  "frames_per_source": {
+    "open": 435,
+    "closed": 435,
+    "tour": 1245,
+    "corridor": 120
+  },
+  "worst_frame_mean_rgb_error": {
+    "open": 2.4438,
+    "closed": 2.4136,
+    "tour": 1.8939,
+    "corridor": 1.4413
+  }
+}

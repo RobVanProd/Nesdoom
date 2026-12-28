@@ -110,7 +110,7 @@ pendingPause=$06c2
 hudIRQ=$06c3
 playCHR=$06c4
 queuedDigits=$06c8
-actorBytes=4*(25+11)
+actorBytes=4*(25+13)
 scrollNow=$06d8       ; signed scroll used for this visible refresh
 scrollNext=$06d9
 allowPan=$06da
@@ -122,7 +122,7 @@ pendingPan=$06df
 shiftPage=$06e0
 activeBytes=$06e1
 pendingBytes=$06e2
-tintGrid=$6f00         ; two sets of two 24-byte half-page attribute lists
+tintGrid=$6f00         ; two sets of two 28-byte half-page attribute lists
 irqCount=$06f0
 ; Overlay temporary registers from the game loop during span drawing.
 angleKey=$20

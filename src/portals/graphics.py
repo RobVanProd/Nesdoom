@@ -1,4 +1,4 @@
-"""Two independent 8x4 bands in each tile, with the HUD in unused pairs."""
+"""Playfield and single-row status strip with an MMC3 bank switch."""
 
 from PIL import Image
 import art
@@ -19,9 +19,8 @@ def graphics(out, b, g):
     art.title(title, data, glyph, g.wad.patch, sectors=True)
     assert not any(map(any, title[144:]))
     mapping = {0: 0}
-    # End messages use the play bank. The upper left rule also has to
-    # survive a pattern prefetch before the dashboard IRQ takes effect.
-    keep = set(data["dashboard"][:16])
+    # The end messages show up in the regular playfield.
+    keep = set()
     for key in ("winText", "deadText", "restartText"):
         keep.update(data[key])
     for i in sorted(keep - {0}):
@@ -29,36 +28,55 @@ def graphics(out, b, g):
         assert mapping[i] < 128
         bg[mapping[i]] = ui[i]
     install(atlas, g, b)
-    # Digit pairs are read by number and number+1. Their first scanline
-    # is black in *both* R1 banks, including the two bitplanes of each
-    # tile. This makes the top line independent of CPU interrupt latency.
     free = set(range(144, 256))
-    for i in data["ones"][:10]:
-        j = next(k for k in sorted(free) if k + 1 in free and bg[k][0] == bg[k][8] == 0)
-        assert ui[i][0] == ui[i][8] == 0
-        free.difference_update([j, j + 1])
-        mapping[i], mapping[i + 1] = j, j + 1
-    for i in range(1, len(ui)):
-        if i not in mapping:
-            mapping[i] = min(free)
-            free.remove(mapping[i])
-        if mapping[i] >= 128:
-            title[mapping[i]] = ui[i]
-    for k in (
-        "dashboard",
-        "tens",
-        "ones",
-        "icons",
-        "winText",
-        "deadText",
-        "restartText",
-        "mapScreen",
-    ):
-        data[k] = [mapping[v] for v in data[k]]
-    first_line = data["dashboard"][:32] + data["icons"][::4] + data["icons"][1::4]
-    for i in first_line:
-        tile = (bg if i < 128 else title)[i]
-        assert tile[0] == tile[8] == 0
+
+    def hud_pattern(pattern, split=False):
+        # At the IRQ either bank can be sampled for the first scanline.
+        if pattern == bytes(16):
+            return 0
+        preferred = [k for k in sorted(free) if bg[k][0] == bg[k][8] == 0]
+        if split:
+            assert pattern[0] == pattern[8] == 0
+        if split and not preferred:
+            k = slots.pop(0)
+            assert k < 128
+            bg[k] = pattern
+        else:
+            k = preferred[0] if split else min(free)
+            free.remove(k)
+            title[k] = pattern
+        return k
+
+    # One tile per letter. Leave line 208 black across the bank switch.
+    def number(c):
+        t = art.raster(8, 8)
+        art.text(t, glyph, str(c), 3, 1, 3)
+        return hud_pattern(art.planar(t), True)
+
+    numbers = [number(i) for i in range(10)]
+    data["tens"] = [numbers[i // 10] for i in range(100)]
+    data["ones"] = [numbers[i % 10] for i in range(100)]
+    t = art.raster(256, 8)
+    for x, label in ((18, "HP"), (82, "AM"), (146, "AR")):
+        art.text(t, glyph, label, x, 1, 3)
+        art.text(t, glyph, ":", x + 9, 1, 3)
+    art.text(t, glyph, "K", 195, 1, 3)
+    # Two dynamic digits are followed by the fixed total from THINGS.
+    art.text(t, glyph, str(b.constants["ENCOUNT"]), 226, 1, 3)
+    for y in range(7):
+        t.putpixel((219 - y // 2, y + 1), 2)
+    row = [hud_pattern(p, True) for p in art.tiles(t)]
+    # Sprite zero meets a single black-looking, nonzero pixel on line 217.
+    pin = art.raster(8, 8)
+    pin.putpixel((0, 1), 1)
+    data["dashboard"] = [0] * 64 + row + [0] * 10 + [hud_pattern(art.planar(pin))] + [0] * 21
+    assert len(data["dashboard"]) == 128
+    del data["icons"]
+    for k in ("winText", "deadText", "restartText", "mapScreen"):
+        for i in data[k]:
+            if i not in mapping:
+                mapping[i] = hud_pattern(ui[i])
+        data[k] = [mapping[i] for i in data[k]]
     b.constants["HUD_BANK"] = 10
     bank = [bytes(16)] * 256
     extra = [None] * 206
@@ -70,22 +88,37 @@ def graphics(out, b, g):
     fixed[24:30] = bank[24:30]
     fixed[30:34] = extra[206:210]
     fixed[34:38] = bank[142:146]
-    fixed[38:50] = extra[244:256]
-    fixed[50:62] = bank[130:138] + extra[210:214]
-    fixed[62:92] = extra[214:244]
-    fixed[92:126] = bank[146:180]
+    # The cue fits into the final 16 pixels before the scroll mask.
+    # Keep B at the same size as the HUD and draw two tiny suffixes.
+    for index, shape in enumerate(
+        (
+            ("0020020", "0020020", "0200200", "2002000", "2002000"),
+            ("2220222", "2000202", "2020202", "2020202", "2220222"),
+        )
+    ):
+        t = art.raster(16, 16)
+        art.text(t, glyph, "B", 3, 9, 3)
+        for y, row in enumerate(shape):
+            for x, pixel in enumerate(row):
+                t.putpixel((8 + x, 10 + y), int(pixel))
+        fixed[38 + 4 * index : 42 + 4 * index] = art.tiles(t, True)
+    # Keep the WAD's flash. The slide below is drawn directly in the
+    # three inks available to this sprite palette.
+    fixed[122:126] = bank[176:180]
+    const.pop("PORTRAIT", None)
     const.update(
         ARROW_UP=31,
         ARROW_DIAG=33,
         MARKER=35,
         SIGHT=37,
-        PORTRAIT=39,
+        DOOR_PROMPT=39,
+        EXIT_PROMPT=43,
         PISTOL=63,
         RECOIL=93,
         FLASH=123,
         SMALL=129,
     )
-    data["hurtTiles"] = list(range(51, 63, 2))
+    del data["hurtTiles"]
     del data["medMob"], data["bigMob"]
 
     def picture(name, w, h):
@@ -114,12 +147,6 @@ def graphics(out, b, g):
                             c = 3
                 elif name.startswith(("MEDI", "STIM")):
                     c = 2 if red > green + 35 else 3 if v > 85 else 1
-                elif name.startswith("PISG"):
-                    val = 0.3 * red + 0.59 * green + 0.11 * blue
-                    if y < 21:
-                        c = 1 + int(val > 25) + int(val > 88)
-                    else:
-                        c = 1 + int(val > 60) + int(val > 134)
                 else:
                     c = 1 + int(v > 54) + int(v > 151)
                 t.putpixel((x, y), c)
@@ -149,18 +176,38 @@ def graphics(out, b, g):
                     x = center + i - len(row) // 2
                     if t.getpixel((x, y)):
                         t.putpixel((x, y), int(ink))
-        if name.startswith("PISG"):
-            # Keep the muzzle centered. Its smaller silhouette leaves
-            # the floor and the base of a low door in view.
-            pistol = art.raster(40, 48)
-            pistol.paste(t, ((40 - w) // 2, 48 - h))
-            t = pistol
         return art.tiles(t, True)
 
     for i, name in enumerate(["ARM1A0", "ARM2A0", "CLIPA0", "MEDIA0", "STIMA0", "BAR1A0"]):
         fixed[i * 4 : i * 4 + 4] = picture(name, 16, 16)
-    fixed[62:92] = picture("PISGA0", 24, 36)
-    fixed[92:122] = picture("PISGB0", 24, 37)
+
+    def sidearm(kick):
+        # Half-width rows, from the centered front sight to the grip.
+        # Mirror about the middle, with a darker right edge. Recoil
+        # moves the body upward into the muzzle flash by four pixels.
+        rows = (
+            ["1", "3", "121", "123", "123", "123", "123", "122"]
+            + ["1223", "1223", "1223", "1223", "1222"]
+            + ["13222", "13211", "12111", "11222"]
+            + ["131222", "132222", "132222", "131111", "132333"]
+            + ["1222222", "1221111", "13222222", "12222222", "112222222", "121111111"]
+        )
+        if kick:
+            rows += ["122222222", "132222222", "1222222222", "1122222222"]
+        t = art.raster(40, 48)
+        for y, half in enumerate(rows, 48 - len(rows)):
+            right = half[::-1]
+            if len(half) > 3 and right.endswith("31"):
+                right = right[:-2] + "21"
+            for x, v in enumerate(half + right, 20 - len(half)):
+                t.putpixel((x, y), int(v))
+        # trim in actors.inc omits the two outer cells on the last row.
+        tiles = art.tiles(t, True)
+        assert not any(map(any, tiles[20:22] + tiles[28:30]))
+        return tiles
+
+    fixed[62:92] = sidearm(False)
+    fixed[92:122] = sidearm(True)
     # One opaque 8 by 16 tile covers the far edge of fine scrolling.
     fixed[126:128] = [b"\xff" * 8 + bytes(8)] * 2
     const["GUTTER"] = 127
@@ -209,7 +256,7 @@ def graphics(out, b, g):
         0x30,
         0x0F,
         0x0F,
-        0x00,
+        0x10,
         0x30,
         0x0F,
         0x06,

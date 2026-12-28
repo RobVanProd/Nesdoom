@@ -1,0 +1,254 @@
+{
+  "rom_sha256": "73a4168e3f87ddea814abf03205ad7548405fc2b68a45ec16ba60bfd65c3a546",
+  "region": "PAL",
+  "checks": [
+    {
+      "step": 0,
+      "inputs": 649,
+      "input_sha256": "801fa31a5202472c035326ca802aa34a4df2fe5754ada79f72ab8704db031425",
+      "expected": {
+        "show_x": 9024,
+        "show_y": 9472,
+        "show_sector": 24,
+        "show_eye": 32,
+        "show_yaw": 0,
+        "show_pitch": 0
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 139,
+          "last_rgb_hash": "fd3c2351029c5184",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 139,
+          "last_rgb_hash": "f31d2423ab391500",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 139,
+          "last_rgb_hash": "4887c32d350d6a55",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 1,
+      "inputs": 642,
+      "input_sha256": "ca6ec9cd43df4ee0bc3f6427a7b8fadbbcbfae862578d5ac400ebab25a53daaa",
+      "expected": {
+        "show_x": 8512,
+        "show_y": 9472,
+        "show_sector": 42,
+        "show_eye": 48,
+        "show_yaw": 63,
+        "show_pitch": 10
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 136,
+          "last_rgb_hash": "faeecba251e43f04",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 136,
+          "last_rgb_hash": "717924ca0a3a34a0",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 136,
+          "last_rgb_hash": "e63fc16e822758a3",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 2,
+      "inputs": 710,
+      "input_sha256": "8435fcaee4d7d11ad2acda86e0b1021756321b0bb552c903b53dd42114cedddf",
+      "expected": {
+        "show_x": 8320,
+        "show_y": 9472,
+        "show_sector": 43,
+        "show_eye": 64,
+        "show_yaw": 255,
+        "show_pitch": -10
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 149,
+          "last_rgb_hash": "e4de4aed4d23b84c",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 149,
+          "last_rgb_hash": "93a7753fdf15c69e",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 149,
+          "last_rgb_hash": "f78c3645c7da986f",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 3,
+      "inputs": 631,
+      "input_sha256": "6fe29dab59883e12eaa6ce15e390986725f9aabad453003e8640319af40e7f79",
+      "expected": {
+        "show_x": 8064,
+        "show_y": 9472,
+        "show_sector": 25,
+        "show_eye": 80,
+        "show_yaw": 192,
+        "show_pitch": -4
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 130,
+          "last_rgb_hash": "4a7fd96b61b96326",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 130,
+          "last_rgb_hash": "d18ffef05ea1c20d",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 130,
+          "last_rgb_hash": "70853badfc85d362",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 4,
+      "inputs": 662,
+      "input_sha256": "6425684e3867dc1f65c6ebaee8d55349943a71431d2fa69dc7182d6fc6239513",
+      "expected": {
+        "show_x": 7808,
+        "show_y": 9472,
+        "show_sector": 26,
+        "show_eye": 96,
+        "show_yaw": 37,
+        "show_pitch": -3
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 139,
+          "last_rgb_hash": "fe074039ca0ba2c3",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 139,
+          "last_rgb_hash": "e9be8951f4f532b0",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 139,
+          "last_rgb_hash": "172e5f580d1ec60d",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 5,
+      "inputs": 572,
+      "input_sha256": "c1a66c31846edd94115c0284545ad8a8107a0c9b9617395017a27e2c1999b832",
+      "expected": {
+        "show_x": 7616,
+        "show_y": 9472,
+        "show_sector": 27,
+        "show_eye": 112,
+        "show_yaw": 131,
+        "show_pitch": 1
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 108,
+          "last_rgb_hash": "45bcd5a07443e1a1",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 108,
+          "last_rgb_hash": "0c50ca6b1224c954",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 108,
+          "last_rgb_hash": "e196117bb42682f0",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 6,
+      "inputs": 693,
+      "input_sha256": "222c35eb34ef072d070140e2c18fe70021e95f7c95915c71832dab6590b3a5b4",
+      "expected": {
+        "show_x": 7296,
+        "show_y": 9472,
+        "show_sector": 36,
+        "show_eye": 128,
+        "show_yaw": 218,
+        "show_pitch": -7
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 149,
+          "last_rgb_hash": "320389f3c3ce40d0",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 149,
+          "last_rgb_hash": "663dae1f3b696014",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 149,
+          "last_rgb_hash": "dad820a81de6ea7d",
+          "matched": true
+        }
+      }
+    },
+    {
+      "step": 7,
+      "inputs": 731,
+      "input_sha256": "7bd3b71d6b5a23d012069d4b00503f0c004ea804a49bbe88088222dc3f66e90b",
+      "expected": {
+        "show_x": 6784,
+        "show_y": 9472,
+        "show_sector": 35,
+        "show_eye": 144,
+        "show_yaw": 0,
+        "show_pitch": -3
+      },
+      "saved_movie_checked": false,
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "views": 150,
+          "last_rgb_hash": "a242c800118eb28c",
+          "matched": true
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "views": 150,
+          "last_rgb_hash": "9b446d19667fa8d3",
+          "matched": true
+        },
+        "Mesen 0.9.9": {
+          "views": 150,
+          "last_rgb_hash": "e3b8b8f7c82d2f95",
+          "matched": true
+        }
+      }
+    }
+  ]
+}

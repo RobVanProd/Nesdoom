@@ -1,9 +1,9 @@
 {
   "name": "Before-and-after.mp4",
-  "sha256": "3e194fe4bdc8aa6cbdc456ea404e5c3267eab74f40367dd2ceecb591ab3e935c",
+  "sha256": "6312bc016d54bdc7a5b4b74878fa6c591018718a6409e3c2887e47cd6771300f",
   "rom_sha256": [
-    "31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408",
-    "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4"
+    "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
+    "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed"
   ],
   "controller_sha256": "0d64dbd26656a715e0900f92d04d74effaea522921235325fa5a5e8e25655d70",
   "frames_per_window": 1042,
@@ -14,20 +14,20 @@
   ],
   "builds": [
     {
-      "new_views": 656,
-      "view_rate": 18.891,
-      "picture_changes": 604,
-      "raw_sha256": "837d592b1593bb63f6ad90d4728cefcfb15238e44a161bff91d83e9c2ff00ec1"
-    },
-    {
       "new_views": 603,
       "view_rate": 17.364,
       "picture_changes": 1311,
       "raw_sha256": "452cb63aa2d99316a649dfe2af63549a4fdc56948f149a2f14d94b47ef335f69"
+    },
+    {
+      "new_views": 584,
+      "view_rate": 16.817,
+      "picture_changes": 1322,
+      "raw_sha256": "1bb5b88957ab2a280fc650658d9f9cfea714d6250708ba56a0fb57b8b7d52be0"
     }
   ],
   "worst_frame_mean_rgb_error": [
-    3.8942,
-    4.8539
+    4.8768,
+    4.6644
   ]
 }

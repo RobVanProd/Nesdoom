@@ -46,7 +46,7 @@ def overlook():
 
 def check(rows, sweeps, region):
     play = rows[150:]
-    for key in ("missed", "late", "bad", "fault", "line222"):
+    for key in ("missed", "late", "bad", "fault", "line218", "line222"):
         assert not any(v[key] for v in play), key
     assert max(v["peak_oam"] for v in play) <= 8
     assert max(v["maxsteps"] for v in play) < 32

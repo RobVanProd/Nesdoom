@@ -57,6 +57,22 @@ async function run() {
         (k) => document.getElementById(k).textContent,
       ),
     );
+  const walk = async (p, step, yaw, tilt, quick = true) => {
+    await p.fill('#step', String(step));
+    await p.fill('#yaw', String(yaw));
+    await p.fill('#tilt', String(tilt));
+    await p.click(quick ? '#quick' : '#watch');
+    if (!quick) await wait(p, 'Input replay');
+    await wait(p, 'Walk paused');
+    const state = await read(p);
+    assert.equal(state[4], String(32 + 16 * step));
+    assert.equal(state[2], String([24, 42, 43, 25, 26, 27, 36, 35][step]));
+    assert.match(await p.innerText('#title'), new RegExp('Step ' + step + ' '));
+    assert((await p.innerText('#description')).includes('Facing ' + yaw + ' '));
+    assert((await p.innerText('#description')).includes('look ' + tilt + '.'));
+    assert.equal(await p.inputValue('#yawRange'), String(yaw));
+    console.log('step', step, yaw, tilt, state[1], state[4]);
+  };
   let p = await fresh(1240, 915);
   await p.goto(file('Play'));
   await wait(p, 'Title screen');
@@ -113,6 +129,44 @@ async function run() {
   await p.waitForFunction(() => document.getElementById('sector').textContent === '38');
   await p.keyboard.press('ArrowRight');
   await wait(p, 'Live controller');
+  await p.click('[data-mode="stairs"]');
+  await wait(p, 'Walk paused');
+  assert.equal((await read(p))[4], '112');
+  await snap(p, 'pick');
+  await p.focus('#yawRange');
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await p.inputValue('#yaw'), '129');
+  await p.fill('#step', '9');
+  await p.click('#quick');
+  assert.equal((await read(p))[0], 'Walk paused');
+  for (const pick of [
+    [0, 0, 0],
+    [1, 63, 10],
+    [2, 255, -10],
+    [3, 192, -4],
+    [4, 37, -3],
+    [5, 131, 1],
+    [6, 218, -7],
+    [7, 0, -3],
+  ]) {
+    await walk(p, ...pick);
+    await save(p, 'step' + pick[0]);
+  }
+  await snap(p, 'back');
+  await walk(p, 7, 0, -3, false);
+  await save(p, 'step7slow');
+  function records(file) {
+    return fs
+      .readFileSync('build/play/' + file + '.fm2', 'utf8')
+      .split('|0|')
+      .slice(1);
+  }
+  assert.deepEqual(records('step7'), records('step7slow'));
+  await p.click('#fromHere');
+  await wait(p, 'Live controller');
+  await p.keyboard.down('ArrowUp');
+  await p.waitForFunction(() => Number(document.getElementById('eye').textContent) < 144);
+  await p.keyboard.up('ArrowUp');
   await p.close();
   p = await fresh(390, 844, true);
   await p.goto(file('Player'));
@@ -170,6 +224,36 @@ async function run() {
   await p.tap('[data-bit="64"]');
   await wait(p, 'Input replay');
   await p.tap('[data-bit="4"]');
+  await wait(p, 'Live controller');
+  await p.close();
+  p = await fresh(390, 844, true);
+  await p.goto(file('Play') + '#stairs');
+  await wait(p, 'Walk paused');
+  await snap(p, 'pick-phone');
+  await walk(p, 3, 192, -4);
+  await snap(p, 'below-phone');
+  for (const [width, height] of [
+    [320, 568],
+    [360, 740],
+    [412, 915],
+    [664, 370],
+    [844, 390],
+    [768, 1024],
+    [1050, 720],
+  ]) {
+    await p.setViewportSize({ width, height });
+    const layout = await p.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      screen: innerWidth,
+      bottom: Math.round(document.querySelector('#fromHere').getBoundingClientRect().bottom),
+      height: innerHeight,
+    }));
+    console.log('pick', layout);
+    assert(layout.width <= layout.screen);
+    assert(layout.bottom <= layout.height);
+    if ([320, 664].includes(width)) await snap(p, 'point' + width);
+  }
+  await p.tap('#fromHere');
   await wait(p, 'Live controller');
   await p.close();
   assert.deepEqual(issues, []);

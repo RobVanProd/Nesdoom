@@ -59,7 +59,7 @@ def compare(traces, poll):
     for v in (a, b):
         play = v[next(r["frame"] for r in v if r["frame"] > 92 and r["pub"] == 1) :]
         scroll_check(play)
-        for k in ("missed", "late", "bad", "fault", "line222"):
+        for k in ("missed", "late", "bad", "fault", "line218", "line222"):
             assert not any(r[k] for r in play)
         assert max(r["peak_oam"] for r in play) <= 8
         assert v[-1]["shots"] == 1 and v[-1]["ammo"] == 39

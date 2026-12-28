@@ -128,7 +128,14 @@ class Atlas:
         if key not in self.used:
             if not self.slots:
                 raise ValueError("World patterns exceed the background pattern table")
-            slot = self.slots.pop()
+            # A blank first scanline lets an upper-bank tile share
+            # its index with a HUD glyph across the MMC3 split.
+            idx = -1
+            if shape[0] or shape[8]:
+                idx = next(
+                    (i for i in range(len(self.slots) - 1, -1, -1) if self.slots[i] < 144), -1
+                )
+            slot = self.slots.pop(idx)
             self.bg[slot] = shape
             self.classes[slot] = vote
             self.used[key] = slot
@@ -175,16 +182,7 @@ def patterns(a):
 
     # STAR panels. Keep the deep louvers between two brighter ribs.
     # In the lower half the upper and side edges catch light.
-    amber = [
-        "22222222",
-        "22232222",
-        "22222222",
-        "22222222",
-        "22222222",
-        "22222223",
-        "22222222",
-        "22222222",
-    ]
+    amber = ["22222222"] * 8
     solid = bevel(amber, l="03")
     vent = flat(
         tile(
@@ -245,9 +243,9 @@ def patterns(a):
                 "00000000",
                 "20202020",
                 "02020202",
-                "20202020",
+                "20232020",
                 "02020202",
-                "20000000",
+                "00000000",
                 "00000000",
                 "22222222",
             ]
@@ -279,19 +277,19 @@ def patterns(a):
     )
     plate = solid.copy()
     plate[0] = riveted
-    plate[1] = tile(["22230222"] * 8)
+    plate[1] = tile(["22203222"] * 8)
     plate[6] = tile(["22202222"] * 8)
-    groove = bevel(amber[:3] + ["23333333"] + amber[4:], l="02")
-    groove[1] = tile(["22222222", "22222222", "22222222", "22233333"] + ["22230222"] * 4)
-    groove[6] = tile(["22222222", "22222222", "22222222", "33322222"] + ["22202222"] * 4)
+    groove = bevel(amber[:2] + ["00000000", "33333333"] + amber[4:], l="02")
+    groove[1] = tile(["22222222", "22222222", "22200000", "22233333"] + ["22203222"] * 4)
+    groove[6] = tile(["22222222", "22222222", "00002222", "33322222"] + ["22202222"] * 4)
     recess = bevel(
         [
             "22222222",
             "22222222",
             "22222222",
             "22222222",
-            "22022222",
-            "00200000",
+            "22222222",
+            "00000000",
             "22222222",
             "22222222",
         ],
@@ -368,38 +366,54 @@ def patterns(a):
     bulkhead = [
         [shadow(i) for i in row] if j in (0, 2, 4, 6, 8, 10) else row for j, row in enumerate(wall)
     ]
-    # At a distance, preserve broad light and shadow. Fine
-    # louvers would flicker when squeezed below one tile.
+    # At a distance, preserve the rib above the recessed panel.
+    # Repeating the full grille on every strip makes a dense moire.
     far = bevel(
         [
             "00000000",
-            "22022202",
             "22222222",
-            "22202220",
+            "22222222",
             "00000000",
-            "22202220",
             "22222222",
-            "22022202",
+            "22222222",
+            "00000000",
+            "22222222",
         ],
         l="02",
         r="20",
     )
-    dusk = flat(
+    inset = bevel(
+        [
+            "00000000",
+            "22222222",
+            "23333333",
+            "22222222",
+            "22222222",
+            "22222222",
+            "22222222",
+            "00000000",
+        ],
+        l="02",
+        r="20",
+    )
+    dusk = ends(
+        tile(["02222222"] * 6 + ["00000000", "02020202"]),
         tile(
             [
                 "00000000",
-                "20202020",
-                "02020202",
-                "20202020",
+                "22222222",
+                "20000000",
+                "22222222",
+                "22222222",
+                "22022202",
                 "00000000",
-                "02020202",
                 "20202020",
-                "00000000",
             ]
-        )
+        ),
+        tile(["22222220"] * 6 + ["00000000", "02020202"]),
     )
-    wall.extend([far, dusk])
-    bulkhead.extend([far, dusk])
+    wall.extend([far, inset, dusk])
+    bulkhead.extend([far, inset, dusk])
     joint = rail_joint
 
     # CRT modules. Traces meet on scanlines 3 and 4 of every tile:
@@ -547,9 +561,11 @@ def patterns(a):
         tile(["01222222"] * 8, METAL), tile(["22222222"] * 8, METAL), tile(["22222110"] * 8, METAL)
     )
     column[2] = tile(["22222323", "22222232"] * 4, METAL)
-    column[3] = tile(["22232222", "22222223"] * 4, METAL)
+    column[3] = tile(["33333333"] * 8, METAL)
+    column[4] = tile(["32322222", "23232222"] * 4, METAL)
     column[6] = tile(["21221222", "12212212"] * 4, METAL)
-    pillar = [trim, column, column, seam, column, seam, column, column]
+    belt = flat(rail("22200132", METAL))
+    pillar = [trim, column, column, belt, column, seam, column, column]
     button = flat(
         tile(
             [
@@ -585,7 +601,7 @@ def install(a, g, b):
         31,
         0x1C00,
         [
-            sky[lut["sky" + str(min(7, max(0, row - 13)))][x] - 188]
+            sky[lut["sky" + str(min(7, max(0, row - 14)))][x] - 188]
             for x in range(32)
             for row in range(32)
         ],
@@ -612,8 +628,15 @@ def profiles(b, g):
     b.add(58, 0, phase)
     periods = [min(86, round(128 * 5 * 1.28 / 2 ** ((32 + scale * 4) / 10))) for scale in range(16)]
     # Profile storage need only cover one complete repeat plus the
-    # viewport and tilt. 16 scales sum to 1,016 bytes per phase.
-    base = [sum(n + 41 for n in periods[:i]) for i in range(16)]
+    # 25-row viewport plus 20 positions of tilt. The two scales with
+    # a two-tile period share exactly the same data. Keep all 16 indices.
+    offsets = {}
+    used = 0
+    for n in dict.fromkeys(periods):
+        offsets[n] = used
+        used += n + 44
+    assert used == 1018
+    base = [offsets[n] for n in periods]
     phases = [k + round(dz * n / 16) % n for dz in range(16) for k, n in zip(base, periods)]
     b.phase = [i & 255 for i in phases]
     b.phase_hi = [0x80 + i // 256 for i in phases]
@@ -621,9 +644,9 @@ def profiles(b, g):
     def sample(family, height, row):
         if family in (0, 1, 8, 9):
             if row > 28:
-                return 12
+                return 13
             if row > 19:
-                return 11
+                return 11 if height % 64 >= 32 else 12
             if family >= 8:
                 height /= 2
                 row /= 2
@@ -685,13 +708,13 @@ def profiles(b, g):
     for family, panels in enumerate(g.panels + g.panels[:3]):
         for u in range(8):
             dest = []
-            for n in periods:
+            for n in offsets:
                 row = 128 / n
-                for i in range(n + 41):
-                    h = 40 - (i - 20.5) * row
+                for i in range(n + 44):
+                    h = 40 - (i - 21.5) * row
                     band = sample(family, h % 128, row)
                     dest.append(panels[band][u])
-            assert len(dest) == 1016
+            assert len(dest) == used
             bank = (14, 15, 16, 17, 18, 19, 20, 21, 56, 57, 59)[family]
             b.add(bank, 1024 * u, dest)
 

@@ -1,18 +1,18 @@
 {
   "refreshes": 10359,
-  "completed_views": 3238,
-  "fine_scroll_steps": 2189,
+  "completed_views": 3127,
+  "fine_scroll_steps": 2251,
   "first_view": 99,
-  "view_rate": 18.963,
+  "view_rate": 18.313,
   "gap_histogram": {
-    "2": 832,
-    "3": 1434,
-    "4": 661,
-    "5": 221,
-    "6": 79,
-    "7": 10
+    "2": 633,
+    "3": 1452,
+    "4": 691,
+    "5": 244,
+    "6": 89,
+    "7": 17
   },
-  "pixel_changes": 2659,
+  "pixel_changes": 2564,
   "sprite_peak": 8,
   "input_backlog": 7,
   "last": {
@@ -20,7 +20,7 @@
     "x": 29900,
     "y": 21772,
     "yaw": 128,
-    "hp": 83,
+    "hp": 81,
     "ammo": 31,
     "frags": 29,
     "doors": 15,
@@ -35,8 +35,8 @@
     "fault": 0,
     "bad": 0
   },
-  "mob_steps": 165,
-  "reused_spans": 894,
+  "mob_steps": 169,
+  "reused_spans": 861,
   "stairs": {
     "floor_units": [
       -8,
@@ -59,28 +59,28 @@
       144
     ],
     "ascent_frames": [
-      471,
-      579,
-      601,
-      618,
-      1076,
+      472,
+      576,
+      600,
+      617,
+      1075,
       1095,
-      1220,
-      1242
+      1224,
+      1241
     ],
     "descent_frames": [
-      1793,
-      1810,
-      1830,
-      1849,
-      1872,
+      1791,
+      1809,
+      1829,
+      1853,
+      1871,
       1889,
       1912,
-      1998
+      1995
     ],
     "look_down": [
-      1718,
-      1774
+      1715,
+      1771
     ],
     "below": {
       "enemy_floor": -8,
@@ -89,8 +89,8 @@
         4,
         5
       ],
-      "first_visible": 708,
-      "views": 35
+      "first_visible": 698,
+      "views": 40
     },
     "above": {
       "enemy_floor": 104,
@@ -106,7 +106,7 @@
   "movers": {
     "door_1": {
       "intermediate": [
-        2883,
+        2884,
         2928
       ],
       "heights": [
@@ -124,8 +124,8 @@
     },
     "door_2": {
       "intermediate": [
-        4966,
-        5011
+        4967,
+        5010
       ],
       "heights": [
         -24,
@@ -142,8 +142,8 @@
     },
     "door_3": {
       "intermediate": [
-        6363,
-        6410
+        6365,
+        6411
       ],
       "heights": [
         -24,
@@ -160,8 +160,8 @@
     },
     "door_4": {
       "intermediate": [
-        9940,
-        9987
+        9942,
+        9984
       ],
       "heights": [
         -24,
@@ -186,7 +186,7 @@
       8,
       0,
       -16,
-      -24,
+      -32,
       -40
     ],
     "lift": {
@@ -214,8 +214,8 @@
         104
       ],
       "stationary": [
-        7083,
-        7157
+        7082,
+        7156
       ],
       "camera": {
         "show_x": 34508,
@@ -248,18 +248,23 @@
     }
   },
   "map_views": 0,
-  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
   "region": "NTSC",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "fe5eb95cdce77135e022f26d3a1b0fa9c40b335fb17ed9fcbbdc4a9503b009e0",
-  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
+  "prg_sha256": "453cb4486f96e396e7a224ac2b5209f5d9d38207f39c2502de2431f692de9e84",
+  "chr_sha256": "65fd2c1e27b17d3d53d1110aba68e3be4f2b36d706718d24f7d25fe545a1e849",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
   "sprite_zero_hit_xy": [
     80,
-    221
+    217
   ],
   "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz",
   "fps": 60.0988139,
@@ -269,19 +274,19 @@
     240
   ],
   "audio_peak": [
-    -16383,
-    20501
+    -16832,
+    21615
   ],
-  "play_views": 3149,
+  "play_views": 3039,
   "play_refreshes": 10083,
-  "play_picture_changes": 4817,
-  "play_scroll_changes": 2189,
-  "play_picture_change_rate": 28.711,
-  "play_view_rate": 18.769,
+  "play_picture_changes": 4793,
+  "play_scroll_changes": 2251,
+  "play_picture_change_rate": 28.568,
+  "play_view_rate": 18.114,
   "sha256": {
     "replay.pad": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e",
-    "trace.csv": "965458733ef5739ca0d19ce0a8df0605d07c21169d9e6dc2a7130ba1d3ee5a7f",
-    "raw.rgb": "fcd5041731b8b6f5859d21739617fd15a24f8a783ca6c7cf275316e128ac200d",
-    "sound.s16": "3242fd08016d805b494bc9e0f0bbc3b43d22b8025efa8c631566318628c4318a"
+    "trace.csv": "9c27dcaea5260ee719054072d807704867fb064453411f5440981895d961d733",
+    "raw.rgb": "068e2c2684d6863879ccafa97d7eaa84940af33fb272cce5a607df8f97dca28e",
+    "sound.s16": "e032c76537d93635fd049939afca0412e448810ec0c2622784b7820a1e7c50e1"
   }
 }

@@ -43,6 +43,11 @@ def inspect(path, split=False):
         prg_sha256=sha256(prg).hexdigest(),
         chr_sha256=sha256(chrdata).hexdigest(),
     )
+    tall = sectors and prg[0x7FFF0:0x7FFF4] == b"VIEW"
+    if tall:
+        if prg[0x7FFF4:0x7FFF8] != bytes((8, 208, 217, 25)):
+            raise ValueError("Inconsistent compact HUD descriptor")
+        report.update(view_rows=25, playfield_scanlines=[8, 207])
     if sectors:
         assert min(vectors) >= 0xC000 and vectors[1] >= 0xE000
         report.update(prg_rom_kib=512, chr_rom_kib=16, cart_ram_kib=8)
@@ -81,7 +86,7 @@ def inspect(path, split=False):
             for v in range(16)
             if pixel(base + v // 8, u, v % 8)
         ]
-        assert points == [(80, 221)], points
+        assert points == [(80, 217 if tall else 221)], points
         u, v = points[0]
         tile = prg[dashboard + 32 * ((v - 192) // 8) + u // 8]
         if sectors and "HUD_BANK" in constants and tile >= 128:

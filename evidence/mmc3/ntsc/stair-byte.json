@@ -1,0 +1,228 @@
+{
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
+  "region": "NTSC",
+  "chr_sha256": "65fd2c1e27b17d3d53d1110aba68e3be4f2b36d706718d24f7d25fe545a1e849",
+  "file_offset": 42539,
+  "sector": 27,
+  "previous_floor": 56,
+  "controller_samples": 901,
+  "input_sha256": "592f1aafd5105e39b1ea5544f703d68371cf1a0502a6e22438ad90cc2790e3f0",
+  "settled_sample": 565,
+  "fire_sample": 657,
+  "runs": [
+    {
+      "rise": 16,
+      "floor": 72,
+      "value": 41,
+      "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
+      "byte_differences": [],
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 72,
+          "show_eye": 112,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 75
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 75
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 72,
+          "show_eye": 112,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 75
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 75
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        },
+        "Mesen 0.9.9": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 72,
+          "show_eye": 112,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 75
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 75
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        }
+      }
+    },
+    {
+      "rise": 24,
+      "floor": 80,
+      "value": 42,
+      "rom_sha256": "d5383e356d66e9947bc0bafdfa3803b8c58052720e88b5e45caa0032dac27bf9",
+      "byte_differences": [
+        42539
+      ],
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 80,
+          "show_eye": 120,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 79
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 79
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 80,
+          "show_eye": 120,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 79
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 79
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        },
+        "Mesen 0.9.9": {
+          "show_x": 7616,
+          "show_y": 9472,
+          "show_sector": 27,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 80,
+          "show_eye": 120,
+          "blocks": 0,
+          "guards": [
+            {
+              "id": 3,
+              "floor": 104,
+              "sprite_y": 79
+            },
+            {
+              "id": 15,
+              "floor": 104,
+              "sprite_y": 79
+            }
+          ],
+          "shots": 1,
+          "kills": 1
+        }
+      }
+    },
+    {
+      "rise": 32,
+      "floor": 88,
+      "value": 43,
+      "rom_sha256": "3142e4cb0c399a651ba8ee855868f5f6c8cdb0e2577084ee287378195d5f7813",
+      "byte_differences": [
+        42539
+      ],
+      "cores": {
+        "Nestopia 2.0.0 f7f5868": {
+          "show_x": 7680,
+          "show_y": 9472,
+          "show_sector": 26,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 56,
+          "show_eye": 96,
+          "blocks": 2,
+          "guards": [],
+          "shots": 1,
+          "kills": 0
+        },
+        "FCEUmm (SVN) e13f3b0": {
+          "show_x": 7680,
+          "show_y": 9472,
+          "show_sector": 26,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 56,
+          "show_eye": 96,
+          "blocks": 2,
+          "guards": [],
+          "shots": 1,
+          "kills": 0
+        },
+        "Mesen 0.9.9": {
+          "show_x": 7680,
+          "show_y": 9472,
+          "show_sector": 26,
+          "show_yaw": 128,
+          "show_pitch": 0,
+          "show_feet": 56,
+          "show_eye": 96,
+          "blocks": 2,
+          "guards": [],
+          "shots": 1,
+          "kills": 0
+        }
+      }
+    }
+  ]
+}

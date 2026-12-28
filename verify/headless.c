@@ -118,7 +118,7 @@ static uint64_t hash(const unsigned char *p, int n) {
 }
 static uint64_t scenehash(void) {
     uint64_t h = 14695981039346656037ULL;
-    int left = top == 16 ? 105 : 108;
+    int left = top <= 16 ? 105 : 108;
     for (int y = top; y < bottom; y++)
         for (int x = 0; x < 256; x++) {
             if (x >= left && x < 256 - left && y >= 94)
@@ -131,7 +131,7 @@ static uint64_t scenehash(void) {
 }
 
 // Compare the common field of view at all signed X settings. Only
-// unscroll the 176-line playfield. The rails and HUD must stay put.
+// unscroll the playfield. The rails and HUD must stay put.
 // Omit the possible footprints of the reticle and the bobbing pistol.
 static uint64_t alignedhash(int scroll) {
     if (scroll < -8 || scroll > 8)
@@ -140,9 +140,9 @@ static uint64_t alignedhash(int scroll) {
     for (int y = 0; y < height; y++)
         for (int x = 0; x < width; x++) {
             int dx = 0;
-            if (y >= 16 && y < 192 && x >= 8 && x < 248) {
+            if (y >= top && y < bottom && x >= 8 && x < 248) {
                 if (x < 16 || x >= 240 || (y >= 100 && y < 116 && x >= 116 && x < 140) ||
-                    (y >= 144 && x >= 96 && x < 164))
+                    (y >= (top == 8 ? 160 : 144) && x >= 96 && x < 164))
                     continue;
                 dx = scroll;
             }
@@ -188,6 +188,14 @@ int main(int argc, char **argv) {
     if (rom[6] & 1) {
         top = 16;
         bottom = 192;
+    }
+    // Check the layout descriptor in unused reset-bank space. Older
+    // builds and NROM do not have this descriptor.
+    if (rom[6] == 0x41 && n == 540688 && !memcmp(rom + 16 + 0x7fff0, "VIEW", 4)) {
+        top = rom[16 + 0x7fff4];
+        bottom = rom[16 + 0x7fff5];
+        if (top != 8 || bottom != 208 || rom[16 + 0x7fff6] != 217 || rom[16 + 0x7fff7] != 25)
+            return 3;
     }
     fclose(f);
     FILE *movie = fopen(argv[2], "rb");
@@ -250,7 +258,7 @@ int main(int argc, char **argv) {
             "pitch,armor,items,queue,irq,show_x,show_y,show_yaw,show_cell,show_sector,show_eye,"
             "show_feet,show_pitch,door_1,door_2,door_3,door_4,secret,lift,lift_stage,show_target,"
             "id0,z0,sx0,sy0,id1,z1,sx1,sy1,show_mode,show_map,show_hp,show_ammo,show_frags,show_"
-            "doors,only_fx,games,scroll_x,aligned_hash");
+            "doors,only_fx,games,scroll_x,aligned_hash,line218");
     fputc('\n', tr);
     int c;
     for (frame = 0; (c = fgetc(movie)) != EOF; frame++) {
@@ -302,6 +310,10 @@ int main(int argc, char **argv) {
             }
             fprintf(tr, ",%u,%u,%d,%016" PRIx64, m[0x6f9], m[0x4c], (int8_t)m[0x6d8],
                     alignedhash((int8_t)m[0x6d8]));
+            unsigned line218 = 0;
+            for (int i = 0; i < 64; i++)
+                line218 += oam[4 * i] >= 202 && oam[4 * i] < 218;
+            fprintf(tr, ",%u", line218);
         }
         fputc('\n', tr);
     }

@@ -129,8 +129,8 @@ def motion_check(pictures, rows):
         i, j = a["frame"], b["frame"]
         p, q = pictures[i], pictures[j]
         if not b["show_map"]:
-            for edge in (q[16:192, :8], q[16:192, -8:]):
-                assert (edge == q[16, 0]).all(), (j, "uncovered edge")
+            for edge in (q[8:208, :8], q[8:208, -8:]):
+                assert (edge == q[8, 0]).all(), (j, "uncovered edge")
         if a["pub"] != b["pub"]:
             continue
         if a["scroll_x"] == b["scroll_x"]:
@@ -138,15 +138,15 @@ def motion_check(pictures, rows):
             continue
         pans += 1
         assert not b["show_map"]
-        assert np.array_equal(p[:16], q[:16]) and np.array_equal(p[192:], q[192:])
+        assert np.array_equal(p[:8], q[:8]) and np.array_equal(p[208:], q[208:])
         # Compare the entire shared area except where the fixed sight,
-        # firing hand or the portrait can cover the moving picture.
+        # pistol or muzzle flash can cover the moving picture.
         dx = b["scroll_x"] - a["scroll_x"]
         left, right = 8 + max(0, dx), 248 + min(0, dx)
         diff = (p[:, left:right] != q[:, left - dx : right - dx]).any(axis=2)
         diff[100:116, 124 + min(dx, 0) - left : 132 + max(dx, 0) - left] = False
-        diff[144:192, 100 + min(dx, 0) - left : 156 + max(dx, 0) - left] = False
-        assert not diff[16:192].any(), (i, j, dx)
+        diff[160:208, 100 + min(dx, 0) - left : 156 + max(dx, 0) - left] = False
+        assert not diff[8:208].any(), (i, j, dx)
     return pans
 
 

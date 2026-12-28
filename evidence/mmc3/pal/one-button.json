@@ -1,5 +1,5 @@
 {
-  "rom_sha256": "784fbdeba5abdfae7b9e3afe836c7053a9096b358b16169521bcbbced5b5514f",
+  "rom_sha256": "73a4168e3f87ddea814abf03205ad7548405fc2b68a45ec16ba60bfd65c3a546",
   "region": "PAL",
   "polls": 1661,
   "changed_poll_zero_based": 1154,
@@ -10,7 +10,7 @@
   },
   "cores": {
     "Nestopia 2.0.0 f7f5868": {
-      "first_different_picture": 1162,
+      "first_different_picture": 1161,
       "opening_heights": [
         0,
         8,
@@ -45,7 +45,7 @@
       }
     },
     "FCEUmm (SVN) e13f3b0": {
-      "first_different_picture": 1162,
+      "first_different_picture": 1161,
       "opening_heights": [
         0,
         8,
@@ -80,7 +80,7 @@
       }
     },
     "Mesen 0.9.9": {
-      "first_different_picture": 1162,
+      "first_different_picture": 1161,
       "opening_heights": [
         0,
         8,

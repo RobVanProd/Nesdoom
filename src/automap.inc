@@ -10,17 +10,24 @@ drawMap:
  lda screenHi,x
  sta columnPtr+1
  ldy #0
+ lda #0
+ sta (columnPtr),y
+ iny
  .repeat 22,R
  lda mapScreen+32*R,x
  sta (columnPtr),y
  iny
  .endrepeat
+ lda #0
+ sta (columnPtr),y
+ iny
+ sta (columnPtr),y
  dex
  bmi :+
  jmp @next
 : ldx paintOffset
  lda #0
- .repeat 24,I
+ .repeat 28,I
  sta tintGrid+I,x
  sta tintGrid+I+32,x
  .endrepeat
@@ -45,11 +52,13 @@ drawMap:
  rts
 .endif
 
-; Keep the timing sprite and face in place. Slot 7 remains hidden so
+; Keep the timing sprite in place. Slot 7 remains hidden so
 ; the first view after Start will restore the gun and reticle template.
 mapSprites:
 .ifdef SECTORS
- jsr portrait
+ lda #255
+ sta oam+4
+ sta oam+8
 .endif
  ; This path is so short the previous hit can still be set on PAL.
  ; Wait for pre-render to clear it before looking for the next hit.

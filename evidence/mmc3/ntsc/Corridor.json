@@ -1,32 +1,37 @@
 {
-  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
   "region": "NTSC",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "fe5eb95cdce77135e022f26d3a1b0fa9c40b335fb17ed9fcbbdc4a9503b009e0",
-  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
+  "prg_sha256": "453cb4486f96e396e7a224ac2b5209f5d9d38207f39c2502de2431f692de9e84",
+  "chr_sha256": "65fd2c1e27b17d3d53d1110aba68e3be4f2b36d706718d24f7d25fe545a1e849",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
   "sprite_zero_hit_xy": [
     80,
-    221
+    217
   ],
   "cores": {
     "Nestopia 2.0.0 f7f5868": {
       "refreshes": 2254,
-      "completed_views": 623,
-      "fine_scroll_steps": 752,
+      "completed_views": 603,
+      "fine_scroll_steps": 778,
       "first_view": 99,
-      "view_rate": 17.354,
+      "view_rate": 16.804,
       "gap_histogram": {
-        "2": 67,
-        "3": 270,
-        "4": 221,
-        "5": 58,
-        "6": 6
+        "2": 49,
+        "3": 240,
+        "4": 239,
+        "5": 65,
+        "6": 9
       },
-      "pixel_changes": 578,
+      "pixel_changes": 564,
       "sprite_peak": 8,
       "input_backlog": 6,
       "last": {
@@ -34,7 +39,7 @@
         "x": 30087,
         "y": 9302,
         "yaw": 86,
-        "hp": 78,
+        "hp": 74,
         "ammo": 27,
         "frags": 13,
         "doors": 1,
@@ -52,18 +57,18 @@
     },
     "FCEUmm (SVN) e13f3b0": {
       "refreshes": 2254,
-      "completed_views": 622,
-      "fine_scroll_steps": 751,
+      "completed_views": 604,
+      "fine_scroll_steps": 775,
       "first_view": 99,
-      "view_rate": 17.343,
+      "view_rate": 16.824,
       "gap_histogram": {
-        "2": 68,
-        "3": 267,
-        "4": 222,
-        "5": 57,
-        "6": 7
+        "2": 51,
+        "3": 240,
+        "4": 239,
+        "5": 62,
+        "6": 11
       },
-      "pixel_changes": 579,
+      "pixel_changes": 558,
       "sprite_peak": 8,
       "input_backlog": 6,
       "last": {
@@ -71,7 +76,7 @@
         "x": 30087,
         "y": 9302,
         "yaw": 86,
-        "hp": 78,
+        "hp": 74,
         "ammo": 27,
         "frags": 13,
         "doors": 1,
@@ -89,18 +94,18 @@
     },
     "Mesen 0.9.9": {
       "refreshes": 2254,
-      "completed_views": 623,
-      "fine_scroll_steps": 749,
+      "completed_views": 603,
+      "fine_scroll_steps": 773,
       "first_view": 99,
-      "view_rate": 17.354,
+      "view_rate": 16.804,
       "gap_histogram": {
-        "2": 67,
-        "3": 271,
-        "4": 219,
-        "5": 59,
-        "6": 6
+        "2": 49,
+        "3": 240,
+        "4": 239,
+        "5": 65,
+        "6": 9
       },
-      "pixel_changes": 578,
+      "pixel_changes": 564,
       "sprite_peak": 8,
       "input_backlog": 6,
       "last": {
@@ -108,7 +113,7 @@
         "x": 30087,
         "y": 9302,
         "yaw": 86,
-        "hp": 78,
+        "hp": 74,
         "ammo": 27,
         "frags": 13,
         "doors": 1,
@@ -132,18 +137,18 @@
       2195
     ],
     "seconds": 34.726143,
-    "new_views": 603,
-    "view_rate": 17.364,
-    "picture_changes": 1311,
-    "scroll_changes": 752,
-    "picture_change_rate": 37.753,
+    "new_views": 584,
+    "view_rate": 16.817,
+    "picture_changes": 1322,
+    "scroll_changes": 778,
+    "picture_change_rate": 38.069,
     "frame_rate": 60.0988139
   },
   "sha256": {
     "replay.pad": "0d64dbd26656a715e0900f92d04d74effaea522921235325fa5a5e8e25655d70",
-    "Corridor.fm2": "3b3650d83400b36c311a509fea71def6651934cf73564a21c9143fed0f39b19a",
-    "trace.csv": "d05507275ab61cb6d2cba4f100c777ba265525e62200ffb809e7a11d58b74a4b",
-    "raw.rgb": "452cb63aa2d99316a649dfe2af63549a4fdc56948f149a2f14d94b47ef335f69",
-    "sound.s16": "231db3454989eee14da80ade3bf9a44978657cbc4b5ba7382aae4128d5ec588b"
+    "Corridor.fm2": "d56e24d5b7585480208a7e250313b6515f98dc3f69dc0f2f98785d05c5ceec05",
+    "trace.csv": "92e0025735d59a92c2121a0b46989351949e40cff39c4aacd24efecc33aaa6e1",
+    "raw.rgb": "1bb5b88957ab2a280fc650658d9f9cfea714d6250708ba56a0fb57b8b7d52be0",
+    "sound.s16": "097ed9b2edd532a942b5e4258ba2cd6a7b96731e6a7a2238338ed7ee43cae2a8"
   }
 }

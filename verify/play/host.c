@@ -170,6 +170,7 @@ EXPORT int reading(unsigned id) {
     case 7: return view[2] * 256 + view[3];
     case 8: return view[4];                     /* heading */
     case 9: return ram[0x5c] | ram[3] | ram[0xc6] | ram[0xf5];
+    case 10: return (int8_t)view[9];           /* vertical look */
     default: return -1;
     }
 }

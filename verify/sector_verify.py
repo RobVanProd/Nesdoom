@@ -293,7 +293,7 @@ def check(name, rows, region, pcm):
     play = rows[first:end]
     views = published(rows[93:end])
     assert views and views[0]["frame"] == first
-    for k in ("late", "missed", "fault", "bad", "line222"):
+    for k in ("late", "missed", "fault", "bad", "line218", "line222"):
         assert not any(r[k] for r in play), (k, name)
     assert max(r["maxsteps"] for r in play) < 32
     assert max(r["peak_oam"] for r in play) <= 8

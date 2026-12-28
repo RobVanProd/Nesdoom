@@ -1,6 +1,6 @@
 {
   "name": "Corridor-full.mp4",
-  "sha256": "6b226154a71197b953daaec8cc288bbad63713ae21bbabe1248cb42c86f309f4",
+  "sha256": "dd8cb1cfbadd7170dca4f6dc164569cb74f9356e4fb74608b0fbbcf7ec108e55",
   "seconds": 34.726143,
   "frame_rate": 60.098813990076245,
   "dimensions": [
@@ -9,9 +9,9 @@
   ],
   "frames_compared": 2087,
   "omitted_identical_samples": [],
-  "mean_rgb_error": 2.7169,
-  "worst_frame_mean_rgb_error": 4.104,
-  "audio_correlation": 0.998033,
+  "mean_rgb_error": 2.6878,
+  "worst_frame_mean_rgb_error": 4.276,
+  "audio_correlation": 0.998093,
   "intervals_from_source_refreshes": [
     [
       108,

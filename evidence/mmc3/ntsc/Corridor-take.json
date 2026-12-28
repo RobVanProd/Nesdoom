@@ -1,6 +1,6 @@
 {
   "name": "Corridor-take.mp4",
-  "sha256": "3c220f57b19f5ce5acc5ba5beee57c85b7fe5579100ba477b78c180ad503a1cc",
+  "sha256": "706e53ac6e3bf94ad88e3993832ada891b3270a8cfb3f38b8f5818837d0e348a",
   "seconds": 34.733333,
   "frame_rate": 30.0,
   "dimensions": [
@@ -9,9 +9,9 @@
   ],
   "frames_compared": 1042,
   "omitted_identical_samples": [],
-  "mean_rgb_error": 3.0194,
-  "worst_frame_mean_rgb_error": 5.039,
-  "audio_correlation": 0.99807,
+  "mean_rgb_error": 3.0521,
+  "worst_frame_mean_rgb_error": 4.271,
+  "audio_correlation": 0.998112,
   "intervals_from_source_refreshes": [
     [
       108,

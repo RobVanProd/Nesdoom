@@ -1,7 +1,7 @@
 {
   "frames_checked": 1653,
-  "rom_sha256": "784fbdeba5abdfae7b9e3afe836c7053a9096b358b16169521bcbbced5b5514f",
-  "fm2_sha256": "533e26a3cadc5ff591e858fcfa021abdea809e73283727ca6f3aede8fa37607e",
+  "rom_sha256": "73a4168e3f87ddea814abf03205ad7548405fc2b68a45ec16ba60bfd65c3a546",
+  "fm2_sha256": "294ce24a4f30ba9cc0a861a00650b8b9cc7b07ffef1a6c440b81169378bbcf84",
   "comparison": "page order, door and final game state",
   "state_matches": true,
   "final": {
@@ -19,7 +19,7 @@
     "blocks": 0,
     "late": 0,
     "missed": 0,
-    "pub": 554,
+    "pub": 536,
     "paused": 0,
     "busy": 0,
     "front": 160,

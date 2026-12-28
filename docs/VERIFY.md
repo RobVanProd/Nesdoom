@@ -54,9 +54,9 @@ The main [test suite](../verify/sector_verify.py) runs 11 input streams per regi
 | sound | Test the score, effects, silence and restored music against actual audio samples |
 | reset | Reset during play and return to the title |
 
-The harness checks page order, horizontal scroll, timing and traversal faults, input queue depth, at most eight sprites on any line and no sprite on line 222. It requires the full image to remain identical between flips when the scroll stays constant. On a pan it checks the field after compensating for the offset, masking the fixed weapon and sight. A separate [raw capture test](../verify/sector_capture.py) compares the overlapping RGB pixels directly. It also checks that both side masks stay opaque and the dashboard stays fixed.
+The harness checks page order, horizontal scroll, timing and traversal faults, input queue depth, at most eight sprites on any line and no sprite on line 218 just after the synchronization hit or on the earlier layout’s line 222. It requires the full image to remain identical between flips when the scroll stays constant. On a pan it checks the field after compensating for the offset, masking the fixed weapon and sight. A separate [raw capture test](../verify/sector_capture.py) compares the overlapping RGB pixels directly. It also checks that both side masks stay opaque and the dashboard stays fixed.
 
-No run reported an overrun. Each main replay reached the exit. The extended NTSC route ends with 83 HP on Nestopia and 81 on FCEUmm and Mesen. Emulators can differ in initial CPU/PPU phase and the timing of individual page flips. The tests compare outcomes across cores. Each core has its own palette.
+No run reported an overrun. Each main replay reached the exit. The main run finishes with 34 HP on NTSC and 32 on PAL across all three cores. The extended run ends with 81 HP in all six cases. Emulators can differ in initial CPU/PPU phase and the timing of individual page flips. The tests compare outcomes across cores. Each core has its own palette.
 
 The ROM uses an eight-direction mask to skip actors outside the field before the fine bearing calculation. `check_actor_bins` uses the assembled log and arctangent tables, checks 36,481 displacements against all 256 headings, and tests the possible differences between 32-sample bins. A close pickup must survive every direction. This tests the reject table separately from the routes.
 
@@ -84,16 +84,83 @@ python verify/one_button.py "$d/Nesdoom.nes" "$d/later" \
 
 The ROM has no movie reader. For a test independent of all included routes, boot the playable image without loading any movie. Pick a different path, aim away from a target or leave a door closed. The experiment establishes the behavior of this specific build. It cannot authenticate a recording of another program.
 
+### Choose a stair and a heading
+
+Choose the numbers **after** building. The [walk generator](../verify/stair_walk.py) uses only the Python standard library and the project’s controller tools. It writes a power-on FCEUX movie to `build/sectors/walks/`. The three arguments select the step, clockwise facing from east, and vertical look. The highest step at facing 0 looks back down the staircase. The look argument shifts the horizon in eight-pixel increments.
+
+```sh
+python verify/stair_walk.py build/sectors 7 0 -3
+```
+
+To test a walk exported by the [browser](../verify/play/README.md#pick-a-view-after-building-the-game), save it at **Walk paused** before taking control. Substitute its path for `saved.fm2`. Both planners must have produced identical button presses. The browser and Python versions create different movie identifiers.
+
+```sh
+python verify/stair_walk.py build/sectors 7 0 -3 \
+  build/tools/nestopia build/tools/fceumm build/tools/mesen --saved saved.fm2
+python verify/fm2.py build/sectors/Nesdoom.nes build/sectors/walks/step7-yaw0-look-3.fm2 \
+  --check fceux --trace build/sectors/walks/step7-yaw0-look-3-0.csv
+```
+
+The script uses the displayed page to check X, Y, sector, eye, facing and look over the final eight refreshes on each native core. It also checks scrolling, blocked moves, timing flags, queue depth and sprite limits. For PAL use `build/sectors-pal` and omit the NTSC browser movie.
+
+| Step | Facing | Look | Inputs | Sector | Eye |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 649 | 24 | 32 |
+| 1 | 63 | +10 | 642 | 42 | 48 |
+| 2 | 255 | −10 | 710 | 43 | 64 |
+| 3 | 192 | −4 | 631 | 25 | 80 |
+| 4 | 37 | −3 | 662 | 26 | 96 |
+| 5 | 131 | +1 | 572 | 27 | 112 |
+| 6 | 218 | −7 | 693 | 36 | 128 |
+| 7 | 0 | −3 | 731 | 35 | 144 |
+
+All eight selections matched across the three native emulators in [NTSC](../evidence/mmc3/ntsc/walks.json) and [PAL](../evidence/mmc3/pal/walks.json). FCEUX 2.6.5 with New PPU also replayed each saved browser walk. The [NTSC record](../evidence/mmc3/ntsc/walks.json) includes its final readings. The last step was tried at normal speed and in fast-forward with identical controller bytes. These are eight test cases. Some angles put a wall or the floor right in front of the viewer.
+
+### Change one floor byte
+
+The [floor experiment](../verify/stair_byte.py) keeps the controller samples identical and changes just one byte of map data in two **separate test copies**. It reads `sectorFloor` from the build’s symbol constants. The table lives at CPU address `$A600` in PRG bank 5, which maps at `$A000`. The byte for sector 27 is at file offset `16 + 5 × 8192 + ($A600 − $A000) + 27 = $A62B` including the header. The code in [fresh](../src/portals/world.inc) loads this table when starting the level.
+
+Run the following after building the game and native cores. Omit `--video` if only the reports and controller files are needed.
+
+```sh
+python verify/stair_byte.py build/sectors build/stair-byte \
+  build/tools/nestopia build/tools/fceumm build/tools/mesen --video
+python verify/stair_byte.py build/sectors-pal build/stair-byte-pal \
+  build/tools/nestopia build/tools/fceumm build/tools/mesen
+cmp -l build/stair-byte/rise16/Nesdoom.nes build/stair-byte/rise32/Nesdoom.nes
+cmp build/stair-byte/rise16/walk-0.pad build/stair-byte/rise32/walk-0.pad
+```
+
+The first comparison returns status 1 with the single difference `42540 51 53`. The offset is one-based decimal. The values are octal. The second comparison succeeds silently. Different ROMs need different FM2 header checksums, even with the same input bytes.
+
+The floor encoding is `(value − 32) × 8`. The fourth stair stays at +56. The controller starts with the 565 samples from step 5, facing 128, look 0. After 91 idle samples, A fires once on sample 657. Another 244 idle samples bring the total to 901. All three mounted images use exactly the same CPU code and CHR data.
+
+| Byte | Fifth floor | Rise | Final sector | Feet | Eye | Blocked moves | Shots | Kills |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original `0x29` | 72 | 16 | 27 | 72 | 112 | 0 | 1 | 1 |
+| Test A `0x2A` | 80 | 24 | 27 | 80 | 120 | 0 | 1 | 1 |
+| Test B `0x2B` | 88 | 32 | 26 | 56 | 96 | 2 | 1 | 0 |
+
+The CPU’s climb limit is 24. In the first two runs the same guards stand at +104. Increasing the eye from +112 to +120 moves them down in the picture. At input 565 the [RGB check](../verify/stair_film.py) finds 709 green playfield pixels in each run, starting on rows 76 and 80 respectively. After shifting by four rows the masks match outside the fixed sight. In the third run the camera remains below the fifth tread and no green guard pixels appear. The test checks the counters, the visible page and the original emulator pixels separately.
+
+The [NTSC](../evidence/mmc3/ntsc/stair-byte.json) and [PAL](../evidence/mmc3/pal/stair-byte.json) logs contain all three cartridge hashes, the changed byte offset and the results on Nestopia, FCEUmm and Mesen. The separate FCEUX 2.6.5 checks are [NTSC](../evidence/mmc3/ntsc/stair-fceux.json) and [PAL](../evidence/mmc3/pal/stair-fceux.json). To repeat those with New PPU, pair each movie with the image in its own folder.
+
+```sh
+for d in build/stair-byte/rise* build/stair-byte-pal/rise*; do
+  python verify/fm2.py "$d/Nesdoom.nes" "$d/Walk.fm2" --check fceux --trace "$d/walk-0.csv"
+done
+```
+
 ### Dense sight lines
 
 A separate [controller route](../verify/overlook.py) walks past the armor to two positions looking back across the staircase. It repeats turns with varying arcs at three tilt settings. A fixed-length turn can keep sampling the same few headings at the page cadence. The test checks actual heading variation and keeps the eyes and feet fixed in each sweep.
 
 | Nestopia | Average during the repeated turns | Longest gap | Peak backlog |
 | --- | ---: | ---: | ---: |
-| [NTSC](../evidence/mmc3/ntsc/overlook.json) | 8.883 views/s | 8 refreshes | 8 polls |
-| [PAL](../evidence/mmc3/pal/overlook.json) | 8.208 views/s | 7 refreshes | 7 polls |
+| [NTSC](../evidence/mmc3/ntsc/overlook.json) | 8.472 views/s | 9 refreshes | 9 polls |
+| [PAL](../evidence/mmc3/pal/overlook.json) | 8.007 views/s | 8 refreshes | 8 polls |
 
-The 17.528 views/s in the main NTSC recording is a route average. It counts the intervals beginning on an active gameplay page, excluding the map and exit screen. The stress test illustrates why a single guaranteed rate would be misleading. Slow projection holds the last complete page while inputs accumulate.
+The 16.929 views/s in the main NTSC recording is a route average. It counts the intervals beginning on an active gameplay page, excluding the map and exit screen. The stress test illustrates why a single guaranteed rate would be misleading. Slow projection holds the last complete page while inputs accumulate.
 
 ## Timing
 
@@ -101,10 +168,10 @@ The [observer patch](../verify/nestopia-cycle-observer.patch) logs stores to the
 
 | System | Conservative frame boundary | Last pre-vblank marker | Remaining | PPU deadline after vblank | Last PPU marker | Remaining |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [NTSC](../evidence/mmc3/ntsc/timing.json) | 29,780 | 29,623 | 157 | 2,273 | 2,200 | 73 |
-| [PAL](../evidence/mmc3/pal/timing.json) | 33,247 | 33,121 | 126 | 2,557 | 2,309 | 248 |
+| [NTSC](../evidence/mmc3/ntsc/timing.json) | 29,780 | 29,597 | 183 | 2,273 | 2,133 | 140 |
+| [PAL](../evidence/mmc3/pal/timing.json) | 33,247 | 33,092 | 155 | 2,557 | 2,274 | 283 |
 
-All entries are CPU cycles. The table takes maxima over six routes per region. PAL uses only the first 24 lines of its longer vblank to leave room for hardware OAM refresh. The additional dense view left 75 cycles on NTSC and 250 on PAL. These are the measured margins to the final PPU access marker. They do not include an allowance for changes to the transfer code. The observer does not establish a worst-case guarantee for every possible input or board revision.
+All entries are CPU cycles. The table takes maxima over six routes per region. PAL uses only the first 24 lines of its longer vblank to leave room for hardware OAM refresh. The additional dense view left 142 cycles on NTSC and 284 on PAL. These are the measured margins to the final PPU access marker. They do not include an allowance for changes to the transfer code. The observer does not establish a worst-case guarantee for every possible input or board revision.
 
 ## Map coverage and CPU probes
 
@@ -115,7 +182,7 @@ OMP_NUM_THREADS=2 build/tools/sector_poses build/sectors/Nesdoom.nes build/secto
 ```
 
 * [portal_check.c](../verify/portal_check.c) reads the ROM tables and tests the horizontal traversal on the host with the doors open. It covers 64,465 valid sample centers × 256 headings, 16,503,040 poses in all. All [528,097,280 strips terminated](../evidence/mmc3/ntsc/portal-check.txt). Peak counts were 142 piece visits, 121 spans and 15 pending intervals. This test checks connectivity and bounds. It omits vertical pixels and PPU timing.
-* [sector_poses.c](../verify/sector_poses.c) executes the actual 6502 code with the chips CPU core, without interrupts, input or a PPU. It deliberately sets up synthetic camera states. The arguments are position stride, heading stride and a flag for a second buffer fill. The [recorded run](../evidence/mmc3/ntsc/poses.txt) covers all valid centers, 16 offset headings per center and two door and mover configurations, varying tilt. Each of 2,062,880 poses ran twice with opposite initial tile bytes. The probe checks all 704 tile writes, that the queued view is untouched, that the output is independent of the starting fill, and the sprite limit. This took tens of minutes here. Use `16 32 1` for a quick sample.
+* [sector_poses.c](../verify/sector_poses.c) executes the actual 6502 code with the chips CPU core, without interrupts, input or a PPU. It deliberately sets up synthetic camera states. The arguments are position stride, heading stride and a flag for a second buffer fill. The [recorded run](../evidence/mmc3/ntsc/poses.txt) covers all valid centers, 16 offset headings per center and two door and mover configurations, varying tilt. Each of 2,062,880 poses ran twice with opposite initial tile bytes. The probe checks all 800 tile writes, that the queued view is untouched, that the output is independent of the starting fill, and the sprite limit. The mean was 86,403 CPU cycles per synthetic view. The slowest sample took 234,137 cycles near the stairwell. These figures exclude interrupts and PPU transfers. Use the controller runs for observed gameplay rates. Use `16 32 1` for a quick sample.
 
 The [TV diagnostic](BOARD.md) adds its own compressed input and checks to unused ROM space. The [test harness](../verify/testcart.py) confirms that the diagnostic redirects the controller call while keeping the existing renderer intact. On all three cores in [NTSC](../evidence/mmc3/ntsc/testcart.json) and [PAL](../evidence/mmc3/pal/testcart.json) the screen showed PASS. Intentionally ending the input stream immediately produced FAIL.
 

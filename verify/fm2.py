@@ -128,7 +128,8 @@ def check_movie(executable, rom, movie, full=False, source=None):
         assert all(r["pub"] == i for i, r in enumerate(views, 1))
         assert min(b["frame"] - a["frame"] for a, b in zip(views, views[1:])) >= 2
         if source:
-            for k in "show_x show_y show_yaw show_sector show_feet show_eye door_1".split():
+            visible = "show_x show_y show_yaw show_sector show_feet show_eye show_pitch door_1"
+            for k in visible.split():
                 assert rows[-1][k] == int(reference[-1][k]), k
             assert values(views, "door_1")[0] == 0
         else:

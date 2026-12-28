@@ -36,7 +36,7 @@ roofReverse:
 roofAlong:
  drawPosts 1, roofRight, roofLeft
 
-roofAddress: .repeat 168,I
+roofAddress: .repeat 184,I
  .byte 255-I/8
 .endrepeat
 .include "roof-tables.inc"

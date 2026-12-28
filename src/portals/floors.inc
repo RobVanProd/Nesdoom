@@ -19,7 +19,7 @@ deckHeight = mass
 deckRoof = lightStep
 
 projectDeck:
- lda #11
+ lda #13
  sec
  sbc pitch
  cmp #2
@@ -47,7 +47,7 @@ selectRoof:
  sta deckLimit
  lda pitch
  clc
- adc #11
+ adc #12
  cmp #5
  bcc @hidden
  sta deckRows
@@ -80,7 +80,7 @@ gridLines:
  sta deckBound
  lda pitch
  clc
- adc #11
+ adc #12
  ora paintOffset
  sta deckRow
  cpy #5

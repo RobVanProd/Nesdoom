@@ -1,8 +1,22 @@
 # What the recording shows
 
-The main recording starts at power-on and runs through the exit in 7,727 NTSC refreshes. Nestopia 2.0.0 (libretro revision f7f5868) supplies both the 256 × 240 picture and 48 kHz stereo audio. The tested image is the ordinary playable mapper 4 ROM, SHA-256 beginning `7fb9dc47adf4`. The [cartridge settings](BOARD.md) appear in the introduction.
+The main recording starts at power-on and runs through the exit in 7,727 NTSC refreshes. Nestopia 2.0.0 (libretro revision f7f5868) supplies both the 256 × 240 picture and 48 kHz stereo audio. The tested image is the ordinary playable mapper 4 ROM, SHA-256 beginning `a69c56534ea8`. The [cartridge settings](BOARD.md) appear in the introduction.
 
-The video on the left is a 4× nearest-neighbor enlargement of the emulator output. The game window includes the weapon, face, counters, automap and text. The panel on the right and the border labels are **added when preparing the recording**. The console does not draw those diagrams. No other renderer adds content to the game window. The sound is the ROM's own APU output.
+The video on the left is a 4× nearest-neighbor enlargement of the emulator output. The game window includes the weapon, action cue, counters, automap and text. The panel on the right and the border labels are **added when preparing the recording**. The console does not draw those diagrams. No other renderer adds content to the game window. The sound is the ROM's own APU output.
+
+## One-minute demonstration
+
+The [one-minute cut](../verify/minute.py) combines uninterrupted stretches of three controller tests into a 1080 × 1350 portrait video. It runs at normal speed. The introduction and end come from different points in the level. The 16.9 views/s at the end is the active average of the complete height route. The underlying captures use a single NTSC ROM. The strip at the bottom shows elapsed edit time.
+
+| Time | Footage | What to compare |
+| --- | --- | --- |
+| 0:00–0:04 | Corridor, from refresh 1,718 | CPU, RAM, cartridge and emulator configuration |
+| 0:04–0:18.5 | Two power-on door runs, from refresh 789 | Watch input 1,155 at about 0:10. Both fire at about 0:14. The door gap, collision count and kills differ. |
+| 0:18.5–0:45 | Main run, from refresh 501 | Seven steps, guards above and below, the upper landing, downward look and descent |
+| 0:45–0:55.5 | Main run, from refresh 5,478 | Trigger, board and ride the lift. Watch the guard as the eye moves from −8 to +144. |
+| 0:55.5–1:00 | Main run, from refresh 7,447 | Use the exit and check the result |
+
+The editor selects one real emulator refresh at the center of each 30 Hz output interval. Both door windows are synchronized by refresh, with the audio from the right. Native APU samples have 16 ms fades at the cuts. The captions, statistics and timeline sit outside the original game windows. The [validation log](../evidence/mmc3/ntsc/Nesdoom-60s.json) covers all 1,800 frames, including both windows for the 435 split-screen frames. The recording illustrates the experiment. The source and free-play test are the way to check how the game works.
 
 ## Scene guide
 
@@ -24,7 +38,7 @@ Times are approximate, in minutes and seconds. The two columns show the same act
 | 0:51 | 1:48 | Look down over the ledge, walk off and fall to the lower floor |
 | 0:55 | 2:04 | Use the exit switch. The run ends with 19 kills and four open doors |
 
-The highlights take six half-open ranges of source refreshes. They are `[0,364)`, `[493,2100)`, `[2962,3268)`, `[5400,6160)`, `[6470,6740)` and `[7440,7727)`. The climb, combat, turn and descent are one continuous shot. The lift approach and ride are another. To go from 60.0988 to 60 Hz the edit drops six repeated pictures, each close to an ideal resampling point. Refreshes 305, 1040, 1647, 3119, 5853 and 7501 each matched the preceding refresh in all pixels, controller state and page counter. A pan can change a picture even when its page number is the same. It uses 16 ms audio fades at joins. There is no motion interpolation or speed-up.
+The highlights take six half-open ranges of source refreshes. They are `[0,364)`, `[493,2100)`, `[2962,3268)`, `[5400,6160)`, `[6470,6740)` and `[7440,7727)`. The climb, combat, turn and descent are one continuous shot. The lift approach and ride are another. To go from 60.0988 to 60 Hz the edit drops six repeated pictures, each close to an ideal resampling point. Refreshes 302, 1041, 1650, 3119, 5856 and 7502 each matched the preceding refresh in all pixels, controller state and page counter. A pan can change a picture even when its page number is the same. It uses 16 ms audio fades at joins. There is no motion interpolation or speed-up.
 
 ## The fixed viewpoint test
 
@@ -32,11 +46,11 @@ The most useful comparison is near the end of the lift ride. [views.csv](../evid
 
 | Refresh | X | Y | Heading | Tilt | Lift | Feet | Eye |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5928 | 34700 | 14540 | 128 | −3 | −48 | −48 | −8 |
+| 5927 | 34700 | 14540 | 128 | −3 | −48 | −48 | −8 |
 | 5949 | 34700 | 14540 | 128 | −3 | 0 | 0 | +40 |
-| 6002 | 34700 | 14540 | 128 | −3 | +104 | +104 | +144 |
+| 6000 | 34700 | 14540 | 128 | −3 | +104 | +104 | +144 |
 
-[sector_capture.py](../verify/sector_capture.py) measures features in the original pixels before adding any labels. The first green row of the stationary soldier opposite the lift moves from row 73 to row 121 as the lift goes from −48 to +40. The lip then hides him. During the first door opening the lowest stripe moves from row 159 to 55 while the player stands still. A separate [movement test](VERIFY.md#controller-tests) pushes through the doorway before the animation finishes.
+[sector_capture.py](../verify/sector_capture.py) measures features in the original pixels before adding any labels. The first green row of the stationary soldier opposite the lift moves from row 73 to row 141 as the lift goes from −48 to +80. The lip then hides him. During the first door opening the lowest stripe moves from row 159 to 55 while the player stands still. A separate [movement test](VERIFY.md#controller-tests) pushes through the doorway before the animation finishes.
 
 A second route runs continuously for 10,359 refreshes and clears all 29 enemies. It includes a different combat path. Its [capture log](../evidence/mmc3/ntsc/full-capture.json) is separate from the main recording.
 
@@ -44,7 +58,7 @@ A second route runs continuously for 10,359 refreshes and clears all 29 enemies.
 
 The frame rate of the MP4 is a delivery setting. A new **view** is a completed projection and page flip. A **picture change** means the original RGB playfield changed between successive emulator refreshes. Some projections reproduce the same pixels. A horizontal pan can change the display on an unchanged page. These counts overlap.
 
-The main capture has 2,284 page flips from power-on to the exit. Its [log](../evidence/mmc3/ntsc/capture.json) measures 2,141 active gameplay views across 7,341 refresh intervals. For this part of the run, there were 3,267 playfield changes, 1,499 of them on a page that stayed current. That gives 17.528 completed views/s and 26.746 picture changes/s at the source refresh rate. Neither metric is a guaranteed minimum.
+The main capture has 2,210 page flips from power-on to the exit. Its [log](../evidence/mmc3/ntsc/capture.json) measures 2,067 active gameplay views across 7,338 refresh intervals. For this part of the run, there were 3,278 playfield changes, 1,553 of them on a page that stayed current. That gives 16.929 completed views/s and 26.847 picture changes/s at the source refresh rate. Neither metric is a guaranteed minimum.
 
 ## Rebuild the films
 
@@ -75,7 +89,13 @@ python verify/one_button.py build/sectors/Nesdoom.nes build/sectors/choice \
 python verify/button_film.py build/sectors/choice build/One-button.mp4
 ```
 
-[Corridor](../verify/corridor.py) plans a route before boot, then sends 2,254 controller samples to the emulators. The first core also captures RGB and stereo audio. One continuous excerpt covers refreshes `[108,2195)`, from the foyer through the computer room to the waste pool. The final shot is at a ledge 120 units above the player. The NTSC [capture report](../evidence/mmc3/ntsc/Corridor.json) lists 603 new views and 1,311 changes to playfield pixels, including 752 panning changes. The two H.264 files share the same route and audio. The 30 Hz version samples real refreshes for mobile playback.
+The [one-byte experiment](VERIFY.md#change-one-floor-byte) is a separate 15-second film. Its left window uses the original game. The middle and right windows each use a test copy with a change to the same floor byte. All 901 controller samples match from power-on, including one shot on input 657 at about 10.9 seconds. The sound comes from the original. Each of the 450 output frames selects the center refresh of a 30 Hz sample interval. The still uses input 565. After the floor experiment with `--video`, run
+
+```sh
+python verify/stair_film.py build/stair-byte build/One-byte.mp4
+```
+
+[Corridor](../verify/corridor.py) plans a route before boot, then sends 2,254 controller samples to the emulators. The first core also captures RGB and stereo audio. One continuous excerpt covers refreshes `[108,2195)`, from the foyer through the computer room to the waste pool. The final shot is at a ledge 120 units above the player. The NTSC [capture report](../evidence/mmc3/ntsc/Corridor.json) lists 584 new views and 1,322 changes to playfield pixels, including 778 panning changes. The two H.264 files share the same route and audio. The 30 Hz version samples real refreshes for mobile playback.
 
 ```sh
 python verify/corridor.py build/sectors build/corridor \
@@ -83,11 +103,17 @@ python verify/corridor.py build/sectors build/corridor \
 cmp build/corridor/Corridor.fm2 replays/Corridor-NTSC.fm2
 ```
 
-For the side-by-side comparison, build the [previous MMC3 release](https://github.com/Robvanprod/nesdoom/tree/1804fcde0418894a5a5756eb5ef4edd0b6eeb8d6) separately using the same WAD. This example assumes an absolute WAD path and an available copy of that commit. Both sides use the same power-on controller samples and are aligned by refresh. Their cameras can be a few polls apart because they finish rendering at different times. The sound comes from the right.
+To recreate the one-minute demonstration, first capture the main route, both door outcomes with `--video`, and the corridor as above. The script uses the raw files, so it does not re-encode a previous MP4. It compares the recovered game pixels to each corresponding refresh and checks the soundtrack. To verify an existing encode, append `--check-only`.
+
+```sh
+python verify/minute.py build/video build/sectors/choice build/corridor build/Nesdoom-60s.mp4
+```
+
+For the side-by-side comparison, build the [earlier fidelity build](https://github.com/Robvanprod/nesdoom/tree/c51b1963cb24932466ca7585f9ed4706ebdc2dda) separately using the same WAD. This example assumes an absolute WAD path and an available copy of that commit. Both sides use the same power-on controller samples and are aligned by refresh. Their cameras can be a few polls apart because they finish rendering at different times. The sound comes from the right.
 
 ```sh
 mkdir -p build/original
-git archive 1804fcde0418894a5a5756eb5ef4edd0b6eeb8d6 | tar -x -C build/original
+git archive c51b1963cb24932466ca7585f9ed4706ebdc2dda | tar -x -C build/original
 make -C build/original WAD="$WAD"
 python verify/compare_views.py build/original/build/Nesdoom.nes build/tools/nestopia build/corridor
 ```
@@ -105,7 +131,9 @@ The check decodes every frame, crops the game window, averages each 4 × 4 block
 
 | Recording | Size | Duration | Frames compared | Report |
 | --- | --- | ---: | ---: | --- |
+| One minute | 1080 × 1350 | 60.000 s | 1,800 frames, 2,235 windows | [Nesdoom-60s](../evidence/mmc3/ntsc/Nesdoom-60s.json) |
 | One button, two runs | 1152 × 864 | 15.433 s | 463 per side | [One-button](../evidence/mmc3/ntsc/One-button-film.json) |
+| One byte, three runs | 1728 × 972 | 15.000 s | 450 per window | [One-byte](../evidence/mmc3/ntsc/One-byte.json) |
 | Corridor, mobile | 768 × 720 | 34.733 s | 1,042 | [Corridor-take](../evidence/mmc3/ntsc/Corridor-take.json) |
 | Corridor, every refresh | 1024 × 960 | 34.726 s | 2,087 | [Corridor-full](../evidence/mmc3/ntsc/Corridor-full.json) |
 | Same input, two versions | 1152 × 864 | 34.733 s | 1,042 per side | [Before-and-after](../evidence/mmc3/ntsc/Before-and-after.json) |

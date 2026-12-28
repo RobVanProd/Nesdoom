@@ -29,7 +29,7 @@ def project(angle, distance):
     stops = [floor((origin + x * delta) * scale + 0.5) * (2 // scale) for x in range(33)]
     out = []
     for p, q in zip(stops, stops[1:]):
-        if not 0 <= p < (64 if vertical else 42):
+        if not 0 <= p < (64 if vertical else 46):
             out.append(255)
             continue
         if p == q:
@@ -73,7 +73,7 @@ def grid(a, b, carpet):
             if angle >= 92:
                 continue
             if angle and d <= 10 * sin(angle * pi / 128):
-                nearest = next((i for i, t in enumerate(run[:21]) if t != 255), 255)
+                nearest = next((i for i, t in enumerate(run[:23]) if t != 255), 255)
             else:
                 nearest = min(run) // 8
             first.append(nearest)
@@ -98,8 +98,8 @@ def grid(a, b, carpet):
             else:
                 # Upper bits select a row. Include them in the lookup
                 # to avoid unpacking the three low bits at every column.
-                b.grid["edgeRow" + name] = ids * 21
-                b.grid["edgeBack" + name] = [ids[k] for k in (0, 1, 3, 2, 5, 4, 7, 6)] * 21
+                b.grid["edgeRow" + name] = ids * 23
+                b.grid["edgeBack" + name] = [ids[k] for k in (0, 1, 3, 2, 5, 4, 7, 6)] * 23
     wall = b.grid["edgeRowSteel"][:8]
     wall.append(a.tile(["11111111"] * 7 + ["01010101"]))
     post = posts["Steel"]
@@ -110,8 +110,8 @@ def grid(a, b, carpet):
     b.roof = {
         "roofBank": b.grid["deckBank"],
         "roofVertical": b.grid["verticalLimit"],
-        "roofBeam": [wall[i] for i in (8, 1, 5, 4, 3, 2, 7, 6)] * 21,
-        "roofBack": [wall[i] for i in (8, 1, 4, 5, 2, 3, 6, 7)] * 21,
+        "roofBeam": [wall[i] for i in (8, 1, 5, 4, 3, 2, 7, 6)] * 23,
+        "roofBack": [wall[i] for i in (8, 1, 4, 5, 2, 3, 6, 7)] * 23,
         "roofRight": [post[i] for i in (0, 1, 3, 2, 5, 4, 7, 6)] * 32,
         "roofLeft": [post[i] for i in (8, 1, 4, 5, 2, 3, 6, 7)] * 32,
     }

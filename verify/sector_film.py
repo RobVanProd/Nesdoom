@@ -242,7 +242,7 @@ def shell(kind, title, body, short):
     d.line((44, 970, 755, 970), RIM, 2)
     label(d, 44, 808, "PORT 1", GRAY, size=20)
     label(d, 755, 808, "INPUT REPLAY", GRAY, "rt", 20)
-    txt(d, 44, 1008, "github.com/Robvanprod/nesdoom/tree/fidelity", 19, "label", GRAY, limit=504)
+    txt(d, 44, 1008, "github.com/Robvanprod/nesdoom/tree/compact-hud", 18, "label", GRAY, limit=504)
     return card
 
 
@@ -696,7 +696,7 @@ class Film:
                 third = ("LANDING", "−48", GOLD)
         elif kind == "grid":
             zoom(d, p, self.picture(i))
-            third = ("VIEW", "32 × 22", GOLD)
+            third = ("VIEW", "32 × 25", GOLD)
         elif kind == "end":
             finish(d, self.stats, r)
             third = ("HITS", r["show_frags"], GOLD)

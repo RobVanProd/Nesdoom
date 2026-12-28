@@ -1,20 +1,21 @@
 {
   "refreshes": 7727,
-  "completed_views": 2284,
-  "fine_scroll_steps": 1499,
+  "completed_views": 2210,
+  "fine_scroll_steps": 1553,
   "first_view": 99,
-  "view_rate": 17.989,
+  "view_rate": 17.406,
   "gap_histogram": {
-    "2": 508,
-    "3": 906,
-    "4": 556,
-    "5": 222,
-    "6": 78,
-    "7": 13
+    "2": 404,
+    "3": 881,
+    "4": 571,
+    "5": 245,
+    "6": 90,
+    "7": 17,
+    "8": 1
   },
-  "pixel_changes": 1790,
+  "pixel_changes": 1737,
   "sprite_peak": 8,
-  "input_backlog": 7,
+  "input_backlog": 8,
   "last": {
     "mode": 2,
     "x": 29900,
@@ -35,8 +36,8 @@
     "fault": 0,
     "bad": 0
   },
-  "mob_steps": 153,
-  "reused_spans": 714,
+  "mob_steps": 159,
+  "reused_spans": 684,
   "stairs": {
     "floor_units": [
       -8,
@@ -59,28 +60,28 @@
       144
     ],
     "ascent_frames": [
-      471,
-      689,
-      711,
+      472,
+      692,
+      710,
       727,
-      1186,
-      1205,
-      1331,
-      1351
+      1187,
+      1202,
+      1330,
+      1352
     ],
     "descent_frames": [
       1899,
       1921,
       1941,
-      1960,
-      1981,
-      1999,
-      2021,
-      2108
+      1961,
+      1979,
+      2002,
+      2020,
+      2109
     ],
     "look_down": [
-      1825,
-      1880
+      1827,
+      1884
     ],
     "below": {
       "enemy_floor": -8,
@@ -89,8 +90,8 @@
         4,
         5
       ],
-      "first_visible": 822,
-      "views": 34
+      "first_visible": 808,
+      "views": 41
     },
     "above": {
       "enemy_floor": 104,
@@ -99,7 +100,7 @@
         3,
         15
       ],
-      "first_visible": 1205,
+      "first_visible": 1202,
       "views": 29
     }
   },
@@ -107,7 +108,7 @@
     "door_1": {
       "intermediate": [
         3090,
-        3137
+        3134
       ],
       "heights": [
         0,
@@ -125,7 +126,7 @@
     "door_2": {
       "intermediate": [
         5142,
-        5187
+        5186
       ],
       "heights": [
         -24,
@@ -142,7 +143,7 @@
     },
     "door_3": {
       "intermediate": [
-        5322,
+        5324,
         5366
       ],
       "heights": [
@@ -161,7 +162,7 @@
     "door_4": {
       "intermediate": [
         7291,
-        7335
+        7334
       ],
       "heights": [
         -24,
@@ -178,15 +179,14 @@
     },
     "lowering_wall": [
       96,
-      88,
-      72,
-      56,
-      40,
+      80,
+      64,
+      48,
       32,
-      16,
-      0,
+      24,
+      8,
+      -8,
       -16,
-      -24,
       -32,
       -40
     ],
@@ -215,8 +215,8 @@
         104
       ],
       "stationary": [
-        5928,
-        6002
+        5927,
+        6000
       ],
       "camera": {
         "show_x": 34700,
@@ -248,7 +248,7 @@
       ]
     }
   },
-  "map_views": 44,
+  "map_views": 45,
   "rgb_measurements": {
     "door_last_stripe_row_by_ceiling": {
       "0": 159,
@@ -274,21 +274,31 @@
       "16": 109,
       "24": 113,
       "32": 117,
-      "40": 121
+      "40": 121,
+      "48": 125,
+      "56": 129,
+      "64": 133,
+      "72": 137,
+      "80": 141
     }
   },
-  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
   "region": "NTSC",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "fe5eb95cdce77135e022f26d3a1b0fa9c40b335fb17ed9fcbbdc4a9503b009e0",
-  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
+  "prg_sha256": "453cb4486f96e396e7a224ac2b5209f5d9d38207f39c2502de2431f692de9e84",
+  "chr_sha256": "65fd2c1e27b17d3d53d1110aba68e3be4f2b36d706718d24f7d25fe545a1e849",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
   "sprite_zero_hit_xy": [
     80,
-    221
+    217
   ],
   "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz",
   "fps": 60.0988139,
@@ -298,19 +308,19 @@
     240
   ],
   "audio_peak": [
-    -16263,
-    21229
+    -14746,
+    22870
   ],
-  "play_views": 2141,
-  "play_refreshes": 7341,
-  "play_picture_changes": 3267,
-  "play_scroll_changes": 1499,
-  "play_picture_change_rate": 26.746,
-  "play_view_rate": 17.528,
+  "play_views": 2067,
+  "play_refreshes": 7338,
+  "play_picture_changes": 3278,
+  "play_scroll_changes": 1553,
+  "play_picture_change_rate": 26.847,
+  "play_view_rate": 16.929,
   "sha256": {
     "replay.pad": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9",
-    "trace.csv": "a5faeacdd2cdf94dd27f23f9d8c6a7c5a0dcdf44f60b30ade3df976b3b03f739",
-    "raw.rgb": "9cc7f2168b3d17f8ced15c364b7e93b83facbc9c1b83be7cf32a055a6d8cf5d4",
-    "sound.s16": "018f66125a2b92b5504e1345b7e5ff157624e26541ced1367f330b5e058b3cb6"
+    "trace.csv": "8d7dce73f390d479506bb2eb72e8d78f4291cc3f71c679da286cd8629a71bb88",
+    "raw.rgb": "3d7f9b7d6a6709ce28b15699a6e509eb772156e92e5705cba91d566b003c0c7f",
+    "sound.s16": "68c3ab236f20cdfeebd3960d9e2fffc870decaaba8989fb31fed09854a2cc1e1"
   }
 }

@@ -55,10 +55,10 @@
 <path d="M584.0 198.0L956.0 198.0" stroke="#33434d" stroke-width="1"/>
 <text x="570.0" y="205.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">72</text>
 <text x="584.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="start">Use door</text>
-<text x="956.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.18 s</text>
+<text x="956.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.16 s</text>
 <path d="M584.0 241.8L956.0 241.8" stroke="#ff8c74" stroke-width="3" stroke-dasharray="8 5"/>
 <text x="590.0" y="230.8" font-size="21" fill="#ff8c74" font-weight="700" text-anchor="start">56 to pass</text>
-<path d="M584.0 395.0H594.5V395.0H615.4V373.1H631.2V373.1H652.1V351.2H667.8V351.2H688.8V329.3H709.7V307.4H725.5V307.4H746.4V285.6H762.1V285.6H783.1V263.7H804.1V241.8H825.0V241.8H846.0V219.9H861.7V219.9H882.6V198.0H903.6V198.0H919.3V198.0H940.3V198.0H956.0V198.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
+<path d="M584.0 395.0H599.9V395.0H621.2V373.1H637.1V373.1H658.4V351.2H674.3V351.2H695.6V329.3H716.9V307.4H732.8V307.4H754.1V285.6H770.0V285.6H791.3V263.7H812.5V241.8H833.8V241.8H855.0V219.9H876.3V198.0H897.5V198.0H918.8V198.0H934.7V198.0H956.0V198.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="584.0" cy="395.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
 <circle cx="956.0" cy="198.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
 <rect x="1004" y="77" width="474" height="399" rx="10" fill="#151e24"/>
@@ -75,11 +75,11 @@
 <path d="M1075.0 198.0L1447.0 198.0" stroke="#33434d" stroke-width="1"/>
 <text x="1061.0" y="205.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">144</text>
 <text x="1075.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="start">Bottom</text>
-<text x="1447.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.23 s</text>
-<path d="M1075.0 395.0H1090.1V386.8H1105.2V378.6H1120.2V370.4H1135.3V370.4H1150.4V362.2H1165.5V354.0H1180.6V345.8H1195.6V345.8H1210.7V337.5H1225.8V329.3H1240.9V321.1H1256.0V321.1H1271.1V312.9H1286.1V304.7H1301.2V296.5H1316.3V296.5H1336.4V288.3H1351.5V280.1H1366.6V271.9H1381.6V271.9H1396.7V263.7H1406.8V255.5H1421.9V247.2H1436.9V247.2H1447.0V239.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
+<text x="1447.0" y="445.0" font-size="20" fill="#b4c3ce" font-weight="400" text-anchor="end">1.21 s</text>
+<path d="M1075.0 395.0H1090.3V386.8H1105.6V378.6H1120.9V378.6H1141.2V370.4H1156.5V362.2H1171.8V354.0H1187.1V345.8H1207.5V345.8H1222.8V337.5H1238.1V329.3H1253.4V321.1H1273.7V312.9H1289.0V312.9H1304.3V304.7H1319.6V296.5H1340.0V288.3H1355.3V280.1H1370.6V271.9H1390.9V271.9H1406.2V263.7H1421.5V255.5H1436.8V247.2H1447.0V239.0" fill="none" stroke="#ffb849" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="1075.0" cy="395.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
 <circle cx="1447.0" cy="239.0" r="4.5" fill="#ffb849" stroke="#151e24" stroke-width="1.5"/>
-<path d="M1075.0 354.0H1090.1V345.8H1105.2V337.5H1120.2V329.3H1135.3V329.3H1150.4V321.1H1165.5V312.9H1180.6V304.7H1195.6V304.7H1210.7V296.5H1225.8V288.3H1240.9V280.1H1256.0V280.1H1271.1V271.9H1286.1V263.7H1301.2V255.5H1316.3V255.5H1336.4V247.2H1351.5V239.0H1366.6V230.8H1381.6V230.8H1396.7V222.6H1406.8V214.4H1421.9V206.2H1436.9V206.2H1447.0V198.0" fill="none" stroke="#77e6da" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1075.0 354.0H1090.3V345.8H1105.6V337.5H1120.9V337.5H1141.2V329.3H1156.5V321.1H1171.8V312.9H1187.1V304.7H1207.5V304.7H1222.8V296.5H1238.1V288.3H1253.4V280.1H1273.7V271.9H1289.0V271.9H1304.3V263.7H1319.6V255.5H1340.0V247.2H1355.3V239.0H1370.6V230.8H1390.9V230.8H1406.2V222.6H1421.5V214.4H1436.8V206.2H1447.0V198.0" fill="none" stroke="#77e6da" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="1075.0" cy="354.0" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
 <circle cx="1447.0" cy="198.0" r="4.5" fill="#77e6da" stroke="#151e24" stroke-width="1.5"/>
 </g></svg>

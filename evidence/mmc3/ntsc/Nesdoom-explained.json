@@ -1,6 +1,6 @@
 {
   "name": "Nesdoom-explained.mp4",
-  "sha256": "63bde4f4de2da8ae34cc47658417bc15de7c36b9e5af48a7f64d782eeb5e0d01",
+  "sha256": "d2862a805e33d51d63f17d52f1b225e5baa956840913ae71e8676efe2f6b19df",
   "seconds": 128.571589,
   "frame_rate": 60.098813990076245,
   "dimensions": [
@@ -9,9 +9,9 @@
   ],
   "frames_compared": 7727,
   "omitted_identical_samples": [],
-  "mean_rgb_error": 2.7237,
-  "worst_frame_mean_rgb_error": 5.1834,
-  "audio_correlation": 0.998985,
+  "mean_rgb_error": 2.7428,
+  "worst_frame_mean_rgb_error": 5.6814,
+  "audio_correlation": 0.998995,
   "intervals_from_source_refreshes": [
     [
       0,

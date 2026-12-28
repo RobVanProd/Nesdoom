@@ -53,6 +53,64 @@
     gain,
     soundOn = false;
   const decision = 1154;
+  const pointFields = ['step', 'yaw', 'tilt'];
+  let destination;
+
+  // Plan the complete run before boot. Only buttons, no saved states or RAM writes.
+  function stairWalk() {
+    const [step, yaw, tilt] = pointFields.map((id) => el(id).valueAsNumber);
+    const x = [141, 133, 130, 126, 122, 119, 114, 106][step];
+    const sector = [24, 42, 43, 25, 26, 27, 36, 35][step];
+    const buttons = [];
+    const hold = (n, mask) => {
+      for (let i = 0; i < n; i++) buttons.push(mask);
+    };
+    hold(92, 0);
+    hold(1, 16); // Start
+    hold(52, 0);
+    hold(96, 8); // North from Y 196 to 148
+    hold(64, 2); // West
+    hold(2 * (228 - x), 8);
+    hold(Math.abs(yaw - 128), yaw < 128 ? 2 : 1);
+    hold(4 * Math.abs(tilt), 32 | (tilt > 0 ? 8 : 4));
+    hold(42, tilt ? 32 : 0); // Let both transfers settle, keep the chosen look.
+    return { step, x, yaw, tilt, sector, eye: 32 + 16 * step, buttons };
+  }
+
+  const direction = (yaw) => ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][Math.round(yaw / 32) % 8];
+  function describeView(setMessage) {
+    const { x, step, sector, eye, yaw, tilt } = destination;
+    const expected = [64 * x, 64 * 148, sector, eye, yaw, tilt, 0];
+    const actual = [6, 7, 1, 2, 8, 10, 9].map((id) => core._reading(id));
+    if (actual.some((v, i) => v !== expected[i])) {
+      setMessage(
+        'View check failed',
+        'The displayed camera or error flags differed. Save the inputs to reproduce it.',
+      );
+      return;
+    }
+    setMessage(
+      `Step ${step} · eye +${eye}`,
+      `Facing ${yaw} (${direction(yaw)}), look ${tilt}. Position, sector, eye, facing and look match.`,
+    );
+  }
+
+  for (const id of pointFields) {
+    const box = el(id);
+    const slider = el(id + 'Range');
+    const sync = () => {
+      if (box.validity.valid) {
+        slider.value = box.value;
+        if (id === 'yaw') text('compass', direction(box.valueAsNumber));
+      }
+    };
+    box.oninput = sync;
+    slider.oninput = () => {
+      box.value = slider.value;
+      sync();
+    };
+    sync();
+  }
 
   function fail(error) {
     phase = 'error';
@@ -62,7 +120,7 @@
     if (core) core._shutdown_core();
     core = null;
     el('pause').disabled = true;
-    el('actions').hidden = el('choices').hidden = true;
+    el('point').hidden = el('actions').hidden = el('choices').hidden = true;
     console.error(error);
   }
 
@@ -133,7 +191,9 @@
       text('description', hint);
     };
     el('choices').hidden = !waiting;
-    el('actions').hidden = seek || waiting;
+    const selecting = mode === 'stairs' && done;
+    el('point').hidden = !selecting;
+    el('actions').hidden = seek || waiting || selecting;
     el('restart').hidden = title || (!done && !live && !paused);
     el('pause').disabled = !actionable;
     el('save').disabled = !history.length || seek;
@@ -151,7 +211,7 @@
           seek: 'Advancing inputs',
           choice: 'Your choice',
           replay: 'Input replay',
-          done: 'Replay ended',
+          done: mode === 'stairs' ? 'Walk paused' : 'Replay ended',
         }[phase];
     text('state', badge);
     el('state').classList.toggle('stopped', paused || waiting || done || seek);
@@ -162,7 +222,17 @@
       );
     if (live)
       setMessage('You have control', 'Tap B at a door to open it. Hold B with a direction to run.');
-    if (seek)
+    if (mode === 'stairs') {
+      if (seek || sliding)
+        setMessage(
+          'Walking to step ' + destination.step,
+          seek
+            ? 'Advancing from power-on. Every movement uses controller 1.'
+            : 'Normal speed from power-on. Watch the climb, turn and final camera position.',
+        );
+      if (done) describeView(setMessage);
+    }
+    if (seek && mode === 'door')
       setMessage(
         'Walking to the door',
         'Advancing the first 1,154 controller inputs from power-on. No save state is loaded.',
@@ -187,7 +257,7 @@
         'Climb the stairs',
         'Watch the eye height, guards, doors and lift. Take control whenever you like.',
       );
-    if (done && mode !== 'door')
+    if (done && mode !== 'door' && mode !== 'stairs')
       setMessage(
         'End of the route',
         'Save the inputs or take control to keep playing from this exact position.',
@@ -233,22 +303,33 @@
     nextAudio = 0;
   }
 
-  async function powerOn(next) {
+  async function powerOn(next, normalSpeed = false) {
     if (!rom) return;
+    if (next === 'stairs') {
+      if (!el('point').checkValidity()) {
+        if (el('point').hidden) el('point').reset();
+        else {
+          el('point').reportValidity();
+          return;
+        }
+        for (const id of pointFields) el(id).oninput();
+      }
+      destination = stairWalk();
+    }
     const id = ++generation;
     phase = 'loading';
     clearKeys();
     paused = chosen = false;
     history = [];
     el('save').disabled = el('pause').disabled = true;
-    el('actions').hidden = el('choices').hidden = true;
+    el('point').hidden = el('actions').hidden = el('choices').hidden = true;
     el('setup').hidden = false;
     el('picker').hidden = true;
     text('loadText', 'Starting Nestopia…');
     text('state', 'Power-on');
     text('count', 'Input 0');
     mode = next;
-    stream = runs[next];
+    stream = next === 'stairs' ? destination.buttons : runs[next];
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.mode === next));
     if (core) core._shutdown_core();
     core = null;
@@ -262,7 +343,8 @@
       el('setup').hidden = true;
       // The first 92 samples are idle. Finish booting before enabling takeover.
       for (let i = 0; i < 92; i++) send(0, false);
-      phase = next === 'free' ? 'title' : next === 'door' ? 'seek' : 'replay';
+      const fast = next === 'door' || (next === 'stairs' && !normalSpeed);
+      phase = next === 'free' ? 'title' : fast ? 'seek' : 'replay';
       display();
       resumeClock();
       update();
@@ -321,15 +403,16 @@
     if (!core || paused || document.hidden) return;
     try {
       if (phase === 'seek') {
-        // All 1,154 controller polls are emulated. During fast-forward show
+        // Emulate every controller poll. During fast-forward show
         // the last callback of each batch and omit those batches' audio.
+        const end = mode === 'door' ? decision : stream.length;
         const stop = performance.now() + 13;
         do {
           send(stream[history.length], false);
-        } while (history.length < decision && performance.now() < stop);
+        } while (history.length < end && performance.now() < stop);
         display();
-        if (history.length === decision) {
-          phase = 'choice';
+        if (history.length === end) {
+          phase = mode === 'door' ? 'choice' : 'done';
           update();
         }
         return;
@@ -407,6 +490,12 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   }
 
+  el('point').onsubmit = (e) => {
+    e.preventDefault();
+    powerOn('stairs');
+  };
+  el('watch').onclick = () => powerOn('stairs', true);
+  el('fromHere').onclick = takeOver;
   el('save').onclick = saveMovie;
   el('mute').onclick = enableSound;
   el('pause').onclick = flipPause;
@@ -422,7 +511,7 @@
   };
   tabs.forEach((t) => (t.onclick = () => powerOn(t.dataset.mode)));
   document.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.altKey || e.ctrlKey || !core) return;
+    if (e.metaKey || e.altKey || e.ctrlKey || !core || e.target.matches('input')) return;
     if (e.code === 'Enter' && e.target.matches('button:focus-visible,summary,input')) return;
     if (e.code === 'KeyP') {
       if (!e.repeat) flipPause();
@@ -484,7 +573,7 @@
       throw new Error('Choose a matching 540,688-byte NTSC ROM.');
     rom = bytes;
     const preset = location.hash.slice(1);
-    await powerOn(Object.hasOwn(runs, preset) ? preset : 'free');
+    await powerOn(preset === 'stairs' || Object.hasOwn(runs, preset) ? preset : 'free');
   }
   if (config.rom) load(decode(config.rom)).catch(fail);
   else {

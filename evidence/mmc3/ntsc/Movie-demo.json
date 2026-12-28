@@ -1,7 +1,7 @@
 {
   "frames_checked": 7719,
-  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
-  "fm2_sha256": "b36a944b3eb66a07d65253d72ed61acdfb386ffc16775edec358d80d329d78cf",
+  "rom_sha256": "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
+  "fm2_sha256": "29451d47b357048f65b02436b54e80ff277bfd678b3b3da9f829f7d32d2ff105",
   "comparison": "displayed heights, page order and exit",
   "state_matches": true,
   "final": {
@@ -19,10 +19,10 @@
     "blocks": 0,
     "late": 0,
     "missed": 0,
-    "pub": 2284,
+    "pub": 2211,
     "paused": 0,
     "busy": 2,
-    "front": 160,
+    "front": 161,
     "bad": 0,
     "fault": 0,
     "show_x": 29900,

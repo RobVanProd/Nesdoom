@@ -30,6 +30,7 @@ async function verify(name, controls, video, audio, trace) {
     'show_x',
     'show_y',
     'show_yaw',
+    'show_pitch',
   ];
   const columns = fields.map((k) => keys.indexOf(k));
   assert.equal(lines.length, buttons.length);
@@ -51,7 +52,11 @@ async function verify(name, controls, video, audio, trace) {
     const row = lines[i].split(',');
     assert.equal(+row[1], buttons[i]);
     for (let k = 0; k < fields.length; ++k) {
-      assert.equal(core._reading(k), +row[columns[k]], name + ' ' + i + ' ' + fields[k]);
+      assert.equal(
+        core._reading(k === 9 ? 10 : k),
+        +row[columns[k]],
+        name + ' ' + i + ' ' + fields[k],
+      );
     }
     if (i > 92) assert.equal(core._reading(9), 0, 'cartridge fault');
     const memory = core.HEAPU8;

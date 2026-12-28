@@ -133,7 +133,7 @@ static record render(bus *b, unsigned x, unsigned y, unsigned yaw, unsigned worl
         fail(r, "renderer", -1, -1);
     for (int c = 0; c < 32; c++) {
         int base = 128 * (c % 16) + 32 * (c / 16) + offset;
-        for (int j = 0; j < 22; j++) {
+        for (int j = 0; j < 25; j++) {
             if (!b->written[base + j])
                 fail(r, "missing tile", c, j);
             if (b->written[(base + j) ^ 64])
@@ -149,7 +149,7 @@ static record render(bus *b, unsigned x, unsigned y, unsigned yaw, unsigned worl
     for (unsigned i = 0; i < 64; i++) {
         unsigned y0 = m[dma + 4 * i] + 1;
         for (unsigned j = y0; j < 240 && j < y0 + 16; j++)
-            if (++counts[j] > 8 || j == 222)
+            if (++counts[j] > 8 || (j >= 218 && j <= 222))
                 fail(r, "sprite budget", i, j);
     }
     return r;

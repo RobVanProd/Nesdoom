@@ -1,4 +1,4 @@
-"""Compare the first MMC3 release and this one with identical corridor inputs."""
+"""Compare the fidelity branch and this one with identical corridor inputs."""
 
 from argparse import ArgumentParser
 import json
@@ -26,21 +26,21 @@ from capture import digest
 from corridor import buttons, START_VIEW, END_VIEW
 from sector_capture import HZ, rows_for
 
-ORIGINAL = "31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408"
+ORIGINAL = "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4"
 
 
 def explain(i):
     return next(
         s
         for t, s in (
-            (312, "The ceiling lights and floor seams move with the camera."),
+            (312, "The view grows from 176 to 200 pixels tall."),
             (531, "Watch the copper panels as the camera turns."),
             (650, "A tap of B raises the door in both games."),
             (960, "The two builds get the same movement and fire commands."),
-            (1345, "The monitors now have individual frames, graphs and meters."),
-            (1660, "The NES scrolls the picture while it draws the next view."),
+            (1345, "The new status bar takes one tile row."),
+            (1660, "The new pistol leaves more floor in view."),
             (1847, "Both cartridges use the same memory and mapper."),
-            (2050, "Four tile patterns animate the green waste."),
+            (2050, "The counter shows how many of the 29 enemies are down."),
             (END_VIEW, "Both runs finish with 13 hits at the same position."),
         )
         if t > i
@@ -55,7 +55,7 @@ def draw(i, pictures, hashes):
     label(d, LEFT - 2, 65, "One route, two builds", 46)
     label(d, WIDTH - LEFT, 80, f"POLL  {i+1:>4} / 2254", 21, INK, "label", "rt")
     for j, (x, color, name) in enumerate(
-        ((LEFT, AMBER, "First MMC3 build"), (RIGHT, MINT, "Fidelity build"))
+        ((LEFT, AMBER, "Fidelity build"), (RIGHT, MINT, "Compact HUD"))
     ):
         d.rectangle((x, 132, x + 5, 155), fill=color)
         label(d, x + 18, 133, name, 26, color)

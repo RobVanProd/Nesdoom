@@ -252,7 +252,7 @@ def projection(b):
         3,
         0,
         [
-            min(88, max(0, round(44 - h * 4 * F * 1.28 * 2 ** (-k / 10))))
+            min(90, max(0, round(44 - h * 4 * F * 1.28 * 2 ** (-k / 10))))
             for h in range(-32, 32)
             for k in range(128)
         ],

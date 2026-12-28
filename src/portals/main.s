@@ -179,6 +179,11 @@ boot:
  sta $e000
  sta $8000
  jmp reset
+ ; The capture tools can distinguish the two MMC3 layouts from the
+ ; cartridge alone. The reset stub falls before this read-only tag.
+ .assert * - boot <= 16, error, "boot stub too long"
+ .res 16 - (* - boot),$ff
+ .byte "VIEW",8,208,217,25
 .segment "VECTORS"
 .word nmi,boot,irq
 .segment "CHRDATA"
