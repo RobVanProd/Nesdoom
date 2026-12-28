@@ -1,0 +1,22 @@
+{
+  "name": "Corridor-take.mp4",
+  "sha256": "3c220f57b19f5ce5acc5ba5beee57c85b7fe5579100ba477b78c180ad503a1cc",
+  "seconds": 34.733333,
+  "frame_rate": 30.0,
+  "dimensions": [
+    768,
+    720
+  ],
+  "frames_compared": 1042,
+  "omitted_identical_samples": [],
+  "mean_rgb_error": 3.0194,
+  "worst_frame_mean_rgb_error": 5.039,
+  "audio_correlation": 0.99807,
+  "intervals_from_source_refreshes": [
+    [
+      108,
+      2195
+    ]
+  ],
+  "resampled_to_30_hz": true
+}

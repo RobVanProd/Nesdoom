@@ -4,16 +4,24 @@
 .byte $4e,$45,$53,$1a,32,2,$41,$08,0,0,7,0
 .ifdef PAL
 .byte 1,0,0,1
-damageMask=$5e
+damageMask=$58
 .else
 .byte 0,0,0,1
-damageMask=$3e
+damageMask=$38
 .endif
 .include "constants.inc"
 .include "frame.inc"
 .include "state.inc"
+.segment "GEOMETRY"
+.incbin "banks.bin",0,4*8192
+; Runtime drawing code at $8000 replaces the empty slots kept for
+; banks 4 and 12 in the map and lookup-table packer.
+.segment "GAME"
+.incbin "banks.bin",5*8192,7*8192
 .segment "TABLES"
-.incbin "banks.bin"
+.incbin "banks.bin",13*8192,47*8192
+.segment "OTHER"
+.incbin "banks.bin",61*8192
 .segment "CODE"
 reset:
  sei
@@ -87,7 +95,6 @@ titleLoop:
  lda #7
  sta visibleOam
  jsr initGame
- jsr saveOam
  jsr fresh
  inc games
  inc mode
@@ -107,6 +114,7 @@ tick:
  sta onScreen+4
  lda paused
  beq @world
+ jsr getDMA
  jsr drawMap
  jsr mapSprites
  jmp @panel
@@ -120,7 +128,7 @@ tick:
  jsr rasterize
  lda #5
  jsr switchA
- jsr sprites
+ jsr drawSprites
  jsr finishText
 @panel:
  jsr statusLeft
@@ -134,17 +142,6 @@ tick:
 
 bankInit: .byte 0,2,8,9,10,11,0,5
 bankGame: .byte 4,5,6,7
-saveOam:
- ldx #0
-: .repeat 8,I
- lda oam+32*I,x
- sta $0700+32*I,x
- .endrepeat
- inx
- cpx #32
- bne :-
- rts
-
 switchA:
  sta mappedA
  ldx #7
@@ -163,8 +160,7 @@ switch8:
 .include "video.inc"
 .include "effects.inc"
 .include "music.inc"
-.include "actors.inc"
-.include "automap.inc"
+.include "dma.inc"
 .include "world.inc"
 .include "edges.inc"
 .include "paint.inc"

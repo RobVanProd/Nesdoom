@@ -125,6 +125,9 @@ chaseOne:
  sta objectY,x
  lda qy+1
  sta objectYH,x
+ jsr whichBin
+ ldx mob
+ sta objectBin,x
  inc mobSteps
  rts
 

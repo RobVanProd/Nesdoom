@@ -5,52 +5,61 @@ import art
 from font import glyph
 
 
-def worlds():
-    # Each 4-pixel band can border any other band. Two-pixel ribs
-    # distinguish a riser from floor dither, even at composite resolution.
-    strips = [
-        ["00000000"] * 4,  # blank
-        ["00001000", "00000000", "01000000", "00000000"],  # ceiling
-        ["11001100", "00000000", "00110011", "00000000"],  # floor
-        ["10001000", "00100010", "10001000", "00100010"],  # slime
-        ["11111111"] * 4,  # horizontal tread
-        ["11111111", "13333331", "12222221", "00000000"],  # light
-        ["11001100"] * 4,  # 8 to 24 unit riser
-        ["33333333", "22222222", "11111111", "00000000"],  # leading edge
-    ]
-    patterns = [bytes(16)] * 256
-    slots = []
-    for i in range(256):
-        a, b = divmod(i, 16)
-        if max(a, b) >= len(strips):
-            slots.append(i)
-        else:
-            tile = Image.frombytes(
-                "L", (8, 8), bytes(int(c) for row in strips[a] + strips[b] for c in row)
-            )
-            patterns[i] = art.planar(tile)
-    return patterns, slots
-
-
 def graphics(out, b, g):
-    bg, slots = worlds()
+    from portals.surfaces import Atlas, install
+
+    atlas = Atlas()
+    bg, slots = atlas.bg, atlas.slots
     ui = [bytes(16)]
     data = {}
     art.dashboard(ui, data, glyph, g.wad.patch, g.masks, idle_border=True)
-    # Keep contiguous slots for the ten two-tile digits.
-    slots = slots[-64:] + slots[:-64]
-    mapping = [0] + slots[1 : len(ui)]
-    assert len(mapping) == len(ui)
-    for i, t in enumerate(ui):
-        bg[mapping[i]] = t
-    # Entire wall tiles can use any unused pattern. Only a boundary
-    # shared with a different surface needs the four-pixel band alphabet.
-    install_panels(bg, slots[len(ui) :], g, b)
-    for k, values in data.items():
-        if k != "panelColors":
-            data[k] = [mapping[v] for v in values]
+    # R1 holds world tiles during play, then the dashboard below
+    # it. Its 2 KiB alternate bank shares the unused tail of the title.
     title = [bytes(16)] * 256
     art.title(title, data, glyph, g.wad.patch, sectors=True)
+    assert not any(map(any, title[144:]))
+    mapping = {0: 0}
+    # End messages use the play bank. The upper left rule also has to
+    # survive a pattern prefetch before the dashboard IRQ takes effect.
+    keep = set(data["dashboard"][:16])
+    for key in ("winText", "deadText", "restartText"):
+        keep.update(data[key])
+    for i in sorted(keep - {0}):
+        mapping[i] = slots.pop(0)
+        assert mapping[i] < 128
+        bg[mapping[i]] = ui[i]
+    install(atlas, g, b)
+    # Digit pairs are read by number and number+1. Their first scanline
+    # is black in *both* R1 banks, including the two bitplanes of each
+    # tile. This makes the top line independent of CPU interrupt latency.
+    free = set(range(144, 256))
+    for i in data["ones"][:10]:
+        j = next(k for k in sorted(free) if k + 1 in free and bg[k][0] == bg[k][8] == 0)
+        assert ui[i][0] == ui[i][8] == 0
+        free.difference_update([j, j + 1])
+        mapping[i], mapping[i + 1] = j, j + 1
+    for i in range(1, len(ui)):
+        if i not in mapping:
+            mapping[i] = min(free)
+            free.remove(mapping[i])
+        if mapping[i] >= 128:
+            title[mapping[i]] = ui[i]
+    for k in (
+        "dashboard",
+        "tens",
+        "ones",
+        "icons",
+        "winText",
+        "deadText",
+        "restartText",
+        "mapScreen",
+    ):
+        data[k] = [mapping[v] for v in data[k]]
+    first_line = data["dashboard"][:32] + data["icons"][::4] + data["icons"][1::4]
+    for i in first_line:
+        tile = (bg if i < 128 else title)[i]
+        assert tile[0] == tile[8] == 0
+    b.constants["HUD_BANK"] = 10
     bank = [bytes(16)] * 256
     extra = [None] * 206
     const = {}
@@ -98,13 +107,63 @@ def graphics(out, b, g):
                 elif name.startswith(("SPOS", "POSS")):
                     val = 0.3 * red + 0.59 * green + 0.11 * blue
                     c = 1 + int(val > 48) + int(val > 113)
+                    if name.startswith("SPOS"):
+                        if y < h // 5 and red > green * 1.25 and v > 108:
+                            c = 3
+                        elif green > 68 and abs(red - blue) < 12:
+                            c = 3
+                elif name.startswith(("MEDI", "STIM")):
+                    c = 2 if red > green + 35 else 3 if v > 85 else 1
+                elif name.startswith("PISG"):
+                    val = 0.3 * red + 0.59 * green + 0.11 * blue
+                    if y < 21:
+                        c = 1 + int(val > 25) + int(val > 88)
+                    else:
+                        c = 1 + int(val > 60) + int(val > 134)
                 else:
                     c = 1 + int(v > 54) + int(v > 151)
                 t.putpixel((x, y), c)
+        if name[:5] in ("SPOSA", "SPOSC", "SPOSF"):
+            # Preserve the eye sockets and jaw when the original
+            # face is reduced to three sprite colors. Each pose has
+            # a different center in the supplied patch.
+            pose = "ACF".index(name[4])
+            center = {16: (7, 7, 8), 32: (10, 11, 13), 48: (14, 15, 17)}[h][pose]
+            face = {
+                16: ["23332", "31313", "13331"],
+                32: ["2233322", "2333332", "3113113", "3313133", "1333331", "1313131"],
+                48: [
+                    "2223333222",
+                    "2333333332",
+                    "2333333332",
+                    "3311331133",
+                    "3111331113",
+                    "2333113332",
+                    "2133333312",
+                    "2131313312",
+                    "2123333212",
+                ],
+            }[h]
+            for y, row in enumerate(face):
+                for i, ink in enumerate(row):
+                    x = center + i - len(row) // 2
+                    if t.getpixel((x, y)):
+                        t.putpixel((x, y), int(ink))
+        if name.startswith("PISG"):
+            # Keep the muzzle centered. Its smaller silhouette leaves
+            # the floor and the base of a low door in view.
+            pistol = art.raster(40, 48)
+            pistol.paste(t, ((40 - w) // 2, 48 - h))
+            t = pistol
         return art.tiles(t, True)
 
     for i, name in enumerate(["ARM1A0", "ARM2A0", "CLIPA0", "MEDIA0", "STIMA0", "BAR1A0"]):
         fixed[i * 4 : i * 4 + 4] = picture(name, 16, 16)
+    fixed[62:92] = picture("PISGA0", 24, 36)
+    fixed[92:122] = picture("PISGB0", 24, 37)
+    # One opaque 8 by 16 tile covers the far edge of fine scrolling.
+    fixed[126:128] = [b"\xff" * 8 + bytes(8)] * 2
+    const["GUTTER"] = 127
     assert len(fixed) == 128
     actors = []
     for kind in ("SPOS", "POSS", "TROO"):
@@ -122,39 +181,40 @@ def graphics(out, b, g):
             assert len(sheet) == 64
             actors += sheet
     b.constants.update(const)
+    data["panelColors"] = [0] * 8
     data["palettes"] = [
-        15,
-        0,
-        16,
-        48,
-        15,
-        0,
-        23,
-        39,
-        15,
-        0,
-        16,
-        38,
-        15,
-        0,
-        28,
-        42,
-        15,
-        6,
-        23,
-        55,
-        15,
-        6,
-        22,
-        55,
-        15,
-        15,
-        0,
-        48,
-        15,
-        22,
-        40,
-        48,
+        0x0F,
+        0x00,
+        0x10,
+        0x30,  # metal
+        0x0F,
+        0x00,
+        0x17,
+        0x27,  # copper
+        0x0F,
+        0x00,
+        0x12,
+        0x2C,  # displays and carpet
+        0x0F,
+        0x00,
+        0x1A,
+        0x29,  # nukage
+        0x0F,
+        0x06,
+        0x17,
+        0x37,
+        0x0F,
+        0x0B,
+        0x2A,
+        0x30,
+        0x0F,
+        0x0F,
+        0x00,
+        0x30,
+        0x0F,
+        0x06,
+        0x16,
+        0x30,
     ]
     for k, values in data.items():
         b.put(5, k, values)
@@ -181,128 +241,3 @@ TEXTURES = [
     "STARTAN1",
     "COMPTILE",
 ]
-
-
-def install_panels(bg, slots, g, b):
-    ids = {}
-
-    def register(t):
-        if t not in ids:
-            if t not in bg:
-                bg[slots.pop()] = t
-            ids[t] = bg.index(t)
-        return ids[t]
-
-    columns = art.walls(g.wad.texture)
-    panels = []
-    for k in range(4):
-        panels.append(
-            [[register(columns[24 * k + 12 * u + r]) for r in range(6)] for u in range(2)]
-        )
-    for name in ("SUPPORT2", "SW1STRTN", "LITE3", "DOORTRAK"):
-        im = g.wad.texture(name).resize((16, 48), Image.Resampling.LANCZOS).convert("L")
-        values = sorted(im.tobytes())
-        a, z = values[30], values[-30]
-        tiles = []
-        for u in range(2):
-            ids_ = []
-            for band in range(6):
-                tile = art.raster(8, 8)
-                for y in range(8):
-                    for x in range(8):
-                        px = x + 8 * u
-                        v = (im.getpixel((px, y + 8 * band)) - a) / max(1, z - a)
-                        color = 0 if v < 0.09 else 1 if v < 0.47 else 2 if v < 0.91 else 3
-                        if name == "SUPPORT2":
-                            color = 0 if px in (0, 15) else 1 if v < 0.48 else 2
-                            if y == 0 and band in (1, 5):
-                                color = 0
-                            if y == 1 and band == 1:
-                                color = 3
-                        if name == "SW1STRTN" and band in (2, 3) and 3 <= px <= 12:
-                            color = 0 if px in (3, 12) or y == 7 else 3 if band == 2 else 1
-                        if name == "LITE3":
-                            color = 0 if px in (0, 15) else (1, 0, 2, 3, 3, 3, 2, 0)[y]
-                        if name == "DOORTRAK":
-                            color = (0, 1, 1, 2, 1, 0, 0, 0)[px % 8]
-                        tile.putpixel((x, y), color)
-                ids_.append(register(art.planar(tile)))
-            tiles.append(ids_)
-        panels.append(tiles)
-    g.panels = panels
-    # The remaining slots contain the flats and a compact SKY1 panorama.
-    flat = []
-    lut = {}
-    art.flats(flat, lut, g.wad.texture)
-    flat_ids = [register(t) for t in flat]
-    b.add(31, 0x1A00, [flat_ids[i] for i in lut["floorlut"]])
-    b.add(31, 0x1B00, [flat_ids[i] for i in lut["slimeLut"]])
-    n = len(slots)
-    sky = [bytes(16)] * (206 - n)
-    art.sky(sky, lut, g.wad.texture)
-    sky_ids = [register(t) for t in sky[206 - n :]]
-    b.add(
-        31,
-        0x1C00,
-        [
-            sky_ids[lut["sky" + str(min(7, max(0, row - 13)))][x] - (206 - n)]
-            for x in range(32)
-            for row in range(32)
-        ],
-    )
-    print("sky patterns", n, "free slots", len(slots))
-    # A quarter-turn offset in the heading table gives the Y coordinate.
-    # Sample at the center of the first tile and step across the row.
-    from math import pi, sin, cos
-
-    for row in range(6, 32):
-        d = 2 * 40 * 20 / max(1, row - 10.5)
-        start = []
-        delta = []
-        for j in range(128):
-            a = j * pi / 64
-            du = round(-d * sin(a) / 20)
-            start.append(round(d * cos(a) - du * 15.5))
-            delta.append(du)
-        b.add(31, (row - 6) * 256, start + delta)
-
-
-def sheets(b, g):
-    """Four strips by sixteen projected scales per material."""
-    from math import sin, pi
-
-    phase = []
-    for q in range(32, 96):
-        d = 2 ** (q / 10) / 1.28
-        for i in range(-64, 64):
-            phase.append(round(d * sin(i * pi / 128)))
-    b.add(58, 0, phase)
-
-    # Rows within a profile repeat at a 128-unit interval. Changing eye
-    # height scrolls the start pointer instead of regenerating the wall.
-    periods = [min(86, round(128 * 5 * 1.28 / 2 ** ((32 + scale * 4) / 10))) for scale in range(16)]
-    assert all(0 < period <= 86 for period in periods)
-    b.phase = [10 + round(dz * n / 16) % n for dz in range(16) for n in periods]
-    for family in range(8):
-        dest = []
-        for n in periods:
-            row = 128 / n
-            for side in range(2):
-                for tile in range(128):
-                    height = (40 - (tile - 20.5) * row) % 128
-                    if family in (3, 5):
-                        band = min(5, max(0, int((80 - height) * 6 / 80)))
-                    elif min(height, 128 - height) < row / 2:
-                        band = 5
-                    elif abs(height - 72) < row / 2:
-                        band = 0
-                    elif abs(height - 32) < row / 2:
-                        band = 3
-                    elif abs(height - 56) < row / 2 and row <= 21:
-                        band = 2
-                    elif 32 < height < 72:
-                        band = 1
-                    else:
-                        band = 4
-                    dest.append(g.panels[family][side][band])
-        b.add([4, 59, 60, 61][family // 2], 4096 * (family % 2), dest)

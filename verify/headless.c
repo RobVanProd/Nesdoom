@@ -130,6 +130,29 @@ static uint64_t scenehash(void) {
     return h;
 }
 
+// Compare the common field of view at all signed X settings. Only
+// unscroll the 176-line playfield. The rails and HUD must stay put.
+// Omit the possible footprints of the reticle and the bobbing pistol.
+static uint64_t alignedhash(int scroll) {
+    if (scroll < -8 || scroll > 8)
+        return 0;
+    uint64_t h = 14695981039346656037ULL;
+    for (int y = 0; y < height; y++)
+        for (int x = 0; x < width; x++) {
+            int dx = 0;
+            if (y >= 16 && y < 192 && x >= 8 && x < 248) {
+                if (x < 16 || x >= 240 || (y >= 100 && y < 116 && x >= 116 && x < 140) ||
+                    (y >= 144 && x >= 96 && x < 164))
+                    continue;
+                dx = scroll;
+            }
+            const uint8_t *p = pixels + 3 * (y * width + x - dx);
+            for (int j = 0; j < 3; j++)
+                h = (h ^ p[j]) * 1099511628211ULL;
+        }
+    return h;
+}
+
 // Count all OAM entries that the PPU will consider, even transparent ones.
 // Pass the actual DMA page. A sector view alternates between $0200 and $0700.
 static unsigned sprite_peak(const uint8_t *oam, unsigned *line222) {
@@ -227,7 +250,7 @@ int main(int argc, char **argv) {
             "pitch,armor,items,queue,irq,show_x,show_y,show_yaw,show_cell,show_sector,show_eye,"
             "show_feet,show_pitch,door_1,door_2,door_3,door_4,secret,lift,lift_stage,show_target,"
             "id0,z0,sx0,sy0,id1,z1,sx1,sy1,show_mode,show_map,show_hp,show_ammo,show_frags,show_"
-            "doors,only_fx,games");
+            "doors,only_fx,games,scroll_x,aligned_hash");
     fputc('\n', tr);
     int c;
     for (frame = 0; (c = fgetc(movie)) != EOF; frame++) {
@@ -277,7 +300,8 @@ int main(int argc, char **argv) {
                 bool z = j == 7 || j == 8 || (j >= 10 && j <= 15) || j == 19 || j == 23;
                 fprintf(tr, ",%d", z ? (v[j] - 32) * 8 : j == 9 ? (int8_t)v[j] : v[j]);
             }
-            fprintf(tr, ",%u,%u", m[0x6f9], m[0x4c]);
+            fprintf(tr, ",%u,%u,%d,%016" PRIx64, m[0x6f9], m[0x4c], (int8_t)m[0x6d8],
+                    alignedhash((int8_t)m[0x6d8]));
         }
         fputc('\n', tr);
     }

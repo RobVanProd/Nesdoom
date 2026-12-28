@@ -1,0 +1,72 @@
+{
+  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
+  "core": "Nestopia 2.0.0 f7f5868",
+  "runs": {
+    "closed": {
+      "name": "closed",
+      "frames": 1661,
+      "controller_sha256": "8bd6f44f99e79d026661d51e0858f05c73eef906595be7e81c4688ac5dc3648e",
+      "rgb_sha256": "036b19ce8bf1bb7b73f20dde18b213ae26e62a8acb2c88344135fcf1e27a1b7d",
+      "every_pixel_matched": true,
+      "fields_checked_at_each_refresh": [
+        "pub",
+        "show_sector",
+        "show_eye",
+        "door_1",
+        "show_frags",
+        "blocks",
+        "show_x",
+        "show_y",
+        "show_yaw"
+      ],
+      "stereo_samples": 1326550,
+      "max_audio_sample_error": 0,
+      "changed_audio_values": 0,
+      "audio_correlation": 1
+    },
+    "open": {
+      "name": "open",
+      "frames": 1661,
+      "controller_sha256": "71b5a53c9ecb17c831577a5a8004cbe08644408ab07766687006cdab8ba37071",
+      "rgb_sha256": "a1722a2d7b17b2f2c68f1bace8e62666c301c7837229139abe801a0a84453f6c",
+      "every_pixel_matched": true,
+      "fields_checked_at_each_refresh": [
+        "pub",
+        "show_sector",
+        "show_eye",
+        "door_1",
+        "show_frags",
+        "blocks",
+        "show_x",
+        "show_y",
+        "show_yaw"
+      ],
+      "stereo_samples": 1326550,
+      "max_audio_sample_error": 0,
+      "changed_audio_values": 0,
+      "audio_correlation": 1
+    },
+    "corridor": {
+      "name": "corridor",
+      "frames": 2254,
+      "controller_sha256": "0d64dbd26656a715e0900f92d04d74effaea522921235325fa5a5e8e25655d70",
+      "rgb_sha256": "452cb63aa2d99316a649dfe2af63549a4fdc56948f149a2f14d94b47ef335f69",
+      "every_pixel_matched": true,
+      "fields_checked_at_each_refresh": [
+        "pub",
+        "show_sector",
+        "show_eye",
+        "door_1",
+        "show_frags",
+        "blocks",
+        "show_x",
+        "show_y",
+        "show_yaw"
+      ],
+      "stereo_samples": 1800170,
+      "max_audio_sample_error": 0,
+      "changed_audio_values": 0,
+      "audio_correlation": 1
+    }
+  }
+}

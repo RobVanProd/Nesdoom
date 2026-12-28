@@ -12,7 +12,7 @@ from sector_capture import rows_for, published
 COLUMNS = (
     "frame seconds pub show_mode show_map show_x show_y show_yaw show_sector show_feet "
     "show_eye show_pitch door_1 door_2 door_3 door_4 secret lift lift_stage id0 z0 "
-    "id1 z1 show_frags full_hash"
+    "id1 z1 show_frags scroll_x full_hash"
 ).split()
 
 

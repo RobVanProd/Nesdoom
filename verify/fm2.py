@@ -27,12 +27,15 @@ def select(rom, full):
 
 
 def write_movie(rom, dest, full=False):
+    export(rom, dest, *select(rom, full))
+
+
+def export(rom, dest, name, buttons, route):
     data = rom.read_bytes()
-    name, buttons, route = select(rom, full)
     pal = int(data[12] == 1)
     checksum = base64.b64encode(hashlib.md5(data[16:]).digest()).decode("ascii")
     guid = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/Robvanprod/nesdoom#" + checksum)
-    if full:
+    if route not in ("demo", "showcase"):
         guid = uuid.uuid5(guid, route)
     with dest.open("w", encoding="ascii", newline="\n") as f:
         f.write(f"""version 3
@@ -56,10 +59,29 @@ binary 0
             f.write(f"|0|{pad}|........||\n")
 
 
-def check_movie(executable, rom, movie, full=False):
+def check_movie(executable, rom, movie, full=False, source=None):
     """Compare FCEUX RAM with the first clean libretro replay."""
-    _, buttons, route = select(rom, full)
+    if source:
+        # Additional power-on recordings (door experiment or corridor).
+        # Use the same controller-only checks as the two complete routes.
+        assert inspect(rom)["board"].startswith("MMC3")
+        route = "excerpt"
+        with source.open() as f:
+            reference = list(csv.DictReader(f))
+        buttons = bytes(int(r["pad"]) for r in reference)
+        records = [r for r in movie.read_text().splitlines() if r.startswith("|")]
+        assert records == [
+            "|0|"
+            + "".join(key if b & (1 << i) else "." for i, key in enumerate("RLDUTSBA"))
+            + "|........||"
+            for b in buttons
+        ]
+    else:
+        _, buttons, route = select(rom, full)
+        with (rom.parent / (route + "-0.csv")).open() as f:
+            reference = list(csv.DictReader(f))
     trace = movie.with_suffix(".csv")
+    assert not source or source.resolve() != trace.resolve()
     environment = dict(
         os.environ,
         NESDOOM_TRACE=str(trace.resolve()),
@@ -83,8 +105,6 @@ def check_movie(executable, rom, movie, full=False):
         rom.resolve(),
     ]
     subprocess.run(args, env=environment, check=True)
-    with (rom.parent / (route + "-0.csv")).open() as f:
-        reference = list(csv.DictReader(f))
     assert bytes(int(r["pad"]) for r in reference) == buttons
     with trace.open() as f:
         data = {int(r["frame"]): r for r in csv.DictReader(f)}
@@ -102,19 +122,26 @@ def check_movie(executable, rom, movie, full=False):
         for key in "mode x y yaw ammo frags doors shots blocks late missed paused".split():
             assert observed[-1][key] == reference[-1][key], (key, observed[-1], reference[-1])
         views = published(rows)
-        assert values(views, "show_mode") == [1, 2]
+        assert values(views, "show_mode") == ([1] if source else [1, 2])
         assert all(not (r["late"] or r["missed"] or r["fault"] or r["bad"]) for r in rows)
         assert all(r["front"] == 160 + (r["pub"] & 1) for r in views)
         assert all(r["pub"] == i for i, r in enumerate(views, 1))
         assert min(b["frame"] - a["frame"] for a, b in zip(views, views[1:])) >= 2
-        stairs(views, pixels=False)
-        moving_geometry(views, not full, pixels=False)
+        if source:
+            for k in "show_x show_y show_yaw show_sector show_feet show_eye door_1".split():
+                assert rows[-1][k] == int(reference[-1][k]), k
+            assert values(views, "door_1")[0] == 0
+        else:
+            stairs(views, pixels=False)
+            moving_geometry(views, not full, pixels=False)
     report = dict(
         frames_checked=len(reference) - 8,
         rom_sha256=hashlib.sha256(rom.read_bytes()).hexdigest(),
         fm2_sha256=hashlib.sha256(movie.read_bytes()).hexdigest(),
         comparison=(
-            "every state" if route == "showcase" else "displayed heights, page order and exit"
+            "page order, door and final game state"
+            if source
+            else "every state" if route == "showcase" else "displayed heights, page order and exit"
         ),
         state_matches=True,
         final={k: int(v) for k, v in data[len(reference) - 1].items()},
@@ -131,7 +158,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check", metavar="FCEUX", help="Play and compare against the corresponding -0.csv trace"
     )
+    parser.add_argument(
+        "--trace",
+        type=Path,
+        help="Check an existing one-button or corridor FM2 against this capture",
+    )
     args = parser.parse_args()
-    write_movie(args.rom, args.out, args.full)
+    if args.trace and (not args.check or args.full):
+        parser.error("--trace requires --check and cannot be used with --full")
+    if not args.trace:
+        write_movie(args.rom, args.out, args.full)
     if args.check:
-        check_movie(args.check, args.rom, args.out, args.full)
+        check_movie(args.check, args.rom, args.out, args.full, args.trace)

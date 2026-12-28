@@ -19,7 +19,7 @@ Use an NES 2.0 compatible flash cart with full mapper 4 support or a compatible 
 
 The 540,688-byte `.nes` image includes a 16-byte header. Load the complete image on a flash cart. For a discrete board, `make chips WAD=...` writes the headerless `Nesdoom.prg` and `Nesdoom.chr` in each playable region directory. `python3 verify/cartridge.py path/to/Nesdoom.nes --split` also works for a diagnostic image. Check the actual board’s memory sizes, pinout, voltage and mapper wiring before programming. The final 8 KiB of program ROM contains the reset stub and vectors.
 
-In an emulator use the correct system region, normal CPU speed, the hardware sprite limit, no cheats or run-ahead, and the full 256 × 240 picture for inspection. In particular, the bottom of the dashboard and the strip of blank overscan below it should be visible.
+In an emulator use the correct system region, normal CPU speed, the hardware sprite limit, no cheats or run-ahead, and the full 256 × 240 picture for inspection. Inspect the dashboard and the blank overscan below it. While playing, the picture between scanlines 16 and 191 has eight black pixels on each side. Its brightness uses all three PPU color-emphasis bits. Emulators, RGB mods and capture devices can differ in how they reproduce those colors.
 
 ## Run the self-test
 
@@ -47,7 +47,8 @@ A PASS checks internal state and timing flags. The console has no way to read ba
 3. Return down the stairs. Try stepping off the side of the third tread. You should land on the low floor and be unable to climb the 48-unit drop directly.
 4. Face a striped door. When the right HUD window shows `B //`, release the D-pad and tap B. Push forward while it opens. The opening must reach 56 units before the player fits.
 5. Reach the southern passage after the slime pool. Crossing the threshold opens the hidden wall. Return north across the trigger by the pool, then run through the new passage to the lift on the east side. The deck waits at the bottom for about three seconds on NTSC. If it leaves, cross the trigger again. Start pauses both the map action and the lift.
-6. Watch for torn columns, unstable sprites, damage tint persisting across views, or flashing pixels at the dashboard edge. Check firing, music, sound-mode changes and the exit switch. Repeat after a warm reset.
+6. Turn in both directions next to a big door. Look for pixels from the other page leaking through the side borders. The sprites in the room should pan with the walls. The sight, pistol and dashboard should stay centered. Check for a flickering line along the dashboard split, torn columns, or persistent damage tint.
+7. Check firing, music, sound-mode changes and the exit switch. Repeat after a warm reset. Record continuous footage of a route of your choosing on the playable cartridge as well as the diagnostic screen. Include a clear view of the controller and the cartridge configuration.
 
 ## Record a physical result
 

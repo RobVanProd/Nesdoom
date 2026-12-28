@@ -84,6 +84,8 @@ def inspect(path, split=False):
         assert points == [(80, 221)], points
         u, v = points[0]
         tile = prg[dashboard + 32 * ((v - 192) // 8) + u // 8]
+        if sectors and "HUD_BANK" in constants and tile >= 128:
+            tile += 8 * 64  # R1 is switched from 2 to 10 for the dashboard.
         assert pixel(tile, u % 8, v % 8)
         report["sprite_zero_hit_xy"] = points[0]
     if split:

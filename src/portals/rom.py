@@ -11,6 +11,7 @@ RAYS = [round(atan((i - 15.5) / F) * 128 / pi) for i in range(32)]
 DOORS = [4, 68, 76, 81]
 DYNAMIC = set(DOORS + [59, 70])
 W, H = 576, 352
+EDGE_SIZE = 9
 
 
 def tile_material(name):
@@ -83,11 +84,12 @@ def camera_cells(g):
 def layout(g):
     assert len(g.cells) < 255 and len(g.points) <= 512
     pos = [0] * len(g.cells)
-    free = [32] * 32
+    per_page = 256 // EDGE_SIZE
+    free = [per_page] * 32
     for i in sorted(range(len(g.cells)), key=lambda i: -len(g.cells[i].vertices)):
         count = len(g.cells[i].vertices)
         page = next(p for p, n in enumerate(free) if n >= count)
-        pos[i] = 0x8000 + page * 256 + (32 - free[page]) * 8
+        pos[i] = 0x8000 + page * 256 + (per_page - free[page]) * EDGE_SIZE
         free[page] -= count
     return pos
 
@@ -98,8 +100,45 @@ def flags(i, s):
         + int(s[3].startswith(b"F_SKY")) * 64
         + int(s[3].startswith(b"TLITE")) * 16
         + int(s[4] < 144) * 8
+        + int(s[2].startswith(b"FLAT14") or i == 38) * 2
         + int(i in (25, 26, 27, 36, 42, 43)) * 4
     )
+
+
+def pack_diagonal(b, bank, base, proj, tangent):
+    """Represent rounded affine sequences exactly in blocks of eight.
+
+    The same within-block increment varies by at most one from one
+    block to the next. Use the minimum and a one-bit rounding mask.
+    Both coordinates share the page, with Y starting at block 72.
+    """
+    bases, masks, offsets = [], [], []
+    for axis in (proj[:W], proj[W:]):
+        rows = [axis[i : i + 8] for i in range(0, len(axis), 8)]
+        minima = [min(row) for row in rows]
+        delta = [min(v - m for v, m in zip(col, minima)) for col in zip(*rows)]
+        offsets.extend(delta)
+        bases.extend(minima)
+        for row, low in zip(rows, minima):
+            carry = [value - low - d for value, d in zip(row, delta)]
+            assert set(carry) <= {0, 1} and all(0 <= d < 255 for d in delta)
+            masks.append(sum(c << k for k, c in enumerate(carry)))
+    assert len(masks) == len(bases) == 116
+    b.add(bank, base, bases)
+    b.add(bank, base + 128, [d >> 8 for d in bases])
+    b.add(bank, base + 256, masks)
+    # The high byte of each depth base starts 128 bytes after its
+    # low byte. Reuse the very same four indices in the other page to
+    # locate the camera along this edge. Endpoint orientation supplies
+    # the sign. Tangent coordinates wrap at the 64-unit panel width.
+    block_u = []
+    for axis, (scale, extent) in enumerate(zip(tangent, (W, H))):
+        at = 116 + 128 * axis
+        b.add(bank, base + 256 + at, offsets[8 * axis : 8 * axis + 8])
+        b.add(bank, base + at, [round((2 * i + 1) * scale * 16) for i in range(8)])
+        block_u.extend(round(2 * i * scale * 16) for i in range(0, extent, 8))
+    assert len(block_u) == 116
+    b.add(bank, base + 384, block_u)
 
 
 def portals(b, g):
@@ -109,22 +148,21 @@ def portals(b, g):
     for i, c in enumerate(g.cells):
         sid = c.sector
         for j, (a, p) in enumerate(edges(c.vertices)):
-            nxt = cellptr[i] + 8 * ((j + 1) % len(c.vertices))
+            nxt = cellptr[i] + EDGE_SIZE * ((j + 1) % len(c.vertices))
             vid = g.index[p]
-            pointer = cellptr[i] + 8 * j
-            index = (pointer - 0x8000) // 8
+            pointer = cellptr[i] + EDGE_SIZE * j
             child = 0
             dest = 255
             material = 0
             if (p, a) in g.halfedges:
                 h, back = g.halfedges[p, a]
-                child = cellptr[h] + 8 * ((back + 1) % len(g.cells[h].vertices))
+                child = cellptr[h] + EDGE_SIZE * ((back + 1) % len(g.cells[h].vertices))
                 dest = g.cells[h].sector
                 if dest == sid or (
                     sid not in DYNAMIC
                     and dest not in DYNAMIC
                     and g.sectors[dest][:2] == g.sectors[sid][:2]
-                    and flags(dest, g.sectors[dest]) & 0x74 == flags(sid, g.sectors[sid]) & 0x74
+                    and flags(dest, g.sectors[dest]) & 0x76 == flags(sid, g.sectors[sid]) & 0x76
                 ):
                     dest |= 128
             if (a, p) in g.source:
@@ -155,24 +193,25 @@ def portals(b, g):
                         idx = len(diagonal)
                         diagonal[pair] = idx
                         assert idx < 108
-                        bank = 32 + idx // 4
-                        base = 2048 * (idx % 4)
+                        bank = 32 + idx // 16
+                        base = 512 * (idx % 16)
                         vx, vy = v[0] - u[0], v[1] - u[1]
                         length = hypot(vx, vy)
                         proj = [round((u[0] * 2 - 2 * k - 1) * vy * 16 / length) for k in range(W)]
-                        proj += [0] * (640 - W)
                         proj += [round((2 * k + 1 - u[1] * 2) * vx * 16 / length) for k in range(H)]
                         assert max(map(abs, proj)) < 32768
-                        b.add(bank, base, proj)
-                        b.add(bank, base + 1024, [d >> 8 for d in proj])
+                        pack_diagonal(b, bank, base, proj, (vx / length, vy / length))
                     idx = diagonal[pair]
-                    lo, hi = 0x80 + 8 * (idx % 4), 32 + idx // 4
+                    lo, hi = 0x80 + 2 * (idx % 16) + int(a != u), 32 + idx // 16
                 normal_count[angle] += 1
+            # A ninth byte puts the distance in the edge record. The
+            # endpoint uses only the top bit of byte one for its page.
+            assert hi < 128
             b.add(
-                0, pointer - 0x8000, [vid, vid >> 8, child, child >> 8, dest, angle, material, nxt]
+                0,
+                pointer - 0x8000,
+                [vid, ((vid >> 8) << 7) | hi, child, child >> 8, dest, angle, material, nxt, lo],
             )
-            b.add(1, 0x1000 + index, [lo])
-            b.add(1, 0x1400 + index, [hi])
     for axis in (0, 1):
         for hi in (0, 1):
             b.add(
@@ -192,7 +231,9 @@ def portals(b, g):
     b.add(1, 0x1900, [v for v in cellptr], "cellLo")
     b.add(1, 0x1A00, [v >> 8 for v in cellptr], "cellHi")
     b.add(1, 0x1B00, [s.sector for s in g.cells], "cellSector")
-    b.add(1, 0x1C00, [round(10 * log2(k * 2 + 1)) for k in range(W)], "axisDepth")
+    # The sign of the displacement selects a page, including the
+    # half-sample correction when a wall lies ahead of the camera.
+    b.add(1, 0x1200, [round(10 * log2(abs(k * 2 + 1))) for k in range(-768, 768)], "axisDepth")
     b.add(1, 0x1F00, RAYS, "bearings")
     print("diagonal lines", len(diagonal), "orientations", len(normal_count))
 
@@ -219,6 +260,26 @@ def projection(b):
     b.add(5, 0, [round(10 * log2(max(1, d))) for d in range(1536)], "distanceTable")
 
 
+def pack_atlas(b, walk):
+    """Deduplicate 8x4 blocks. Keep every one of the 576x352 collision samples."""
+    blocks = {}
+    for y in range(0, H, 4):
+        for x in range(0, W, 8):
+            base = y * W + x
+            block = b"".join(walk[k : k + 8] for k in range(base, base + 4 * W, W))
+            if block not in blocks:
+                index = len(blocks)
+                assert index < 1024
+                b.add(8 + index // 256, 32 * (index % 256), block)
+                blocks[block] = index
+            address = 32 * blocks[block]
+            bank = 6 + y // 176
+            slot = 72 * ((y // 4) % 44) + x // 8
+            b.add(bank, slot, [address])
+            b.add(bank, 4096 + slot, [address >> 8])
+    print(len(blocks), "distinct collision blocks")
+
+
 def environment(b, g):
     assert all(s[0] % 8 == 0 and s[1] % 8 == 0 for s in g.sectors)
     # 8 units per tick, stored with a 256-unit bias.
@@ -235,13 +296,13 @@ def environment(b, g):
     b.put(5, "stepY", [round(32 * sin(i * pi / 128)) for i in range(256)], 256)
     atlas = camera_cells(g)
     g.walk = collision(g, atlas)
-    for n, k in enumerate(range(0, len(atlas), 8192)):
-        b.add(6 + n, 0, g.walk[k : k + 8192])
+    pack_atlas(b, g.walk)
     return atlas
 
 
 def build(out, file):
-    from portals.graphics import graphics, sheets
+    from portals.graphics import graphics
+    from portals.surfaces import profiles
 
     out.mkdir(exist_ok=True, parents=True)
     wad = Wad(file)
@@ -260,12 +321,18 @@ def build(out, file):
     map_display(b, g, atlas)
     things(b, g, atlas)
     graphics(out, b, g)
-    sheets(b, g)
+    profiles(b, g)
     with (out / "object-tables.inc").open("w") as f:
         from math import tan
 
         for label, values in [
+            *b.rims.items(),
+            ("rayTangents", [a + 64 for a in RAYS]),
+            # Project a sprite center onto the closest ray. The edge
+            # lookup instead gives the *first* ray clockwise of a vertex.
+            ("actorColumn", [round(15.5 + F * tan(i * pi / 128)) for i in range(-27, 28)]),
             ("heightPhase", b.phase),
+            ("heightPhaseHi", b.phase_hi),
             ("actorLog", [round(24 * log2(max(1, k * 2))) for k in range(96)]),
             ("actorRange", [round(10 * log2(2.56 * max(1, k))) for k in range(96)]),
             (
@@ -282,6 +349,15 @@ def build(out, file):
             ),
         ]:
             f.write(label + ": .byte " + ",".join(map(str, values)) + "\n")
+    with (out / "roof-tables.inc").open("w") as f:
+        for key, values in b.roof.items():
+            f.write(key + ": .byte " + ",".join(map(str, values)) + "\n")
+    with (out / "deck.inc").open("w") as f:
+        for key, values in b.grid.items():
+            f.write(key + ": .byte " + ",".join(map(str, values)) + "\n")
+    with (out / "ceiling.inc").open("w") as f:
+        for key, values in b.lamps.items():
+            f.write(key + ": .byte " + ",".join(map(str, values)) + "\n")
     from portals.music import compile_score
 
     compile_score(g.wad, out, b)
@@ -289,6 +365,29 @@ def build(out, file):
     print(
         "used bytes", [(i, max(b.used[i], default=-1) + 1) for i in (0, 1, 2, 3, 4, 5, 59, 60, 61)]
     )
+
+
+def actor_mask():
+    assert W == 18 * 32 and H == 11 * 32
+    masks = [0] * 512
+    # The actor projector rejects |dx| or |dy| >= 96. Adjacent bins
+    # overlap by 31 in the difference of their local coordinates.
+    for y in range(-95, 96):
+        for x in range(-95, 96):
+            if max(abs(x), abs(y)) < 4:
+                bits = 255
+            else:
+                # 27 bearing units at the screen edge plus 16 in
+                # either direction within an octant. Allow another
+                # three for the 6502's log and angle quantization.
+                angle = round(atan2(y, x) * 128 / pi)
+                bits = sum(
+                    1 << i for i in range(8) if abs((angle - i * 32 + 128) % 256 - 128) <= 46
+                )
+            for row in {y // 32, (y + 31) // 32}:
+                for col in {x // 32, (x + 31) // 32}:
+                    masks[256 + 18 * row + col] |= bits
+    return masks
 
 
 def things(b, g, atlas):
@@ -310,6 +409,11 @@ def things(b, g, atlas):
     for field in zip(*actors):
         data.extend(field)
         data += [0] * (48 - len(field))
+    # A bin is 32 map samples square. Build a conservative eight-bit
+    # visibility mask over every possible displacement of two samples
+    # in two such bins. A pick-up in reach survives any heading.
+    b.add(1, 0x1000, actor_mask(), "nearBin")
+    b.put(5, "binStart", [x // 32 + 18 * (y // 32) for x, _, y, *_ in actors])
     b.put(5, "actorData", data)
     b.put(5, "slotKinds", [a[-1] for a in actors])
     print(len(actors), "actors,", b.constants["ENCOUNT"], "hostile")

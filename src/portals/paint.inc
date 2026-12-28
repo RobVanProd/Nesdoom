@@ -1,47 +1,89 @@
+; Whole tile codes. On a mixed tile mask each nibble to three bits.
+CEILING = $11
+LIP = $22
+NUKAGE = $33
+RISER = $44
+CARPET = $55
+DECK = $99
+GLOW = $aa
+TREAD = $cc
+
 ; Each horizontal interval can have walls behind a lower ledge and
 ; under a higher ceiling. Keep the remaining vertical opening per column.
+heightBias = phaseU
+ceilingInk = phaseV
+; All E1M1 surfaces are within 64 height steps of the eye. Saturate
+; the difference to the nearest representable projection at each end.
 .macro setPlane base, pointer
-.local ready,high,low
  lda base,x
- sec
- sbc eyeZ
  clc
- adc #32
- bmi low
- cmp #64
- bcc ready
- lda #63
- bne ready
-low:
- lda #0
-ready:
- lsr a
- ora #$a0
+ adc heightBias
+ tay
+ lda planeHigh,y
  sta pointer+1
- lda #0
- ror a
+ lda planeLow,y
  sta pointer
 .endmacro
 
-.macro cut pointer
-.local low,ok,testBottom
+; Projection is monotone along either side of a portal. If a surface
+; is already occluded, leave the aperture and adjoining tile alone.
+.macro clipAbove pointer, done
  ldy qval
  lda (pointer),y
  sec
  sbc horizon
- bcc low
+ bcc done
  cmp cutTop
- bcs testBottom
-low:
- lda cutTop
-testBottom:
+ bcc done
+ beq done
  cmp cutFloor
- bcc ok
+ bcc :+
  lda cutFloor
-ok:
+ cmp cutTop
+ beq done
+: sta clipMax
+ ldy cutTop
+ sty clipMin
+ sta cutTop
 .endmacro
 
+.macro clipBelow pointer, done
+ ldy qval
+ lda (pointer),y
+ sec
+ sbc horizon
+ bcc :+
+ cmp cutFloor
+ bcs done
+ cmp cutTop
+ bcs :++
+: lda cutTop
+ cmp cutFloor
+ beq done
+: sta clipMin
+ ldy cutFloor
+ sty clipMax
+ sta cutFloor
+.endmacro
+
+; Scratch bytes shared with the actor pass.
+previousTop = tf
+previousBottom = ang
+capMode = mdx
+backwards = mdy
+jumpTo = xphase
+runStart = yphase
 rasterize:
+ lda #>copyWall
+ sta jumpTo+1
+ lda #64
+ sec
+ sbc eyeZ
+ sta heightBias
+ lda #10
+ sec
+ sbc pitch
+ sta scrollY
  lda pitch
  asl a
  sta decoded
@@ -49,10 +91,12 @@ rasterize:
  sec
  sbc decoded
  sta horizon
- lda #2
- jsr switch8
+ ; The whole strip pass keeps R6 selected. Switching between
+ ; projection tables and a texture needs one data write.
  lda #3
  jsr switchA
+ lda #2
+ jsr switch8
  lda #0
  sta pIndex
  sta useLine
@@ -60,11 +104,8 @@ rasterize:
 strip_init:
  lda #0
  sta topClip,x
- sta wallPalette,x
  lda #44
  sta bottomClip,x
- lda #127
- sta zbuf,x
  dex
  bpl strip_init
 nextStrip:
@@ -73,50 +114,56 @@ nextStrip:
  bcc setupStrip
  jmp attributes
 setupStrip:
+ lda termXL,y
+ sta distance
+ ldx normal,y
+ bmi @west
  lda xLeft,y
  sta col
  lda xRight,y
  sta endCol
- lda termXL,y
- sta distance
- lda normal,y
- lsr a
- lsr a
- lsr a
- ora #$80
+ lda #0
+ beq @order
+@west:
+ lda xRight,y
+ sec
+ sbc #1
+ sta col
+ lda xLeft,y
+ sec
+ sbc #1
+ sta endCol
+ lda #4
+@order:
+ sta backwards
+ lda scalePage,x
  sta scalePtr+1
- lda normal,y
- asl a
- asl a
- asl a
- asl a
- asl a
+ lda scaleByte,x
  sta scalePtr
  lda skin,y
  sta paintID
  lda #0
  sta lightStep
  sta wallLower
- ldx paintID
- lda tints,x
- sta nearShade
  ldx fromSector,y
  stx sid
  lda planeType,x
  sta farShade
- and #32
- beq strip_dry
- lda #$33
- bne strip_ink
-strip_dry:
- lda farShade
- and #4
- beq :+
- lda #$44
- bne strip_ink
-: lda #$22
-strip_ink:
- sta floorInk
+ tax
+ lda planeFloor,x
+ cmp #NUKAGE
+ bne :+
+ lda clock
+ lsr a
+ lsr a
+ lsr a
+ and #3
+ tay
+ lda ripples,y
+ ldy pIndex
+: sta floorInk
+ lda planeCeil,x
+ sta ceilingInk
  ldx toSector,y
  stx nextSector
  cpx #255
@@ -149,12 +196,13 @@ strip_rise:
  jmp strip_paintFloor
 strip_floorType:
  lda surface
- and #36
+ and #38
  beq strip_ceiling
 strip_paintFloor:
  lda #64
  sta faceBits
 strip_ceiling:
+ ldy sid
  lda ceilZ,x
  cmp ceilZ,y
  beq strip_ceilType
@@ -172,6 +220,14 @@ strip_paintCeil:
  sta faceBits
  jmp frontPlanes
 markSolid:
+ ldx paintID
+ lda outline,x
+ ora backwards
+ sta capMode
+ lda #0
+ sta previousTop
+ lda #44
+ sta previousBottom
  lda #1
  sta mass
  ldy pIndex
@@ -185,17 +241,17 @@ frontPlanes:
  bvc :+
  setPlane floorZ,stepY0
 : bit faceBits
- bpl enterColumn
+ bpl :+
  setPlane ceilZ,stepY1
+: ldx col
 enterColumn:
- ldx col
  lda topClip,x
- cmp bottomClip,x
- bcc :+
- jmp skipColumn
-: sta cutTop
+ sta cutTop
  lda bottomClip,x
- sta cutFloor
+ cmp cutTop
+ bne :+
+ jmp skipColumn
+: sta cutFloor
  lda screenLo,x
  ora paintOffset
  sta columnPtr
@@ -215,36 +271,18 @@ enterColumn:
 :
  bit faceBits
  bpl strip_floor
- cut stepY1
- cmp cutTop
- beq strip_floor
- sta clipMax
- ldy cutTop
- sty clipMin
- sta cutTop
- lda farShade
- and #64
- beq :+
+ clipAbove stepY1, strip_floor
+ lda ceilingInk
+ bne strip_ceil
+ stx col
  jsr skyStrip
  jmp strip_floor
-: lda farShade
- and #16
- beq :+
- lda #$55
- bne strip_ceil
-: lda #$11
 strip_ceil:
  jsr fillBand
 strip_floor:
  bit faceBits
  bvc strip_close
- cut stepY0
- cmp cutFloor
- beq strip_close
- sta clipMin
- ldy cutFloor
- sty clipMax
- sta cutFloor
+ clipBelow stepY0, strip_close
  lda floorInk
 strip_ground:
  ; Mark the front lip of a descending tread when it is wide enough.
@@ -254,16 +292,9 @@ strip_ground:
  iny
  cpy clipMax
  bcs strip_flat
- pha
- lda clipMax
- pha
- sty clipMax
- lda #$77
- jsr fillBand
+ jsr singleLip
  inc clipMin
- pla
- sta clipMax
- pla
+ lda floorInk
 strip_flat:
  jsr fillBand
 strip_close:
@@ -273,25 +304,13 @@ strip_close:
 :
  lda backCeil
  beq strip_lower
- cut stepY3
- cmp cutTop
- beq strip_lower
- sta clipMax
- ldy cutTop
- sty clipMin
- sta cutTop
+ clipAbove stepY3, strip_lower
  jsr relief
 strip_lower:
  lda backDelta
  beq strip_pass
  bmi strip_pass
- cut stepY2
- cmp cutFloor
- beq strip_pass
- sta clipMin
- ldy cutFloor
- sty clipMax
- sta cutFloor
+ clipBelow stepY2, strip_pass
  ; A tread has just one bright leading lip. Repeating the lip
  ; through a tall riser would turn a single ledge into fake stairs.
  lda clipMax
@@ -299,30 +318,19 @@ strip_lower:
  sbc clipMin
  cmp #2
  bcc strip_lip
- lda clipMax
- pha
- lda clipMin
- clc
- adc #1
- sta clipMax
- lda #$77
- jsr fillBand
- lda clipMax
- sta clipMin
- pla
- sta clipMax
+ jsr singleLip
+ inc clipMin
  lda backDelta
  cmp #4
  bcc strip_small
  jsr relief
  jmp strip_pass
 strip_small:
- lda #$66
- bne strip_drawStep
-strip_lip:
- lda #$77
-strip_drawStep:
+ lda #RISER
  jsr fillBand
+ jmp strip_pass
+strip_lip:
+ jsr singleLip
 strip_pass:
  lda cutTop
  sta topClip,x
@@ -330,14 +338,6 @@ strip_pass:
  sta bottomClip,x
  jmp skipColumn
 solidBand:
- lda qval
- sta zbuf,x
- lda wallPalette,x
- bpl :+
- and #3
- jmp :++
-: lda nearShade
-: sta wallPalette,x
  lda cutFloor
  sta clipMax
  lda cutTop
@@ -346,6 +346,51 @@ solidBand:
  cmp cutFloor
  bcs @checkUse
  jsr textured
+ lda capMode
+ bmi @checkUse
+ lda clipMax
+ sec
+ sbc clipMin
+ cmp #5
+ bcc @checkUse
+ ; Apply an edge inside the current wall, from far to near within
+ ; this span. When the projected height changes by a half tile the
+ ; new pattern joins the previous strip at the same pixel.
+ lda clipMin
+ beq @base
+ cmp previousTop
+ sta previousTop
+ rol a
+ and #3
+ ora capMode
+ tay
+ lda topRim,y
+ sta decoded
+ lda clipMin
+ lsr a
+ tay
+ lda decoded
+ sta (columnPtr),y
+@base:
+ lda previousBottom
+ cmp clipMax
+ lda clipMax
+ sta previousBottom
+ rol a
+ and #3
+ ora capMode
+ tay
+ lda bottomRim,y
+ sta decoded
+ ldy clipMax
+ cpy #44
+ beq @checkUse
+ dey
+ tya
+ lsr a
+ tay
+ lda decoded
+ sta (columnPtr),y
 @checkUse:
  cpx #16
  bne skipColumn
@@ -368,13 +413,33 @@ solidBand:
  iny
  sty useLine
 skipColumn:
- inc col
- lda col
- cmp endCol
+ lda backwards
+ beq :+
+ dex
+ jmp :++
+: inx
+: cpx endCol
  beq :+
  jmp enterColumn
 : inc pIndex
  jmp nextStrip
+
+; A leading tread edge is always exactly one half tile.
+singleLip:
+ lda clipMin
+ lsr a
+ tay
+ lda (columnPtr),y
+ bcs @bottom
+ and #$07
+ ora #$20
+ sta (columnPtr),y
+ rts
+@bottom:
+ and #$70
+ ora #$02
+ sta (columnPtr),y
+ rts
 
 ; Pair two four-pixel bands in a tile ID. Each band code occupies one
 ; nibble. Writes to half a tile preserve the adjoining material.
@@ -391,17 +456,22 @@ fillBand:
  eor decoded
  and #$f0
  eor decoded
+ and #$77
  sta (columnPtr),y
  iny
 @whole:
- cpy nextClip
- bcs @end
+ sty runStart
+ tya
+ sec
+ sbc nextClip
+ bcs fillTail
+ tay
+ lda fillJump+22-256,y
+ sta jumpTo
+ ldy runStart
  lda decoded
-: sta (columnPtr),y
- iny
- cpy nextClip
- bcc :-
-@end:
+ jmp (jumpTo)
+fillTail:
  lda clipMax
  lsr a
  bcc @done
@@ -409,6 +479,7 @@ fillBand:
  eor decoded
  and #$0f
  eor decoded
+ and #$77
  sta (columnPtr),y
 @done:
  rts
@@ -428,15 +499,87 @@ relief:
  inc lightStep
  pla
  tax
-: lda nearShade
- ora #$80
- sta wallPalette,x
- jmp textured
+: jmp textured
 @flat:
- lda #$44
+ lda #TREAD
  jmp fillBand
 
-tints: .byte 1,1,3,2,0,2,3,3,0,3,1,0,1,0,1,3
+
+; Two short unrolled loops live on one CPU page, so each span
+; need only set the low byte of its indirect jump. The count is
+; start minus end, from -22 through -1. An empty run skips the jump.
+.align $100
+copyWall:
+ .repeat 22
+ lda (texturePtr),y
+ sta (columnPtr),y
+ iny
+ .endrepeat
+ jmp copyTail
+fillSolid:
+ .repeat 22
+ sta (columnPtr),y
+ iny
+ .endrepeat
+ jmp fillTail
+.assert >copyWall = >(*-1), error, "span kernels cross page boundary"
+copyJump: .repeat 22,I
+ .byte <(copyWall+5*I)
+.endrepeat
+fillJump: .repeat 22,I
+ .byte <(fillSolid+3*I)
+.endrepeat
+
+planeHigh:
+.repeat 128,I
+ .if I < 32
+ .byte $a0
+ .elseif I >= 96
+ .byte $bf
+ .else
+ .byte $a0+(I-32)/2
+ .endif
+.endrepeat
+planeLow:
+.repeat 128,I
+ .if I < 32
+ .byte 0
+ .elseif I >= 96
+ .byte $80
+ .else
+ .byte (I .mod 2)*128
+ .endif
+.endrepeat
+ripples: .byte NUKAGE,$b3,$bb,$3b
+planeFloor:
+.repeat 128,I
+ .if I & 32
+ .byte NUKAGE
+ .elseif I & 2
+ .byte CARPET
+ .elseif I & 4
+ .byte TREAD
+ .else
+ .byte DECK
+ .endif
+.endrepeat
+planeCeil:
+.repeat 128,I
+ .if I & 64
+ .byte 0
+ .elseif I & 16
+ .byte GLOW
+ .else
+ .byte CEILING
+ .endif
+.endrepeat
+outline: .byte 0,0,128,128,128,128,0,0,128,128,128,128,128,0,0,128
+scaleByte: .repeat 256,I
+ .byte (I .mod 8)*32
+.endrepeat
+scalePage: .repeat 256,I
+ .byte $80+I/8
+.endrepeat
 screenLo: .repeat 32,I
  .byte <(columns+128*(I .mod 16)+32*(I/16))
 .endrepeat
@@ -444,31 +587,14 @@ screenHi: .repeat 32,I
  .byte >(columns+128*(I .mod 16)+32*(I/16))
 .endrepeat
 
+postLo: .repeat 256,I
+ .byte <(columns+128*((I/8) .mod 16)+32*(I/128))
+.endrepeat
+postHi: .repeat 256,I
+ .byte >(columns+128*((I/8) .mod 16)+32*(I/128))
+.endrepeat
+
 attributes:
- ldx #0
- ldy #0
-: lda wallPalette+3,x
- and #3
- asl a
- asl a
- ora wallPalette+1,x
- and #15
- sta decoded
- asl a
- asl a
- asl a
- asl a
- ora decoded
- sta colors,y
- sta upperColors,y
- sta lowerColors,y
- iny
- inx
- inx
- inx
- inx
- cpx #32
- bcc :-
  lda #32
  sta rays
  jmp ground

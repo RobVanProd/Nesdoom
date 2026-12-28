@@ -7,10 +7,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "atlas.h"
 
 enum { W = 576, H = 352, Size = 8192, Verts = 512 };
 static uint8_t prg[64 * Size];
-static const uint8_t *table = prg + Size, *walk = prg + 6 * Size;
+static const uint8_t *table = prg + Size;
 typedef struct {
     int x, y, tag;
     uint8_t d[Verts];
@@ -25,7 +26,7 @@ typedef struct {
 
 static int endpoint(camera *c, int edge) {
     const uint8_t *p = prg + edge;
-    int vertex = p[0] + 256 * p[1];
+    int vertex = p[0] + 256 * (p[1] >> 7);
     assert(vertex < Verts);
     if (c->last[vertex] == c->tag)
         return c->d[vertex];
@@ -83,7 +84,7 @@ static int check(camera *c, int cell, int yaw, int bound, stats *s) {
                     if (nt >= 32)
                         return 4;
                     int jump = p[2] + 256 * p[3] - 0x8000;
-                    if (jump < 0 || jump >= Size || jump % 8)
+                    if (jump < 0 || jump >= Size || (jump & 255) % 9)
                         return 5;
                     stack[nt++] = (task){jump, left, right};
                     if (s->stack < nt)
@@ -125,7 +126,7 @@ int main(int argc, char **argv) {
 #pragma omp for schedule(dynamic)
         for (int y = 0; y < H; y++)
             for (int x = 0; x < W; x++) {
-                int cell = walk[y * W + x];
+                int cell = walk_cell(prg, x, y);
                 if (cell == 255)
                     continue;
                 c.x = x;

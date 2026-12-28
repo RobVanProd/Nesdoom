@@ -297,7 +297,9 @@ def dashboard(bg, data, glyph, patch, masks, *, idle_border=False):
     data["icons"] = []
     for a, b in [("E1", "M1"), ("B", "//"), ("B", "GO")]:
         t = raster(16, 16, 0)
-        text(t, glyph, a, 8, 0, 3 if a == "B" else 2)
+        # The sector HUD needs a black top scanline across *all* tiles.
+        # The PPU can still be finishing a horizontal scroll on that line.
+        text(t, glyph, a, 8, int(idle_border), 3 if a == "B" else 2)
         text(t, glyph, b, 8, 8, 2)
         data["icons"].extend(new(tile) for tile in tiles(t))
 

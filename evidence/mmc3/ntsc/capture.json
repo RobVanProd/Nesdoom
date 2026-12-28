@@ -1,17 +1,18 @@
 {
   "refreshes": 7727,
-  "completed_views": 2492,
+  "completed_views": 2284,
+  "fine_scroll_steps": 1499,
   "first_view": 99,
-  "view_rate": 19.628,
+  "view_rate": 17.989,
   "gap_histogram": {
-    "2": 903,
-    "3": 868,
-    "4": 478,
-    "5": 160,
-    "6": 69,
+    "2": 508,
+    "3": 906,
+    "4": 556,
+    "5": 222,
+    "6": 78,
     "7": 13
   },
-  "pixel_changes": 1924,
+  "pixel_changes": 1790,
   "sprite_peak": 8,
   "input_backlog": 7,
   "last": {
@@ -34,8 +35,8 @@
     "fault": 0,
     "bad": 0
   },
-  "mob_steps": 152,
-  "reused_spans": 769,
+  "mob_steps": 153,
+  "reused_spans": 714,
   "stairs": {
     "floor_units": [
       -8,
@@ -58,28 +59,28 @@
       144
     ],
     "ascent_frames": [
-      474,
-      690,
-      712,
-      728,
+      471,
+      689,
+      711,
+      727,
       1186,
       1205,
-      1330,
-      1350
+      1331,
+      1351
     ],
     "descent_frames": [
-      1900,
+      1899,
       1921,
-      1940,
-      1962,
-      1980,
-      2001,
-      2022,
-      2107
+      1941,
+      1960,
+      1981,
+      1999,
+      2021,
+      2108
     ],
     "look_down": [
-      1826,
-      1882
+      1825,
+      1880
     ],
     "below": {
       "enemy_floor": -8,
@@ -88,8 +89,8 @@
         4,
         5
       ],
-      "first_visible": 821,
-      "views": 35
+      "first_visible": 822,
+      "views": 34
     },
     "above": {
       "enemy_floor": 104,
@@ -99,14 +100,14 @@
         15
       ],
       "first_visible": 1205,
-      "views": 32
+      "views": 29
     }
   },
   "movers": {
     "door_1": {
       "intermediate": [
         3090,
-        3135
+        3137
       ],
       "heights": [
         0,
@@ -123,8 +124,8 @@
     },
     "door_2": {
       "intermediate": [
-        5141,
-        5186
+        5142,
+        5187
       ],
       "heights": [
         -24,
@@ -142,7 +143,7 @@
     "door_3": {
       "intermediate": [
         5322,
-        5367
+        5366
       ],
       "heights": [
         -24,
@@ -159,7 +160,7 @@
     },
     "door_4": {
       "intermediate": [
-        7289,
+        7291,
         7335
       ],
       "heights": [
@@ -179,14 +180,14 @@
       96,
       88,
       72,
-      64,
-      48,
+      56,
+      40,
       32,
-      24,
-      8,
-      -8,
+      16,
+      0,
       -16,
       -24,
+      -32,
       -40
     ],
     "lift": {
@@ -214,8 +215,8 @@
         104
       ],
       "stationary": [
-        5927,
-        6000
+        5928,
+        6002
       ],
       "camera": {
         "show_x": 34700,
@@ -247,41 +248,41 @@
       ]
     }
   },
-  "map_views": 46,
+  "map_views": 44,
   "rgb_measurements": {
     "door_last_stripe_row_by_ceiling": {
-      "0": 158,
-      "8": 142,
-      "16": 134,
-      "24": 126,
-      "32": 110,
-      "40": 102,
-      "48": 86,
-      "56": 78,
-      "64": 70,
-      "72": 54
+      "0": 159,
+      "8": 143,
+      "16": 135,
+      "24": 127,
+      "32": 111,
+      "40": 103,
+      "48": 87,
+      "56": 79,
+      "64": 71,
+      "72": 55
     },
-    "guard_first_red_row_by_lift_floor": {
-      "-48": 68,
-      "-40": 72,
-      "-32": 76,
-      "-24": 80,
-      "-16": 84,
-      "-8": 88,
-      "0": 92,
-      "8": 96,
-      "16": 104,
-      "24": 108,
-      "32": 112,
-      "40": 116
+    "guard_first_green_row_by_lift_floor": {
+      "-48": 73,
+      "-40": 77,
+      "-32": 81,
+      "-24": 85,
+      "-16": 89,
+      "-8": 93,
+      "0": 97,
+      "8": 101,
+      "16": 109,
+      "24": 113,
+      "32": 117,
+      "40": 121
     }
   },
-  "rom_sha256": "31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408",
+  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
   "region": "NTSC",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "ee6e35ba440541872ad39abfa326cd7738a9ffb6b630595902a1635eebf084b1",
-  "chr_sha256": "05850600552fc6e7c8ec7c171cb3d2b95704820aa8a67703a4524c32007d05b9",
+  "prg_sha256": "fe5eb95cdce77135e022f26d3a1b0fa9c40b335fb17ed9fcbbdc4a9503b009e0",
+  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
@@ -297,15 +298,19 @@
     240
   ],
   "audio_peak": [
-    -15650,
-    21146
+    -16263,
+    21229
   ],
-  "play_views": 2347,
-  "play_view_rate": 19.225,
+  "play_views": 2141,
+  "play_refreshes": 7341,
+  "play_picture_changes": 3267,
+  "play_scroll_changes": 1499,
+  "play_picture_change_rate": 26.746,
+  "play_view_rate": 17.528,
   "sha256": {
     "replay.pad": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9",
-    "trace.csv": "81b8fd23e09b999f20314a79942d9a9526618a49da676590ff7116026b3ed701",
-    "raw.rgb": "128950c7750788b89584b35f131f9ee0734ba915d654dad9dd05b7cadf3cde79",
-    "sound.s16": "5d0731b4592d437bab3c01612be849badd47e07c2384598c8d162b8a69ec68c7"
+    "trace.csv": "a5faeacdd2cdf94dd27f23f9d8c6a7c5a0dcdf44f60b30ade3df976b3b03f739",
+    "raw.rgb": "9cc7f2168b3d17f8ced15c364b7e93b83facbc9c1b83be7cf32a055a6d8cf5d4",
+    "sound.s16": "018f66125a2b92b5504e1345b7e5ff157624e26541ced1367f330b5e058b3cb6"
   }
 }

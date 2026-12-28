@@ -1,6 +1,6 @@
 # What the recording shows
 
-The main recording starts at power-on and runs through the exit in 7,727 NTSC refreshes. Nestopia 2.0.0 (libretro revision f7f5868) supplies both the 256 × 240 picture and 48 kHz stereo audio. The tested image is the ordinary playable mapper 4 ROM, SHA-256 beginning `31e7502f6a57`. The [cartridge settings](BOARD.md) appear in the introduction.
+The main recording starts at power-on and runs through the exit in 7,727 NTSC refreshes. Nestopia 2.0.0 (libretro revision f7f5868) supplies both the 256 × 240 picture and 48 kHz stereo audio. The tested image is the ordinary playable mapper 4 ROM, SHA-256 beginning `7fb9dc47adf4`. The [cartridge settings](BOARD.md) appear in the introduction.
 
 The video on the left is a 4× nearest-neighbor enlargement of the emulator output. The game window includes the weapon, face, counters, automap and text. The panel on the right and the border labels are **added when preparing the recording**. The console does not draw those diagrams. No other renderer adds content to the game window. The sound is the ROM's own APU output.
 
@@ -24,7 +24,7 @@ Times are approximate, in minutes and seconds. The two columns show the same act
 | 0:51 | 1:48 | Look down over the ledge, walk off and fall to the lower floor |
 | 0:55 | 2:04 | Use the exit switch. The run ends with 19 kills and four open doors |
 
-The highlights take six half-open ranges of source refreshes. They are `[0,364)`, `[493,2100)`, `[2962,3268)`, `[5400,6160)`, `[6470,6740)` and `[7440,7727)`. The climb, combat, turn and descent are one continuous shot. The lift approach and ride are another. The short version selects the center sample of each 1/60-second interval, dropping repeated game pictures to go from 60.0988 to 60 Hz. It uses 16 ms audio fades at joins. There is no motion interpolation or speed-up.
+The highlights take six half-open ranges of source refreshes. They are `[0,364)`, `[493,2100)`, `[2962,3268)`, `[5400,6160)`, `[6470,6740)` and `[7440,7727)`. The climb, combat, turn and descent are one continuous shot. The lift approach and ride are another. To go from 60.0988 to 60 Hz the edit drops six repeated pictures, each close to an ideal resampling point. Refreshes 305, 1040, 1647, 3119, 5853 and 7501 each matched the preceding refresh in all pixels, controller state and page counter. A pan can change a picture even when its page number is the same. It uses 16 ms audio fades at joins. There is no motion interpolation or speed-up.
 
 ## The fixed viewpoint test
 
@@ -32,17 +32,23 @@ The most useful comparison is near the end of the lift ride. [views.csv](../evid
 
 | Refresh | X | Y | Heading | Tilt | Lift | Feet | Eye |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5927 | 34700 | 14540 | 128 | −3 | −48 | −48 | −8 |
+| 5928 | 34700 | 14540 | 128 | −3 | −48 | −48 | −8 |
 | 5949 | 34700 | 14540 | 128 | −3 | 0 | 0 | +40 |
-| 6000 | 34700 | 14540 | 128 | −3 | +104 | +104 | +144 |
+| 6002 | 34700 | 14540 | 128 | −3 | +104 | +104 | +144 |
 
-[sector_capture.py](../verify/sector_capture.py) measures features in the original pixels before adding any labels. The first red row of the stationary soldier opposite the lift moves from row 68 to row 116 as the lift goes from −48 to +40. The lip then hides him. During the first door opening the lowest stripe moves from row 158 to 54 while the player stands still. A separate [movement test](VERIFY.md#controller-tests) pushes through the doorway before the animation finishes.
+[sector_capture.py](../verify/sector_capture.py) measures features in the original pixels before adding any labels. The first green row of the stationary soldier opposite the lift moves from row 73 to row 121 as the lift goes from −48 to +40. The lip then hides him. During the first door opening the lowest stripe moves from row 159 to 55 while the player stands still. A separate [movement test](VERIFY.md#controller-tests) pushes through the doorway before the animation finishes.
 
 A second route runs continuously for 10,359 refreshes and clears all 29 enemies. It includes a different combat path. Its [capture log](../evidence/mmc3/ntsc/full-capture.json) is separate from the main recording.
 
+## What the rates measure
+
+The frame rate of the MP4 is a delivery setting. A new **view** is a completed projection and page flip. A **picture change** means the original RGB playfield changed between successive emulator refreshes. Some projections reproduce the same pixels. A horizontal pan can change the display on an unchanged page. These counts overlap.
+
+The main capture has 2,284 page flips from power-on to the exit. Its [log](../evidence/mmc3/ntsc/capture.json) measures 2,141 active gameplay views across 7,341 refresh intervals. For this part of the run, there were 3,267 playfield changes, 1,499 of them on a page that stayed current. That gives 17.528 completed views/s and 26.746 picture changes/s at the source refresh rate. Neither metric is a guaranteed minimum.
+
 ## Rebuild the films
 
-Use the [tested toolchain and controller replays](VERIFY.md#tools) first. The steps below assume a default build directory, the active Python environment and Nestopia as the first core. For the overlays install DejaVu Sans Mono, Liberation Sans and Nimbus Sans Narrow, including their bold styles. The Linux font packages are typically `fonts-dejavu-core`, `fonts-liberation2` and `fonts-urw-base35`. FFmpeg and ffprobe need H.264 and AAC support. Allow about 5 GB for both raw captures, the short edit, logs and encodes.
+Use the [tested toolchain and controller replays](VERIFY.md#tools) first. The steps below assume a default build directory, the active Python environment and Nestopia as the first core. For the overlays install DejaVu Sans Mono, Liberation Sans and Nimbus Sans Narrow, including their bold styles. The Linux font packages are typically `fonts-dejavu-core`, `fonts-liberation2` and `fonts-urw-base35`. FFmpeg and ffprobe need H.264 and AAC support. Allow about 5 GB for both main raw captures, the short edit, logs and encodes, plus 2 GB for the optional comparisons.
 
 ```sh
 python -m pip install -r verify/requirements.txt
@@ -59,6 +65,33 @@ For a quick preview of individual frames use `python verify/sector_film.py build
 
 The panel uses the RAM record for the **visible** page. It avoids combining an earlier picture with a newer camera. Button lights use the current input sample. Brief action labels stay visible for several more samples so a one-poll button press can be read. The rate in the corner counts page changes, including repeated views.
 
+## Controller-only excerpts
+
+Run the [one-button experiment](VERIFY.md#one-button-experiment) with video capture enabled. The left and right windows are separate power-on runs of the same ordinary NTSC ROM. Only port 1 differs at input 1,155. The video starts at zero-based refresh 733, so the changed button is visible about seven seconds in. The right window supplies the sound. The extra text and timeline are outside the two original 256 × 240 images.
+
+```sh
+python verify/one_button.py build/sectors/Nesdoom.nes build/sectors/choice \
+  build/tools/nestopia build/tools/fceumm build/tools/mesen --video
+python verify/button_film.py build/sectors/choice build/One-button.mp4
+```
+
+[Corridor](../verify/corridor.py) plans a route before boot, then sends 2,254 controller samples to the emulators. The first core also captures RGB and stereo audio. One continuous excerpt covers refreshes `[108,2195)`, from the foyer through the computer room to the waste pool. The final shot is at a ledge 120 units above the player. The NTSC [capture report](../evidence/mmc3/ntsc/Corridor.json) lists 603 new views and 1,311 changes to playfield pixels, including 752 panning changes. The two H.264 files share the same route and audio. The 30 Hz version samples real refreshes for mobile playback.
+
+```sh
+python verify/corridor.py build/sectors build/corridor \
+  build/tools/nestopia build/tools/fceumm build/tools/mesen
+cmp build/corridor/Corridor.fm2 replays/Corridor-NTSC.fm2
+```
+
+For the side-by-side comparison, build the [previous MMC3 release](https://github.com/Robvanprod/nesdoom/tree/1804fcde0418894a5a5756eb5ef4edd0b6eeb8d6) separately using the same WAD. This example assumes an absolute WAD path and an available copy of that commit. Both sides use the same power-on controller samples and are aligned by refresh. Their cameras can be a few polls apart because they finish rendering at different times. The sound comes from the right.
+
+```sh
+mkdir -p build/original
+git archive 1804fcde0418894a5a5756eb5ef4edd0b6eeb8d6 | tar -x -C build/original
+make -C build/original WAD="$WAD"
+python verify/compare_views.py build/original/build/Nesdoom.nes build/tools/nestopia build/corridor
+```
+
 ## Check the delivery files
 
 ```sh
@@ -68,10 +101,14 @@ python verify/sector_delivery.py build/video build/video/Hangar-uncut.mp4
 python verify/sector_delivery.py build/long build/long/Hangar-29.mp4
 ```
 
-The check decodes every frame, crops the game window, averages each 4 × 4 block and compares the recovered RGB with that refresh's source. It checks duration, frame count, sampling and audio correlation. Compression changes color values. Exact compressed bytes can vary with fonts, codecs, CPU and FFmpeg version. The release reports include the encoded SHA-256 and the comparison measurements.
+The check decodes every frame, crops the game window, averages each 4 × 4 block and compares the recovered RGB with that refresh's source. It checks duration, frame count, sampling and audio correlation. Compression changes color values. Exact compressed bytes can vary with fonts, codecs, CPU and FFmpeg version. The release reports include the encoded SHA-256 and the comparison measurements. The excerpt scripts check their own outputs automatically. The two-window tests recover both 2× images at each sample. The solo corridor checks cover both 3× and 4× video plus the audio.
 
 | Recording | Size | Duration | Frames compared | Report |
 | --- | --- | ---: | ---: | --- |
+| One button, two runs | 1152 × 864 | 15.433 s | 463 per side | [One-button](../evidence/mmc3/ntsc/One-button-film.json) |
+| Corridor, mobile | 768 × 720 | 34.733 s | 1,042 | [Corridor-take](../evidence/mmc3/ntsc/Corridor-take.json) |
+| Corridor, every refresh | 1024 × 960 | 34.726 s | 2,087 | [Corridor-full](../evidence/mmc3/ntsc/Corridor-full.json) |
+| Same input, two versions | 1152 × 864 | 34.733 s | 1,042 per side | [Before-and-after](../evidence/mmc3/ntsc/Before-and-after.json) |
 | Highlights | 1920 × 1080 | 59.800 s | 3,588 | [Nesdoom-heights](../evidence/mmc3/ntsc/Nesdoom-heights.json) |
 | Continuous with diagrams | 1920 × 1080 | 128.572 s | 7,727 | [Nesdoom-explained](../evidence/mmc3/ntsc/Nesdoom-explained.json) |
 | Continuous NES image | 1024 × 960 | 128.572 s | 7,727 | [Hangar-uncut](../evidence/mmc3/ntsc/Hangar-uncut.json) |
@@ -82,10 +119,10 @@ For older mobile players, this converts the highlights to a smaller AVC Constrai
 ```sh
 ffmpeg -i build/video/Nesdoom-heights.mp4 \
   -vf 'fps=30,scale=960:540:flags=area,setsar=1' -pix_fmt yuv420p \
-  -c:v libx264 -profile:v baseline -level:v 3.1 -preset fast -crf 24 \
-  -maxrate 1400k -bufsize 2800k -g 60 -bf 0 -threads 3 \
+  -c:v libx264 -profile:v baseline -level:v 3.1 -preset fast -crf 22 \
+  -maxrate 2000k -bufsize 4000k -g 60 -bf 0 -threads 2 \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-  -c:a aac -ac 2 -b:a 96k -ar 44100 -movflags +faststart -map_metadata -1 build/video/watch.mp4
+  -c:a aac -ac 2 -b:a 112k -ar 44100 -movflags +faststart -map_metadata -1 build/video/watch.mp4
 ffmpeg -v error -xerror -i build/video/watch.mp4 -f null -
 ```
 
@@ -93,4 +130,4 @@ ffmpeg -v error -xerror -i build/video/watch.mp4 -f null -
 
 `frame` is the zero-based video callback index. `seconds` is time since power-on and `pub` is the ROM's completed page count. `show_mode` is 1 during play, 2 at the exit and 3 after death. `show_map` marks a pause. See [coordinates](ENGINE.md#from-the-wad-to-a-cartridge) for X, Y and heading. Tilt is in eight-pixel increments. Heights are signed WAD units.
 
-`door_1` through `door_4` are absolute ceiling heights. Subtract the corresponding floor to get the opening. `secret` and `lift` are moving floors. Lift stages 0 through 3 mean idle, descending, waiting and rising. Actor IDs 0–28 are live enemies. Other slots can contain props, supplies or a falling animation. ID 255 is empty and has no Z value. `full_hash` fingerprints the unscaled game pixels for that refresh.
+`door_1` through `door_4` are absolute ceiling heights. Subtract the corresponding floor to get the opening. `secret` and `lift` are moving floors. Lift stages 0 through 3 mean idle, descending, waiting and rising. Actor IDs 0–28 are live enemies. Other slots can contain props, supplies or a falling animation. ID 255 is empty and has no Z value. `scroll_x` records the horizontal PPU offset at the flip. The detailed raw traces also contain intermediate offsets between flips. `full_hash` fingerprints the unscaled game pixels for that refresh.

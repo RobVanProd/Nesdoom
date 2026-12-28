@@ -1,15 +1,7 @@
 ; Project endpoints lazily. Vertices shared by adjoining polygons use
 ; the same bearing so rounding cannot open a crack between two edges.
 .macro projectVertex PAGE
-.local calculate,right,south,small
- lda tagFrame
- cmp vertexCached+PAGE,x
- bne calculate
- lda vertexDir+PAGE,x
- sec
- sbc yaw
- rts
-calculate:
+.local right,south,small
  sta vertexCached+PAGE,x
  sec
  lda qx
@@ -55,18 +47,40 @@ right:
  adc #1
 south:
  sta vertexDir+PAGE,x
- sec
- sbc yaw
  rts
 .endmacro
 
-bearingAtEnd:
+; Most endpoints have just been seen in the adjoining polygon.
+; Only the first use at a position pays for the bearing subroutine.
+.macro bearingAtEnd
+.local high,first,second,ready
  ldy #0
  lda (edge),y
  tax
  iny
  lda (edge),y
- bne projectHighPage
+ bmi high
+ lda tagFrame
+ cmp vertexCached,x
+ bne first
+ lda vertexDir,x
+ jmp ready
+first:
+ jsr projectLowPage
+ jmp ready
+high:
+ lda tagFrame
+ cmp vertexCached+256,x
+ bne second
+ lda vertexDir+256,x
+ jmp ready
+second:
+ jsr projectHighPage
+ready:
+ sec
+ sbc yaw
+.endmacro
+projectLowPage:
  projectVertex 0
 projectHighPage:
  projectVertex 256
@@ -121,6 +135,7 @@ walkPortals:
  lda #0
  sta tasks
  sta spanCount
+ sta slopedCount
  sta cellVisits
  sta sliceL
  ldx cellID
@@ -137,8 +152,8 @@ walkPortals:
  sta minAngle
  ; In the containing polygon all edges face the eye. Start with
  ; the first endpoint clockwise from the leftmost sample.
-@start:
- jsr bearingAtEnd
+startEdge:
+ bearingAtEnd
  clc
  sbc bearings
  cmp minAngle
@@ -151,7 +166,7 @@ walkPortals:
  lda (edge),y
  sta edge
  cmp pass
- bne @start
+ bne startEdge
  lda first
  sta edge
  jmp startPiece
@@ -190,7 +205,7 @@ nextBoundary:
  dec guard
  beq traversalStop
 visitEdge:
- jsr bearingAtEnd
+ bearingAtEnd
  tay
  ldx sliceL
  sec
@@ -229,11 +244,30 @@ visitEdge:
  bcs @solid
  jsr emitSpan
 @open:
+ ; If this edge spans the remainder of the piece, enter its child
+ ; directly. It would otherwise be pushed and popped immediately.
+ lda limitX
+ cmp sliceR
+ bne @split
+ lda nextSector
+ and #127
+ sta sid
+ ldy #2
+ lda (edge),y
+ tax
+ iny
+ lda (edge),y
+ sta edge+1
+ stx edge
+ jmp startPiece
+@split:
  ; A portal passes only the horizontal interval covered by its edge.
  ; Sibling intervals are disjoint. At most 32 can be waiting.
  ldx tasks
  cpx #32
- bcs traversalStop
+ bcc :+
+ jmp traversalStop
+:
  ldy #2
  lda (edge),y
  sta stackEdge,x
@@ -255,8 +289,9 @@ visitEdge:
  lda limitX
  sta sliceL
  cmp sliceR
- bcc nextBoundary
- jmp takePiece
+ bcs :+
+ jmp nextBoundary
+: jmp takePiece
 
 emitSpan:
  ldx spanCount
@@ -280,50 +315,17 @@ emitSpan:
  iny
  lda (edge),y
  sta skin,x
- ; Index the side tables by the 10-bit edge ID.
- lda edge+1
- and #31
- lsr a
- lsr a
- lsr a
- clc
- adc #$b0
- sta ptr+1
- lda edge+1
- ror a
- ror a
- ror a
- ror a
- and #$e0
- sta decoded
- lda edge
- lsr a
- lsr a
- lsr a
- ora decoded
- tay
- lda (ptr),y
- sta termXL,x
- lda ptr+1
- clc
- adc #4
- sta ptr+1
- lda (ptr),y
- sta termXH,x
  inc spanCount
- rts
-
-; The original lines are either axis-aligned, or have two precomputed
-; signed dot-product terms. Their sum uses sixteenth units of distance.
-findDepth:
- ldx #0
-@loop:
- cpx spanCount
- bne :+
- rts
-: lda termXH,x
+ ; Axis-aligned edges use the signed distance lookup while the
+ ; traversal tables are mapped. Only sloped edges need a second
+ ; pass after the switchable edge bank has been released.
+ ldy #1
+ lda (edge),y
+ and #127
  cmp #32
  bcs @sloped
+ sta decoded
+ ldy #8
  lda normal,x
  clc
  adc yaw
@@ -331,76 +333,138 @@ findDepth:
  bne @y
  sec
  lda qx
- sbc termXL,x
+ sbc (edge),y
  tay
  lda qx+1
- sbc termXH,x
- jmp @abs
+ jmp @high
 @y:
  sec
  lda qy
- sbc termXL,x
+ sbc (edge),y
  tay
  lda qy+1
- sbc termXH,x
-@abs:
- bpl @axis
- ; The eye is at the midpoint of its cell. Complementing a negative
- ; difference gives the equivalent positive half-cell index.
- eor #255
- sta decoded
- tya
- eor #255
- tay
- lda decoded
-@axis:
+@high:
+ sbc decoded
  clc
- adc #>axisDepth
+ adc #>(axisDepth+$300)
  sta ptr+1
  lda (ptr),y
  sta termXL,x
- inx
- jmp @loop
-
+ rts
 @sloped:
+ sta termXH,x
+ ldy #8
+ lda (edge),y
+ sta termXL,x
+ txa
+ ldy slopedCount
+ sta slopedIndex,y
+ inc slopedCount
+ rts
+
+; The original lines are either axis-aligned, or have two precomputed
+; signed dot-product terms. Their sum uses sixteenth units of distance.
+; Precompute the input indices once for all the diagonals in this view.
+.macro axisBlocks input, axis
+ lda input
+ and #7
+ tax
+ lda bits,x
+ sta roundBit+axis
+ txa
+ clc
+ adc #116+128*axis
+ sta inside+axis
+ lda input+1
+ lsr a
+ sta decoded
+ lda input
+ ror a
+ lsr decoded
+ ror a
+ lsr a
+ .if axis = 1
+ clc
+ adc #72
+ .endif
+ sta outside+axis
+ ora #128
+ sta outsideHi+axis
+.endmacro
+
+.macro diagonalTerm axis
+ ldy outside+axis
+ lda (dPtr),y
+ and roundBit+axis
+ cmp #1
+ ldy inside+axis
+ lda (dPtr),y
+ ldy outside+axis
+ adc (ptr),y
+ sta part+axis
+ ldy outsideHi+axis
+ lda (ptr),y
+ adc #0
+.endmacro
+
+roundBit=camLogX
+inside=negX
+outside=sliceL
+outsideHi=minAngle
+part=targetX
+findDepth:
+ lda slopedCount
+ bne :+
+ rts
+: axisBlocks qx,0
+ axisBlocks qy,1
+ lda #0
+ sta dPtr
  ldy #6
  sty bankSelect
  sty $8000
+@loop:
+ dec slopedCount
+ ldy slopedCount
+ ldx slopedIndex,y
+ lda termXH,x
  sta $8001
  lda termXL,x
- clc
- adc qx+1
+ and #$fe
  sta ptr+1
- ldy qx
+ ora #1
+ sta dPtr+1
+ ; T = dot(eye, unit tangent). Keep four fractional bits until the
+ ; final lookup. Both faces share the same coefficients in the ROM.
+ ldy inside
  lda (ptr),y
- sta targetX
- lda ptr+1
+ ldy inside+1
  clc
- adc #4
- sta ptr+1
- lda (ptr),y
- sta targetX+1
- lda #128
- sta dPtr
+ adc (ptr),y
+ ldy outsideHi
+ clc
+ adc (dPtr),y
+ ldy outsideHi+1
+ clc
+ adc (dPtr),y
+ sta termXH,x
  lda termXL,x
+ lsr a
+ bcc :+
+ lda #0
+ sec
+ sbc termXH,x
+ sta termXH,x
+: diagonalTerm 0
+ sta decoded
+ diagonalTerm 1
+ tay
+ lda part
  clc
- adc #2
- adc qy+1
- sta dPtr+1
- ldy qy
- lda (dPtr),y
- clc
- adc targetX
+ adc part+1
  sta targetX
- ; Preserve the carry from the low-byte addition across the pointer change.
- lda dPtr+1
- php
- clc
- adc #4
- sta dPtr+1
- plp
- lda (dPtr),y
- adc targetX+1
+ tya
+ adc decoded
  bpl @positive
  eor #255
  sta targetX+1
@@ -412,23 +476,34 @@ findDepth:
  lda targetX+1
  adc #0
 @positive:
- sta targetX+1
+ sta decoded
  lda targetX
  clc
  adc #8
- sta targetX
- bcc :+
- inc targetX+1
-: .repeat 4
- lsr targetX+1
- ror targetX
+ tay
+ lda decoded
+ adc #0
+ sta decoded
+ .repeat 4
+ lsr a
  .endrepeat
- lda targetX+1
  clc
  adc #>distLog
  sta ptr+1
- ldy targetX
+ tya
+ .repeat 4
+ lsr a
+ .endrepeat
+ sta part
+ lda decoded
+ .repeat 4
+ asl a
+ .endrepeat
+ ora part
+ tay
  lda (ptr),y
  sta termXL,x
- inx
+ lda slopedCount
+ beq :+
  jmp @loop
+: rts

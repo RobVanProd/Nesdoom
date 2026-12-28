@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "atlas.h"
 #define CHIPS_IMPL
 #include "m6502.h"
 
@@ -98,7 +99,7 @@ static record render(bus *b, unsigned x, unsigned y, unsigned yaw, unsigned worl
     unsigned char *m = b->mem;
     unsigned offset = (yaw & 1) * 64;
     m[0xfc] = offset;
-    unsigned cell = prg[8192 * 6 + 576 * y + x];
+    unsigned cell = walk_cell(prg, x, y);
     assert(cell < 178);
     unsigned sec = m[0x520 + cell];
     assert(sec < 85);
@@ -123,6 +124,7 @@ static record render(bus *b, unsigned x, unsigned y, unsigned yaw, unsigned worl
     }
     m[0xa9] = m[0x400 + sec];
     m[0xa8] = m[0xa9] + 5;
+    m[0xfe] = offset ? 2 : 7;
     memset(m + 0x7000, fill, 2048);
     unsigned n = execute(b, enter, stop);
     record r = {n, x, y, yaw, world, m[0xb9], m[0xc7], pitch, {0}};
@@ -139,8 +141,13 @@ static record render(bus *b, unsigned x, unsigned y, unsigned yaw, unsigned worl
         }
     }
     unsigned counts[240] = {0};
+    unsigned dma = m[0x6c0] << 8;
+    if (dma != (offset ? 0x700 : 0x200))
+        fail(r, "wrong DMA page", -1, -1);
+    if (memcmp(&m[256 * m[0xfe]], &fresh.mem[256 * m[0xfe]], 256))
+        fail(r, "overwrote visible DMA page", -1, -1);
     for (unsigned i = 0; i < 64; i++) {
-        unsigned y0 = m[0x6c00 + 4 * i] + 1;
+        unsigned y0 = m[dma + 4 * i] + 1;
         for (unsigned j = y0; j < 240 && j < y0 + 16; j++)
             if (++counts[j] > 8 || j == 222)
                 fail(r, "sprite budget", i, j);
@@ -169,7 +176,7 @@ int main(int argc, char **argv) {
     fclose(f);
     enter = address(argv[2], ".tick");
     stop = address(argv[2], ".submitView");
-    const char *stages[] = {".walkPortals", ".projectActors", ".rasterize", ".ground", ".sprites"};
+    const char *stages[] = {".walkPortals", ".projectActors", ".rasterize", ".ground", ".drawSprites"};
     for (int i = 0; i < 5; i++)
         phase[i] = address(argv[2], stages[i]);
     int step = atoi(argv[3]), turn = atoi(argv[4]), both = atoi(argv[5]);
@@ -179,7 +186,7 @@ int main(int argc, char **argv) {
     fresh.bank[2] = 62;
     fresh.bank[3] = 63;
     assert(execute(&fresh, address(argv[2], ".fresh"), 0xbfff));
-    assert(execute(&fresh, address(argv[2], ".hideSprites"), 0xbfff));
+    assert(execute(&fresh, address(argv[2], ".initDMA"), 0xbfff));
     fresh.mem[6] = 1;
     bus probe;
     print_record("spawn", render(&probe, 228, 196, 192, 0, 0, 0xff));
@@ -197,7 +204,7 @@ int main(int argc, char **argv) {
 #pragma omp for schedule(dynamic)
         for (int y = step / 2; y < 352; y += step) {
             for (int x = step / 2; x < 576; x += step) {
-                if (prg[6 * 8192 + y * 576 + x] == 255)
+                if (walk_cell(prg, x, y) == 255)
                     continue;
                 for (int variant = 0; variant < 2; variant++) {
                     for (int t = 0; t < 256; t += turn) {

@@ -8,7 +8,7 @@ from itertools import groupby
 import json
 import sys
 
-from cartridge import inspect
+from cartridge import inspect, labels
 from detail import replay
 from sector_route import A, B, SELECT, START, UP, DOWN, LEFT, RIGHT, Run, run
 
@@ -235,6 +235,54 @@ def check_audio(path, rows):
     return dict(before=before, shots=shots, channels=2)
 
 
+def scroll_check(play):
+    """Require one immutable picture per publication plus legal fine-X panning.
+
+    A horizontal pan may lead the next view by one refresh if the CPU
+    finished projecting it before the HUD split. On a flip, approach the
+    new heading from the opposite side, then settle back to 0. The map
+    always uses 0. The first and last groups may be incomplete.
+    """
+
+    def settle(x):
+        return (1 if x >= 0 else -1) * {8: 5, 7: 3, 5: 2}.get(abs(x), 0)
+
+    pages = [list(g) for _, g in groupby(play, key=lambda r: r["pub"])]
+    pans = 0
+    for i, page in enumerate(pages):
+        first = page[0]
+        for k, (a, b) in enumerate(zip(page, page[1:]), 1):
+            assert a["aligned_hash"] == b["aligned_hash"], (b["frame"], "torn pan")
+            if a["scroll_x"] == b["scroll_x"]:
+                assert a["full_hash"] == b["full_hash"], (b["frame"], "changed before flip")
+            else:
+                pans += 1
+            if k < len(page) - 1:
+                assert b["scroll_x"] == settle(a["scroll_x"]), (b["frame"], "bad return")
+        assert all(abs(r["scroll_x"]) <= 8 for r in page)
+        if not i:
+            continue
+        prev = pages[i - 1][-1]
+        assert first["pub"] == prev["pub"] + 1
+        d = (first["show_yaw"] - prev["show_yaw"] + 128) % 256 - 128
+        if (
+            first["show_map"]
+            or prev["show_map"]
+            or first["show_mode"] != 1
+            or prev["show_mode"] != 1
+        ):
+            d = 0
+        sign = 1 if d > 0 else -1
+        n = min(7, abs(d))
+        entry = -sign * (0, 1, 2, 4, 7, 8, 8, 8)[n]
+        lead = sign * (0, 1, 2, 4, 4, 5, 6, 8)[n]
+        assert first["scroll_x"] == entry, (first["frame"], entry, first["scroll_x"])
+        if len(pages[i - 1]) > 1:
+            rest = settle(pages[i - 1][-2]["scroll_x"])
+            assert prev["scroll_x"] in (rest, lead), (prev["frame"], d, prev["scroll_x"])
+    return pans
+
+
 def check(name, rows, region, pcm):
     # Core boot RAM can be arbitrary. Use the first completed page
     # following the Start press, and stop before any reset signal.
@@ -251,10 +299,9 @@ def check(name, rows, region, pcm):
     assert max(r["peak_oam"] for r in play) <= 8
     assert max(r["peak_oam"] for r in play) >= 5
     assert all(r["front"] == 160 + (r["pub"] & 1) for r in play)
-    for a, b in zip(play, play[1:]):
-        assert b["pub"] - a["pub"] in (0, 1)
-        if a["pub"] == b["pub"]:
-            assert a["full_hash"] == b["full_hash"], (name, b["frame"], "changed before flip")
+    pans = scroll_check(play)
+    if name in ("demo", "sweep", "rotate"):
+        assert pans > 100
     gaps = [b["frame"] - a["frame"] for a, b in zip(views, views[1:])]
     assert min(gaps) >= 2 and max(gaps) < 32
     rate = 60.0988139 if region == "NTSC" else 50.00698
@@ -262,6 +309,7 @@ def check(name, rows, region, pcm):
     report = dict(
         refreshes=len(rows),
         completed_views=len(views),
+        fine_scroll_steps=pans,
         first_view=first,
         view_rate=round(avg, 3),
         gap_histogram=dict(sorted(Counter(gaps).items())),
@@ -287,6 +335,15 @@ def check(name, rows, region, pcm):
         report["stairs"] = stairs(views)
         report["movers"] = moving_geometry(views, not full)
         report["map_views"] = sum(r["show_map"] for r in views)
+    elif name == "corridor":
+        assert last["mode"] == last["show_mode"] == last["games"] == 1
+        assert (last["x"], last["y"], last["yaw"]) == (30087, 9302, 86)
+        assert last["blocks"] == 0 and last["doors"] == 1
+        assert last["shots"] == last["frags"] == 13 and last["ammo"] == 27 and last["hp"] > 0
+        assert values(views, "show_doors") == [0, 1]
+        assert {16, -24}.issubset(r["show_feet"] for r in views)
+        assert any(r["show_feet"] == -24 and visible_enemy(r, 96) for r in views)
+        assert pans > 500
     elif name == "drop":
         assert last["blocks"] == 45 and last["frags"] == 1
         assert (last["x"], last["y"], last["feet"], last["eye"]) == (126 * 64, 130 * 64, -8, 32)
@@ -333,10 +390,59 @@ def check(name, rows, region, pcm):
     return report
 
 
+def check_actor_bins(build):
+    """Compare the coarse reject masks with the ROM's fine bearing calculation.
+
+    A bin covers 32 x 32 sampled positions. For a signed displacement d,
+    the possible bin differences are floor((d+u)/32) for local u in [0,31].
+    The generator uses trigonometry. Here, use the packed log/atan tables
+    and the eight yaw bits that the 6502 actually reads.
+    """
+    rom = (build / "Nesdoom.nes").read_bytes()[16:]
+    syms = labels(build / "game.lbl")
+
+    def fixed(symbol, n):
+        base = 62 * 8192 + syms[symbol] - 0xC000
+        return rom[base : base + n]
+
+    logs, bit = fixed("actorLog", 96), fixed("bits", 8)
+    assert list(bit) == [1 << i for i in range(8)]
+    bank = rom[8192:16384]
+    required = []
+    for bearing in range(256):
+        bits = 0
+        for yaw in range(256):
+            if abs((bearing - yaw + 128) % 256 - 128) < 28:
+                bits |= bit[((yaw + 16) & 255) >> 5]
+        required.append(bits)
+    spread = range(-95, 96)
+    bins = {d: {(d + u) // 32 for u in range(32)} for d in spread}
+    pairs = 0
+    for dx in spread:
+        for dy in spread:
+            t = bank[0xF00 + logs[abs(dy)] - logs[abs(dx)]]
+            if not dx:
+                t = 64
+            if not dy:
+                t = 0
+            if dx < 0:
+                t = 128 - t
+            if dy < 0:
+                t = -t
+            needed = 255 if max(abs(dx), abs(dy)) < 4 else required[t % 256]
+            for x in bins[dx]:
+                for y in bins[dy]:
+                    actual = bank[0x1100 + 18 * y + x]
+                    assert actual & needed == needed, (dx, dy, x, y, t, actual, needed)
+                    pairs += 1
+    return dict(displacements=len(spread) ** 2, headings=256, bin_pairs=pairs)
+
+
 def main(build, cores):
     if not cores:
         raise SystemExit("Specify at least one headless frontend with FRONTEND=...")
     report = inspect(build / "Nesdoom.nes")
+    report["actor_bins"] = check_actor_bins(build)
     scripts = routes()
     report["input_sha256"] = {k: sha256(v).hexdigest() for k, v in scripts.items()}
     report["cores"] = {}

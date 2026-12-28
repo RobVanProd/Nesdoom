@@ -1,5 +1,31 @@
+; Bin of the current player or advancing actor, in map samples.
+; Each row is 18 bins across and fits in one byte.
+whichBin:
+ lda qy
+ .repeat 5
+ lsr a
+ .endrepeat
+ ldy qy+1
+ beq :+
+ ora #8
+: tax
+ lda qx
+ .repeat 5
+ lsr a
+ .endrepeat
+ ldy qx+1
+ clc
+ adc binColumn,y
+ adc binRow,x
+ rts
+binColumn: .byte 0,8,16
+binRow: .repeat 11,I
+ .byte 18*I
+.endrepeat
+
 ; All 29 hard-skill enemy positions and selected supplies come from
 ; THINGS. Check their bearing in the same angular space as wall vertices.
+actorOctant=phasekey
 projectActors:
  lda #255
  ldx #31
@@ -15,8 +41,35 @@ projectActors:
  cmp #1
  beq :+
  rts
-: ldx #ACTOR_COUNT-1
+: jsr whichBin
+ sta decoded
+ lda #0
+ sec
+ sbc decoded
+ sta binPtr
+ lda #>nearBin
+ adc #0
+ sta binPtr+1
+ lda yaw
+ clc
+ adc #16
+ .repeat 5
+ lsr a
+ .endrepeat
+ tax
+ lda bits,x
+ sta actorOctant
+ ldx #ACTOR_COUNT-1
+ jmp objectLoop
+objectSkip:
+ dex
+ bpl objectLoop
+ rts
 objectLoop:
+ ldy objectBin,x
+ lda (binPtr),y
+ and actorOctant
+ beq objectSkip
  stx mob
  lda objectAlive,x
  bne :+
@@ -25,7 +78,7 @@ objectLoop:
  lda fallingTime
  bne :+
 @gone:
- jmp nextObject
+ jmp objectSkip
 : sec
  lda objectX,x
  sbc qx
@@ -36,7 +89,7 @@ objectLoop:
  beq @east
  cmp #255
  beq :+
- jmp nextObject
+ jmp objectSkip
 : lda #0
  sec
  sbc dx
@@ -47,7 +100,7 @@ objectLoop:
  cmp #96
  bcc :+
 rejectX:
- jmp nextObject
+ jmp objectSkip
 : sec
  lda objectY,x
  sbc qy
@@ -113,10 +166,15 @@ rejectX:
  sta bearing
  jsr absacc
  cmp #28
- bcs nextObject
+ bcc :+
+ jmp nextObject
+:
  sta mx
- ldy bearing
- lda angleColumn,y
+ lda bearing
+ clc
+ adc #27
+ tay
+ lda actorColumn,y
  tax
  cpx #32
  bcs nextObject
@@ -269,7 +327,17 @@ drawActor:
  bcs @medium
  lda viscount
  bne @medium
- lda #4
+ ; Two actors share a scanline with a sight and the right gutter.
+ ; If the second could be three sprites wide, budget three for each.
+ ldy pickSecond
+ bmi :+
+ lda actScale,y
+ cmp #70
+ bcs :+
+ lda actIndex,y
+ cmp #ENCOUNT
+ bcc @medium
+: lda #4
  sta mwidth
  lda #3
  sta mheight
@@ -292,6 +360,9 @@ drawActor:
  lda tinySprite,y
 @place:
  sta basetile
+ ldy mob
+ lda objectKind,y
+ tay
  cpy #3
  bcs @project
  jsr animation
@@ -299,6 +370,7 @@ drawActor:
 @fallen:
  lda #1
  sta mheight
+ lda #3
  sta mflags
  lda #2
  sta mwidth
@@ -548,7 +620,7 @@ collect:
 
 actorOffset: .byte 0,4
 tinySprite: .byte 1,1,1,1,5,9,13,17,21
-smallPalette: .byte 1,0,1,3,2,2,1,1,2
+smallPalette: .byte 1,0,3,1,2,2,3,3,2
 .include "object-tables.inc"
 
 ; The character and pose select a bank separately for each of the two

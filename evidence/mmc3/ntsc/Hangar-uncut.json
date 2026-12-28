@@ -1,6 +1,6 @@
 {
   "name": "Hangar-uncut.mp4",
-  "sha256": "05f67517775eab9ab3a4fcd5abcff36c059bfdda0d1081b58b82cd0de3c89690",
+  "sha256": "c7f6aa337a50908f3beba0faef6cd8032a82af5e5bea0fa326f7d65935e9337d",
   "seconds": 128.571589,
   "frame_rate": 60.098813990076245,
   "dimensions": [
@@ -8,13 +8,15 @@
     960
   ],
   "frames_compared": 7727,
-  "mean_rgb_error": 1.8113,
-  "worst_frame_mean_rgb_error": 5.1712,
-  "audio_correlation": 0.999,
+  "omitted_identical_samples": [],
+  "mean_rgb_error": 2.7164,
+  "worst_frame_mean_rgb_error": 5.1784,
+  "audio_correlation": 0.998985,
   "intervals_from_source_refreshes": [
     [
       0,
       7727
     ]
-  ]
+  ],
+  "resampled_to_30_hz": false
 }

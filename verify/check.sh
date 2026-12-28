@@ -23,8 +23,13 @@ for dir in sectors sectors-pal; do
     "$PYTHON" verify/sector_timing.py "$BUILD/$dir" build/tools/observer
     "$PYTHON" verify/overlook.py "$BUILD/$dir" build/tools/nestopia build/tools/fceumm \
         build/tools/mesen --observer build/tools/observer
+    "$PYTHON" verify/one_button.py "$BUILD/$dir/Nesdoom.nes" "$BUILD/$dir/choice" \
+        build/tools/nestopia build/tools/fceumm build/tools/mesen
     region=NTSC
     if [ "$dir" = sectors-pal ]; then region=PAL; fi
+    for action in open closed; do
+        cmp "$BUILD/$dir/choice/$action.fm2" "replays/Door-$action-$region.fm2"
+    done
     cmp "$BUILD/$dir/Hangar.fm2" "replays/Hangar-$region.fm2"
     cmp "$BUILD/$dir/Hangar-29.fm2" "replays/Hangar-29-$region.fm2"
 done

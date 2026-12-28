@@ -1,9 +1,6 @@
 ; Only draw full sky tiles that are exposed above a wall. Half tiles at a
 ; boundary share the same packed upper/lower codes as the other surfaces.
 skyStrip:
- lda #6
- sta bankSelect
- sta $8000
  lda #31
  sta $8001
  lda yaw
@@ -37,7 +34,7 @@ skyStrip:
  bcc @full
  lda (columnPtr),y
  and #$f0
- ora #6
+ ora #4
  sta (columnPtr),y
  iny
 @full:
@@ -54,132 +51,83 @@ skyStrip:
  beq :+
  lda (columnPtr),y
  and #$0f
- ora #$60
+ ora #$40
  sta (columnPtr),y
 : lda #2
  sta $8001
  rts
 
-; Floor casting. Bank 31 is now mapped at $A000. Each table has
-; 128 origins and 128 slopes. Use a quarter turn for the second axis.
-; The camera holds eight times the map coordinate. Its low ten bits
-; divided by four are the texture phase over a 128-unit repeat.
-.macro cameraPhase whole,frac,output
- lda whole
- sta output
- lda frac
- lsr output
- ror a
- lsr output
- ror a
- sta output
-.endmacro
-
+; The overlay pass executes from PRG bank 12 at $8000. The interrupt
+; handlers stay fixed and restore any temporarily switched banks.
 ground:
- lda #31
+ lda #12
+ jsr switch8
+ jsr lightCeiling
+ jsr projectDeck
+ jsr selectRoof
+ lda #4
+ jsr switch8
+ jsr projectRoof
+ lda #13
  jsr switchA
- cameraPhase px,fx,camU
- cameraPhase py,fy,camV
- lda yaw
- lsr a
- sta phaseU
- sec
- sbc #32
- and #127
- sta phaseV
- lda #19
- sta textureRowIndex
- lda #0
- sta strptr
- lda zone
- and #32
- beq groundRow
- ldx #7
- lda #$ff
-: sta lowerColors,x
- dex
- bpl :-
-groundRow:
- lda textureRowIndex
- sec
- sbc pitch
- cmp #13
- bcs :+
- jmp groundNext
-:
- clc
- adc #$a0-6
- sta strptr+1
- ldy phaseU
- lda (strptr),y
- clc
- adc camU
- sta floU
- tya
- ora #128
- tay
- lda (strptr),y
- sta floD
- ldy phaseV
- lda (strptr),y
- clc
- adc camV
- sta floV
- tya
- ora #128
- tay
- lda (strptr),y
- sta floE
- lda textureRowIndex
- ora paintOffset
- tax
-groundHalf:
- ; X addresses the same row of each column. Repeat the straight-line
- ; loop once with the second half's 32-byte offset.
- .repeat 16,I
- lda columns+128*I,x
- cmp #$22
- beq :+
- cmp #$33
- bne :++++
-: sta floorInk
- lda floV
- and #$f0
- sta decoded
- lda floU
- lsr a
- lsr a
- lsr a
- lsr a
- ora decoded
- tay
- lda floorInk
- cmp #$33
- beq :+
- lda $ba00,y
- jmp :++
-: lda $bb00,y
-: sta columns+128*I,x
-: lda floU
- clc
- adc floD
- sta floU
- lda floV
- clc
- adc floE
- sta floV
- .endrepeat
- txa
- and #32
- bne groundNext
+ ldx paintOffset
+ jsr chooseColors
  txa
  ora #32
  tax
- jmp groundHalf
-groundNext:
- inc textureRowIndex
- lda textureRowIndex
- cmp #22
- bcs :+
- jmp groundRow
-: rts
+ jmp chooseColors
+
+; Resolve material votes from all four tiles sharing a 16 x 16 palette.
+; X selects a half of one of the two pictures in work RAM. The first
+; attribute row also covers the unused 16-pixel upper border.
+.macro vote first, row, quadrant
+ ldy columns+128*(first)+row,x
+ lda tileVote,y
+ ldy columns+128*(first+1)+row,x
+ ora tileVote,y
+ ldy columns+128*(first)+row+1,x
+ ora tileVote,y
+ ldy columns+128*(first+1)+row+1,x
+ ora tileVote,y
+ tay
+ .if quadrant = 0
+ lda color0,y
+ sta decoded
+ .elseif quadrant = 1
+ lda color1,y
+ ora decoded
+ sta decoded
+ .elseif quadrant = 2
+ lda color2,y
+ .if row > 0
+ ora decoded
+ .endif
+ sta decoded
+ .else
+ lda color3,y
+ ora decoded
+ .endif
+.endmacro
+
+.segment "COLORS"
+chooseColors:
+ .repeat 6,R
+ .repeat 4,C
+ .if R > 0
+ vote C*4,4*R-2,0
+ vote C*4+2,4*R-2,1
+ .endif
+ vote C*4,4*R,2
+ vote C*4+2,4*R,3
+ sta tintGrid+R*4+C,x
+ .endrepeat
+ .endrepeat
+ rts
+
+.segment "SURFACES"
+.include "lights.inc"
+.include "floors.inc"
+.segment "COLORS"
+.include "roof.inc"
+
+.segment "CODE"

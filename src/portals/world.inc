@@ -57,8 +57,10 @@ fresh:
  dex
  bpl :-
  ldx #ACTOR_COUNT-1
+: lda binStart,x
+ sta objectBin,x
  lda #1
-: sta objectAlive,x
+ sta objectAlive,x
  dex
  bpl :-
  ldx #NS-1
@@ -96,42 +98,59 @@ fresh:
  sta eyeZ
  jmp startMusic
 
-; Resolve an 8-WAD-unit sample to the polygon that contains its center.
-; Atlas rows have 576 entries. A read can cross an 8 KiB bank boundary.
+; The block directory at $8000 splits 88 rows across two PRG banks.
+; Each entry holds the 15-bit byte offset of a shared 8x4 block.
 locate:
- ldx qy
  lda qy+1
- bne @lower
- lda rowBase0,x
+ lsr a
+ lda qy
+ ror a
+ lsr a
+ tay
+ cpy #44
+ lda #6
+ adc #0
+ jsr switch8
+ lda blockRowLo,y
  sta ptr
- lda rowBase1,x
+ lda blockRowHi,y
  sta ptr+1
- lda rowBase2,x
- jmp @addr
-@lower:
- lda rowBase0+256,x
- sta ptr
- lda rowBase1+256,x
- sta ptr+1
- lda rowBase2+256,x
-@addr:
+ lda qx+1
+ lsr a
  sta dPtr
- clc
- lda ptr
- adc qx
- sta ptr
- lda ptr+1
- adc qx+1
- cmp #32
- bcc :+
- sbc #32
- inc dPtr
-: ora #$a0
- sta ptr+1
- lda dPtr
- jsr switchA
- ldy #0
+ lda qx
+ ror a
+ lsr dPtr
+ ror a
+ lsr a
+ tay
  lda (ptr),y
+ sta dPtr
+ lda ptr+1
+ ora #$10
+ sta ptr+1
+ lda (ptr),y
+ pha
+ and #31
+ ora #$a0
+ sta dPtr+1
+ pla
+ .repeat 5
+ lsr a
+ .endrepeat
+ ora #8
+ jsr switchA
+ lda qy
+ and #3
+ asl a
+ asl a
+ asl a
+ sta ptr
+ lda qx
+ and #7
+ ora ptr
+ tay
+ lda (dPtr),y
  tay
  lda #5
  jsr switchA
@@ -139,14 +158,11 @@ locate:
  tax
  rts
 
-rowBase0: .repeat 352,I
- .byte <(576*I)
+blockRowLo: .repeat 88,I
+ .byte <(72*(I .mod 44))
 .endrepeat
-rowBase1: .repeat 352,I
- .byte >(576*I) & 31
-.endrepeat
-rowBase2: .repeat 352,I
- .byte 6+(576*I)/8192
+blockRowHi: .repeat 88,I
+ .byte >($8000+72*(I .mod 44))
 .endrepeat
 
 getPosition:

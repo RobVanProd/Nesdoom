@@ -114,6 +114,10 @@ initGame:
  cpx #8
  bne :-
  .endrepeat
+.ifdef SECTORS
+ lda #2
+ sta playCHR
+.endif
  lda #$1e
  sta playMask
  jsr hideSprites
@@ -166,12 +170,11 @@ sendHalf:
 @hit:
  bit $2002
  bvc @hit
-.ifdef SECTORS
- ; Match the idle border's color emphasis even under forced blank.
- lda playMask
- and #$e0
-.else
  lda #0
+.ifdef SECTORS
+ ; The dashboard IRQ has already restored plain colors. Match its
+ ; border on upload frames. Keep the calibrated three-cycle delay.
+ bit playMask
 .endif
  sta $2001
  lda #5
@@ -274,6 +277,9 @@ finishHalf:
  .endrepeat
  lda front
  sta $2000
+.ifdef SECTORS
+ ldx copyOffset
+.endif
  .repeat 6,R
  lda destAttr
  sta $2006
@@ -282,13 +288,7 @@ finishHalf:
  sta $2006
  .repeat 4,C
  .ifdef SECTORS
- .if R<2
- lda queuedUpper+C,x
- .elseif R=5
- lda queuedLower+C,x
- .else
- lda queuedColors+C,x
- .endif
+ lda tintGrid+4*R+C,x
  .else
  .if R<2
  lda upperColors+C,x
@@ -334,14 +334,29 @@ nmi:
  sta destAttr
  ; A brief red emphasis on damage. Latch it at the page flip so both
  ; refreshes of a view are identical, including on pause and restart.
- lda #$1e
 .ifdef SECTORS
  ldx pendingOam
  stx visibleOam
+ lda #2
  ldx pendingPause
- bne :+
+ beq @normal
+ lda #HUD_BANK
+@normal:
+ sta playCHR
+ txa
+ bne @map
  ldx pendingHurt
+@map:
+ lda pendingPause
+ beq :+
+ lda #$fe
+ bne @ready
+: ; All three emphasis bits attenuate the playfield on the 2C02
+ ; and 2C07. The dashboard's first black row ends that interval.
+ lda #$f8
+@ready:
 .else
+ lda #$1e
  ldx paused
  bne :+
  ldx hurt
@@ -357,6 +372,14 @@ nmi:
  lda #0
  sta $2003
 .ifdef SECTORS
+ ; R1 selects patterns $80..$ff. Only the map shares the HUD
+ ; patterns at the top of the frame.
+ lda #1
+ sta $8000
+ lda playCHR
+ sta $8001
+ lda bankSelect
+ sta $8000
  lda visibleOam
 .else
  lda #2
@@ -368,10 +391,25 @@ nmi:
  ldx #$0a
 @scroll:
  bit $2002
+.ifdef SECTORS
+ lda scrollNext
+ sta scrollNow
+ sta $2005
+ lda #0
+.else
  lda #0
  sta $2005
+.endif
  sta $2005
  lda front
+.ifdef SECTORS
+ ; Negative scroll starts in the other page under the clipped
+ ; leftmost eight pixels, then wraps into the active field.
+ ldy scrollNow
+ bpl :+
+ eor #1
+:
+.endif
  sta $2000
  stx $2001
  lda #7
@@ -379,11 +417,12 @@ nmi:
  lda #0
  sta publishing
 .ifdef SECTORS
- ; Arm an early wakeup. The actual transfer is still synchronized
- ; against an opaque sprite-zero pixel, independent of IRQ revision.
+ ; The first IRQ selects the dashboard. A second IRQ wakes the
+ ; transfer routine in advance of the sprite-zero hit.
  lda mode
  beq :+
- lda #218
+ lda #192
+ sta hudIRQ
  sta $c000
  sta $c001
  sta $e001

@@ -10,7 +10,7 @@ import subprocess
 from cartridge import inspect
 from detail import replay
 from sector_route import Run, run, UP, DOWN, SELECT, LEFT, RIGHT
-from sector_verify import published, values
+from sector_verify import published, scroll_check, values
 from sector_timing import analyze
 
 
@@ -50,11 +50,8 @@ def check(rows, sweeps, region):
         assert not any(v[key] for v in play), key
     assert max(v["peak_oam"] for v in play) <= 8
     assert max(v["maxsteps"] for v in play) < 32
-    for a, b in zip(play, play[1:]):
-        if a["pub"] == b["pub"]:
-            assert a["full_hash"] == b["full_hash"]
-        else:
-            assert b["pub"] == a["pub"] + 1
+    pans = scroll_check(play)
+    assert pans > 500
     views = published(play)
     assert all(v["show_mode"] == 1 and not v["show_map"] and v["blocks"] == 0 for v in views)
     assert any(
@@ -87,6 +84,7 @@ def check(rows, sweeps, region):
         )
     return dict(
         sweeps=slots,
+        fine_scroll_steps=pans,
         view_rate_during_sweeps=round(hz * len(gaps) / sum(gaps), 3),
         largest_sweep_gap=max(gaps),
         largest_input_backlog=max(v["maxsteps"] for v in play),

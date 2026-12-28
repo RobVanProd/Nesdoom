@@ -2,6 +2,12 @@
 
 The NES has no framebuffer for a 3D game to draw into. It displays a grid of 8 × 8 background tiles, sprites and shared palettes. Nesdoom spends its geometry budget on **which parts of each strip are visible**, then describes that strip with 22 tile numbers. One strip can contain ceiling, the lintel of a doorway, a guard beyond it, a distant wall, the side of a raised floor and the floor in front.
 
+## What fits in one view
+
+A full 256 × 176 bitmap at two bits per pixel would take 11,264 bytes before color attributes. The game describes that rectangle with **704 tile IDs**, plus 48 attribute bytes and 16 dashboard digits. Pattern art is already in CHR ROM. Each half of a view sends 352 IDs, 24 attribute bytes and eight digits. The PPU fetches tile patterns and composes the sprites when it draws the scanlines.
+
+There are three different clocks to keep straight. The controller and sound advance at the console refresh rate. A complete new perspective view requires two uploads and the time to project the scene. The PPU can also scroll the existing view during a turn. The [measured rates](../README.md#what-was-tested) distinguish a new projection from a change to the visible pixels.
+
 ## From the WAD to a cartridge
 
 [build_sectors.py](../src/build_sectors.py) runs once on the build machine. It checks the input and calls the [geometry compiler](../src/portals/geometry.py) and [ROM packer](../src/portals/rom.py). The initial map has 467 vertex records, 475 linedefs, 85 sectors and 138 things. Every sector has a floor, a ceiling and surface properties. Different sectors can share the same height.
@@ -10,6 +16,7 @@ The NES has no framebuffer for a 3D game to draw into. It displays a grid of 8 �
 2. Triangulate inside the outlines, then merge adjacent triangles while the result remains convex. This produces 178 pieces using 381 boundary points. Each piece has a circular edge list. Each two-sided edge knows its neighbor.
 3. Preserve all 636 directed sector boundaries. Add 204 directed internal seams for walking the pieces. Seams pass a view through without drawing a wall. The compiler verifies that every directed boundary survived. Of the map's 105 diagonal linedefs, 102 separate volumes or bound the map.
 4. Make a 576 × 352 lookup of which piece contains each 8-unit sample center. Mark centers within 12 map units of a one-sided or impassable line as blocked. This table finds the starting piece and handles movement. The renderer gets wall endpoints and distances from the edges.
+5. Divide the collision map into 6,336 blocks of 8 × 4 samples. Store the 959 distinct blocks once. A directory stores their 16-bit byte offsets. The [capture audit](../verify/sector_capture.py) expands the table and compares all 202,752 bytes with the original, including blocked positions.
 
 The map's bounding corner is (−768, −2048) in WAD coordinates. Internal X increases east and Y increases south. The accumulator keeps 6 fractional bits per 8-unit sample. The displayed coordinates in the [CSV](../evidence/mmc3/ntsc/views.csv) convert back with `wad_x = show_x / 8 - 768` and `wad_y = -2048 - show_y / 8`. Yaw is an unsigned byte, from east at 0 through south at 64. The renderer locates the eye at a sample center. That quantization can hold a view still during a short movement.
 
@@ -33,19 +40,26 @@ For example, at a fixed heading and tilt the ideal screen row of a world point i
 
 Each edge takes a horizontal interval. A solid edge terminates that interval. An open edge passes it to its neighbor, giving a portal traversal. Sibling intervals are disjoint. A 32-entry stack holds pending pieces. The CPU emits the nearer edge before any farther edge on the same strip. It can reuse bearings at the same location and horizontal intervals at the same heading. Moving doors invalidate the intervals. Vertical projection still runs on every view.
 
-The perpendicular distance to an axis-aligned wall takes a subtraction. For a diagonal, the compiler separates the dot product with the wall normal into two signed table terms indexed by X and Y. The CPU adds them. A second table accounts for heading relative to the normal and the position of each strip. Log distances turn a perspective division into an addition and lookup. Distances, angles and projected heights are quantized. There are no images stored for player poses.
+For an axis-aligned wall the CPU indexes the signed distance table with the difference between coordinates. For a diagonal, the compiler splits the dot product with the wall normal into X and Y terms. Each diagonal uses a 512-byte table with block bases, local offsets and rounding bits. The CPU combines the terms for the current position. The horizontal texture coordinate also needs the component along the wall. A second table accounts for heading relative to the normal and the position of each strip. Log distances turn a perspective division into an addition and lookup. Distances, angles and projected heights are quantized. There are no images stored for player poses.
 
 ### 3. Keep the opening through each strip
 
 [paint.inc](../src/portals/paint.inc) starts each strip with 44 visible bands, each four pixels high. It projects both sides of a portal relative to the eye. The higher floor and lower ceiling bound what can still be seen. The CPU paints a riser or lintel where needed and narrows the remaining opening, clipping farther surfaces against it. A solid wall finishes the strip. Equal adjoining surfaces can skip work.
 
-Eight possible half-tile patterns give 64 pairs. These handle floor and ceiling boundaries, light, slime, risers and the bright edge of a step. A complete wall tile can use a more detailed pattern. [graphics.py](../src/portals/graphics.py) reduces the WAD to a palette of material IDs and eight main wall profile families. [texture.inc](../src/portals/texture.inc) anchors the vertical profile to elevation so it moves with the wall. [planes.inc](../src/portals/planes.inc) adds a reduced SKY1 panorama and samples the near floor rows using FLOOR4_8 or NUKAGE3. Farther flats use patterns.
+Eight possible half-tile patterns give 64 combinations. These handle floor and ceiling boundaries, light, slime, risers and the bright edge of a step. Whole tiles can have finer patterns. The playfield has 32 projected strips and 44 four-pixel bands. Full tiles supply detail within those samples. The user sees 240 × 176 pixels of the projected rectangle between two 8-pixel masks. Diagonals, actor scaling and changes of distance still show discrete steps.
 
-This gives the 256 × 176 play area 32 independent horizontal samples and four-pixel vertical boundaries. The picture also contains a dashboard and blank borders. Large surfaces, diagonal edges and sprites visibly step between samples.
+#### Surface detail
+
+* [surfaces.py](../src/portals/surfaces.py) packs patterns for copper panels, vents, steel, door stripes, screens and liquid. [texture.inc](../src/portals/texture.inc) computes the phase along the wall from the player position, distance and angle. In map coordinates the relationship is `u = dot(eye, tangent) + D × tan(beta)`, where D is perpendicular distance and beta is the ray angle relative to the wall normal. Eight horizontal positions and 16 projected scales share strips of tile codes. The vertical origin follows elevation. Short consoles and tall panels have different profiles.
+* [grid.py](../src/portals/grid.py) precomputes the shape of straight projected lines at 96 headings and 64 distances. The [floor pass](../src/portals/floors.inc) locates nearby joints from the player's coordinates and height. The [ceiling pass](../src/portals/roof.inc) reflects the projection around the horizon. They only change exposed tiles of the right material. Using one lookup per row or column bounds the cost. Joints can break where a surface occupies part of a tile.
+* [lights.inc](../src/portals/lights.inc) projects a regular grid of fixtures at ceiling height and tests the destination before drawing. These are decorations generated by the renderer. [planes.inc](../src/portals/planes.inc) draws a reduced SKY1 panorama. The waste surface cycles through four tile patterns.
+* A 16 × 16-pixel block of background shares a palette on the NES. The four tiles vote for its color family. The CPU packs the result into attribute bytes in cartridge RAM before submission. The compromise is most noticeable where bright materials meet.
 
 ### 4. Place the actors
 
-The cartridge keeps the 29 hard-skill single-player enemies from THINGS, including 16 shotgun guards, nine former humans and four imps. It also takes 14 selected supplies and barrels. Barrels are scenery. The assembly [projects each candidate](../src/portals/objects.inc) from its own sector floor. At the candidate's range, the renderer checks its center against the visible vertical opening. Large sprites can lose hidden rows at a ledge.
+The cartridge keeps the 29 hard-skill single-player enemies from THINGS, including 16 shotgun guards, nine former humans and four imps. It also takes 14 selected supplies and barrels. Barrels are scenery. [A coarse visibility table](../src/portals/rom.py) stores possible viewing directions for pairs of 32 × 32 map-sample bins. It rejects distant or off-axis actors before doing the more expensive bearing calculation. Close supplies survive in any direction. The [independent check](../verify/sector_verify.py) uses the actual ROM angle tables to verify that every displacement and heading accepted by the fine calculation survives the coarse test.
+
+The assembly [projects each candidate](../src/portals/objects.inc) from its own sector floor. At the candidate's range, the renderer checks its center against the visible vertical opening. Large sprites can lose hidden rows at a ledge.
 
 Two world sprites made of smaller 8 × 16 hardware sprites can appear at once. Each slot has a 1 KiB graphics bank and a choice of scales, attack and death art. That cap leaves room for the weapon, crosshair and status face under the eight-sprites-per-line limit. Center testing and row trimming are approximate, especially near corners.
 
@@ -70,24 +84,38 @@ The NES has 2 KiB internal CPU RAM. The MMC3 board adds 8 KiB of volatile work R
 
 | Storage | Job |
 | --- | --- |
-| PRG banks 0–5 | Edges, vertices, bearing and projection tables, wall profiles, actors, level constants, interface and score |
-| PRG banks 6–30 | Starting piece and collision lookup |
-| PRG bank 31 | Sky and floor sampling |
-| PRG banks 32–58 | Distance terms for diagonals and wall phase data |
-| PRG banks 59–61 | Additional wall profiles |
+| PRG banks 0–3 | Directed edges, vertices, bearing and projection tables, axis distances and coarse actor masks |
+| PRG banks 4, 12 | Switched 6502 code for color selection and surface detail |
+| PRG bank 5 | Sector and actor data, movement, automap and score |
+| PRG banks 6–7, 8–11 | Collision block directory and shared samples |
+| PRG bank 13 | Palette votes and projected line bounds |
+| PRG banks 14–21, 56–57, 59 | Wall profiles and scale variants |
+| PRG banks 22–23 | Ceiling fixture positions and projection tables |
+| PRG banks 24–30, 39–55 | Projected floor and ceiling line shapes |
+| PRG bank 31 | Sky sampling |
+| PRG banks 32–38, 58 | Packed diagonals and wall texture phase |
+| PRG banks 60, 61 | Sprite drawing code for the two DMA pages, then a spare bank |
 | PRG banks 62–63 | Fixed program, interrupt routines and vectors |
 | CHR ROM | 16 KiB of banked background, interface, weapon and actor patterns |
 | CPU RAM | Loop state, stack, two OAM pages, clip windows, heights, input queue and display records |
-| Cartridge RAM | Bearing cache, projected spans, actor state, working OAM, two interleaved tile buffers and distance lookup |
+| Cartridge RAM | Bearing cache, projected spans, actor state, palette votes, two interleaved tile buffers and distance lookup |
 | PPU nametables | Two horizontal pages at `$2000` and `$2400` in 2 KiB CIRAM, using vertical mirroring |
 
 [queue.inc](../src/portals/queue.inc) and [video.inc](../src/video.inc) submit a new page in two halves. Each half sends 16 columns × 22 tiles, eight dashboard bytes and 24 attribute bytes.
 
-* The MMC3 scanline interrupt wakes the CPU in advance. An opaque sprite-zero pixel at (80, 221) behind the dashboard synchronizes forced blanking of the lower border. The CPU writes 232 tile IDs on NTSC or 220 on PAL before vblank.
-* NMI writes the remaining 120 or 132 IDs, updates dashboard and attributes, performs sprite DMA, restores the scroll and enables rendering. The second half switches actor banks, the OAM page and visible nametable together. The viewer sees the old complete page until then.
+* The [sprite writer](../src/portals/dma.inc) draws directly into the free DMA page at `$0200` or `$0700`. Two copies of the writer use absolute stores. The CPU can work on the next page while the PPU receives the previous one.
+* At the dashboard split an MMC3 interrupt selects the dashboard patterns in register R1, restores normal color and zero horizontal scroll, then sets up the lower-border interrupt. A shared black row hides the transition. The map uses the dashboard patterns for the whole image.
+* The lower interrupt wakes the CPU in advance. An opaque sprite-zero pixel at (80, 221) behind the dashboard synchronizes forced blanking of the lower border. The CPU writes 232 tile IDs on NTSC or 220 on PAL before vblank.
+* NMI writes the remaining 120 or 132 IDs, updates dashboard and attributes, performs sprite DMA, restores the scroll and enables rendering. The second half switches actor banks, the OAM page and visible nametable together. Until that flip the previous complete page remains visible, with any horizontal shift described below.
 * The CPU polls controller 1 and updates sound after the last PPU access. A 32-slot ring stores button levels and edges while drawing. The capture’s largest backlog was seven. When a view takes longer to calculate, its publication waits.
 
 The two page records at `$0640` and `$0660` describe the camera, actors and movers belonging to the corresponding nametable. They solve a capture problem. The foreground CPU may already be several polls ahead of the picture on the TV.
+
+### Scrolling while drawing
+
+On a turn, the CPU compares two known headings. It can move the old scene by up to eight pixels toward the next heading before the flip. On landing, the new page starts slightly offset in the opposite direction and settles toward zero. A change of sign may require changing the horizontal nametable bit as well as the fine scroll. A three-unit turn can lead by four pixels on the old view and start four pixels back on the incoming one.
+
+The left-edge mask and eleven black 8 × 16 sprites at X = 248 cover the outer columns so a pan cannot reveal a half-written neighboring page. The CPU adjusts world sprite X coordinates by the scroll delta after the dashboard split. The gun, reticle, portrait and dashboard stay put. Normal play uses the PPU's three emphasis bits to darken the scene. Damage uses the region's red emphasis. The [RGB check](../verify/sector_capture.py) follows the moving picture between flips and checks the fixed borders and dashboard.
 
 ## Audio
 

@@ -16,12 +16,6 @@ submitView:
  sta queuedDigits,x
  lda digits+8,x
  sta queuedDigits+8,x
- lda colors,x
- sta queuedColors,x
- lda upperColors,x
- sta queuedUpper,x
- lda lowerColors,x
- sta queuedLower,x
  dex
  bpl :-
  lda actorBank
@@ -32,24 +26,8 @@ submitView:
  sta pendingHurt
  lda paused
  sta pendingPause
- lda visibleOam
- eor #(2 ^ 7)
- sta pendingOam
- cmp #7
- bne @alt
- jsr saveOam
- jmp @arm
-@alt:
- ldx #0
-: .repeat 8,I
- lda oam+32*I,x
- sta $0200+32*I,x
- .endrepeat
- inx
- cpx #32
- bne :-
-@arm:
  jsr describeView
+ jsr planScroll
  lda #8
  sta proof
  lda #1
@@ -58,11 +36,43 @@ submitView:
 
 irq:
  pha
+ sta $e000
+ lda hudIRQ
+ beq @transfer
+ ; The left end of the top dashboard rule lives in R0. Even the
+ ; first background prefetch can complete before R1 changes here.
+ lda #1
+ sta $8000
+ lda #HUD_BANK
+ sta $8001
+ lda bankSelect
+ sta $8000
+ ; The first row of the dashboard is black in both banks. Restore
+ ; undimmed colors here while the playfield is off screen.
+ lda #$1e
+ sta $2001
+ lda #0
+ sta $2005
+ sta $2005
+ sta hudIRQ
+ lda front
+ sta $2000
+ lda #26
+ sta $c000
+ sta $c001
+ sta $e001
+ txa
+ pha
+ jsr prepScroll
+ pla
+ tax
+ pla
+ rti
+@transfer:
  txa
  pha
  tya
  pha
- sta $e000
  inc irqCount
  lda queued
  beq @done
@@ -140,3 +150,136 @@ describeView:
  sta cameraInfo+28+I,x
  .endrepeat
  rts
+
+; Use at most one tile of scroll in either direction. On an ordinary
+; three-refresh turn the old field leads four pixels before the flip.
+; The incoming one starts four pixels behind its center. Longer turns
+; can settle over more refreshes. Only pan toward an actual submission.
+planScroll:
+ lda #0
+ sta scrollOut
+ sta pendingBytes
+ sta pendingPan
+ sta scrollIn
+ lda paused
+ bne @remember
+ lda mode
+ cmp #1
+ bne @remember
+ sta pendingPan
+ lda oamidx
+ sec
+ sbc #actorBytes
+ sta pendingBytes
+ lda allowPan
+ beq @remember
+ lda yaw
+ sec
+ sbc publishedYaw
+ beq @remember
+ bmi @left
+ jsr @amount
+ lda lead,x
+ sta scrollOut
+ lda #0
+ sec
+ sbc follow,x
+ sta scrollIn
+ jmp @remember
+@left:
+ eor #255
+ clc
+ adc #1
+ jsr @amount
+ lda follow,x
+ sta scrollIn
+ lda #0
+ sec
+ sbc lead,x
+ sta scrollOut
+@remember:
+ lda yaw
+ sta publishedYaw
+ rts
+@amount:
+ cmp #7
+ bcc :+
+ lda #7
+: tax
+ rts
+lead:   .byte 0,1,2,4,4,5,6,8
+follow: .byte 0,1,2,4,7,8,8,8
+
+; This runs after the HUD split. DMA has already copied the active
+; page to OAM. Correct only world-object X positions for the next
+; refresh. Gun, reticle, border, map, portrait and text stay fixed.
+prepScroll:
+ lda queued
+ beq @settle
+ lda half
+ beq @advance
+ lda pendingOam
+ sta shiftPage
+ lda pendingBytes
+ sta activeBytes
+ tax
+ lda scrollIn
+ sta scrollNext
+ lda pendingPan
+ sta allowPan
+ lda #0
+ sec
+ sbc scrollNext
+ jmp @shift
+@advance:
+ lda scrollOut
+ jmp @active
+@settle:
+ ; The outermost position settles over three refreshes. This
+ ; table is only used until there is a new view to lead into.
+ lda scrollNow
+ clc
+ adc #8
+ tax
+ lda residual,x
+@active:
+ sta scrollNext
+ lda visibleOam
+ sta shiftPage
+ ldx activeBytes
+ lda scrollNow
+ sec
+ sbc scrollNext
+@shift:
+ beq @done
+ cpx #0
+ beq @done
+ sta scrollDiff
+ lda shiftPage
+ cmp #2
+ beq @pageA
+@pageB:
+ lda $0700+actorBytes-1,x
+ clc
+ adc scrollDiff
+ sta $0700+actorBytes-1,x
+ txa
+ sec
+ sbc #4
+ tax
+ bne @pageB
+ rts
+@pageA:
+ lda $0200+actorBytes-1,x
+ clc
+ adc scrollDiff
+ sta $0200+actorBytes-1,x
+ txa
+ sec
+ sbc #4
+ tax
+ bne @pageA
+@done:
+ rts
+
+residual: .byte 251,253,0,254,0,0,0,0,0,0,0,0,0,2,0,3,5

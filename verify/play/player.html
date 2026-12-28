@@ -1,0 +1,945 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10141b" />
+    <title>Nesdoom · Play Hangar</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10141b;
+        --ink: #f5f4ec;
+        --mint: #63e2c4;
+        --line: #343e4b;
+        --muted: #afbbc9;
+        --amber: #ffbe72;
+        --button: #242d39;
+        --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: clamp(12px, 3vw, 40px);
+      }
+      header,
+      footer,
+      .tools,
+      nav,
+      .line,
+      .choices,
+      .stats,
+      .actions,
+      .pad,
+      .mid,
+      .fire,
+      .status {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .line,
+      .stats,
+      .pad,
+      .status {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.15;
+        margin: 0;
+        letter-spacing: -1px;
+        font-weight: 800;
+      }
+      h1 small {
+        font: 600 13px var(--mono);
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        margin-left: 10px;
+      }
+      .logo {
+        vertical-align: middle;
+        margin: -5px 12px 0 0;
+        color: var(--mint);
+      }
+      button,
+      .file {
+        appearance: none;
+        border: 1px solid var(--line);
+        cursor: pointer;
+        color: var(--ink);
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 650;
+        background: var(--button);
+        line-height: 1.2;
+        padding: 11px 14px;
+        min-height: 42px;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible,
+      .file:focus-within,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+      button:active:not(:disabled),
+      button.pressed {
+        background: var(--ink);
+        color: var(--bg);
+        transform: translateY(2px);
+      }
+      @media (hover: hover) {
+        button:hover:not(:disabled),
+        .file:hover {
+          border-color: var(--mint);
+        }
+      }
+      button.primary,
+      .file {
+        color: #091f1c;
+        background: var(--mint);
+        border-color: transparent;
+      }
+      .tools {
+        gap: 8px;
+        font-size: 14px;
+      }
+      .tools button {
+        min-width: 88px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 374px;
+        gap: clamp(22px, 4vw, 50px);
+        margin-top: 26px;
+        align-items: start;
+      }
+      .monitor {
+        min-width: 0;
+      }
+      .screen {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #000;
+        overflow: hidden;
+        border-radius: 6px;
+        outline: 1px solid #36404b;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 256/240;
+        image-rendering: pixelated;
+        touch-action: manipulation;
+      }
+      .status {
+        gap: 10px;
+        font: 600 13px var(--mono);
+        letter-spacing: 0.3px;
+        margin-top: 13px;
+        color: var(--muted);
+      }
+      #state {
+        color: var(--mint);
+      }
+      #state:before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      #state.stopped {
+        color: var(--amber);
+      }
+      #count {
+        font-variant-numeric: tabular-nums;
+      }
+      #setup {
+        position: absolute;
+        width: 90%;
+        text-align: center;
+        color: var(--muted);
+      }
+      #setup p {
+        margin: 12px auto 24px;
+        max-width: 340px;
+      }
+      #setup input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        width: 1px;
+        height: 1px;
+      }
+      aside {
+        min-width: 0;
+      }
+      nav {
+        width: 100%;
+        gap: 5px;
+        background: #0b0f15;
+        border: 1px solid #28323d;
+        border-radius: 10px;
+        padding: 4px;
+      }
+      nav button {
+        border: 1px solid transparent;
+        border-radius: 6px;
+        flex: 1;
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+        padding: 8px 5px;
+        min-height: 38px;
+      }
+      nav button[aria-pressed="true"] {
+        background: var(--button);
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      #message {
+        margin: 24px 0 0;
+      }
+      h2 {
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      #description {
+        min-height: 44px;
+      }
+      .actions,
+      .choices {
+        gap: 10px;
+        margin: 16px 0 0;
+        flex-wrap: wrap;
+      }
+      .actions button,
+      .choices button {
+        flex: 1;
+        min-height: 46px;
+      }
+      .stats {
+        margin: 22px 0;
+        padding: 15px 0;
+        border-block: 1px solid var(--line);
+        gap: 12px;
+      }
+      .stats div {
+        display: grid;
+        gap: 5px;
+        min-width: 60px;
+      }
+      .stats b {
+        font: 700 22px var(--mono);
+      }
+      .stats span,
+      .legend {
+        font: 600 12px var(--mono);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stats div:nth-child(2) b {
+        color: var(--mint);
+      }
+      .pad {
+        position: relative;
+        gap: 5px;
+        padding: 20px 0 16px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .cross {
+        position: relative;
+        width: 128px;
+        height: 128px;
+        flex-shrink: 0;
+        touch-action: none;
+      }
+      .cross:before,
+      .cross:after {
+        content: "";
+        position: absolute;
+        background: var(--button);
+        border-radius: 7px;
+        pointer-events: none;
+      }
+      .cross:before {
+        inset: 0 33.33%;
+      }
+      .cross:after {
+        inset: 33.33% 0;
+      }
+      .cross button {
+        position: absolute;
+        z-index: 1;
+        width: 33.34%;
+        height: 33.34%;
+        padding: 0;
+        min-height: 0;
+        color: #d0d9df;
+        font-size: 0;
+        border-radius: 6px;
+        background: transparent;
+        border-color: transparent;
+        touch-action: none;
+      }
+      .cross button::before {
+        content: "";
+        display: block;
+        width: 14px;
+        height: 12px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        background: currentColor;
+        margin: auto;
+      }
+      .cross button:nth-child(2)::before {
+        transform: rotate(-90deg);
+      }
+      .cross button:nth-child(3)::before {
+        transform: rotate(90deg);
+      }
+      .cross button:nth-child(4)::before {
+        transform: rotate(180deg);
+      }
+      .cross button:nth-child(1) {
+        top: 0;
+        left: 33.33%;
+      }
+      .cross button:nth-child(2) {
+        top: 33.33%;
+        left: 0;
+      }
+      .cross button:nth-child(3) {
+        top: 33.33%;
+        right: 0;
+      }
+      .cross button:nth-child(4) {
+        bottom: 0;
+        left: 33.33%;
+      }
+      .fire {
+        gap: 8px;
+        transform: rotate(-15deg);
+        margin-right: 3px;
+      }
+      .fire button {
+        background: var(--amber);
+        color: #251406;
+        border: 0;
+        width: 56px;
+        height: 56px;
+        font-size: 21px;
+        border-radius: 50%;
+        font-weight: 850;
+        transform: rotate(15deg);
+        padding: 0;
+        box-shadow: 0 4px 0 #945c32;
+        touch-action: none;
+      }
+      .fire button.pressed {
+        transform: rotate(15deg) translateY(3px);
+        box-shadow: none;
+      }
+      .mid {
+        flex-direction: column;
+        gap: 6px;
+        justify-content: center;
+      }
+      .mid button {
+        font: 700 12px var(--mono);
+        padding: 0;
+        width: 72px;
+        height: 38px;
+        min-height: 38px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        touch-action: none;
+      }
+      .help {
+        margin: 6px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .help b {
+        color: var(--ink);
+        font: 600 13px var(--mono);
+      }
+      .help .wide {
+        grid-column: 1/-1;
+      }
+      footer {
+        margin-top: 28px;
+        border-top: 1px solid var(--line);
+        padding: 19px 0;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      footer button {
+        font-size: 14px;
+      }
+      a {
+        color: var(--mint);
+        text-underline-offset: 3px;
+      }
+      details,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      details {
+        max-width: 800px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--ink);
+        padding: 6px 0;
+      }
+      details p {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      code {
+        font: 13px var(--mono);
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 930px) {
+        .stage {
+          grid-template-columns: minmax(0, 1fr) 335px;
+          gap: 20px;
+        }
+        .cross {
+          width: 117px;
+          height: 117px;
+        }
+        .fire button {
+          width: 51px;
+          height: 51px;
+        }
+        .help {
+          font-size: 12px;
+        }
+        #message {
+          margin-top: 16px;
+        }
+        .stats {
+          margin: 16px 0;
+        }
+      }
+      @media (max-width: 760px) and (orientation: portrait), (max-width: 600px) {
+        main {
+          max-width: 550px;
+          padding: 12px 16px 26px;
+        }
+        header {
+          padding-bottom: 12px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        h1 small {
+          display: none;
+        }
+        .logo {
+          margin-right: 6px;
+          width: 25px;
+        }
+        .tools {
+          gap: 6px;
+          font-size: 12px;
+        }
+        .tools button {
+          min-width: 63px;
+          padding: 7px;
+          min-height: 36px;
+        }
+        .stage {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          margin-top: 12px;
+        }
+        .monitor,
+        aside {
+          width: 100%;
+        }
+        aside {
+          display: contents;
+        }
+        nav {
+          order: -1;
+          margin: 0 0 10px;
+        }
+        nav button {
+          font-size: 13px;
+          min-height: 31px;
+        }
+        .monitor {
+          max-width: calc(51svh * 256 / 240);
+          align-self: center;
+        }
+        .status {
+          font-size: 12px;
+          margin: 9px 0;
+        }
+        .stats {
+          width: 100%;
+          order: 2;
+          margin: 8px 0;
+          padding: 12px 0;
+        }
+        .stats b {
+          font-size: 18px;
+        }
+        .stats span {
+          font-size: 10px;
+        }
+        .pad {
+          width: 100%;
+          padding: 8px 4px;
+          order: 1;
+        }
+        .cross {
+          width: 120px;
+          height: 120px;
+        }
+        .mid {
+          flex-direction: row;
+        }
+        .mid button {
+          width: 49px;
+          font-size: 10px;
+        }
+        .fire button {
+          width: 50px;
+          height: 50px;
+        }
+        .fire {
+          gap: 6px;
+        }
+        .help {
+          width: 100%;
+          order: 3;
+        }
+        .legend.padtitle {
+          display: none;
+        }
+        #message {
+          width: 100%;
+          margin: 4px 0 0;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        #description {
+          font-size: 13px;
+          min-height: 0;
+        }
+        .actions,
+        .choices {
+          margin-top: 9px;
+        }
+        .actions button,
+        .choices button {
+          min-height: 40px;
+          font-size: 14px;
+          padding: 8px;
+        }
+        footer {
+          margin-top: 15px;
+          padding: 15px 0;
+        }
+      }
+      @media (max-width: 400px) {
+        main {
+          padding-inline: 12px;
+        }
+        .mid {
+          flex-direction: column;
+        }
+        .mid button {
+          width: 58px;
+        }
+        .cross {
+          width: 114px;
+          height: 114px;
+        }
+      }
+      @media (max-width: 350px) {
+        nav button {
+          font-size: 11px;
+          padding-inline: 2px;
+        }
+        nav {
+          gap: 1px;
+        }
+      }
+      @media (max-height: 748px) and (orientation: portrait) and (max-width: 760px) {
+        .monitor {
+          max-width: calc(max(176px, 100svh - 365px) * 256 / 240);
+        }
+        #description {
+          font-size: 12px;
+        }
+        #message h2 {
+          font-size: 16px;
+        }
+        header {
+          padding-bottom: 6px;
+        }
+        .stage {
+          margin-top: 6px;
+        }
+        nav {
+          margin-bottom: 6px;
+        }
+        .status {
+          margin: 6px 0;
+        }
+      }
+      @media (max-width: 335px) {
+        .cross {
+          width: 100px;
+          height: 100px;
+        }
+        .fire button {
+          width: 43px;
+          height: 43px;
+        }
+        .mid button {
+          width: 52px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .logo {
+          display: none;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 540px) and (min-width: 601px) {
+        main {
+          max-width: 950px;
+          padding: 8px 14px;
+        }
+        header {
+          padding-bottom: 7px;
+        }
+        h1 {
+          font-size: 19px;
+        }
+        .logo {
+          height: 22px;
+          width: 24px;
+        }
+        .tools button {
+          padding: 5px 10px;
+          font-size: 12px;
+          min-height: 31px;
+        }
+        .stage {
+          grid-template-columns: minmax(0, 1fr) minmax(310px, 46%);
+          gap: 18px;
+          margin-top: 8px;
+        }
+        .monitor {
+          width: 100%;
+          max-width: calc((100svh - 82px) * 256 / 240);
+          justify-self: center;
+        }
+        .status {
+          margin-top: 7px;
+          font-size: 11px;
+        }
+        .padtitle,
+        .help {
+          display: none;
+        }
+        nav button {
+          font-size: 12px;
+          min-height: 27px;
+          padding: 4px;
+        }
+        #message {
+          margin-top: 8px;
+        }
+        h2 {
+          font-size: 17px;
+          margin: 0 0 3px;
+        }
+        #description {
+          font-size: 12px;
+          min-height: 0;
+        }
+        .actions,
+        .choices {
+          margin-top: 8px;
+        }
+        .actions button,
+        .choices button {
+          min-height: 32px;
+          padding: 6px;
+          font-size: 13px;
+        }
+        .stats {
+          margin: 10px 0 0;
+          padding: 6px 0;
+        }
+        .stats div {
+          display: flex;
+          gap: 7px;
+          align-items: baseline;
+          min-width: 0;
+        }
+        .stats b {
+          font-size: 14px;
+        }
+        .stats span {
+          font-size: 10px;
+        }
+        .cross {
+          width: 103px;
+          height: 103px;
+        }
+        .pad {
+          padding: 9px 3px;
+        }
+        .mid button {
+          height: 34px;
+          min-height: 34px;
+        }
+        .fire button {
+          width: 47px;
+          height: 47px;
+        }
+        footer {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg
+            class="logo"
+            aria-hidden="true"
+            viewBox="0 0 34 28"
+            width="34"
+            height="28"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M0 4h34v20H0zm2 2v16h30V6zm5 3h3v4h4v3h-4v4H7v-4H3v-3h4zm13 6h4v4h-4zm6-3h4v4h-4z"
+            />
+          </svg>
+          Nesdoom
+          <small>E1M1 / HANGAR</small>
+        </h1>
+        <div class="tools">
+          <button id="mute" aria-pressed="false">Sound off</button>
+          <button id="pause" disabled>Pause</button>
+        </div>
+      </header>
+      <div class="stage">
+        <section class="monitor" aria-label="Emulator output">
+          <div class="screen">
+            <canvas width="256" height="240" id="game" aria-label="Nestopia NES picture"></canvas>
+            <div id="setup">
+              <p id="loadText">Loading the emulator…</p>
+              <label hidden id="picker" class="file">
+                Choose your NTSC ROM
+                <input type="file" id="file" accept=".nes" />
+              </label>
+            </div>
+          </div>
+          <div class="status">
+            <span id="state" class="stopped">Starting</span>
+            <span id="count">Input 0</span>
+          </div>
+        </section>
+        <aside>
+          <nav aria-label="Choose how to play">
+            <button data-mode="free" aria-pressed="true">Free play</button>
+            <button data-mode="door" aria-pressed="false">Door test</button>
+            <button data-mode="corridor" aria-pressed="false">Corridor</button>
+            <button data-mode="tour" aria-pressed="false">Heights</button>
+          </nav>
+          <section id="message">
+            <div aria-live="polite">
+              <h2 id="title">Play Hangar</h2>
+              <p id="description">Use a keyboard or the controls below. Start enters the level.</p>
+            </div>
+            <div class="actions" id="actions" hidden>
+              <button id="action" class="primary">Start game</button>
+              <button id="restart" hidden>Restart</button>
+            </div>
+            <div class="choices" id="choices" hidden>
+              <button class="primary" id="tap">Press B once</button>
+              <button id="leave">Leave closed</button>
+            </div>
+          </section>
+          <div class="stats" aria-label="Displayed game state">
+            <div>
+              <span>Sector</span>
+              <b id="sector">—</b>
+            </div>
+            <div>
+              <span>Door gap</span>
+              <b id="gap">—</b>
+            </div>
+            <div>
+              <span>Eye Z</span>
+              <b id="eye">—</b>
+            </div>
+            <div>
+              <span>Kills</span>
+              <b id="kills">—</b>
+            </div>
+          </div>
+          <div class="legend padtitle">Controller 1</div>
+          <div class="pad" id="pad" aria-label="NES controller">
+            <div class="cross" id="cross">
+              <button aria-label="Walk forward" data-bit="8">▲</button>
+              <button aria-label="Turn left" data-bit="2">◀</button>
+              <button aria-label="Turn right" data-bit="1">▶</button>
+              <button aria-label="Walk backward" data-bit="4">▼</button>
+            </div>
+            <div class="mid">
+              <button data-bit="32">Select</button>
+              <button data-bit="16">Start</button>
+            </div>
+            <div class="fire">
+              <button data-bit="64" aria-label="B, use">B</button>
+              <button data-bit="128" aria-label="A, fire">A</button>
+            </div>
+          </div>
+          <div class="help">
+            <span>
+              <b>Arrows</b>
+              or
+              <b>WASD</b>
+              Move
+            </span>
+            <span>
+              <b>Enter</b>
+              Start / map
+            </span>
+            <span>
+              <b>Z</b>
+              B · Use / run
+            </span>
+            <span>
+              <b>X</b>
+              A · Fire
+            </span>
+            <span class="wide">
+              <b>Shift</b>
+              Select · Hold with ↑ or ↓ to look
+            </span>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <span>Nestopia 2.0.0 · NTSC · MMC3 · Controller 1</span>
+        <button id="save" disabled>Save inputs (.fm2)</button>
+      </footer>
+      <details>
+        <summary>How to check this run</summary>
+        <p>
+          All game pixels and sound come from this copy of Nestopia running the NES cartridge
+          locally. The numbers outside the picture come from read-only checks of game memory. The
+          player sends controller buttons to the emulator. The cartridge handles every move.
+        </p>
+        <p>
+          Free play waits at the title. Door test advances through 1,154 controller inputs from
+          power-on, then pauses for a single choice. After that one input, both versions use the
+          same buttons. Press a direction to take over during playback. Corridor and Heights are
+          controller recordings. Choosing a mode starts a new run.
+        </p>
+        <p>
+          Save the controller bytes as an FM2 file to play from power-on with your NTSC ROM in FCEUX
+          with New PPU. The file contains only your button presses and movie metadata. It stays on
+          your device.
+        </p>
+        <p>
+          ROM SHA-256
+          <br />
+          <code id="digest"></code>
+        </p>
+        <p>
+          Standard 1.79 MHz 2A03 CPU · 512 KiB PRG · 16 KiB CHR · 8 KiB cartridge RAM. These are
+          emulator results. Physical console verification is pending.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Robvanprod/nesdoom/tree/fidelity/verify/play"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Player source and rebuild instructions
+          </a>
+          · Nestopia f7f5868 and this player are available under the GNU GPL v2. Game data is
+          separate.
+        </p>
+      </details>
+    </main>
+    <script>/*ENGINE*/</script>
+    <script>
+      const config = /*CONFIG*/;
+      /*PLAYER*/
+    </script>
+  </body>
+</html>

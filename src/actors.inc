@@ -13,10 +13,37 @@ hideSprites:
  sta oam,x
  dex
  bpl :-
+.ifdef SECTORS
+ .repeat 11,I
+ lda #GUTTER
+ sta oam+4*(25+I)+1
+ lda #2
+ sta oam+4*(25+I)+2
+ lda #248
+ sta oam+4*(25+I)+3
+ .endrepeat
+.endif
  rts
 
+.ifdef SECTORS
+; The PPU clips the left eight pixels. Eleven 8x16 sprites clip the
+; right eight to keep the other nametable out of the picture. They
+; stop above the HUD. The bottom gun row has two transparent cells
+; that can be omitted where it meets the portrait.
+trim:
+ lda #255
+ sta oam+72
+ sta oam+88
+ .repeat 11,I
+ lda #15+16*I
+ sta oam+4*(25+I)
+ .endrepeat
+ rts
+.endif
+
 ; All fixed slots come from one template. Change only the gun tiles and
-; flash positions on firing. Variable enemies start at slot 25.
+; flash positions on firing. A sector page also reserves the right
+; gutter ahead of all world sprites in OAM priority order.
 staticOam:
  .byte 205,MARKER,$20,80
  .repeat 6,I
@@ -24,17 +51,28 @@ staticOam:
  .endrepeat
  .byte 99,SIGHT,3,124
  .repeat 15,I
+ .if .defined(SECTORS) .and (I >= 10)
+ ; The bottom row is the firing hand, which uses the portrait palette.
+ .byte 175,PISTOL+I*2,0,108+8*(I .mod 5)
+ .else
  .byte 143+16*(I/5),PISTOL+I*2,2,108+8*(I .mod 5)
+ .endif
  .endrepeat
  .byte 255,FLASH,3,120,255,FLASH+2,3,128
 sizeofStatic=*-staticOam
+.ifdef SECTORS
+worldOam=sizeofStatic+11*4
+.assert worldOam=actorBytes, error, "world OAM base"
+.else
+worldOam=sizeofStatic
+.endif
 
 sprites:
  lda #$ff
  .repeat 18,I
- sta oam+sizeofStatic+I*4
+ sta oam+worldOam+I*4
  .endrepeat
- lda #sizeofStatic
+ lda #worldOam
  sta oamidx
  lda #$ff
  sta target
@@ -314,7 +352,11 @@ mobnext:
  lda cool
  cmp #9
  bcc @idle
+ .ifdef SECTORS
+ ldx #143
+ .else
  ldx #135
+ .endif
  lda #RECOIL
  bne @show
 @idle:
@@ -332,6 +374,45 @@ mobnext:
 
 sway: .byte 108,109,110,111,111,111,110,109,108,107,106,105,105,105,106,107
 
+.ifdef SECTORS
+; Both DMA pages are persistent. Paint the current expression on
+; the one we just acquired, even when the injury is several views old.
+expression:
+ lda hp
+ cmp lastHP
+ sta lastHP
+ bcs @age
+ lda #10
+ sta hurt
+ bne portrait
+@age:
+ lda hp
+ beq portrait
+ lda hurt
+ beq portrait
+ dec hurt
+portrait:
+ lda hurt
+ beq @normal
+ ldx #5
+ ldy #20
+: lda hurtTiles,x
+ sta oam+5,y
+ tya
+ sec
+ sbc #4
+ tay
+ dex
+ bpl :-
+ rts
+@normal:
+ .repeat 6,I
+ lda #PORTRAIT+I*2
+ sta oam+5+I*4
+ .endrepeat
+ rts
+
+.else
 expression:
  lda hp
  cmp lastHP
@@ -363,6 +444,8 @@ expression:
  .endrepeat
 @done:
  rts
+
+.endif
 
 ; Consecutive pairs of CHR tiles form a rectangular 8x16 metasprite.
 meta:

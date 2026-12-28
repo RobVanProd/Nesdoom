@@ -242,7 +242,7 @@ def shell(kind, title, body, short):
     d.line((44, 970, 755, 970), RIM, 2)
     label(d, 44, 808, "PORT 1", GRAY, size=20)
     label(d, 755, 808, "INPUT REPLAY", GRAY, "rt", 20)
-    txt(d, 44, 1008, "github.com/Robvanprod/nesdoom", 24, "label", GRAY)
+    txt(d, 44, 1008, "github.com/Robvanprod/nesdoom/tree/fidelity", 19, "label", GRAY, limit=504)
     return card
 
 
@@ -658,7 +658,7 @@ class Film:
         sec = max(j for j, (f, *_) in enumerate(SECTIONS) if i >= f)
         kind = self.kind[sec]
         r = self.rows[i]
-        key = (sec, r["pub"], r["pad"], i // 15, self.actions[i])
+        key = (sec, r["pub"], r["pad"], r["scroll_x"], i // 15, self.actions[i])
         if self.saved and self.saved[0] == key:
             return self.saved[1]
         p = self.base[sec].copy()
@@ -737,13 +737,27 @@ class Film:
         pic.save(dest / f"sample-{i}.png")
 
 
-def conform(frames):
-    # Select the center sample of each 1/60 s interval explicitly.
-    # This avoids ffmpeg's last-frame rounding at a filter boundary.
-    return [frames[int((n + 0.5) * HZ / 60)] for n in range(round(len(frames) * 60 / HZ))]
+def conform(frames, rows):
+    """Go from NTSC to 60 Hz without losing any changed pictures or inputs."""
+    n = len(frames)
+    nominal = {int((i + 0.5) * HZ / 60) for i in range(round(n * 60 / HZ))}
+    # A turning view can change at every refresh for a while. Near each
+    # nominal drop, remove only a repeated sample in the same shot.
+    repeats = {
+        i
+        for i, (a, b) in enumerate(zip(frames, frames[1:]), 1)
+        if b == a + 1 and all(rows[a][k] == rows[b][k] for k in ("full_hash", "pad", "pub"))
+    }
+    skip = set()
+    for k in sorted(set(range(n)) - nominal):
+        i = min(repeats, key=lambda j: (abs(j - k), j))
+        assert abs(i - k) < 60
+        repeats.remove(i)
+        skip.add(i)
+    return [f for i, f in enumerate(frames) if i not in skip]
 
 
-def source_for_cut(dest, intervals, n):
+def source_for_cut(dest, intervals, n, samples):
     # Concatenate the exact raw emulator frames. Short fades in audio
     # only at edit points prevent clicks. No speed change or interpolation.
     import numpy as np
@@ -754,7 +768,7 @@ def source_for_cut(dest, intervals, n):
     with (dest / "raw.rgb").open("rb") as frames, (output / "raw.rgb").open("wb") as pics, (
         output / "sound.s16"
     ).open("wb") as sound:
-        for i in conform([k for a, b in intervals for k in range(a, b)]):
+        for i in samples:
             frames.seek(i * 184320)
             data = frames.read(184320)
             assert len(data) == 184320
@@ -775,8 +789,10 @@ def render(build, dest, short, reuse):
     intervals = CUTS if short else [(0, n)]
     assert n == 7727 and n == stats["refreshes"]
     samples = [i for a, b in intervals for i in range(a, b)]
+    if short:
+        samples = conform(samples, film.rows)
     source = (
-        source_for_cut(dest, intervals, n)
+        source_for_cut(dest, intervals, n, samples)
         if short and not reuse
         else dest / "cut" if short else dest
     )
@@ -784,8 +800,6 @@ def render(build, dest, short, reuse):
     # 60 fps delivery for social sites. The uncut file retains every
     # refresh and the program audio at the source rate.
     rate = "60" if short else FPS
-    if short:
-        samples = conform(samples)
     length = len(samples)
     shell = surrounds(dest, short)
     assert (source / "raw.rgb").stat().st_size == length * 184320

@@ -18,6 +18,13 @@ drawMap:
  dex
  bmi :+
  jmp @next
+: ldx paintOffset
+ lda #0
+ .repeat 24,I
+ sta tintGrid+I,x
+ sta tintGrid+I+32,x
+ .endrepeat
+ rts
 .else
 drawMap:
  ldx #31
@@ -28,7 +35,6 @@ drawMap:
  dex
  bmi :+
  jmp :-
-.endif
 : ldx #7
  lda #0
 : sta colors,x
@@ -37,10 +43,14 @@ drawMap:
  dex
  bpl :-
  rts
+.endif
 
 ; Keep the timing sprite and face in place. Slot 7 remains hidden so
 ; the first view after Start will restore the gun and reticle template.
 mapSprites:
+.ifdef SECTORS
+ jsr portrait
+.endif
  ; This path is so short the previous hit can still be set on PAL.
  ; Wait for pre-render to clear it before looking for the next hit.
 .ifndef SECTORS

@@ -47,9 +47,7 @@ hitflash=$a2
 playMask=$a3
 surface=$a4
 
-.ifdef SECTORS
-oam=$6c00             ; construct sprites in WRAM, DMA only from NES RAM
-.else
+.ifndef SECTORS
 oam=$0200
 .endif
 viewh=$0300           ; 22 x 32 tile IDs, through $05bf

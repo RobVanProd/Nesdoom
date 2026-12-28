@@ -1,17 +1,18 @@
 {
   "refreshes": 10359,
-  "completed_views": 3587,
+  "completed_views": 3238,
+  "fine_scroll_steps": 2189,
   "first_view": 99,
-  "view_rate": 21.007,
+  "view_rate": 18.963,
   "gap_histogram": {
-    "2": 1605,
-    "3": 1211,
-    "4": 528,
-    "5": 160,
-    "6": 70,
-    "7": 12
+    "2": 832,
+    "3": 1434,
+    "4": 661,
+    "5": 221,
+    "6": 79,
+    "7": 10
   },
-  "pixel_changes": 2904,
+  "pixel_changes": 2659,
   "sprite_peak": 8,
   "input_backlog": 7,
   "last": {
@@ -19,7 +20,7 @@
     "x": 29900,
     "y": 21772,
     "yaw": 128,
-    "hp": 81,
+    "hp": 83,
     "ammo": 31,
     "frags": 29,
     "doors": 15,
@@ -34,8 +35,8 @@
     "fault": 0,
     "bad": 0
   },
-  "mob_steps": 164,
-  "reused_spans": 973,
+  "mob_steps": 165,
+  "reused_spans": 894,
   "stairs": {
     "floor_units": [
       -8,
@@ -58,28 +59,28 @@
       144
     ],
     "ascent_frames": [
-      474,
+      471,
       579,
-      602,
+      601,
       618,
       1076,
       1095,
       1220,
-      1240
+      1242
     ],
     "descent_frames": [
-      1790,
-      1811,
+      1793,
+      1810,
       1830,
-      1852,
-      1870,
-      1891,
+      1849,
+      1872,
+      1889,
       1912,
-      1997
+      1998
     ],
     "look_down": [
-      1716,
-      1772
+      1718,
+      1774
     ],
     "below": {
       "enemy_floor": -8,
@@ -89,7 +90,7 @@
         5
       ],
       "first_visible": 708,
-      "views": 36
+      "views": 35
     },
     "above": {
       "enemy_floor": 104,
@@ -99,13 +100,13 @@
         15
       ],
       "first_visible": 1095,
-      "views": 32
+      "views": 29
     }
   },
   "movers": {
     "door_1": {
       "intermediate": [
-        2884,
+        2883,
         2928
       ],
       "heights": [
@@ -123,8 +124,8 @@
     },
     "door_2": {
       "intermediate": [
-        4965,
-        5010
+        4966,
+        5011
       ],
       "heights": [
         -24,
@@ -141,8 +142,8 @@
     },
     "door_3": {
       "intermediate": [
-        6364,
-        6409
+        6363,
+        6410
       ],
       "heights": [
         -24,
@@ -159,8 +160,8 @@
     },
     "door_4": {
       "intermediate": [
-        9941,
-        9985
+        9940,
+        9987
       ],
       "heights": [
         -24,
@@ -182,11 +183,10 @@
       48,
       40,
       24,
-      16,
+      8,
       0,
       -16,
       -24,
-      -32,
       -40
     ],
     "lift": {
@@ -248,12 +248,12 @@
     }
   },
   "map_views": 0,
-  "rom_sha256": "31e7502f6a577af9be014ac4bf97a1733e2d9e4e2df66252620d6758c1bb0408",
+  "rom_sha256": "7fb9dc47adf4d4b1cff78d30394f9c057d0690bf0cdd0395f17e29b49cd44dd4",
   "region": "NTSC",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "ee6e35ba440541872ad39abfa326cd7738a9ffb6b630595902a1635eebf084b1",
-  "chr_sha256": "05850600552fc6e7c8ec7c171cb3d2b95704820aa8a67703a4524c32007d05b9",
+  "prg_sha256": "fe5eb95cdce77135e022f26d3a1b0fa9c40b335fb17ed9fcbbdc4a9503b009e0",
+  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
@@ -269,15 +269,19 @@
     240
   ],
   "audio_peak": [
-    -16280,
-    21430
+    -16383,
+    20501
   ],
-  "play_views": 3498,
-  "play_view_rate": 20.85,
+  "play_views": 3149,
+  "play_refreshes": 10083,
+  "play_picture_changes": 4817,
+  "play_scroll_changes": 2189,
+  "play_picture_change_rate": 28.711,
+  "play_view_rate": 18.769,
   "sha256": {
     "replay.pad": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e",
-    "trace.csv": "bb054876996e99a0034a41a568ee5d18c0d6a44631cd7274028292797ba0d625",
-    "raw.rgb": "a089b9cfcea88c23f77b83965c57229110fd8fa9a243486f01909eea3a3a29db",
-    "sound.s16": "e27811ad1e5b6cf259f37b0d4d3a7fac0725bd90f61c0aec6773bc772fb5399b"
+    "trace.csv": "965458733ef5739ca0d19ce0a8df0605d07c21169d9e6dc2a7130ba1d3ee5a7f",
+    "raw.rgb": "fcd5041731b8b6f5859d21739617fd15a24f8a783ca6c7cf275316e128ac200d",
+    "sound.s16": "3242fd08016d805b494bc9e0f0bbc3b43d22b8025efa8c631566318628c4318a"
   }
 }

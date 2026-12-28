@@ -1,10 +1,10 @@
 {
-  "rom_sha256": "49203461d6430d636e31991400bf5250a28c524e951cb6711f7c4270c2551254",
+  "rom_sha256": "790a016f9b273f632880c179ed26927309a9fe519b1bdbd50765e88a38eddb8a",
   "region": "PAL",
   "board": "MMC3 (mapper 4)",
   "mirroring": "vertical",
-  "prg_sha256": "b24e481b1ba7c50a73ddb096db91543d50b286d0f5cc55875aa92de130c4debe",
-  "chr_sha256": "05850600552fc6e7c8ec7c171cb3d2b95704820aa8a67703a4524c32007d05b9",
+  "prg_sha256": "3e3a199c66b1925357fd07f725b8cd44c72939b1a23247b50e510cd4e804341c",
+  "chr_sha256": "a0c7f698512e99eabce1a1e5be5ea8b0076b86ea4e74d55fb3e285da7e73c420",
   "prg_rom_kib": 512,
   "chr_rom_kib": 16,
   "cart_ram_kib": 8,
@@ -12,7 +12,7 @@
     80,
     221
   ],
-  "playable_sha256": "14f8edc50784b7a2f22e99432a8b6067afb83dffe8da50b2dee79dc861405f16",
+  "playable_sha256": "784fbdeba5abdfae7b9e3afe836c7053a9096b358b16169521bcbbced5b5514f",
   "cores": {
     "Nestopia 2.0.0 f7f5868": {
       "result": "PASS",

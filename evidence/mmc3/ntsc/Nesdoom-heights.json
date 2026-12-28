@@ -1,6 +1,6 @@
 {
   "name": "Nesdoom-heights.mp4",
-  "sha256": "5d7ea077ea757873ae8484dde081ffc1cbf252246855d2169e1281e5de75d418",
+  "sha256": "2dc4b95e76f3ea5b07bc5b41244589f28195769eb0b1036ab42a30c3c212e10a",
   "seconds": 59.8,
   "frame_rate": 60.0,
   "dimensions": [
@@ -8,9 +8,17 @@
     1080
   ],
   "frames_compared": 3588,
-  "mean_rgb_error": 1.9386,
-  "worst_frame_mean_rgb_error": 5.2056,
-  "audio_correlation": 0.998974,
+  "omitted_identical_samples": [
+    305,
+    1040,
+    1647,
+    3119,
+    5853,
+    7501
+  ],
+  "mean_rgb_error": 2.7481,
+  "worst_frame_mean_rgb_error": 5.1766,
+  "audio_correlation": 0.998995,
   "intervals_from_source_refreshes": [
     [
       0,
@@ -36,5 +44,6 @@
       7440,
       7727
     ]
-  ]
+  ],
+  "resampled_to_30_hz": false
 }
