@@ -1,0 +1,539 @@
+{
+  "Hangar-Lights-All-29": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "bfaf6ddfbaa52529080fa2159235836840bb7b5a43c88ff35a5178ef8596fc55",
+    "inputs": 10359,
+    "first_view": 98,
+    "pages": 4156,
+    "nestopia_pages": 4156,
+    "frags": 29,
+    "final_mode": 2,
+    "final_hp": 81,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "stairs": {
+      "floor_units": [
+        -8,
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "camera_units": [
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144
+      ],
+      "ascent_frames": [
+        474,
+        579,
+        597,
+        615,
+        1071,
+        1090,
+        1219,
+        1239
+      ],
+      "descent_frames": [
+        1789,
+        1811,
+        1830,
+        1849,
+        1871,
+        1890,
+        1910,
+        1996
+      ],
+      "look_down": [
+        1715,
+        1773
+      ],
+      "below": {
+        "enemy_floor": -8,
+        "player_floor": 40,
+        "enemy_ids": [
+          4,
+          5
+        ],
+        "first_visible": 697,
+        "views": 55
+      },
+      "above": {
+        "enemy_floor": 104,
+        "player_floor": 72,
+        "enemy_ids": [
+          3,
+          15
+        ],
+        "first_visible": 1090,
+        "views": 43
+      }
+    },
+    "geometry": {
+      "door_1": {
+        "intermediate": [
+          2882,
+          2929
+        ],
+        "heights": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72
+        ]
+      },
+      "door_2": {
+        "intermediate": [
+          4965,
+          5011
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_3": {
+        "intermediate": [
+          6363,
+          6410
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_4": {
+        "intermediate": [
+          9938,
+          9986
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "lowering_wall": [
+        96,
+        88,
+        80,
+        64,
+        56,
+        48,
+        32,
+        24,
+        8,
+        0,
+        -8,
+        -16,
+        -24,
+        -32,
+        -40
+      ],
+      "lift": {
+        "cycles": 2,
+        "ride_heights": [
+          -48,
+          -40,
+          -32,
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "stationary": [
+          7083,
+          7157
+        ],
+        "camera": {
+          "show_x": 34508,
+          "show_y": 14540,
+          "show_yaw": 0,
+          "show_pitch": 0
+        },
+        "eye_heights": [
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144
+        ]
+      }
+    }
+  },
+  "Hangar-Lights-Corridor": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "2dbaaceb6dc487d6ab03ff25a3eaa0505ca51dcbd60d19e89841053fc0828916",
+    "inputs": 2254,
+    "first_view": 98,
+    "pages": 801,
+    "nestopia_pages": 801,
+    "frags": 13,
+    "final_mode": 1,
+    "final_hp": 74,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "route": "corridor"
+  },
+  "Hangar-Lights-Exit": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "5403097fecd7b7ecf683210930894428f24debc8f94cc25c5f55c9a559789d00",
+    "inputs": 7727,
+    "first_view": 98,
+    "pages": 2938,
+    "nestopia_pages": 2938,
+    "frags": 19,
+    "final_mode": 2,
+    "final_hp": 34,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "stairs": {
+      "floor_units": [
+        -8,
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "camera_units": [
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144
+      ],
+      "ascent_frames": [
+        474,
+        685,
+        708,
+        726,
+        1181,
+        1200,
+        1329,
+        1349
+      ],
+      "descent_frames": [
+        1899,
+        1921,
+        1940,
+        1959,
+        1979,
+        2001,
+        2020,
+        2106
+      ],
+      "look_down": [
+        1825,
+        1883
+      ],
+      "below": {
+        "enemy_floor": -8,
+        "player_floor": 40,
+        "enemy_ids": [
+          4,
+          5
+        ],
+        "first_visible": 807,
+        "views": 55
+      },
+      "above": {
+        "enemy_floor": 104,
+        "player_floor": 72,
+        "enemy_ids": [
+          3,
+          15
+        ],
+        "first_visible": 1200,
+        "views": 43
+      }
+    },
+    "geometry": {
+      "door_1": {
+        "intermediate": [
+          3090,
+          3136
+        ],
+        "heights": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72
+        ]
+      },
+      "door_2": {
+        "intermediate": [
+          5140,
+          5188
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_3": {
+        "intermediate": [
+          5321,
+          5368
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_4": {
+        "intermediate": [
+          7289,
+          7335
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "lowering_wall": [
+        96,
+        88,
+        80,
+        72,
+        56,
+        48,
+        32,
+        24,
+        16,
+        0,
+        -8,
+        -16,
+        -24,
+        -32,
+        -40
+      ],
+      "lift": {
+        "cycles": 2,
+        "ride_heights": [
+          -48,
+          -40,
+          -32,
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "stationary": [
+          5927,
+          6001
+        ],
+        "camera": {
+          "show_x": 34700,
+          "show_y": 14540,
+          "show_yaw": 128,
+          "show_pitch": -3
+        },
+        "eye_heights": [
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144
+        ]
+      }
+    }
+  },
+  "Hangar-Lights-Overlook": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "2e6837961134edd0b02e0d97b34f8912dcbae3849ac097b78f186062523c8734",
+    "inputs": 6712,
+    "first_view": 98,
+    "pages": 2219,
+    "nestopia_pages": 2218,
+    "frags": 4,
+    "final_mode": 1,
+    "final_hp": 87,
+    "match": "endpoint and displayed geometry",
+    "fields": 36
+  },
+  "Hangar-Lights-control": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "579708890373583d2c11e655a4d893ba80ba0010808e914b99ce1f3966de1d2a",
+    "inputs": 1721,
+    "first_view": 98,
+    "pages": 560,
+    "nestopia_pages": 560,
+    "frags": 4,
+    "final_mode": 1,
+    "final_hp": 75,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "landing": "control"
+  },
+  "Hangar-Lights-off": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "0b51ffb3549e6852949ed1c70109f684d8e18f6b836fd609137312614fb56c8c",
+    "inputs": 1721,
+    "first_view": 98,
+    "pages": 567,
+    "nestopia_pages": 567,
+    "frags": 4,
+    "final_mode": 1,
+    "final_hp": 75,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "landing": "off"
+  },
+  "Hangar-Lights-pacifist": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "62234e6c07308466a18f408da9d689ffe3a0432f5fc8ae6610cb80980cb0fc8b",
+    "inputs": 1721,
+    "first_view": 98,
+    "pages": 561,
+    "nestopia_pages": 561,
+    "frags": 3,
+    "final_mode": 1,
+    "final_hp": 71,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "landing": "pacifist"
+  },
+  "Hangar-Lights-tap": {
+    "rom": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "fm2": "53b307f833762e685ecdaba08993808aa87b6b40a00be4ce40a24ef5a257c7cf",
+    "inputs": 1721,
+    "first_view": 98,
+    "pages": 562,
+    "nestopia_pages": 562,
+    "frags": 4,
+    "final_mode": 1,
+    "final_hp": 75,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "landing": "tap"
+  }
+}

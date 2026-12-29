@@ -1,6 +1,8 @@
 # Repeat the measurements
 
-Use the [build instructions](../README.md#start-playing) from this branch with Python assertions enabled. Keep the current directory at the repository root. The published results are in [evidence/lab](../evidence/lab/). The older files in `evidence/mmc3` and the video notes for the compact HUD describe the [previous cartridge](../COMPACT-HUD.md).
+For a quick check from the published traces, use `python check/recount_hangar.py`. No external packages are required for this step. See [what the recount measures](../evidence/flight/).
+
+Use the [build instructions](../README.md#start-playing) from this branch with Python assertions enabled. Keep the current directory at the repository root. See [Hangar Lights and standard](../evidence/flight/) for the current Hangar builds and [Renderer Lab](../evidence/lab/) for Arc Fault, the earlier Hangar build and the MMC5 study. The older files in `evidence/mmc3` and the video notes for the compact HUD describe the [previous cartridge](../COMPACT-HUD.md).
 
 ## 1. Run the cartridge in an ordinary emulator
 
@@ -53,32 +55,39 @@ python check/standalone.py "$d.nes" "$d-Endurance.fm2" \
   build/check/vault/nestopia.csv build/vault-fceux.csv --run /path/to/fceux
 ```
 
-Vault agreed with Nestopia on 39 fields for 20,103 consecutive refreshes starting at the first displayed page. Hangar uses a different assertion. The three standalone FCEUX recordings reached the checked geometry and outcomes, with one additional page on the exit and sweep runs and three on the overlook. See [the individual reports](../evidence/lab/fceux/).
+Vault agreed with Nestopia on 39 fields for 20,103 consecutive refreshes starting at the first displayed page. Hangar uses a different assertion. See [standard](../evidence/flight/standard/standalone.json) and [Lights](../evidence/flight/lights/standalone.json) for the FCEUX endpoints and geometry checks. The [older FCEUX files](../evidence/lab/fceux/) also include the Vault run.
 
 ### Hangar
 
-With `WAD` exported, run the emulator suite and the timing comparison.
+With `WAD` exported, run the emulator suite and the timing comparison. The two editions have separate build directories. In the Lights run the comparison also tests shadow placement and landing controls.
 
 ```sh
 sh verify/check.sh
 python verify/stair_byte.py build/sectors build/steps \
   build/tools/nestopia build/tools/fceumm build/tools/mesen
 sh check/verify_hangar.sh
+LIGHTS=1 sh verify/check.sh
+LIGHTS=1 sh check/verify_hangar.sh
+python check/hangar_bus.py build/sectors/Nesdoom.nes build/comparison/hangar build/bus > build/bus.json
+python check/hangar_bus.py build/sectors-lit/Nesdoom.nes build/comparison-lit/hangar build/bus-lit > build/bus-lit.json
 ```
 
-`verify/check.sh` also builds the PAL and diagnostic targets. For the PAL stair test use `build/sectors-pal` and a separate output folder. In the modified test cartridges only the fifth stair's floor byte changes. At 16 and 24 units the player reaches it and lands a shot. At 32 units the step blocks movement and the shot misses. Never use one of these copies for a release timing run.
+`verify/check.sh` also builds the PAL and diagnostic targets. Repeat the stair test with `build/sectors-pal`, `build/sectors-lit` and `build/sectors-lit-pal` as the first argument. Give each a separate output folder. In the modified test cartridges only the fifth stair's floor byte changes. At 16 and 24 units the player reaches it and lands a shot. At 32 units the step blocks movement and the shot misses. Never use one of these copies for a release timing run.
 
-For the paired speed comparison, build [6c8789a](https://github.com/RobVanProd/Nesdoom/tree/6c8789ac9cd0b69cc9e407f33d6720e71c46139e) in another directory, using the same IWAD. Pass both `sectors` directories including the symbol files.
+For the paired speed comparison, build [Renderer Lab at f51dc12](https://github.com/RobVanProd/Nesdoom/tree/f51dc12f7640d1e8504def317205bed6b7dfe66d) in another directory using the same IWAD. Pass both complete build directories including the symbol files. Each command reruns the four captures and adds cold, reverse-turn and continuous-input CPU comparisons.
 
 ```sh
-sh check/verify_hangar.sh build/sectors /path/to/compact-hud/build/sectors
+sh check/verify_hangar.sh build/sectors /path/to/renderer-lab/build/sectors
+LIGHTS=1 sh check/verify_hangar.sh build/sectors-lit /path/to/renderer-lab/build/sectors
 ```
 
-[The comparison](../evidence/lab/hangar/routes.json) contains the exact half-open windows. For the demo and sweep the measurement begins at refresh 93. It includes gaps starting on an active world page, through the next page, and excludes gaps starting on the map or end screen. The corridor window is [108, 2195). The overlook uses the interior of each turn, trimming 20 refreshes at either end. `verify/sector_verify.py` also reports rates in its own shorter test windows. Use one method consistently for paired comparisons.
+[The comparison](../evidence/flight/lights/routes.json) contains the exact half-open windows. For the demo and sweep the measurement begins at refresh 93. It includes gaps starting on an active world page, through the next page, and excludes gaps starting on the map or end screen. The corridor window is [108, 2195). The overlook uses the interior of each turn, trimming 20 refreshes at either end. `verify/sector_verify.py` also reports rates in its own shorter test windows. Use one method consistently for paired comparisons.
 
 The CPU tests compare the optimized sector renderer with the earlier one at 2,589 walk positions × 16 headings × 2 world variants. Actuator heights vary. One run starts cold and the other warms the caches with turn reversals. These compare tile numbers, attributes and selected sprite, HUD and interaction state. The [separate map checker](../verify/portal_check.c) covers 64,465 quantized walk samples × 256 headings using a host model of the open portals. It checks column coverage without executing a timed game loop.
 
 ## 3. Capture the picture
+
+For the new stair, lamp and combat videos, run `sh check/film_hangar.sh` after `make sectors-lit`. See [the film recipe](FLIGHT.md#reproduce-the-demonstration) for the individual tests. The earlier Arc Fault and Hangar comparison follows below.
 
 These commands use roughly 6 GiB of temporary space for RGB and signed 16-bit audio. A stem identifies its CSV, RGB and optional stereo 48 kHz PCM. For the two stills alone, run just the light and dark captures and `check/pair.py`. Video export needs FFmpeg with libx264 and the DejaVu and Liberation fonts at the Linux paths in `check/film.py`.
 

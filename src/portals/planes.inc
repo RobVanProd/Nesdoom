@@ -58,6 +58,14 @@ ground:
  lda #7
  sta bankSelect
  sta $8000
+ .ifdef HANGAR_LIGHTS
+ lda #0
+ sta poolDepth
+ lda ambientOnly
+ bne :+
+ jsr lightCeiling
+: jsr projectDeck
+ .else
  .ifdef ceilingReach
  lda ceilingReach
  beq @deckOnly
@@ -73,15 +81,19 @@ ground:
  sta nextClip
 @ready:
  .endif
+ .endif
  lda #4
  jsr switch8
  lda #7
  sta bankSelect
  sta $8000
+ .ifndef HANGAR_LIGHTS
  lda nextClip
  beq :+
  jsr projectRoof
-: lda #13
+:
+ .endif
+ lda #13
  sta mappedA
  sta $8001
  ldx paintOffset
@@ -90,6 +102,37 @@ ground:
  ora #32
  tax
  jmp chooseColors
+
+.ifdef HANGAR_LIGHTS
+; Steel seams share CHR codes with roof beams. Add the beams only
+; after the floor lighting pass. Ceiling and beam ink both vote zero,
+; so this cannot change any palette. The sprite and light passes leave
+; deckRow and ceilingReach live. Return with R6 ready for the HUD.
+finishRoof:
+ lda ceilingReach
+ beq @restore
+ ; drawActor borrows clipMin, the biased origin of crosswise beams.
+ lda z:deckRow
+ ora #128
+ sta z:deckOrigin
+ lda #12
+ jsr switch8
+ lda #7
+ sta bankSelect
+ sta $8000
+ jsr selectRoof
+ lda nextClip
+ beq @restore
+ lda #4
+ jsr switch8
+ lda #7
+ sta bankSelect
+ sta $8000
+ jsr projectRoof
+@restore:
+ lda #60
+ jmp switch8
+.endif
 
 ; Each tile casts a four-bit material vote in one 16 x 16 cell.
 ; Keep adjacent cells in opposite nibbles and resolve both at once.

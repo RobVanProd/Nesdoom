@@ -6,13 +6,14 @@ WAD ?= DOOM1.WAD
 
 # All variants get independent tables, a symbol file and a linker map.
 # Regenerate them on every build to prevent mixing IWADs or regions.
-MMC3 = sectors sectors-pal sectors-test sectors-test-pal
+LIT = sectors-lit sectors-lit-pal sectors-test-lit sectors-test-lit-pal
+MMC3 = sectors sectors-pal sectors-test sectors-test-pal $(LIT)
 NROM = detail pal lab classic testcart testcart-pal
 CARTS = $(MMC3) $(NROM)
-DIAGS = sectors-test sectors-test-pal testcart testcart-pal
+DIAGS = sectors-test sectors-test-pal sectors-test-lit sectors-test-lit-pal testcart testcart-pal
 FRONTENDS = $(foreach v,FRONTEND OTHER_FRONTEND THIRD_FRONTEND,$(if $($(v)),"$($(v))"))
 .PHONY: all $(CARTS) verify $(addprefix verify-,$(CARTS))
-.PHONY: replays chips nrom-replays nrom-chips check-map arc verify-arc
+.PHONY: replays chips chips-lit nrom-replays nrom-chips check-map check-map-lit arc verify-arc
 
 # Older releases generated NROM symbols at the top level. Update the matching
 # debug files as a set so the ROM inspector can check this copy, too.
@@ -29,6 +30,7 @@ verify-arc: arc
 
 $(CARTS): DIR = $(BUILD)/$@
 $(CARTS): REGION = $(if $(filter pal %-pal,$@),-D PAL)
+$(CARTS): LIGHTS = $(filter $(LIT),$@)
 $(CARTS): TEST = $(if $(filter $(DIAGS),$@),-D DIAGNOSTIC)
 $(CARTS): IS_MMC3 = $(filter $(MMC3),$@)
 $(CARTS): SRC = $(if $(IS_MMC3),src/portals/main.s,$(if $(filter classic,$@),src/game.s,src/detail.s))
@@ -37,10 +39,10 @@ $(CARTS): DEFINES = $(if $(IS_MMC3),-D SECTORS,$(if $(filter-out classic,$@),-D 
 $(CARTS):
 	mkdir -p "$(DIR)"
 	$(if $(IS_MMC3),\
-		$(PYTHON) src/build_sectors.py "$(WAD)" "$(DIR)",\
+		$(PYTHON) src/build_sectors.py "$(WAD)" "$(DIR)" $(if $(LIGHTS),--lights),\
 		$(PYTHON) src/convert.py $(if $(filter lab,$@),--lab,"$(WAD)") "$(DIR)" $(if $(filter-out classic,$@),--detail))
 	$(if $(TEST),$(PYTHON) verify/testcart.py "$(DIR)" --generate)
-	$(CA65) $(DEFINES) $(REGION) $(TEST) -I src -I "$(DIR)" --bin-include-dir "$(DIR)" \
+	$(CA65) $(DEFINES) $(REGION) $(TEST) $(if $(LIGHTS),-D HANGAR_LIGHTS) -I src -I "$(DIR)" --bin-include-dir "$(DIR)" \
 		-g -o "$(DIR)/game.o" $(SRC)
 	$(LD65) -C $(CONFIG) -m "$(DIR)/game.map" -Ln "$(DIR)/game.lbl" \
 		-o "$(DIR)/Nesdoom.nes" "$(DIR)/game.o"
@@ -48,7 +50,9 @@ $(CARTS):
 verify: verify-sectors
 verify-sectors: sectors
 verify-sectors-pal: sectors-pal
-verify-sectors verify-sectors-pal:
+verify-sectors-lit: sectors-lit
+verify-sectors-lit-pal: sectors-lit-pal
+verify-sectors verify-sectors-pal verify-sectors-lit verify-sectors-lit-pal:
 	$(PYTHON) verify/sector_verify.py "$(BUILD)/$<" $(FRONTENDS)
 
 verify-detail: detail
@@ -65,13 +69,17 @@ verify-testcart: testcart detail
 verify-testcart-pal: testcart-pal pal
 verify-sectors-test: sectors-test sectors
 verify-sectors-test-pal: sectors-test-pal sectors-pal
+verify-sectors-test-lit: sectors-test-lit sectors-lit
+verify-sectors-test-lit-pal: sectors-test-lit-pal sectors-lit-pal
 $(addprefix verify-,$(DIAGS)):
 	$(PYTHON) verify/testcart.py "$(BUILD)/$<" $(FRONTENDS)
 
 # Hardware-independent check of every walk position and all 256 headings.
 check-map: sectors
-	$(CC) -std=c11 -Wall -O3 $(OPENMP) verify/portal_check.c -o "$(BUILD)/portal-check"
-	"$(BUILD)/portal-check" "$(BUILD)/sectors/Nesdoom.nes"
+check-map-lit: sectors-lit
+check-map check-map-lit:
+	$(CC) -std=c11 -Wall -O3 $(OPENMP) verify/portal_check.c -o "$(BUILD)/portal-check$(patsubst check-map%,%,$@)"
+	"$(BUILD)/portal-check$(patsubst check-map%,%,$@)" "$(BUILD)/$</Nesdoom.nes"
 
 replays: sectors sectors-pal
 nrom-replays: detail pal
@@ -82,7 +90,8 @@ replays nrom-replays:
 	$(if $(filter replays,$@),$(PYTHON) verify/fm2.py "$(BUILD)/sectors-pal/Nesdoom.nes" "$(BUILD)/sectors-pal/Hangar-29.fm2" --full)
 
 chips: sectors sectors-pal
+chips-lit: sectors-lit sectors-lit-pal
 nrom-chips: detail pal
-chips nrom-chips:
+chips chips-lit nrom-chips:
 	$(PYTHON) verify/cartridge.py "$(BUILD)/$</Nesdoom.nes" --split
 	$(PYTHON) verify/cartridge.py "$(BUILD)/$(word 2,$^)/Nesdoom.nes" --split

@@ -1,16 +1,18 @@
-# Nesdoom · Two ways to build a first-person game for the NES
+# Nesdoom · Hangar Lights
 
-**Hangar** runs an adaptation of DOOM’s E1M1 map on a custom 6502 sector engine. **Arc Fault** is an original game designed around a stricter timing target. Both cartridges read controller 1, simulate the world and build the picture on the NES. The tests below run in emulators. A physical console check is still open.
+Walk up the steps in **DOOM’s E1M1**, look back into the lobby and switch off the lights. The NES CPU finds the visible walls, moves the guards and places their shadows. This is a playable, single-map adaptation built around a custom 6502 sector renderer. It uses the map and artwork from your copy of the shareware WAD.
 
-| Arc Fault · Vault, lamp off | Same cartridge, same camera, lamp on |
+| Upper landing • lights off | Same cartridge and camera • lights on |
 | :---: | :---: |
-| ![Dark chamber with steps on the left and a sentry in front of the shutter](docs/lab/dark.png) | ![Dithered amber halo on the ceiling, blue pool and shadow on the deck](docs/lab/light.png) |
+| ![A guard approaches between copper panels](docs/flight/off.png) | ![A ceiling fixture, a pool around the pistol and a moving shadow under the guard](docs/flight/on.png) |
 
-The pictures come from refresh 180 in two power-on runs. Only **2,328 of 61,440 pixels** changed. Look above the barrel and directly under the sentry. The CPU places the light and shadows. The NES picture processor draws the dots from 8×8 patterns stored on the cartridge. [Inspect the method](docs/ARC.md) · [Study Halls of Karmak](study/mmc5/) · [Reproduce the captures](docs/TESTING.md) · [Read the measurements](evidence/lab/)
+Both images show **refresh 1,500** in Nestopia. The two controller recordings differ at just one sample, Select + B at 1,422. The light changes 964 pixels on the ceiling, 649 on the deck and 404 under the guard. When the guard falls, the shadow disappears. [Try the comparison](web/) · [How it works](docs/FLIGHT.md) · [Inspect the results](evidence/flight/) · [Test on a console](docs/BOARD.md)
+
+**Hardware target** — An NTSC or PAL NES with an ordinary MMC3 cartridge. The results here come from emulators. A physical console test is still open.
 
 ## Start playing
 
-Use Python 3.12, GNU Make and the cc65 assembler and linker. On Linux the setup script builds the tested tool versions. If you already have ca65 and ld65, you can skip that script.
+Use Python 3.12, GNU Make, ca65 and ld65. On Linux the setup script builds the tested assembler and linker. Supply your own shareware **DOOM1.WAD v1.9** or a ZIP containing it.
 
 ```sh
 python3 -m venv .venv
@@ -18,62 +20,67 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 sh verify/tools.sh asm
 export PATH="$PWD/build/tools:$PATH"
-make arc
-```
-
-Load **`build/arc/vault.nes`** in an NTSC NES emulator that supports MMC3 with normal timing and the eight-sprites-per-line limit. Arc Fault includes its own art, rooms and sounds. To build Hangar, supply your own shareware **DOOM1.WAD v1.9** or a ZIP containing it.
-
-```sh
 export WAD=/path/to/DOOM1.WAD
-make
-make sectors-pal
-python check/movies.py build/arc build/play-kit --hangar build/sectors/Nesdoom.nes
+make sectors-lit
 ```
 
-Use **`build/Nesdoom.nes`** for NTSC Hangar or **`build/sectors-pal/Nesdoom.nes`** for PAL. The last command pairs six NTSC games and editions with input movies for FCEUX with New PPU enabled. Leave off `--hangar` and its argument for Arc Fault alone. The [offline player](web/) also supports touch, gamepads, takeover and exporting a new input movie.
+Load **`build/sectors-lit/Nesdoom.nes`** in an NTSC NES emulator. Keep normal CPU speed, the hardware limit of eight sprites per scanline and mapper 4 support. Use `make sectors-lit-pal` and `build/sectors-lit-pal/Nesdoom.nes` for PAL. For the standard edition, `make` also puts an NTSC copy at `build/Nesdoom.nes`. Use `make sectors-pal` for standard PAL.
 
-| Controller 1 | Arc Fault | Hangar |
+| Controller 1 | Hangar | Arc Fault |
 | --- | --- | --- |
-| Start | Start or toggle map. Hold B while starting for 72 sentries instead of 48 | Start or toggle map |
+| Start | Start or toggle map | Start or toggle map. Hold B at start for 72 sentries |
 | Up / Down | Walk forward or back | Walk forward or back |
 | Left / Right | Turn | Turn |
-| A | Fire | Fire pistol with vertical auto-aim |
-| B | Use breaker or shutter. Hold with Left / Right to strafe | Use a door or exit with the D-pad released. Hold with a direction to run or turn faster |
+| A | Fire pistol with vertical auto-aim | Fire |
+| B | Use a door or exit. Hold with a direction to run or turn faster | Use breaker or shutter. Hold with Left / Right to strafe |
 | Select + Up / Down | Look up or down | Look up or down |
-| Select + B | Cycle two lamp positions and off with the D-pad released | — |
-| Select alone | — | Cycle music, effects and silence |
+| Select + B, directions released | Toggle lamps in Hangar Lights | Cycle two lamp positions and off |
+| Select alone | Cycle music, effects and silence | — |
 
-**Arc Fault** — Clear each wave, find the breaker, press B close to it, then use B at the exit shutter. In the first bay the breaker is up the stairs to the left. A freight lift moves when you step onto it. Start opens the map. B on the map changes the lamp setting.
+Turn left toward the computer room, climb both flights and look back down from the upper landing. Try firing while a guard is on another floor. To repeat the test, the [offline player](web/) accepts a keyboard, touch or gamepad and lets you take control during a replay. [Build the controller movies and video](docs/FLIGHT.md#reproduce-the-demonstration).
 
-**Hangar** — Turn left toward the computer room. Climb both flights, aim at the guards above you and look back down from the landing. Compare [two input movies](replays/) named Door-closed and Door-open. The only difference is a single B press at input 1,155. [NTSC results](evidence/lab/hangar/ntsc/one-button.json)
+| Guards above the player | Looking down from the landing |
+| :---: | :---: |
+| ![Two guards at the top of the steel steps](docs/flight/stairs.png) | ![Looking back along the staircase toward the blue floor](docs/flight/landing.png) |
 
-## What sustained its rate
+## Measured performance
 
-Each number below counts completed views delivered to the display. NTSC refreshes at about 60.10 Hz. One new page every two refreshes gives 30.05 views/s. The PPU can also scroll a picture between pages. A completed page can repeat the same pixels.
+The numbers count completed views delivered to the display per second of active NTSC play. Each column uses the same controller recordings. At 60.10 Hz, a new page every three refreshes gives 20.03 views/s. Fine scrolling can move pixels between pages.
 
-| Game and NTSC input | Earlier compact HUD | This branch |
-| --- | ---: | ---: |
-| [Arc Fault · Vault, 12 bays, endurance](evidence/lab/vault/compare.json) | — | **30.05** |
-| [Hangar, stairs to exit](evidence/lab/hangar/routes.json) | 16.93 | **22.00** |
-| Hangar, all 29 enemies | 18.11 | **23.45** |
-| Hangar, corridor excerpt | 16.81 | **21.64** |
-| Hangar, turns at the stair overlook | 8.47 | **17.84** |
+| NTSC route | [Compact HUD](COMPACT-HUD.md) | [Renderer Lab](evidence/lab/hangar/routes.json) | [Standard](evidence/flight/standard/routes.json) | [Hangar Lights](evidence/flight/lights/routes.json) |
+| --- | ---: | ---: | ---: | ---: |
+| Stairs to exit | 16.93 | 22.00 | 22.92 | **22.88** |
+| All 29 enemies | 18.11 | 23.45 | 24.26 | **24.24** |
+| Corridor excerpt | 16.81 | 21.64 | 22.26 | **22.29** |
+| Turns at stair overlook | 8.47 | 17.84 | 20.21 | **20.17** |
 
-In **333.25 seconds of active Vault play**, the display received 10,015 pages. All 10,014 intervals lasted two refreshes. The camera changed between 9,474 page pairs and the playfield pixels changed between 9,343. The player fired 483 times and defeated 72 sentries. These results cover the supplied route through the 12 bays. The [movement counts](evidence/lab/vault/motion.json), [PPU register test](evidence/lab/vault/ppu.json) and [cycle measurements](evidence/lab/vault/tour-cycles.json) answer different questions.
+Run `python check/recount_hangar.py` from the repository root to verify every rate in the last two columns using the included register traces. This works with Python’s standard library alone.
 
-Hangar keeps the map’s oblique walls and 85 sectors. Some views pass through many more openings than others. The engine has variable frame times, a sampled collision map, a single weapon, two visible world actors at a time and a subset of map actions. The player’s height changes with steps and lifts. Looking up or down shifts the horizon independently. The project uses its own 6502 code, with no engine code from DOOM or Wolfenstein 3D.
+**Frame times vary.** On the hardest turn test, 92 of 1,374 intervals exceeded three refreshes. The longest took five. Individual sweeps averaged 18.77 to 21.85 views/s. The exit and all-enemies runs each included six-refresh intervals, about 100 ms. A separate observer counted [10,113 completed page flips](evidence/flight/lights/bus.json) from PPU and MMC3 writes across the four whole recordings, including time outside the active windows.
+
+The engine preserves the oblique walls and 85 sectors. Limits include sampled collision, two visible world actors at a time, one weapon and a subset of pickups and map actions. Stairs and lifts change world elevation. Looking up or down shifts the projection horizon separately. The project uses its own engine code. [Sector renderer](docs/ENGINE.md) · [Experiment design and timing](docs/TESTING.md) · [Study of Halls of Karmak on MMC5](study/mmc5/)
+
+## Arc Fault · a game designed around the NES
+
+| Vault, lamp off | Same cartridge, lamp on |
+| :---: | :---: |
+| ![Dark chamber with steps and a sentry](docs/lab/dark.png) | ![Amber halo, blue pool and a shadow on the deck](docs/lab/light.png) |
+
+`make arc` builds this original game with its own art, maps and sounds. It runs without an IWAD. Load **`build/arc/vault.nes`** on NTSC. Clear each wave, find the breaker and use B at the exit shutter. In the first bay the breaker is up the stairs to the left. A freight lift moves when you step onto it. B on the map changes the lamp setting.
+
+On the [12-bay endurance run](evidence/lab/vault/compare.json), Vault delivered **30.05 views/s** for 333.25 seconds of active play. All 10,014 intervals lasted two refreshes. Of those pairs, 9,474 changed camera and 9,343 changed playfield pixels. The player fired 483 times and defeated 72 sentries. [Arc renderer](docs/ARC.md) · [Movement](evidence/lab/vault/motion.json) · [PPU writes](evidence/lab/vault/ppu.json) · [CPU cycles](evidence/lab/vault/tour-cycles.json)
 
 ## Inspect a build
 
-Both targets use an unmodified console design with mapper 4, vertical mirroring, 512 KiB of program ROM and 8 KiB of cartridge RAM. Vault uses 128 KiB of graphics ROM and Hangar uses 16 KiB. The mapper supplies memory banking and scanline interrupts. All projection and game logic run on the NES CPU.
+Both games use MMC3, vertical mirroring, 512 KiB of PRG ROM and 8 KiB of cartridge RAM. Hangar uses 16 KiB of CHR ROM and Vault uses 128 KiB. The mapper supplies banking and scanline interrupts. The NES CPU handles projection and game logic.
 
 | File | SHA-256 |
 | --- | --- |
+| Hangar Lights NTSC | `5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d` |
+| Hangar Lights PAL | `21c14c1dda2befefe1acb434e2c3558530fbfddf4a22550a48db7b28f5563a15` |
+| Hangar standard NTSC | `c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7` |
+| Hangar standard PAL | `7c0a1c03d1bcb32dbf26fc632076c514451c6aeec925a8672a27c33f91c33e24` |
 | Arc Fault · Vault NTSC | `cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b` |
-| Hangar NTSC | `81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca` |
-| Hangar PAL | `fec4b475fe55ba9b0b37e6ceeaf62608dc651f04535ce47b0a75ae4aa82f65dd` |
 | Input DOOM1.WAD | `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771` |
 
-[Arc Fault renderer](docs/ARC.md) · [Experiments, timing and console test](docs/TESTING.md) · [Hangar sector engine](docs/ENGINE.md) · [Earlier compact HUD release](COMPACT-HUD.md) · [Older mapper 0 builds](docs/NROM.md)
-
-This source tree omits the IWAD, game binaries, converted DOOM assets and video. DOOM and its game data belong to their respective owners. Use your own copy for local builds. The Arc Fault screenshots above are native emulator output at 3× integer scale.
+This source tree omits the IWAD, game binaries, converted assets and video. DOOM and its game data belong to their respective owners. Use your own copy for local builds. Screenshots are emulator output enlarged 3× with nearest-neighbor scaling. [Earlier compact HUD release](COMPACT-HUD.md) · [Older mapper 0 builds](docs/NROM.md)

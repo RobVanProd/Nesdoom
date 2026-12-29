@@ -1,0 +1,74 @@
+[
+  {
+    "input": "tap.pad",
+    "frames": 1629,
+    "pages": 562,
+    "frags": 4,
+    "sound": 1374472,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "926859df2517b23b5f0c778b769deed7e43313eb9e9cdc10bd2ce9c027f273f6"
+  },
+  {
+    "input": "pacifist.pad",
+    "frames": 1629,
+    "pages": 561,
+    "frags": 3,
+    "sound": 1374472,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "833b60b4d2adb0159d42ece2200f6cd1f3d009a483918b86714e9d250479e8df"
+  },
+  {
+    "input": "control.pad",
+    "frames": 1629,
+    "pages": 560,
+    "frags": 4,
+    "sound": 1374472,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "6a1bb63f1d5360a97e109efa819d60c0bb31c78e2f0ca91d7b610119a06551fe"
+  },
+  {
+    "input": "off.pad",
+    "frames": 1629,
+    "pages": 567,
+    "frags": 4,
+    "sound": 1374472,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "4f8865b06b4407ecf1f6f1e3d66cb321fa915f461cf50cf8a00464831b20e5d9"
+  },
+  {
+    "input": "demo.pad",
+    "frames": 7635,
+    "pages": 2938,
+    "frags": 19,
+    "sound": 6171372,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9"
+  },
+  {
+    "input": "sweep.pad",
+    "frames": 10267,
+    "pages": 4156,
+    "frags": 29,
+    "sound": 8273510,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e"
+  },
+  {
+    "input": "overlook.pad",
+    "frames": 6620,
+    "pages": 2218,
+    "frags": 4,
+    "sound": 5360707,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "4edb2d22fb1e5b621b1faf2103e2b700a2f49ba62c3323b5b098fd1d2234be77"
+  },
+  {
+    "input": "corridor.pad",
+    "frames": 2162,
+    "pages": 801,
+    "frags": 13,
+    "sound": 1800171,
+    "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+    "input_sha256": "0d64dbd26656a715e0900f92d04d74effaea522921235325fa5a5e8e25655d70"
+  }
+]

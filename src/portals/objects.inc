@@ -25,7 +25,9 @@ binRow: .repeat 11,I
 
 ; All 29 hard-skill enemy positions and selected supplies come from
 ; THINGS. Check their bearing in the same angular space as wall vertices.
-actorOctant=phasekey
+actorMode=phasekey
+priorActor=nearShade
+actorLeft=screenx
 projectActors:
  lda #60
  jsr switch8
@@ -36,23 +38,20 @@ actorsInView:
  .repeat 32,I
  sta actDepth+I
  .endrepeat
- lda #0
- .repeat 32,I
- sta actFlags+I
- .endrepeat
+ sta pickFirst
+ sta pickSecond
+ sta nearest
+ sta visibleD
  lda mode
  cmp #1
  beq :+
  rts
-: jsr whichBin
- sta decoded
- lda #0
+: lda yaw
  sec
- sbc decoded
- sta binPtr
- lda #>nearBin
- adc #0
- sta binPtr+1
+ sbc #27
+ sta actorLeft
+ jsr whichBin
+ sta decoded
  lda yaw
  clc
  adc #16
@@ -61,18 +60,76 @@ actorsInView:
  .endrepeat
  tax
  lda bits,x
- sta actorOctant
- ldx #ACTOR_COUNT-1
- jmp objectLoop
-objectSkip:
+ cmp objectMask
+ bne @scan
+ ldx playerBin
+ cpx decoded
+ bne @scan
+ ; Within a bin and one octant the same actors pass the broad
+ ; visibility test. Recheck the range whenever either endpoint moves.
+ lda tagFrame
+ cmp actorTag
+ beq @polar
+ sta actorTag
+ lda #1
+ bne @reuse
+@polar:
+ lda #128
+@reuse:
+ sta actorMode
+ ldx objectHead
+ bpl objectLoop
+ rts
+@scan:
+ sta objectMask
+ lda tagFrame
+ sta actorTag
+ lda decoded
+ sta playerBin
+ lda #0
+ sta actorMode
+ sec
+ sbc decoded
+ sta binPtr
+ lda #>nearBin
+ adc #0
+ sta binPtr+1
+ ldx #ACTOR_COUNT
+ stx priorActor
+nextCandidate:
  dex
+ bpl :+
+ ldy priorActor
+ lda #255
+ sta objectNext,y
+ rts
+: ldy objectBin,x
+ lda (binPtr),y
+ and objectMask
+ beq nextCandidate
+ lda objectAlive,x
+ bne @link
+ cpx fallingID
+ bne nextCandidate
+ lda fallingTime
+ beq nextCandidate
+@link:
+ ; Link in the original descending ID order. The final byte,
+ ; indexed by ACTOR_COUNT, points to the first eligible object.
+ ldy priorActor
+ txa
+ sta objectNext,y
+ stx priorActor
+ stx mob
+ jmp computeObject
+objectSkip:
+ lda actorMode
+ beq nextCandidate
+ lda objectNext,x
+ tax
  bpl objectLoop
  rts
 objectLoop:
- ldy objectBin,x
- lda (binPtr),y
- and actorOctant
- beq objectSkip
  stx mob
  lda objectAlive,x
  bne :+
@@ -82,7 +139,20 @@ objectLoop:
  bne :+
 @gone:
  jmp objectSkip
-: sec
+: lda actorMode
+ bpl computeObject
+ lda objectRange,x
+ bpl @bearing
+ cmp #254
+ beq closeItem
+ jmp objectSkip
+@bearing:
+ lda objectAngle,x
+ jmp actorBearing
+computeObject:
+ lda #255
+ sta objectRange,x
+ sec
  lda objectX,x
  sbc qx
  sta dx
@@ -128,16 +198,20 @@ rejectX:
  lda dx
 : sta dist
  cmp #4
- bcs @angular
+ bcs actorPolar
  lda objectKind,x
  cmp #3
- bcc @angular
+ bcc actorPolar
  cmp #8
- bcs @angular
+ bcs actorPolar
+ lda #254
+ sta objectRange,x
+closeItem:
+ ; An item near the player in XY can change vertical range on a lift.
  jsr collect
  jmp nextObject
 
-@angular:
+actorPolar:
  ldy dx
  ldx dy
  lda actorLog,x
@@ -163,32 +237,30 @@ rejectX:
  eor #255
  clc
  adc #1
-: sta ang
- sec
- sbc yaw
- sta bearing
- jsr absacc
- cmp #28
- bcc :+
- jmp nextObject
-:
- sta mx
- lda bearing
- clc
- adc #27
- tay
- lda actorColumn,y
- tax
- cpx #32
- bcs nextObject
- lda ang
+: ldx mob
+ sta objectAngle,x
  and #63
  tay
  lda radialAdjust,y
  ldy dist
  clc
  adc actorRange,y
- ldy mx
+ sta objectRange,x
+ lda objectAngle,x
+actorBearing:
+ ; One unsigned subtraction covers the entire [-27,+27] aperture.
+ ; The same index selects column, radial correction and fine sprite X.
+ sec
+ sbc actorLeft
+ cmp #55
+ bcc :+
+ jmp objectSkip
+: tay
+ sty bearing
+ lda objectRange,x
+ ldx actorColumn,y
+ cpx #32
+ bcs nextObject
  sec
  sbc clipRadial,y
  cmp actDepth,x
@@ -209,12 +281,9 @@ rejectX:
 @take:
  sta actDepth,x
  sta actScale,x
- lda mx
+ ldy bearing
+ lda actorDeflection,y
  sta actDir,x
- lda bearing
- clc
- adc #27
- tay
  lda spriteX,y
  sta actScreen,x
  ldy mob
@@ -237,10 +306,7 @@ rejectX:
  sta actCenter,x
 nextObject:
  ldx mob
- dex
- bmi :+
- jmp objectLoop
-: rts
+ jmp objectSkip
 
 ; Test a projected center against the open aperture at its own range.
 ; A nearer wall closes a column before this routine can mark it visible.
@@ -266,22 +332,9 @@ testActor:
  sta actTop,x
  lda cutFloor
  sta actBottom,x
- lda #1
- sta actFlags,x
-@hide:
- rts
-
-.segment "OAMCODE"
-sectorActors:
- lda #255
- sta pickFirst
- sta pickSecond
- sta nearest
- sta visibleD
- ldx #31
-@pick:
- lda actFlags,x
- beq @next
+ ; Rank the two nearest visible centers as the walls pass them.
+ ; The traversal order can change as the player turns. Prefer larger
+ ; X on ties, exactly as in the original right-to-left final scan.
  ldy actIndex,x
  lda objectAlive,y
  bne :+
@@ -291,22 +344,32 @@ sectorActors:
 : lda actScale,x
 @rank:
  cmp nearest
- bcs @more
+ bcc @first
+ bne @more
+ cpx pickFirst
+ bcc @more
+@first:
  ldy nearest
  sty visibleD
  ldy pickFirst
  sty pickSecond
  sta nearest
  stx pickFirst
- jmp @next
+ rts
 @more:
  cmp visibleD
- bcs @next
+ bcc @second
+ bne @hide
+ cpx pickSecond
+ bcc @hide
+@second:
  sta visibleD
  stx pickSecond
-@next:
- dex
- bpl @pick
+@hide:
+ rts
+
+.segment "OAMCODE"
+sectorActors:
  ldx pickFirst
  bmi @done
  jsr drawActor
@@ -568,6 +631,37 @@ drawActor:
  lda #6
  sta fxRequest
 @draw:
+ .ifdef HANGAR_LIGHTS
+ ; Use the foot actually sent to OAM after row clipping. No sprites
+ ; are reserved for a shadow. Shading happens on the hidden tile page.
+ ldy viscount
+ ldx visibleID
+ lda actScale,x
+ sta shoeScale-1,y
+ lda mheight
+ .repeat 4
+ asl a
+ .endrepeat
+ clc
+ adc my
+ sta shoeY-1,y
+ ; Index the costume by the first unoccluded hardware sprite. Each
+ ; actor slot has a different CHR bank, with 32 sprite pairs apiece.
+ lda basetile
+ bpl @supply
+ ldx actorBank-1,y
+ and #63
+ lsr a
+ clc
+ adc costumeBase,x
+ jmp @uniform
+@supply:
+ lda mflags
+ asl a
+ adc #192
+@uniform:
+ sta mflags
+ .endif
  jmp meta
 @hide:
  rts
@@ -675,4 +769,3 @@ actorEven: .byte 6,12,14
 actorTiles: .byte 128,192
 
 .segment "CODE"
-.include "chase.inc"

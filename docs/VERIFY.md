@@ -1,6 +1,6 @@
 # Reproduce the tests
 
-The original reports referenced on this page describe [compact-hud](../COMPACT-HUD.md). For results from this branch, use the [current test instructions](TESTING.md) and [reports](../evidence/lab/).
+The original reports referenced on this page describe [compact-hud](../COMPACT-HUD.md). For current Hangar results see [Hangar Lights](FLIGHT.md), [reproduction steps](TESTING.md) and [reports](../evidence/flight/).
 
 The evidence is for **emulated NTSC and PAL consoles**. Use the [physical test procedure](BOARD.md) to add a result for a real cartridge. The gameplay movies, the CPU-only test harness and the self-running diagnostic serve different purposes.
 

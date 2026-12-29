@@ -57,8 +57,15 @@ h1{font-size:clamp(32px,3.25vw,46px);letter-spacing:-1.8px;margin:7px 0 5px;line
 p{margin:0;color:#bbc1c7;font-size:14px}
 #intro{min-height:40px;max-width:398px}
 .options{margin-top:17px;background:#0b0d10;border:1px solid var(--line);padding:4px;border-radius:7px;gap:4px}
-#editions:not([hidden])+.options{margin-top:9px}
+#editions:not([hidden])~.options,#hangarChoices:not([hidden])+.options{margin-top:9px}
+#pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;order:5;width:100%;margin-top:10px}
+#pairs button{border:1px solid var(--line);padding:9px 0;font-size:13px;font-weight:600;border-radius:6px}
+#pairs button:hover{border-color:var(--dim)}
+#pairs [aria-pressed=true]{color:#a3fff3;border-color:#52978f;background:#172d2e}
+#readings{display:flex;justify-content:space-between;margin:12px 0 0;color:var(--dim);font:600 12px var(--mono);font-variant-numeric:tabular-nums}
+#readings b{color:var(--white);font-weight:600}
 .options button{flex:1;padding:9px 0;font:600 13px/1.2 var(--mono);color:var(--dim);border-radius:4px}
+.options:has(#opt3:not([hidden])) button{font-size:12px}
 .options [aria-pressed=true]{background:#343942;color:var(--white);box-shadow:0 1px 3px #0008}
 .buttons{margin-top:12px}
 .primary,.secondary{justify-content:center;height:46px;gap:9px;font-size:15px;flex:1;white-space:nowrap}
@@ -266,14 +273,25 @@ dialog .link{color:var(--gold);margin-top:12px}
    </select>
    <svg><use href="#i-down"/></svg>
   </div>
+  <div class="duo" id="hangarChoices" hidden>
+   <select id="hangarEdition" aria-label="Hangar cartridge">
+    <option value="illuminated">Lights · lamps and shadows</option>
+    <option value="hangar">Standard · original graphics</option>
+   </select>
+   <svg><use href="#i-down"/></svg>
+  </div>
   <div class="options" role="group" aria-label="Cartridge or test route">
-    <button aria-pressed="false" id="opt0">20 FPS</button><button aria-pressed="false" id="opt1">25 FPS</button><button aria-pressed="true" id="opt2">Up to 30</button>
+    <button aria-pressed="false" id="opt0">20 FPS</button><button aria-pressed="false" id="opt1">25 FPS</button><button aria-pressed="true" id="opt2">Up to 30</button><button aria-pressed="false" id="opt3" hidden>Corridor</button>
   </div>
   <div class="buttons">
    <button class="primary" id="play"><svg><use href="#i-pad"/></svg><span>Play now</span></button>
    <button class="secondary" id="watch"><svg class="fill"><use href="#i-play"/></svg><span>Watch run</span></button>
   </div>
   <div class="duo"><select id="chapters" aria-label="Jump to a replay scene"></select><svg><use href="#i-down"/></svg></div>
+  <div id="pairs" role="group" aria-label="Compare landing replays" hidden>
+   <button id="lamps" aria-pressed="false">Compare lamps</button>
+   <button id="shot" aria-pressed="false">Compare shots</button>
+  </div>
  </section>
  <section class="detail" aria-label="Display diagnostics and controls">
   <div class="data">
@@ -281,6 +299,9 @@ dialog .link{color:var(--gold);margin-top:12px}
    <canvas width="800" height="80" id="graph" aria-label="Refreshes between successive page changes"></canvas>
    <div class="ticks"><span id="history">Refreshes per view</span><span id="gap">Waiting for input</span></div>
    <dl><div><dt id="roomlabel">Bay</dt><dd id="room">—</dd></div><div><dt>Feet</dt><dd id="feet">—</dd></div><div><dt>Eye</dt><dd id="eye">—</dd></div><div><dt>Door</dt><dd id="gate">—</dd></div><div><dt>Lift</dt><dd id="lift">—</dd></div></dl>
+   <div id="readings" hidden>
+    <span>FRAME <b id="refresh">—</b></span><span>HP <b id="health">—</b></span><span>AMMO <b id="ammo">—</b></span><span>KILLS <b id="kills">—</b></span>
+   </div>
    <div id="warning" hidden></div>
   </div>
   <div class="keyboard">

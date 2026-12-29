@@ -1,0 +1,2604 @@
+{
+  "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+  "region": "NTSC",
+  "board": "MMC3 (mapper 4)",
+  "mirroring": "vertical",
+  "prg_sha256": "0fa5ed27463de492419a0d9ac9c977c5927fcb7d248b8933e1de9609b3e3c079",
+  "chr_sha256": "d7d8cb6e326726f2d057db1105647d38d4c9619c44af673d9cf50cb2ff1c1cb5",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
+  "prg_rom_kib": 512,
+  "chr_rom_kib": 16,
+  "cart_ram_kib": 8,
+  "sprite_zero_hit_xy": [
+    80,
+    217
+  ],
+  "actor_bins": {
+    "displacements": 36481,
+    "headings": 256,
+    "bin_pairs": 142129
+  },
+  "input_sha256": {
+    "demo": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9",
+    "sweep": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e",
+    "drop": "ed3a0aae307c19619844ae122b885029b1d428a4f4abd27905b1a0abfe8fb8b2",
+    "clearance": "6ca8341b7ee405f5219c07b23ffb2adc7c7fb3b05fa92dd85bb2a63bac4c2739",
+    "headroom": "d6a486ce62a16da62ab2b2903396b170c75be1d1136b588346c6e01b5f8ef2f1",
+    "pause": "692c80e49e9207f6978481175ff3bbb0dbe07de842285fef44cdadc7a95df452",
+    "restart": "04874084884232248cc7fd66e477a4a5b6caee24fc58acfcc28ff7e44660a12c",
+    "rotate": "ac21c93f31fabe2f565a926654f5a2c8bf49d316d7ccfaf8fd6daca41204caed",
+    "sound": "7201e88c0c29c349f8cad10cc580e7f44945da53ea6ad285834ecc2b59dd7704",
+    "reset": "a766c255e1b5caa4a711386fded62dd04fe7e6bcddb008d80a8367035aa2fbe8",
+    "again": "17947964db3fbbbb1784b541f2efae1124cce3f9ab5a626ee99550342f374e46"
+  },
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "demo": {
+        "refreshes": 7727,
+        "completed_views": 2938,
+        "fine_scroll_steps": 1340,
+        "first_view": 98,
+        "view_rate": 23.143,
+        "gap_histogram": {
+          "2": 1586,
+          "3": 1029,
+          "4": 245,
+          "5": 74,
+          "6": 3
+        },
+        "pixel_changes": 2236,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 34,
+          "ammo": 21,
+          "frags": 19,
+          "doors": 15,
+          "shots": 19,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 161,
+        "reused_spans": 1355,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            685,
+            708,
+            726,
+            1181,
+            1200,
+            1329,
+            1349
+          ],
+          "descent_frames": [
+            1899,
+            1921,
+            1940,
+            1959,
+            1979,
+            2001,
+            2020,
+            2107
+          ],
+          "look_down": [
+            1825,
+            1880
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 807,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1200,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              3090,
+              3136
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              5140,
+              5188
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              5321,
+              5368
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              7289,
+              7335
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            72,
+            56,
+            48,
+            32,
+            24,
+            16,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              5927,
+              6001
+            ],
+            "camera": {
+              "show_x": 34700,
+              "show_y": 14540,
+              "show_yaw": 128,
+              "show_pitch": -3
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 45
+      },
+      "sweep": {
+        "refreshes": 10359,
+        "completed_views": 4156,
+        "fine_scroll_steps": 1930,
+        "first_view": 98,
+        "view_rate": 24.341,
+        "gap_histogram": {
+          "2": 2587,
+          "3": 1260,
+          "4": 237,
+          "5": 69,
+          "6": 2
+        },
+        "pixel_changes": 3322,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 81,
+          "ammo": 31,
+          "frags": 29,
+          "doors": 15,
+          "shots": 29,
+          "blocks": 0,
+          "games": 1,
+          "items": 7
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 171,
+        "reused_spans": 1647,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            579,
+            597,
+            615,
+            1071,
+            1090,
+            1219,
+            1239
+          ],
+          "descent_frames": [
+            1789,
+            1811,
+            1830,
+            1849,
+            1871,
+            1890,
+            1910,
+            1996
+          ],
+          "look_down": [
+            1715,
+            1773
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 697,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1090,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              2882,
+              2929
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              4965,
+              5011
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              6363,
+              6410
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              9938,
+              9986
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            64,
+            56,
+            48,
+            32,
+            24,
+            8,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              7083,
+              7157
+            ],
+            "camera": {
+              "show_x": 34508,
+              "show_y": 14540,
+              "show_yaw": 0,
+              "show_pitch": 0
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 0
+      },
+      "drop": {
+        "refreshes": 1089,
+        "completed_views": 351,
+        "fine_scroll_steps": 152,
+        "first_view": 98,
+        "view_rate": 21.29,
+        "gap_histogram": {
+          "2": 169,
+          "3": 98,
+          "4": 59,
+          "5": 24
+        },
+        "pixel_changes": 226,
+        "sprite_peak": 8,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 8064,
+          "y": 8320,
+          "yaw": 64,
+          "hp": 95,
+          "ammo": 39,
+          "frags": 1,
+          "doors": 0,
+          "shots": 1,
+          "blocks": 45,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "clearance": {
+        "refreshes": 3242,
+        "completed_views": 1155,
+        "fine_scroll_steps": 466,
+        "first_view": 98,
+        "view_rate": 22.066,
+        "gap_histogram": {
+          "2": 586,
+          "3": 360,
+          "4": 151,
+          "5": 55,
+          "6": 2
+        },
+        "pixel_changes": 815,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 19392,
+          "y": 3584,
+          "yaw": 0,
+          "hp": 87,
+          "ammo": 36,
+          "frags": 4,
+          "doors": 1,
+          "shots": 4,
+          "blocks": 57,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "clearance_on_entry": 56
+      },
+      "headroom": {
+        "refreshes": 6178,
+        "completed_views": 2283,
+        "fine_scroll_steps": 997,
+        "first_view": 98,
+        "view_rate": 22.561,
+        "gap_histogram": {
+          "2": 1125,
+          "3": 868,
+          "4": 222,
+          "5": 65,
+          "6": 2
+        },
+        "pixel_changes": 1701,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34572,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 48,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "pause": {
+        "refreshes": 6295,
+        "completed_views": 2342,
+        "fine_scroll_steps": 997,
+        "first_view": 98,
+        "view_rate": 22.71,
+        "gap_histogram": {
+          "2": 1186,
+          "3": 866,
+          "4": 222,
+          "5": 65,
+          "6": 2
+        },
+        "pixel_changes": 1689,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34700,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "frozen_height": 16,
+        "frozen_views": 112
+      },
+      "restart": {
+        "refreshes": 3212,
+        "completed_views": 1255,
+        "fine_scroll_steps": 79,
+        "first_view": 98,
+        "view_rate": 24.225,
+        "gap_histogram": {
+          "2": 747,
+          "3": 435,
+          "4": 48,
+          "5": 24
+        },
+        "pixel_changes": 277,
+        "sprite_peak": 6,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "rotate": {
+        "refreshes": 1687,
+        "completed_views": 583,
+        "fine_scroll_steps": 634,
+        "first_view": 98,
+        "view_rate": 22.054,
+        "gap_histogram": {
+          "2": 293,
+          "3": 183,
+          "4": 81,
+          "5": 23,
+          "6": 2
+        },
+        "pixel_changes": 548,
+        "sprite_peak": 6,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 9024,
+          "y": 9472,
+          "yaw": 128,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "sound": {
+        "refreshes": 843,
+        "completed_views": 276,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 22.244,
+        "gap_histogram": {
+          "2": 82,
+          "3": 193
+        },
+        "pixel_changes": 8,
+        "sprite_peak": 8,
+        "input_backlog": 3,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 36,
+          "frags": 0,
+          "doors": 0,
+          "shots": 4,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "audio": {
+          "before": [
+            3022,
+            35,
+            0,
+            4866
+          ],
+          "shots": [
+            14844,
+            12588,
+            0,
+            6980
+          ],
+          "channels": 2
+        }
+      },
+      "reset": {
+        "refreshes": 275,
+        "completed_views": 28,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 19.55,
+        "gap_histogram": {
+          "2": 5,
+          "3": 15,
+          "4": 7
+        },
+        "pixel_changes": 9,
+        "sprite_peak": 6,
+        "input_backlog": 4,
+        "last": {
+          "mode": 0,
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "hp": 0,
+          "ammo": 0,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 0,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "again": {
+        "refreshes": 7848,
+        "completed_views": 2983,
+        "fine_scroll_steps": 1340,
+        "first_view": 98,
+        "view_rate": 23.13,
+        "gap_histogram": {
+          "2": 1601,
+          "3": 1058,
+          "4": 246,
+          "5": 74,
+          "6": 3
+        },
+        "pixel_changes": 2238,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      }
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "demo": {
+        "refreshes": 7727,
+        "completed_views": 2939,
+        "fine_scroll_steps": 1339,
+        "first_view": 98,
+        "view_rate": 23.151,
+        "gap_histogram": {
+          "2": 1584,
+          "3": 1035,
+          "4": 244,
+          "5": 72,
+          "6": 3
+        },
+        "pixel_changes": 2229,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 34,
+          "ammo": 21,
+          "frags": 19,
+          "doors": 15,
+          "shots": 19,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 161,
+        "reused_spans": 1358,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            685,
+            708,
+            726,
+            1181,
+            1200,
+            1329,
+            1350
+          ],
+          "descent_frames": [
+            1899,
+            1921,
+            1940,
+            1959,
+            1979,
+            2001,
+            2020,
+            2106
+          ],
+          "look_down": [
+            1825,
+            1883
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 807,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1200,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              3090,
+              3136
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              5140,
+              5188
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              5321,
+              5368
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              7289,
+              7335
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            72,
+            56,
+            48,
+            32,
+            24,
+            16,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              5927,
+              6001
+            ],
+            "camera": {
+              "show_x": 34700,
+              "show_y": 14540,
+              "show_yaw": 128,
+              "show_pitch": -3
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 45
+      },
+      "sweep": {
+        "refreshes": 10359,
+        "completed_views": 4155,
+        "fine_scroll_steps": 1929,
+        "first_view": 98,
+        "view_rate": 24.335,
+        "gap_histogram": {
+          "2": 2587,
+          "3": 1258,
+          "4": 237,
+          "5": 69,
+          "6": 3
+        },
+        "pixel_changes": 3321,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 81,
+          "ammo": 31,
+          "frags": 29,
+          "doors": 15,
+          "shots": 29,
+          "blocks": 0,
+          "games": 1,
+          "items": 7
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 171,
+        "reused_spans": 1651,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            579,
+            597,
+            615,
+            1071,
+            1090,
+            1219,
+            1239
+          ],
+          "descent_frames": [
+            1789,
+            1811,
+            1830,
+            1849,
+            1869,
+            1891,
+            1910,
+            1996
+          ],
+          "look_down": [
+            1715,
+            1773
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 697,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1090,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              2883,
+              2928
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              4965,
+              5011
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              6363,
+              6410
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              9938,
+              9986
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            64,
+            56,
+            48,
+            32,
+            24,
+            8,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              7083,
+              7157
+            ],
+            "camera": {
+              "show_x": 34508,
+              "show_y": 14540,
+              "show_yaw": 0,
+              "show_pitch": 0
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 0
+      },
+      "drop": {
+        "refreshes": 1089,
+        "completed_views": 351,
+        "fine_scroll_steps": 152,
+        "first_view": 98,
+        "view_rate": 21.29,
+        "gap_histogram": {
+          "2": 169,
+          "3": 98,
+          "4": 60,
+          "5": 22,
+          "6": 1
+        },
+        "pixel_changes": 226,
+        "sprite_peak": 8,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 8064,
+          "y": 8320,
+          "yaw": 64,
+          "hp": 95,
+          "ammo": 39,
+          "frags": 1,
+          "doors": 0,
+          "shots": 1,
+          "blocks": 45,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "clearance": {
+        "refreshes": 3242,
+        "completed_views": 1155,
+        "fine_scroll_steps": 464,
+        "first_view": 98,
+        "view_rate": 22.066,
+        "gap_histogram": {
+          "2": 583,
+          "3": 364,
+          "4": 152,
+          "5": 53,
+          "6": 2
+        },
+        "pixel_changes": 812,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 19392,
+          "y": 3584,
+          "yaw": 0,
+          "hp": 87,
+          "ammo": 36,
+          "frags": 4,
+          "doors": 1,
+          "shots": 4,
+          "blocks": 57,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "clearance_on_entry": 56
+      },
+      "headroom": {
+        "refreshes": 6178,
+        "completed_views": 2283,
+        "fine_scroll_steps": 1000,
+        "first_view": 98,
+        "view_rate": 22.561,
+        "gap_histogram": {
+          "2": 1121,
+          "3": 874,
+          "4": 222,
+          "5": 63,
+          "6": 2
+        },
+        "pixel_changes": 1699,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34572,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 48,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "pause": {
+        "refreshes": 6295,
+        "completed_views": 2342,
+        "fine_scroll_steps": 1000,
+        "first_view": 98,
+        "view_rate": 22.71,
+        "gap_histogram": {
+          "2": 1182,
+          "3": 872,
+          "4": 222,
+          "5": 63,
+          "6": 2
+        },
+        "pixel_changes": 1687,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34700,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "frozen_height": 16,
+        "frozen_views": 112
+      },
+      "restart": {
+        "refreshes": 3212,
+        "completed_views": 1255,
+        "fine_scroll_steps": 79,
+        "first_view": 98,
+        "view_rate": 24.217,
+        "gap_histogram": {
+          "2": 747,
+          "3": 434,
+          "4": 50,
+          "5": 22,
+          "6": 1
+        },
+        "pixel_changes": 278,
+        "sprite_peak": 6,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "rotate": {
+        "refreshes": 1687,
+        "completed_views": 583,
+        "fine_scroll_steps": 633,
+        "first_view": 98,
+        "view_rate": 22.04,
+        "gap_histogram": {
+          "2": 293,
+          "3": 182,
+          "4": 83,
+          "5": 21,
+          "6": 3
+        },
+        "pixel_changes": 548,
+        "sprite_peak": 6,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 9024,
+          "y": 9472,
+          "yaw": 128,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "sound": {
+        "refreshes": 843,
+        "completed_views": 276,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 22.244,
+        "gap_histogram": {
+          "2": 82,
+          "3": 193
+        },
+        "pixel_changes": 8,
+        "sprite_peak": 8,
+        "input_backlog": 3,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 36,
+          "frags": 0,
+          "doors": 0,
+          "shots": 4,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "audio": {
+          "before": [
+            3603,
+            0,
+            0,
+            3594
+          ],
+          "shots": [
+            11749,
+            5544,
+            0,
+            5622
+          ],
+          "channels": 2
+        }
+      },
+      "reset": {
+        "refreshes": 275,
+        "completed_views": 28,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 19.55,
+        "gap_histogram": {
+          "2": 5,
+          "3": 15,
+          "4": 7
+        },
+        "pixel_changes": 9,
+        "sprite_peak": 6,
+        "input_backlog": 4,
+        "last": {
+          "mode": 0,
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "hp": 0,
+          "ammo": 0,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 0,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "again": {
+        "refreshes": 7848,
+        "completed_views": 2984,
+        "fine_scroll_steps": 1339,
+        "first_view": 98,
+        "view_rate": 23.138,
+        "gap_histogram": {
+          "2": 1599,
+          "3": 1064,
+          "4": 245,
+          "5": 72,
+          "6": 3
+        },
+        "pixel_changes": 2231,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      }
+    },
+    "Mesen 0.9.9": {
+      "demo": {
+        "refreshes": 7727,
+        "completed_views": 2938,
+        "fine_scroll_steps": 1340,
+        "first_view": 98,
+        "view_rate": 23.143,
+        "gap_histogram": {
+          "2": 1585,
+          "3": 1031,
+          "4": 244,
+          "5": 74,
+          "6": 3
+        },
+        "pixel_changes": 2233,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 34,
+          "ammo": 21,
+          "frags": 19,
+          "doors": 15,
+          "shots": 19,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 161,
+        "reused_spans": 1356,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            685,
+            708,
+            726,
+            1181,
+            1200,
+            1329,
+            1349
+          ],
+          "descent_frames": [
+            1899,
+            1921,
+            1940,
+            1959,
+            1979,
+            2001,
+            2020,
+            2107
+          ],
+          "look_down": [
+            1825,
+            1880
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 807,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1200,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              3090,
+              3136
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              5140,
+              5188
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              5321,
+              5368
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              7289,
+              7335
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            72,
+            56,
+            48,
+            32,
+            24,
+            16,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              5927,
+              6001
+            ],
+            "camera": {
+              "show_x": 34700,
+              "show_y": 14540,
+              "show_yaw": 128,
+              "show_pitch": -3
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 45
+      },
+      "sweep": {
+        "refreshes": 10359,
+        "completed_views": 4158,
+        "fine_scroll_steps": 1927,
+        "first_view": 98,
+        "view_rate": 24.352,
+        "gap_histogram": {
+          "2": 2591,
+          "3": 1259,
+          "4": 237,
+          "5": 68,
+          "6": 2
+        },
+        "pixel_changes": 3319,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 2,
+          "x": 29900,
+          "y": 21772,
+          "yaw": 128,
+          "hp": 81,
+          "ammo": 31,
+          "frags": 29,
+          "doors": 15,
+          "shots": 29,
+          "blocks": 0,
+          "games": 1,
+          "items": 7
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "mob_steps": 171,
+        "reused_spans": 1652,
+        "stairs": {
+          "floor_units": [
+            -8,
+            8,
+            24,
+            40,
+            56,
+            72,
+            88,
+            104
+          ],
+          "camera_units": [
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128,
+            144
+          ],
+          "ascent_frames": [
+            474,
+            579,
+            597,
+            615,
+            1071,
+            1090,
+            1219,
+            1239
+          ],
+          "descent_frames": [
+            1789,
+            1811,
+            1830,
+            1849,
+            1871,
+            1890,
+            1910,
+            1996
+          ],
+          "look_down": [
+            1715,
+            1773
+          ],
+          "below": {
+            "enemy_floor": -8,
+            "player_floor": 40,
+            "enemy_ids": [
+              4,
+              5
+            ],
+            "first_visible": 697,
+            "views": 55
+          },
+          "above": {
+            "enemy_floor": 104,
+            "player_floor": 72,
+            "enemy_ids": [
+              3,
+              15
+            ],
+            "first_visible": 1090,
+            "views": 43
+          }
+        },
+        "movers": {
+          "door_1": {
+            "intermediate": [
+              2882,
+              2929
+            ],
+            "heights": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72
+            ]
+          },
+          "door_2": {
+            "intermediate": [
+              4964,
+              5012
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_3": {
+            "intermediate": [
+              6363,
+              6410
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "door_4": {
+            "intermediate": [
+              9938,
+              9986
+            ],
+            "heights": [
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48
+            ]
+          },
+          "lowering_wall": [
+            96,
+            88,
+            80,
+            64,
+            56,
+            48,
+            32,
+            24,
+            8,
+            0,
+            -8,
+            -16,
+            -24,
+            -32,
+            -40
+          ],
+          "lift": {
+            "cycles": 2,
+            "ride_heights": [
+              -48,
+              -40,
+              -32,
+              -24,
+              -16,
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104
+            ],
+            "stationary": [
+              7082,
+              7156
+            ],
+            "camera": {
+              "show_x": 34508,
+              "show_y": 14540,
+              "show_yaw": 0,
+              "show_pitch": 0
+            },
+            "eye_heights": [
+              -8,
+              0,
+              8,
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              72,
+              80,
+              88,
+              96,
+              104,
+              112,
+              120,
+              128,
+              136,
+              144
+            ]
+          }
+        },
+        "map_views": 0
+      },
+      "drop": {
+        "refreshes": 1089,
+        "completed_views": 351,
+        "fine_scroll_steps": 152,
+        "first_view": 98,
+        "view_rate": 21.29,
+        "gap_histogram": {
+          "2": 169,
+          "3": 98,
+          "4": 59,
+          "5": 24
+        },
+        "pixel_changes": 226,
+        "sprite_peak": 8,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 8064,
+          "y": 8320,
+          "yaw": 64,
+          "hp": 95,
+          "ammo": 39,
+          "frags": 1,
+          "doors": 0,
+          "shots": 1,
+          "blocks": 45,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "clearance": {
+        "refreshes": 3242,
+        "completed_views": 1155,
+        "fine_scroll_steps": 466,
+        "first_view": 98,
+        "view_rate": 22.066,
+        "gap_histogram": {
+          "2": 586,
+          "3": 360,
+          "4": 151,
+          "5": 55,
+          "6": 2
+        },
+        "pixel_changes": 815,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 19392,
+          "y": 3584,
+          "yaw": 0,
+          "hp": 87,
+          "ammo": 36,
+          "frags": 4,
+          "doors": 1,
+          "shots": 4,
+          "blocks": 57,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "clearance_on_entry": 56
+      },
+      "headroom": {
+        "refreshes": 6178,
+        "completed_views": 2283,
+        "fine_scroll_steps": 997,
+        "first_view": 98,
+        "view_rate": 22.561,
+        "gap_histogram": {
+          "2": 1124,
+          "3": 870,
+          "4": 221,
+          "5": 65,
+          "6": 2
+        },
+        "pixel_changes": 1699,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34572,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 48,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "pause": {
+        "refreshes": 6295,
+        "completed_views": 2342,
+        "fine_scroll_steps": 997,
+        "first_view": 98,
+        "view_rate": 22.71,
+        "gap_histogram": {
+          "2": 1185,
+          "3": 868,
+          "4": 221,
+          "5": 65,
+          "6": 2
+        },
+        "pixel_changes": 1688,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 34700,
+          "y": 14540,
+          "yaw": 128,
+          "hp": 55,
+          "ammo": 24,
+          "frags": 16,
+          "doors": 7,
+          "shots": 16,
+          "blocks": 0,
+          "games": 1,
+          "items": 1
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "frozen_height": 16,
+        "frozen_views": 112
+      },
+      "restart": {
+        "refreshes": 3212,
+        "completed_views": 1255,
+        "fine_scroll_steps": 79,
+        "first_view": 98,
+        "view_rate": 24.225,
+        "gap_histogram": {
+          "2": 747,
+          "3": 435,
+          "4": 48,
+          "5": 24
+        },
+        "pixel_changes": 277,
+        "sprite_peak": 6,
+        "input_backlog": 5,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "rotate": {
+        "refreshes": 1687,
+        "completed_views": 583,
+        "fine_scroll_steps": 634,
+        "first_view": 98,
+        "view_rate": 22.04,
+        "gap_histogram": {
+          "2": 293,
+          "3": 182,
+          "4": 82,
+          "5": 23,
+          "6": 2
+        },
+        "pixel_changes": 548,
+        "sprite_peak": 6,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 9024,
+          "y": 9472,
+          "yaw": 128,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "sound": {
+        "refreshes": 843,
+        "completed_views": 276,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 22.244,
+        "gap_histogram": {
+          "2": 82,
+          "3": 193
+        },
+        "pixel_changes": 8,
+        "sprite_peak": 8,
+        "input_backlog": 3,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 36,
+          "frags": 0,
+          "doors": 0,
+          "shots": 4,
+          "blocks": 0,
+          "games": 1,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        },
+        "audio": {
+          "before": [
+            4775,
+            0,
+            0,
+            4789
+          ],
+          "shots": [
+            13663,
+            8845,
+            0,
+            7570
+          ],
+          "channels": 2
+        }
+      },
+      "reset": {
+        "refreshes": 275,
+        "completed_views": 28,
+        "fine_scroll_steps": 0,
+        "first_view": 98,
+        "view_rate": 19.55,
+        "gap_histogram": {
+          "2": 5,
+          "3": 15,
+          "4": 7
+        },
+        "pixel_changes": 9,
+        "sprite_peak": 6,
+        "input_backlog": 4,
+        "last": {
+          "mode": 0,
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "hp": 0,
+          "ammo": 0,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 0,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      },
+      "again": {
+        "refreshes": 7848,
+        "completed_views": 2983,
+        "fine_scroll_steps": 1340,
+        "first_view": 98,
+        "view_rate": 23.13,
+        "gap_histogram": {
+          "2": 1600,
+          "3": 1060,
+          "4": 245,
+          "5": 74,
+          "6": 3
+        },
+        "pixel_changes": 2235,
+        "sprite_peak": 8,
+        "input_backlog": 6,
+        "last": {
+          "mode": 1,
+          "x": 14592,
+          "y": 12544,
+          "yaw": 192,
+          "hp": 99,
+          "ammo": 40,
+          "frags": 0,
+          "doors": 0,
+          "shots": 0,
+          "blocks": 0,
+          "games": 2,
+          "items": 0
+        },
+        "errors": {
+          "late": 0,
+          "missed": 0,
+          "fault": 0,
+          "bad": 0
+        }
+      }
+    }
+  }
+}

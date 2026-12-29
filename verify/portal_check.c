@@ -9,6 +9,7 @@
 #include <string.h>
 #include "atlas.h"
 
+enum { NEXT = 256, FLAGS = 512, DEST = 768, CHILD = 1024 };
 enum { W = 576, H = 352, Size = 8192, Verts = 512 };
 static uint8_t prg[64 * Size];
 static const uint8_t *table = prg + Size;
@@ -26,7 +27,7 @@ typedef struct {
 
 static int endpoint(camera *c, int edge) {
     const uint8_t *p = prg + edge;
-    int vertex = p[0] + 256 * (p[1] >> 7);
+    int vertex = p[0] + 256 * (p[FLAGS] >> 7);
     assert(vertex < Verts);
     if (c->last[vertex] == c->tag)
         return c->d[vertex];
@@ -53,7 +54,7 @@ static int check(camera *c, int cell, int yaw, int bound, stats *s) {
             min = d;
             first = edge;
         }
-        edge = (edge & ~255) | prg[edge + 7];
+        edge = (edge & ~255) | prg[edge + NEXT];
     } while (edge != root);
     stack[0] = (task){first, 0, 32};
     int nt = 1, cells = 0, spans = 0, final = 0;
@@ -75,16 +76,16 @@ static int check(camera *c, int cell, int yaw, int bound, stats *s) {
                 int right = delta >= 55 || col[a] >= t.right ? t.right : col[a];
                 if (right <= left)
                     return 3;
-                if (p[4] == 255) {
+                if (p[DEST] == 255) {
                     final += right - left;
                     spans++;
                 } else {
-                    if (p[4] < 128)
+                    if (p[DEST] < 128)
                         spans++;
                     if (nt >= 32)
                         return 4;
-                    int jump = p[2] + 256 * p[3] - 0x8000;
-                    if (jump < 0 || jump >= Size || (jump & 255) % 9)
+                    int jump = p[CHILD] + 256 * (p[FLAGS] & 24);
+                    if (jump < 0 || jump >= Size || (jump & 0x700))
                         return 5;
                     stack[nt++] = (task){jump, left, right};
                     if (s->stack < nt)
@@ -94,7 +95,7 @@ static int check(camera *c, int cell, int yaw, int bound, stats *s) {
                 if (left == t.right)
                     break;
             }
-            edge = (edge & ~255) | p[7];
+            edge = (edge & ~255) | p[NEXT];
         }
     }
     if (s->cells < cells)

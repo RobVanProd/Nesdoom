@@ -1,0 +1,155 @@
+{
+  "rom_sha256": "c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7",
+  "routes": {
+    "demo": {
+      "hud_samples": 7633,
+      "first_marker_cycle": 2823050,
+      "ppudata_counts": true,
+      "verified_transfers": 2944,
+      "verified_ppudata_bytes": 2543616,
+      "max_marker_jitter_cycles": 6.5,
+      "first_hud": 94,
+      "comparison_passed": true,
+      "active": {
+        "n": 2800,
+        "delta_refresh": [
+          [
+            2,
+            1450
+          ],
+          [
+            3,
+            1032
+          ],
+          [
+            4,
+            248
+          ],
+          [
+            5,
+            67
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "rate": 22.9229,
+        "over3": 318,
+        "pct_slow": 11.36,
+        "longest_ms": 99.84
+      }
+    },
+    "sweep": {
+      "hud_samples": 10265,
+      "first_marker_cycle": 2823050,
+      "ppudata_counts": true,
+      "verified_transfers": 4159,
+      "verified_ppudata_bytes": 3593376,
+      "max_marker_jitter_cycles": 6.5,
+      "first_hud": 94,
+      "comparison_passed": true,
+      "active": {
+        "n": 4070,
+        "delta_refresh": [
+          [
+            2,
+            2517
+          ],
+          [
+            3,
+            1236
+          ],
+          [
+            4,
+            247
+          ],
+          [
+            5,
+            67
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "rate": 24.2589,
+        "over3": 317,
+        "pct_slow": 7.79,
+        "longest_ms": 99.84
+      }
+    },
+    "corridor": {
+      "hud_samples": 2160,
+      "first_marker_cycle": 2823050,
+      "ppudata_counts": true,
+      "verified_transfers": 800,
+      "verified_ppudata_bytes": 691200,
+      "max_marker_jitter_cycles": 5.5,
+      "first_hud": 94,
+      "comparison_passed": true,
+      "active": {
+        "n": 772,
+        "delta_refresh": [
+          [
+            2,
+            318
+          ],
+          [
+            3,
+            374
+          ],
+          [
+            4,
+            74
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "rate": 22.2631,
+        "over3": 80,
+        "pct_slow": 10.36,
+        "longest_ms": 83.2
+      }
+    },
+    "overlook": {
+      "hud_samples": 6618,
+      "first_marker_cycle": 2823050,
+      "ppudata_counts": true,
+      "verified_transfers": 2225,
+      "verified_ppudata_bytes": 1922400,
+      "max_marker_jitter_cycles": 6.5,
+      "first_hud": 94,
+      "comparison_passed": true,
+      "active": {
+        "n": 1380,
+        "delta_refresh": [
+          [
+            2,
+            139
+          ],
+          [
+            3,
+            1142
+          ],
+          [
+            4,
+            96
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "rate": 20.2136,
+        "over3": 99,
+        "pct_slow": 7.17,
+        "longest_ms": 83.2
+      }
+    }
+  },
+  "total_flips": 10128,
+  "total_bytes": 8750592
+}

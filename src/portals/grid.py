@@ -195,4 +195,9 @@ def grid(a, b, carpet):
         "roofRight": [post[i] for i in (0, 1, 3, 5, 7)] * 32,
         "roofLeft": [post[i] for i in (8, 1, 4, 2, 6)] * 32,
     }
+    if b.lights:
+        # In the lit build the roof joints are painted after the palette
+        # vote. They must be interchangeable with a bare ceiling tile.
+        for key in ("roofBeam", "roofBack", "roofRight", "roofLeft"):
+            assert all(a.classes[tile] == a.classes[0x11] for tile in b.roof[key])
     print("after floor", len(a.slots), "patterns left")

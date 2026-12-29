@@ -1,0 +1,4 @@
+check/inputs/demo.pad batch=4 samples=7727 views=1909 play=1835 fans=475 kills=19 mode=2 cycles=71524.7->67878.5 peak=152598->147519
+check/inputs/overlook.pad batch=4 samples=6712 views=1655 play=1655 fans=1374 kills=4 mode=1 cycles=86796.8->77181.7 peak=168777->159467
+check/inputs/sweep.pad batch=4 samples=10359 views=2567 play=2521 fans=559 kills=29 mode=2 cycles=67205.6->63995.2 peak=157027->153445
+check/inputs/corridor.pad batch=4 samples=2254 views=541 play=541 fans=185 kills=13 mode=1 cycles=73311.2->70942.0 peak=122227->125122

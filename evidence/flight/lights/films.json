@@ -1,0 +1,56 @@
+{
+  "Two-Inputs": {
+    "frames": 845,
+    "rate": "60",
+    "seconds": 14.083333,
+    "size": [
+      1280,
+      720
+    ],
+    "video": "H.264 4:2:0",
+    "audio": "AAC",
+    "fast_start": true,
+    "distinct_source_callbacks": 1200,
+    "window_checks": 1690,
+    "missed_pages": 0,
+    "mean_luma_error": 0.6117,
+    "worst_window_mean_luma_error": 0.9534,
+    "left_audio_correlation": 0.998835
+  },
+  "Phone": {
+    "frames": 3577,
+    "rate": "60",
+    "seconds": 59.616667,
+    "size": [
+      768,
+      1024
+    ],
+    "video": "H.264 4:2:0",
+    "audio": "AAC",
+    "fast_start": true,
+    "distinct_source_callbacks": 3577,
+    "window_checks": 3577,
+    "missed_pages": 0,
+    "mean_luma_error": 0.4364,
+    "worst_window_mean_luma_error": 1.0978,
+    "left_audio_correlation": 0.998637
+  },
+  "Uncut": {
+    "frames": 7727,
+    "rate": "597863/9948",
+    "seconds": 128.571589,
+    "size": [
+      768,
+      720
+    ],
+    "video": "H.264 4:2:0",
+    "audio": "AAC",
+    "fast_start": true,
+    "distinct_source_callbacks": 7727,
+    "window_checks": 7727,
+    "missed_pages": 0,
+    "mean_luma_error": 0.2837,
+    "worst_window_mean_luma_error": 1.1551,
+    "left_audio_correlation": 0.998723
+  }
+}

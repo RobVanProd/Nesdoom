@@ -1,4 +1,17 @@
+; Keep the fixed banks for the strip kernels and interrupt handlers.
+; The simulation runs with R6 mapped to bank 55 and R7 to bank 5.
+; locate temporarily borrows both, returning the cell ID in X.
 fresh:
+ lda #BANK_WORLD
+ jsr switch8
+ jmp newPlayer
+inputs:
+ lda #BANK_WORLD
+ jsr switch8
+ jmp pollInputs
+
+.segment "PHYSICS"
+newPlayer:
  lda #>INIT_X
  sta px
  lda #<INIT_X
@@ -22,6 +35,9 @@ fresh:
  sta actorBank+1
  lda #0
  sta validSpans
+ sta objectMask
+ sta lastElevation
+ sta dirtyPlanes
  sta fallingTime
  sta mobSteps
  sta frags
@@ -78,13 +94,6 @@ fresh:
  inx
  cpx #CELL_COUNT
  bne :-
- ldx #0
-: .repeat 6,I
- lda distanceTable+256*I,x
- sta distLog+256*I,x
- .endrepeat
- inx
- bne :-
  jsr getPosition
  jsr locate
  stx cellID
@@ -98,6 +107,7 @@ fresh:
  sta eyeZ
  jmp startMusic
 
+.segment "CODE"
 ; The block directory at $8000 splits 88 rows across two PRG banks.
 ; Each entry holds the 15-bit byte offset of a shared 8x4 block.
 locate:
@@ -154,6 +164,8 @@ locate:
  tay
  lda #5
  jsr switchA
+ lda #BANK_WORLD
+ jsr switch8
  tya
  tax
  rts
@@ -165,6 +177,7 @@ blockRowHi: .repeat 88,I
  .byte >($8000+72*(I .mod 44))
 .endrepeat
 
+.segment "PHYSICS"
 getPosition:
  lda fx
  sta qx
@@ -200,7 +213,7 @@ getPosition:
  sta qy+1
  rts
 
-inputs:
+pollInputs:
  lda inputWrite
  sta padEnd
 @next:
@@ -231,7 +244,7 @@ logic:
  lda pressed
  and #16
  beq @return
- jsr fresh
+ jsr newPlayer
  lda #1
  sta mode
  inc games
@@ -328,7 +341,11 @@ logic:
  dec eyeZ
 @door:
  lda keys
+ .ifdef HANGAR_LIGHTS
+ and #$2f
+ .else
  and #15
+ .endif
  bne @cool
  lda pressed
  and #$40
@@ -382,7 +399,10 @@ logic:
 @done:
  rts
 
+.pushseg
+.segment "CODE"
 doorIds: .byte 4,68,76,81
+.popseg
 doorHeight: .byte 41,38,38,38
 
 move:
@@ -472,7 +492,28 @@ cameraControl:
  beq :+
  lda #1
  sta heldSelect
-: lda keys
+:
+ .ifdef HANGAR_LIGHTS
+ ; The chord is edge-triggered, including when Select was pressed
+ ; first. Any other chord cancels the pending solo audio action,
+ ; even when turning fast with Select and B at the same time.
+ lda keys
+ cmp #$20
+ beq @done
+ ldx #0
+ stx heldSelect
+ cmp #$60
+ bne :+
+ lda pressed
+ and #$60
+ beq @done
+ lda ambientOnly
+ eor #1
+ sta ambientOnly
+ rts
+:
+ .endif
+ lda keys
  and #12
  beq @done
  lda #0
@@ -593,6 +634,7 @@ movers:
  lda ceilZ,x
  cmp doorHeight,y
  bcs @next
+ inc dirtyPlanes
  inc ceilZ,x
  lda #0
  sta validSpans
@@ -605,6 +647,7 @@ movers:
  lda floorZ+59
  cmp #27                 ; type 36 lowers to eight above the lowest neighbor
  beq @checkLift
+ inc dirtyPlanes
  dec floorZ+59
 @checkLift:
  lda liftStage
@@ -641,6 +684,7 @@ movers:
  lda #0
  sta liftStage
 @ride:
+ inc dirtyPlanes
  lda currentSector
  cmp #70
  bne @hazard
@@ -673,6 +717,8 @@ movers:
 @out:
  rts
 
+.include "chase.inc"
+.segment "CODE"
 finishText:
  lda mode
  cmp #2

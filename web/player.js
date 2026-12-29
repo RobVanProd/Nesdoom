@@ -25,8 +25,13 @@ const keys={ArrowUp:8,KeyW:8,ArrowDown:4,KeyS:4,ArrowLeft:2,KeyA:2,ArrowRight:1,
  KeyZ:128,KeyX:64,ShiftLeft:32,ShiftRight:32,KeyC:32,Enter:16};
 const held=new Map();
 const choices={arc:['paced','fast','free'],hangar:['demo','sweep','overlook']};
+if(config.runs.corridor)choices.hangar.push('corridor');
 const selections={arc:2,hangar:0};
-let game='arc', variant='free', edition='vault', cart, demo, srcPad, history=[];
+const hasLights=!!config.targets.illuminated;
+let hangarEdition=hasLights?'illuminated':'hangar';
+const lit=()=>game==='hangar'&&hangarEdition==='illuminated';
+const scenes={control:'Lamps on',off:'Lamps off',tap:'One shot',pacifist:'No shot'};
+let game=hasLights?'hangar':'arc', variant='free', edition='vault', cart, demo, srcPad, history=[];
 let core=null, generation=0, pos=0, booting=true, state='ready', replay=false;
 let lastTime=0, carry=0, speedTime=0, speedCount=0, lastPage=0, lastChange=0, gapList=[];
 let challenge=false, example='';
@@ -62,14 +67,32 @@ function board(){
  const isArc=game==='arc';
  variant=choices[game][selections[game]];
  const skin=variant==='free'?edition:variant;
- cart=config.targets[isArc?skin:'hangar'];
+ cart=config.targets[isArc?skin:hangarEdition];
+ $('hangarChoices').hidden=isArc||!hasLights;
+ $('hangarEdition').value=hangarEdition;
+ $('pairs').hidden=!lit();
+ $('readings').hidden=isArc;
+ const matched=lit()&&!!scenes[example];
+ const lamps=example==='control'||example==='off';
+ $('lamps').setAttribute('aria-pressed',String(matched&&lamps));
+ $('shot').setAttribute('aria-pressed',String(matched&&!lamps));
+ set('lamps',lamps?(example==='control'?'Show lamps off':'Show lamps on'):'Compare lamps');
+ set('shot',matched&&!lamps?(example==='tap'?'Show no shot':'Show one shot'):'Compare shots');
  $('editions').hidden=!isArc;
  $('edition').value=variant==='free'?edition:'free';
  demo=config.runs[example||variant];srcPad=decode(demo.keys);
- set('name',isArc?'Arc Fault':'Hangar');
+ set('name',isArc?'Arc Fault':lit()?'Hangar Lights':'Hangar');
  set('kind',isArc?(example==='light'?'Lamp test • switching':example==='dark'?'Lamp test • off':'NES original'):'E1M1 • sector renderer');
  set('intro',example?'Pause and switch runs in the menu to compare the same frame. Press L to take over and change lamps.':isArc?'Clear the sentries and tap B at the green relay. Press L or Select + B to switch lamps.':'Escape the Hangar. Turn toward a door and tap B to open it. Select a route below to watch a run.');
  set('goals',isArc?'Vault smooths wall edges. Meter adds a floor grid. Lit uses a taller view. Pause a 30 FPS replay and switch graphics to compare the same moment. The 20 and 25 FPS options always use Lit. Use B + left or right to strafe, Select + up or down to look, and Select + B to switch lamps. Ordinary play has 48 enemies. The full replay uses B + Start at power-on for 72.':'Hangar is a custom NES adaptation of E1M1 with 85 sectors. Hold B while moving to run, or release the D-pad and tap B to use a door. The third replay turns in place above the stairs.');
+ if(lit()){
+   set('intro','Tap B at a door. Use Select + B or L to switch the lamps. Choose a comparison below to try two controller inputs.');
+   set('goals',$('goals').textContent+' Both landing tests run from power-on. Compare lamps changes just Select + B at frame 1422. Compare shots changes just A at frame 1635. The frame counter starts at zero. Switch back and forth, jump to the lead-in or take control at any time.');
+   if(matched){
+     set('kind','Upper landing  •  '+scenes[example]);
+     set('intro',lamps?'Only Select + B at frame 1422 differs. Compare the ceiling, the light on the deck and the shadow under the guard.':'Only A at frame 1635 differs. Compare health, ammo and kills. Jump to “Before shot” to take over and try it yourself.');
+   }
+ }
  set('units',isArc?'Feet, eye and lift are heights in this game’s map units. Each stair rises four units. The eye is 14 units above the floor. Door is the opening height. The lift readout follows this bay.':'Heights use original map units. Door follows sector 4. Lift follows sector 70 even when it is out of sight. Look shifts the horizon independently of your feet.');
  set('roomlabel',isArc?'Bay':'Sector');
  set('shift',isArc?'X + ← →':'X + D-pad');
@@ -78,11 +101,12 @@ function board(){
  set('sha',cart.sha);
  $('arc').setAttribute('aria-pressed',String(isArc));
  $('hangar').setAttribute('aria-pressed',String(!isArc));
+ $('opt3').hidden=isArc||!config.runs.corridor;
  choices[game].forEach((kind,i)=>{
    const el=$('opt'+i);
-   el.setAttribute('aria-pressed',String(i===selections[game]));
-   set('opt'+i,(isArc?['20 FPS','25 FPS','Up to 30']:['19 kills','29 kills','Overlook'])[i]);
-   el.title=(isArc?['Even three-refresh pacing','Five views every twelve refreshes','Publish each view as soon as it is ready']:['Exit route','Clear all enemies','Repeat the busiest turn'])[i];
+   el.setAttribute('aria-pressed',String(!matched&&i===selections[game]));
+   set('opt'+i,(isArc?['20 FPS','25 FPS','Up to 30']:['Exit','All 29','Overlook','Corridor'])[i]);
+   el.title=(isArc?['Even three-refresh pacing','Five views every twelve refreshes','Publish each view as soon as it is ready']:['Exit route','Clear all enemies','Repeat the busiest turn','Play the route used in the video comparison'])[i];
  });
  const list=$('chapters');
  list.replaceChildren(new Option('Jump to a replay scene…',''));
@@ -110,7 +134,7 @@ function setState(next){
  icon('watch',replay&&playing?'pause':'play');
  label('save',replay||ready?'Replay .fm2':'My run .fm2');
  $('seek').disabled=(!replay&&!ready)||booting;
- for(const id of ['toggle','step','play','watch','save'])$(id).disabled=booting;
+ for(const id of ['toggle','step','play','watch','save','lamps','shot'])$(id).disabled=booting;
  if(!playing)mutePending();
  set('speed',playing?'NTSC · 60.10 Hz':(ready?'NTSC · 60.10 Hz':'NES '+pos));
  lastTime=0;carry=0;speedTime=0;speedCount=0;
@@ -155,6 +179,10 @@ function render(){
  set('eye',valid?read(2)/(isArc?8:1):'—');
  set('feet',valid?read(11)*(isArc?1:8):'—');
  set('lift',valid?(isArc?read(12):(read(12)-32)*8):'—');
+ if(!isArc){
+  set('refresh',pos?pos-1:'—');
+  for(const [id,key] of [['health',15],['ammo',16],['kills',4]])set(id,valid?read(key):'—');
+ }
  // Fault bits are diagnostic game bytes, separate from core failures.
  const fault=valid?read(9):0;
  $('warning').hidden=!fault;
@@ -184,7 +212,7 @@ async function load(mode='ready', target=0, play=true){
  booting=true;
  held.clear();queuedKeys=0;dragging=false;
  replay=mode==='replay';
- if(!replay||game!=='arc')example='';
+ if(!replay)example='';
  challenge=game==='arc' && ((replay&&!example)||mode==='challenge');board();
  setState('ready');
  banner(target>400?'Running from power-on…':'');
@@ -221,7 +249,10 @@ function takeover(){
  const branching=replay;
  replay=false;
  setState('running');
- if(branching)banner('You have control',900);
+ if(branching){
+   if(lit()&&example){example='';board()}
+   banner('You have control',900);
+ }
 }
 function pause(){
  setState('paused');
@@ -385,7 +416,7 @@ window.addEventListener('keydown',e=>{
    if(e.code.startsWith('Arrow')||e.code==='Enter'||e.code==='Space')return;
  }
  if(e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible')&&(e.code==='Enter'||e.code==='Space'))return;
- if(e.code==='KeyL'&&game==='arc'){
+ if(e.code==='KeyL'&&(game==='arc'||lit())){
    e.preventDefault();
    if(!e.repeat)press(e.code,96);
    return;
@@ -410,9 +441,29 @@ function activate(id,fn){
  $(id).addEventListener('click',e=>{if(e.detail)$(id).blur();fn(e)});
 }
 for(let id of ['arc','hangar'])activate(id,()=>{if(game!==id){game=id;boot()}});
-[0,1,2].forEach(i=>activate('opt'+i,()=>{
+choices.hangar.forEach((_,i)=>activate('opt'+i,()=>{
+ if(i>=choices[game].length)return;
  if(example||i!==selections[game]){selections[game]=i;boot()}
 }));
+// Process the same power-on prefix in both tests. Stop *after* the
+// selected callback, so the zero-based readout matches the raw CSV.
+for(const [id,a,b,frame] of [['lamps','control','off',1500],['shot','tap','pacifist',1710]]){
+ activate(id,()=>{
+   if(!lit()||booting)return;
+   const same=example===a||example===b;
+   example=example===a?b:a;
+   boot('replay',same?pos:frame+1,false);
+ });
+}
+$('hangarEdition').addEventListener('change',e=>{
+ e.target.blur();
+ if(!hasLights||game!=='hangar'||e.target.value===hangarEdition)return;
+ hangarEdition=e.target.value;
+ // The standard cartridge has no lamp chord. Never send it a test
+ // recording that would instead open a door or change the sound.
+ if(replay&&!example)boot('replay',pos,state==='running');
+ else boot();
+});
 $('edition').addEventListener('change',e=>{
  const selected=e.target.value;
  e.target.blur();

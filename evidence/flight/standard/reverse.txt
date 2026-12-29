@@ -1,0 +1,19 @@
+spawn 70195 cycles at (228,196) yaw 192 pitch 0 variant 0, 40 spans, 27 pieces
+  setup 207 geometry 222 actors 2442 strips 47207 flats 18474 sprites+HUD 1643
+stairs 87305 cycles at (141,148) yaw 128 pitch 0 variant 0, 118 spans, 112 pieces
+  setup 207 geometry 222 actors 2849 strips 67605 flats 15663 sprites+HUD 759
+landing 81121 cycles at (111,148) yaw 0 pitch -10 variant 0, 102 spans, 109 pieces
+  setup 207 geometry 222 actors 781 strips 65951 flats 12764 sprites+HUD 1196
+diagonal 68950 cycles at (313,11) yaw 122 pitch 2 variant 0, 5 spans, 6 pieces
+  setup 207 geometry 2787 actors 1880 strips 45975 flats 17342 sprites+HUD 759
+armory 77091 cycles at (57,150) yaw 4 pitch 0 variant 0, 123 spans, 128 pieces
+  setup 207 geometry 222 actors 3017 strips 54109 flats 17663 sprites+HUD 1873
+82848 poses, 2 fills per pose, average CPU cycles 57299
+Baseline 57975 mean. Attribute/actor/HUD/interaction mismatches 0
+Tile mismatch 0, over 74k 12660, over 76k 10874
+slowest 155980 cycles at (92,157) yaw 1 pitch 6 variant 0, 127 spans, 126 pieces
+  setup 207 geometry 66312 actors 2627 strips 70331 flats 15743 sprites+HUD 760
+most strips 151778 cycles at (92,137) yaw 72 pitch 1 variant 1, 146 spans, 139 pieces
+  setup 207 geometry 83244 actors 2567 strips 48486 flats 15660 sprites+HUD 1614
+most pieces 90122 cycles at (107,142) yaw 5 pitch -3 variant 0, 138 spans, 142 pieces
+  setup 207 geometry 222 actors 648 strips 71636 flats 16649 sprites+HUD 760

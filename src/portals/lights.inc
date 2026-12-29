@@ -29,12 +29,21 @@ lampFar = nearShade
  sta camV
 .endmacro
 
+ .ifdef HANGAR_LIGHTS
+fixtureNear = previousTop
+fixtureFar = previousBottom
+poolThreshold = capMode
+centerDepth = backwards
+ .endif
+
 lightCeiling:
+ .ifndef HANGAR_LIGHTS
  lda pitch
  cmp #$f6
  bne :+
  rts
 :
+ .endif
  ldx currentSector
  lda ceilZ,x
  sec
@@ -84,10 +93,50 @@ lightCeiling:
  adc nearRow,y
  tax
  lda nearLight-2,x
+ .ifdef HANGAR_LIGHTS
+ ; Include nearby lamps whose fixtures are above the screen. The
+ ; original interval still bounds the ceiling writes. Look down and
+ ; the spot remains on the floor even if the ceiling is fully clipped.
+ sta lampNear
+ sta fixtureNear
+ lda lampFar
+ sta fixtureFar
+ lda #255
+ sta poolThreshold
+ lda floorReach
+ cmp #47
+ bcs @interval
+ ldx currentSector
+ lda planeType,x
+ and #$40
+ bne @interval
+ ldx lampAngle
+ lda poolPitch,x
+ clc
+ adc lampHorizon
+ tax
+ lda lightDistance-2,x
+ sta poolThreshold
+ cmp lampNear
+ bcs :+
+ sta lampNear
+: lda lampFar
+ cmp #54
+ bcs @interval
+ lda #54
+ sta lampFar
+@interval:
+ lda lampNear
+ cmp lampFar
+ bcc :+
+ rts
+:
+ .else
  cmp lampFar
  bcc :+
  rts
 : sta lampNear
+ .endif
  ldx lampAngle
  cpx #7
  bcs :+
@@ -218,7 +267,11 @@ center:
 : cmp sideWidth,y
  bcc :+
  rts
-: tax
+:
+ .ifdef HANGAR_LIGHTS
+ sty centerDepth
+ .endif
+ tax
  lda (stepY0),y
  sta lampPos
  lda sideLo,y
@@ -235,6 +288,29 @@ center:
  eor #255
  sec
 : adc #32
+ .ifdef HANGAR_LIGHTS
+ ; The centers arrive in increasing Z order. Project one pool per
+ ; view, retaining the closest light whose center reaches the deck.
+ ldx centerDepth
+ ldy poolDepth
+ bne @test
+ cpx poolThreshold
+ bcc @test
+ cpx #54
+ bcs @test
+ cmp #64
+ bcs @test
+ stx poolDepth
+ sta poolScreen
+@test:
+ cpx fixtureNear
+ bcc @off
+ cpx fixtureFar
+ bcc fixture
+@off:
+ ldx lampAngle
+ rts
+ .endif
 
 ; A holds the center in half tiles. Only intact ceiling tiles
 ; receive light. At a distance the fixture fits a single tile row.

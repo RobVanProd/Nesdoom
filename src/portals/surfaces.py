@@ -19,7 +19,7 @@ def stripe(rows):
 
 
 class Atlas:
-    def __init__(self):
+    def __init__(self, *, lights=False):
         # Low three bits choose a boundary pattern. A whole tile
         # can instead use a second design via bit 3 of both halves.
         bands = [
@@ -29,6 +29,9 @@ class Atlas:
             ["00111011", "00111011", "00111011", "00111011"],  # riser
             stripe("2222"),  # blue
         ]
+        if lights:
+            bands[1] = ["33333333", "22222222", "11111111", "00000000"]
+            bands[3] = ["01111111", "02011111", "01011111", "01111111"]
         votes = [0, METAL, ACID, METAL, CARPET]
         self.bg = [bytes(16)] * 256
         self.classes = [0] * 256
@@ -117,6 +120,15 @@ class Atlas:
             self.bg[code] = block(rows)
             self.classes[code] = vote
             reserved.add(code)
+        if lights:
+            self.bg[0x44] = block([
+                "11111111", "10111111", "12111111", "11111111",
+                "11111111", "11111111", "11111111", "00000000",
+            ])
+            self.bg[0xCC] = block([
+                "11111111", "11111111", "01110111", "00000000",
+                "11111111", "11111111", "01110111", "00000000",
+            ])
         self.slots = [i for i in range(256) if i not in reserved]
         self.used = {}
 
@@ -624,6 +636,10 @@ def install(a, g, b):
     grid(a, b, CARPET)
     b.rims = {"topRim": rim(a, True), "bottomRim": rim(a, False)}
     print("after rims", len(a.slots), "patterns left")
+    if b.lights:
+        from portals.worklights import gradients
+
+        gradients(a, b)
     a.palettes(b)
 
 
@@ -834,6 +850,10 @@ def ceiling(a, b):
     b.put(23, "sideHi", [x >> 8 for x in pointers])
 
     def lamp(w, h, bright):
+        if b.lights:
+            from portals.worklights import diffuser
+
+            return diffuser(a, LAMP, w, h)
         # A black metal rim and a one-pixel cool band at the diffuser edge.
         im = art.raster(w * 8, h * 8, 1)
         for y in range(bright + 2):
@@ -882,6 +902,19 @@ def ceiling(a, b):
     rotation_data("offsetPage", [0xA0 + j // 4 for j in range(64)])
     rotation_data("offsetByte", [j * 64 for j in range(64)])
     rotation_data("negOffset", [(-j) & 31 for j in range(32)])
+    if b.lights:
+        # 32 light units span 96, 192 or 384 map units. Use the
+        # normal 40-unit walking eye to bound the candidate search.
+        # The final height calculation uses the live eye and floor.
+        rotation_data("poolPitch", [21 * ((h >= 7) + (h >= 12)) for h in range(24)])
+        rotation_data(
+            "lightDistance",
+            [
+                max(5, min(88, round(20 * 40 / (3 * scale * (26 - horizon)))))
+                for scale in (1, 2, 4)
+                for horizon in range(2, 23)
+            ],
+        )
     # The caller keeps these address tables in its own code bank.
     elevation_rows = [b.constants["projectedHeight"] + 88 * i for i in range(len(heights))]
     b.lamps = {

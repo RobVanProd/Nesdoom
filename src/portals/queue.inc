@@ -20,8 +20,31 @@ submitView:
  sta actorQueued
  lda actorBank+1
  sta actorQueued+1
+ .ifdef HANGAR_LIGHTS
+ ; Commit the exposure with the same OAM and nametable. Red takes
+ ; priority over the muzzle flash. Never flash the map or HUD.
+ lda paused
+ beq :+
+ lda #$fe
+ bne @exposure
+: lda hurt
+ cmp #7
+ bcc :+
+ lda #damageMask
+ bne @exposure
+: lda #$f8
+ ldx ambientOnly
+ bne @exposure
+ ldx cool
+ cpx #9
+ bcc @exposure
+ lda #$18
+@exposure:
+ sta pendingMask
+ .else
  lda hurt
  sta pendingHurt
+ .endif
  lda paused
  sta pendingPause
  jsr describeView
@@ -75,7 +98,24 @@ irq:
  beq @done
  bit $2002
  bvs @over
+ ; Borrow R7 for the unrolled tile transfers while waiting for sprite
+ ; zero. The nested NMI calls finishHalf in this same bank. If it also
+ ; fetches a row of music, mappedA must bring the upload code back.
+ lda #7
+ sta $8000
+ lda mappedA
+ pha
+ lda #BANK_UPLOAD
+ sta mappedA
+ sta $8001
  jsr sendHalf
+ lda #7
+ sta $8000
+ pla
+ sta mappedA
+ sta $8001
+ lda bankSelect
+ sta $8000
  lda half
  beq @right
  lda #0

@@ -24,7 +24,7 @@ def write(folder, rom, name, source, keys):
         )
 
 
-def build(arc, folder, hangar=None):
+def build(arc, folder, hangar=None, lights=None):
     folder.mkdir(exist_ok=True, parents=True)
     inputs = ROOT / "check/inputs"
     for kind, name in [
@@ -39,14 +39,30 @@ def build(arc, folder, hangar=None):
         if tour == "lit30":
             movies.extend([("light", "Lamps"), ("dark", "Dark")])
         write(folder, arc / (kind + ".nes"), name, inputs / "arc", movies)
+    hangar_routes = [
+        ("demo", "Exit"),
+        ("sweep", "All-29"),
+        ("overlook", "Overlook"),
+        ("corridor", "Corridor"),
+    ]
     if hangar:
         write(
             folder,
             hangar,
             "Nesdoom-Hangar",
             inputs,
-            [("demo", "Exit"), ("sweep", "All-29"), ("overlook", "Overlook")],
+            hangar_routes,
         )
+    if lights:
+        write(
+            folder,
+            lights / "Nesdoom.nes",
+            "Hangar-Lights",
+            inputs,
+            hangar_routes,
+        )
+        for name in ("control", "off", "tap", "pacifist"):
+            copyfile(lights / "gallery" / (name + ".fm2"), folder / ("Hangar-Lights-" + name + ".fm2"))
     files = sorted(p for p in folder.iterdir() if p.suffix in (".nes", ".fm2"))
     (folder / "SHA256SUMS").write_text(
         "".join(f"{sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in files)
@@ -58,4 +74,5 @@ if __name__ == "__main__":
     p.add_argument("arc", type=Path)
     p.add_argument("folder", type=Path)
     p.add_argument("--hangar", type=Path)
+    p.add_argument("--lights", type=Path, help="Hangar Lights folder after running check/gallery.py")
     build(**vars(p.parse_args()))

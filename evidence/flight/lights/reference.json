@@ -1,0 +1,46 @@
+{
+  "reference_sha256": "bf7faf7fd084c1d58e8d99c2a0b6bef6ecf7fa0b2f7122fe2fc9895f5bdeb8d5",
+  "source_frames": 1042,
+  "source_hz": 30,
+  "native_trace_sha256": "a35da186d6ae2e138d87e67c85fc34e603b7bbcc23fb9b839c67e43ff0b5cb0a",
+  "capture_window": [
+    108,
+    2195
+  ],
+  "rates": {
+    "n": 773,
+    "delta_refresh": [
+      [
+        2,
+        323
+      ],
+      [
+        3,
+        370
+      ],
+      [
+        4,
+        72
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "rate": 22.2919,
+    "over3": 80,
+    "pct_slow": 10.35,
+    "longest_ms": 83.2
+  },
+  "validation": {
+    "output_frames": 2084,
+    "hz": 60,
+    "native_pages": 775,
+    "missed_pages": 0,
+    "worst_frame_mean_luma_error": {
+      "source": 2.5259,
+      "game": 0.7949
+    },
+    "audio_correlation": 0.998674
+  }
+}

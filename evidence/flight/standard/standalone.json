@@ -1,0 +1,482 @@
+{
+  "Nesdoom-Hangar-All-29": {
+    "rom": "c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7",
+    "fm2": "56f56a47d48a47cd72ed352b17bdc74ff1122ad2503bc4755dca46bb071d3f57",
+    "inputs": 10359,
+    "first_view": 98,
+    "pages": 4159,
+    "nestopia_pages": 4159,
+    "frags": 29,
+    "final_mode": 2,
+    "final_hp": 81,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "stairs": {
+      "floor_units": [
+        -8,
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "camera_units": [
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144
+      ],
+      "ascent_frames": [
+        472,
+        578,
+        596,
+        614,
+        1070,
+        1091,
+        1219,
+        1239
+      ],
+      "descent_frames": [
+        1790,
+        1811,
+        1830,
+        1849,
+        1869,
+        1891,
+        1911,
+        1995
+      ],
+      "look_down": [
+        1714,
+        1771
+      ],
+      "below": {
+        "enemy_floor": -8,
+        "player_floor": 40,
+        "enemy_ids": [
+          4,
+          5
+        ],
+        "first_visible": 695,
+        "views": 59
+      },
+      "above": {
+        "enemy_floor": 104,
+        "player_floor": 72,
+        "enemy_ids": [
+          3,
+          15
+        ],
+        "first_visible": 1091,
+        "views": 43
+      }
+    },
+    "geometry": {
+      "door_1": {
+        "intermediate": [
+          2882,
+          2929
+        ],
+        "heights": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72
+        ]
+      },
+      "door_2": {
+        "intermediate": [
+          4965,
+          5010
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_3": {
+        "intermediate": [
+          6363,
+          6410
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_4": {
+        "intermediate": [
+          9939,
+          9985
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "lowering_wall": [
+        96,
+        88,
+        80,
+        64,
+        56,
+        48,
+        32,
+        24,
+        8,
+        0,
+        -8,
+        -16,
+        -24,
+        -32,
+        -40
+      ],
+      "lift": {
+        "cycles": 2,
+        "ride_heights": [
+          -48,
+          -40,
+          -32,
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "stationary": [
+          7082,
+          7156
+        ],
+        "camera": {
+          "show_x": 34508,
+          "show_y": 14540,
+          "show_yaw": 0,
+          "show_pitch": 0
+        },
+        "eye_heights": [
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144
+        ]
+      }
+    }
+  },
+  "Nesdoom-Hangar-Corridor": {
+    "rom": "c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7",
+    "fm2": "62c5c515759062443337c54efe472384ff5b807841e28d58e0aa25a5255c12b6",
+    "inputs": 2254,
+    "first_view": 98,
+    "pages": 800,
+    "nestopia_pages": 800,
+    "frags": 13,
+    "final_mode": 1,
+    "final_hp": 74,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "route": "corridor"
+  },
+  "Nesdoom-Hangar-Exit": {
+    "rom": "c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7",
+    "fm2": "40da8820756a2df05d49fd4d0f3334fa3b27efc96a317c5c61354836f712abd1",
+    "inputs": 7727,
+    "first_view": 98,
+    "pages": 2945,
+    "nestopia_pages": 2944,
+    "frags": 19,
+    "final_mode": 2,
+    "final_hp": 32,
+    "match": "endpoint and displayed geometry",
+    "fields": 36,
+    "stairs": {
+      "floor_units": [
+        -8,
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "camera_units": [
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144
+      ],
+      "ascent_frames": [
+        472,
+        689,
+        707,
+        725,
+        1183,
+        1200,
+        1331,
+        1348
+      ],
+      "descent_frames": [
+        1902,
+        1919,
+        1939,
+        1959,
+        1981,
+        2000,
+        2020,
+        2107
+      ],
+      "look_down": [
+        1825,
+        1882
+      ],
+      "below": {
+        "enemy_floor": -8,
+        "player_floor": 40,
+        "enemy_ids": [
+          4,
+          5
+        ],
+        "first_visible": 809,
+        "views": 57
+      },
+      "above": {
+        "enemy_floor": 104,
+        "player_floor": 72,
+        "enemy_ids": [
+          3,
+          15
+        ],
+        "first_visible": 1200,
+        "views": 43
+      }
+    },
+    "geometry": {
+      "door_1": {
+        "intermediate": [
+          3089,
+          3136
+        ],
+        "heights": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72
+        ]
+      },
+      "door_2": {
+        "intermediate": [
+          5140,
+          5188
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_3": {
+        "intermediate": [
+          5321,
+          5368
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "door_4": {
+        "intermediate": [
+          7289,
+          7335
+        ],
+        "heights": [
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ]
+      },
+      "lowering_wall": [
+        96,
+        80,
+        72,
+        56,
+        48,
+        40,
+        24,
+        16,
+        0,
+        -8,
+        -16,
+        -24,
+        -32,
+        -40
+      ],
+      "lift": {
+        "cycles": 2,
+        "ride_heights": [
+          -48,
+          -40,
+          -32,
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "stationary": [
+          5927,
+          6001
+        ],
+        "camera": {
+          "show_x": 34700,
+          "show_y": 14540,
+          "show_yaw": 128,
+          "show_pitch": -3
+        },
+        "eye_heights": [
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144
+        ]
+      }
+    }
+  },
+  "Nesdoom-Hangar-Overlook": {
+    "rom": "c411752bb6293e4b6abe7c3cbab71c88b22cf6805235b89042f00825c1feb1d7",
+    "fm2": "b9cfe4bbe447e7d4d960d76a5dd5c6d9d0072a6d07afd3b0dae7e612b136d77f",
+    "inputs": 6712,
+    "first_view": 98,
+    "pages": 2226,
+    "nestopia_pages": 2225,
+    "frags": 4,
+    "final_mode": 1,
+    "final_hp": 87,
+    "match": "endpoint and displayed geometry",
+    "fields": 36
+  }
+}

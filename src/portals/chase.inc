@@ -127,7 +127,13 @@ chaseOne:
  sta objectYH,x
  jsr whichBin
  ldx mob
+ cmp objectBin,x
+ beq :+
  sta objectBin,x
+ lda #0
+ sta objectMask
+: lda #0
+ sta actorTag
  inc mobSteps
  rts
 

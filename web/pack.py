@@ -65,16 +65,40 @@ def route(path, cue):
     return dict(keys=b64(pad), chapters=chapters)
 
 
-def pack(output, core, arc, hangar, inputs, prefix):
+def landing(targets, runs, folder):
+    """Pack actual power-on controller tests from check/gallery.py."""
+    rom = folder / "Nesdoom.nes"
+    targets["illuminated"] = image(rom, "Hangar-Lights")
+    pads = {}
+    for name in ["control", "off", "tap", "pacifist"]:
+        path = folder / "gallery" / (name + ".pad")
+        pads[name] = path.read_bytes()
+        runs[name] = route(
+            path,
+            [
+                ("Stair climb", 565),
+                ("Upper landing", 1280),
+                ("Before lamp switch", 1400),
+                ("Before shot", 1600),
+            ],
+        )
+    assert {len(p) for p in pads.values()} == {1721}
+    for left, right, tick, mask in [
+        ("control", "off", 1422, 96),
+        ("tap", "pacifist", 1635, 128),
+    ]:
+        diff = [(i, a ^ b) for i, (a, b) in enumerate(zip(pads[left], pads[right])) if a != b]
+        assert diff == [(tick, mask)], (left, right, diff[:3])
+
+
+def pack(output, core, arc, hangar, inputs, prefix, lights=None):
     targets, runs = {}, {}
     for variant, rate, stairs, door, lift in (
         ("fast", "25", 735, 1840, 4110),
         ("paced", "20", 690, 1780, 3870),
         ("free", "30", 730, 1820, 4110),
     ):
-        targets[variant] = image(
-            arc / ("lit" + rate + ".nes"), "ArcFault-" + rate + "-Lit"
-        )
+        targets[variant] = image(arc / ("lit" + rate + ".nes"), "ArcFault-" + rate + "-Lit")
         runs[variant] = route(
             prefix / ("lit" + rate + ".pad"),
             [
@@ -100,15 +124,16 @@ def pack(output, core, arc, hangar, inputs, prefix):
         )
     targets["hangar"] = image(hangar, "Nesdoom-Hangar")
     for name, stairs, door, lift in (
-        ("demo", 565, 3000, 4565),
-        ("sweep", 465, 2800, 4320),
+        ("demo", 565, 3000, 5810),
+        ("sweep", 465, 2800, 6970),
     ):
         runs[name] = route(
             inputs / (name + ".pad"),
             [
                 ("Start room", 115),
                 ("Stairs", stairs),
-                ("Upper landing", stairs + 865),
+                ("Upper landing", stairs + 790),
+                *([("Look down", 1750), ("Descent", 1870)] if name == "demo" else []),
                 ("Rising door", door),
                 ("Lift", lift),
                 ("Exit", -560),
@@ -123,6 +148,19 @@ def pack(output, core, arc, hangar, inputs, prefix):
             ("Turn test", 2660),
         ],
     )
+    if (inputs / "corridor.pad").is_file():
+        runs["corridor"] = route(
+            inputs / "corridor.pad",
+            [
+                ("Reference comparison starts", 108),
+                ("Copper corridor", 267),
+                ("Doorway", 550),
+                ("Monitor wall", 910),
+                ("Slime walkway", 1810),
+            ],
+        )
+    if lights:
+        landing(targets, runs, lights)
     config = dict(targets=targets, runs=runs, source=include_sources(core))
     html = (WEB / "player.html").read_text()
     for token, body in [
@@ -141,4 +179,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("output", "core", "arc", "hangar", "inputs", "prefix"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--lights", type=Path, help="Hangar Lights build folder with gallery/")
     pack(**vars(parser.parse_args()))

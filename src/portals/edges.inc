@@ -1,5 +1,12 @@
 ; Project endpoints lazily. Vertices shared by adjoining polygons use
 ; the same bearing so rounding cannot open a crack between two edges.
+; Bias camera high bytes once. A high-byte subtraction now produces
+; the page of the signed lookup directly. Pages $a8..$aa are negative
+; displacements, $ab..$ad positive, including the sample half-step.
+angleX = dx
+angleY = dx+1
+depthXHi = dx+2
+depthYHi = dx+3
 .macro projectVertex PAGE
 .local right,south,small
  sta vertexCached+PAGE,x
@@ -7,11 +14,9 @@
  lda qx
  sbc vertexXL+PAGE,x
  tay
- lda qx+1
+ lda angleX
  sbc vertexXH+PAGE,x
  sta negX
- clc
- adc #$ab
  sta ptr+1
  lda (ptr),y
  sta camLogX
@@ -19,11 +24,8 @@
  lda qy
  sbc vertexYL+PAGE,x
  tay
- lda qy+1
+ lda angleY
  sbc vertexYH+PAGE,x
- sta negY
- clc
- adc #$ab
  sta ptr+1
  lda (ptr),y
  ; atan2 from the difference of two log magnitudes.
@@ -34,58 +36,30 @@
  bcc small
  lda $af00,y
 small:
- bit negX
- bmi right
+ ldy negX
+ cpy #$ab
+ bcc right
  eor #255
  clc
  adc #129
 right:
- bit negY
- bmi south
+ ldy ptr+1
+ cpy #$ab
+ bcc south
  eor #255
  clc
  adc #1
 south:
  sta vertexDir+PAGE,x
- rts
+ sec
 .endmacro
 
-; Most endpoints have just been seen in the adjoining polygon.
-; Only the first use at a position pays for the bearing subroutine.
-.macro bearingAtEnd localAngle
-.local high,first,second,ready
- ldy #0
- lda (edge),y
- tax
- iny
- lda (edge),y
- bmi high
- lda tagFrame
- cmp vertexCached,x
- bne first
- lda vertexDir,x
- jmp ready
-first:
- jsr projectLowPage
- jmp ready
-high:
- lda tagFrame
- cmp vertexCached+256,x
- bne second
- lda vertexDir+256,x
- jmp ready
-second:
- jsr projectHighPage
-ready:
- .if localAngle
- sec
- sbc yaw
- .endif
-.endmacro
 projectLowPage:
  projectVertex 0
+ rts
 projectHighPage:
  projectVertex 256
+ rts
 
 leftAngle=$f8
 fanActive=$06c5
@@ -93,6 +67,8 @@ fanYaw=$06c6
 fanStart=$06c7
 fanFailed=$06d0
 lastSweep=$06d1
+lastPivot=$06e5
+hasPivot=$06e6
 fanPtr=edge
 walkPortals:
  lda #0
@@ -105,11 +81,11 @@ walkPortals:
  lda #0
  sta ptr
  lda seenVertices
- beq @move
+ beq @moved
  ldx #3
 : lda qx,x
  cmp lastPose,x
- bne @move
+ bne @moved
  dex
  bpl :-
  lda validSpans
@@ -121,9 +97,22 @@ walkPortals:
  bne @turn
  inc reuseCount
  rts
+@moved:
+ jmp @move
 @turn:
  ldx fanActive
- beq @open
+ beq @begin
+ sec
+ sbc lastYaw
+ and #128
+ cmp lastSweep
+ beq :+
+ sta lastSweep
+ lda lastYaw
+ sta lastPivot
+ lda #1
+ sta hasPivot
+: lda yaw
  sec
  sbc fanYaw
  cmp #65
@@ -132,30 +121,42 @@ walkPortals:
  lda yaw
  sta lastYaw
  rts
-@open:
+@begin:
  lda fanFailed
- bne narrow
- lda cellVisits
+ beq :+
+ jmp narrow
+: lda cellVisits
  cmp #12
- bcc narrow
- ; At a reversal keep most of the previous sweep in range. A
- ; continuous turn still leads by 48 headings on each refill.
- lda yaw
+ bcs :+
+ jmp narrow
+: lda yaw
  sec
  sbc lastYaw
  and #128
- tax
- eor lastSweep
+ sta lastSweep
+ lda #0
+ sta hasPivot
+@open:
+ ; On reversal, center the next fan between this heading and the
+ ; actual turning point. A fixed lead can evict the other side of
+ ; a short back-and-forth sweep every time the player reverses.
+ lda hasPivot
  beq @ahead
- lda fanActive
- beq @ahead
- txa
- eor #128
- jmp @lead
+ lda #0
+ sta hasPivot
+ lda yaw
+ sec
+ sbc lastPivot
+ clc
+ adc #32
+ cmp #65
+ bcs @ahead
+ lsr a
+ clc
+ adc #16
+ bne @offset
 @ahead:
- txa
-@lead:
- stx lastSweep
+ lda lastSweep
  bmi @left
  lda #16
  bne @offset
@@ -197,6 +198,14 @@ narrow:
  lda #0
  sta fanActive
 buildSight:
+ .repeat 2,axis
+ lda qx+1+axis*2
+ clc
+ adc #$ab
+ sta angleX+axis
+ adc #(>(axisDepth+$300))-$ab
+ sta depthXHi+axis
+ .endrepeat
  lda yaw
  sta lastYaw
  lda #1
@@ -237,8 +246,28 @@ buildSight:
  ; In the containing polygon all edges face the eye. Start with
  ; the first endpoint clockwise from the leftmost sample.
 startEdge:
- bearingAtEnd 0
- sec
+ ldy #0
+ lda (edge),y
+ tax
+ inc edge+1
+ inc edge+1
+ lda (edge),y
+ bmi @high
+ lda tagFrame
+ cmp vertexCached,x
+ beq :+
+ jsr projectLowPage
+ jmp firstAngle
+: lda vertexDir,x
+ jmp firstAngle
+@high:
+ lda tagFrame
+ cmp vertexCached+256,x
+ beq :+
+ jsr projectHighPage
+ jmp firstAngle
+: lda vertexDir+256,x
+firstAngle:
  sbc leftAngle
  cmp minAngle
  bcs @next
@@ -246,8 +275,10 @@ startEdge:
  lda edge
  sta first
 @next:
- ldy #7
+ dec edge+1
+ ldy #0
  lda (edge),y
+ dec edge+1
  sta edge
  cmp pass
  bne startEdge
@@ -290,7 +321,18 @@ startPiece:
  beq traversalStop
  lda #12
  sta guard
- jmp visitEdge
+ ldy edge
+ lda edge+1
+ cmp #$90
+ bcs @upper
+ cmp #$88
+ bcs :+
+ jmp visit0
+: jmp visit1
+@upper:
+ bne :+
+ jmp visit2
+: jmp visit3
 
 traversalStop:
  lda fanActive
@@ -301,93 +343,149 @@ traversalStop:
 noPieces:
  jmp resumeJoin
 
-nextBoundary:
- ldy #7
- lda (edge),y
- sta edge
+; A cell fits in one group of eight parallel pages. Keep the edge
+; number in Y while walking its circular list. In three of the four
+; groups even the vertex page is known at assembly time.
+.macro walkGroup entry, base, which
+.scope
+vertex = base
+successor = base+$100
+flags = base+$200
+destination = base+$300
+child = base+$400
+direction = base+$500
+material = base+$600
+lineOffset = base+$700
+
+next:
  dec guard
- beq traversalStop
-visitEdge:
- bearingAtEnd 0
- sec
+ bne :+
+ jmp traversalStop
+: lda successor,y
+ tay
+::entry:
+ ldx vertex,y
+ .if which = 3
+ lda flags,y
+ bmi high
+ .endif
+ .if which <> 2
+ lda tagFrame
+ cmp vertexCached,x
+ bne projectLo
+ lda vertexDir,x
+ .if which = 3
+ jmp angle
+ .endif
+ .endif
+ .if which >= 2
+high:
+ lda tagFrame
+ cmp vertexCached+256,x
+ bne projectHi
+ lda vertexDir+256,x
+ .endif
+angle:
+ ; Cache hits and both projectors return carry set.
  sbc leftAngle
- bpl @forward
+ bpl forward
  cmp #128
+ bne next
  ; A nearly collinear diagonal can round to 129 angular units
- ; in the containing polygon. Only there may the successor span
- ; exceed a half-turn. Never grant that tolerance to an entry edge.
- bne nextBoundary
- ldy cellVisits
- dey
- beq @limit
- bne nextBoundary
-@forward:
+ ; in the containing polygon only. Entry edges use the strict bound.
+ ldx cellVisits
+ dex
+ bne next
+ beq limit
+ .if which <> 2
+projectLo:
+ sty edge
+ .if which < 2
+ projectVertex 0
+ .else
+ jsr projectLowPage
+ .endif
+ ldy edge
+ jmp angle
+ .endif
+ .if which >= 2
+projectHi:
+ sty edge
+ .if which = 2
+ projectVertex 256
+ .else
+ jsr projectHighPage
+ .endif
+ ldy edge
+ jmp angle
+ .endif
+forward:
  ldx fanActive
  beq :+
  sec
  adc sliceL
- jmp @clip
+ jmp clip
 : cmp #54
- bcs @limit
+ bcs limit
  ldx sliceL
  sec
  adc bearings,x
- tay
- lda angleColumn,y
-@clip:
+ tax
+ lda angleColumn,x
+clip:
  cmp sliceR
- bcc @set
-@limit:
+ bcc found
+limit:
  lda sliceR
-@set:
+found:
  sta limitX
- ldy #4
- lda (edge),y
+ sty edge
+ lda destination,y
  sta nextSector
+ bpl portal
  cmp #255
- beq @solid
- cmp #128
- bcs @open
+ beq solid
+ bne open
+portal:
  cmp #35
  bne :+
  jsr keepJoin
- bcs @step
+ bcc @unjoined
+ jmp step
+@unjoined:
  lda nextSector
 : tax
  lda floorZ,x
  cmp ceilZ,x
- bcs @solid
- jsr emitSpan
-@open:
- ; If this edge spans the remainder of the piece, enter its child
- ; directly. It would otherwise be pushed and popped immediately.
+ bcs solid
+ jsr emit
+open:
+ ; Enter the child directly if no sibling remains.
  lda limitX
  cmp sliceR
- bne @split
+ bne split
  lda nextSector
  and #127
  sta sid
- ldy #2
- lda (edge),y
- tax
- iny
- lda (edge),y
+ ldy edge
+ lda child,y
+ sta edge
+ lda flags,y
+ and #24
+ ora #$80
  sta edge+1
- stx edge
  jmp startPiece
-@split:
- ; A portal passes only the horizontal interval covered by its edge.
- ; Sibling intervals are disjoint. At most 32 can be waiting.
+split:
  ldx tasks
  cpx #32
  bcc :+
  jmp traversalStop
-:
- ldy #2
- lda (edge),y
+: ldy edge
+ lda child,y
  sta stackEdge,x
- iny
- lda (edge),y
+ lda flags,y
+ and #24
+ ora #$80
  sta stackPage,x
  lda sliceL
  sta stackStart,x
@@ -397,44 +495,47 @@ visitEdge:
  and #127
  sta stackSector,x
  inc tasks
- jmp @step
-@solid:
+ jmp step
+solid:
  lda joinEdge+1
  cmp #1
- bne @ordinary
-@divide:
+ bne ordinary
+divide:
  jsr findJoinCut
- jsr emitSpan
+ ldy edge
+ jsr emit
  lda limitX
  cmp joinStop
- beq @step
+ beq step
  sta sliceL
  lda joinStop
  sta limitX
- jmp @divide
-@ordinary:
- jsr emitSpan
-@step:
+ jmp divide
+ordinary:
+ jsr emit
+step:
  lda limitX
  sta sliceL
  cmp sliceR
- bcs :++
+ bcs done
+ ldy edge
  lda fanActive
  beq :+
  lda fanStart
  sec
  adc sliceL
  sta leftAngle
- jmp nextBoundary
+ jmp next
 : ldx sliceL
  lda bearings,x
  sec
  adc yaw
  sta leftAngle
- jmp nextBoundary
-: jmp takePiece
+ jmp next
+done:
+ jmp takePiece
 
-emitSpan:
+emit:
  ldx spanCount
  cpx #255
  bne :+
@@ -449,56 +550,56 @@ emitSpan:
  sta fromSector,x
  lda nextSector
  sta toSector,x
- ldy #5
- lda (edge),y
+ lda direction,y
  sta normal,x
- iny
- lda (edge),y
+ lda material,y
  sta skin,x
  inc spanCount
- ; Axis-aligned edges use the signed distance lookup while the
- ; traversal tables are mapped. Only sloped edges need a second
- ; pass after the switchable edge bank has been released.
- ldy #1
- lda (edge),y
- and #127
+ ; Keep bits 5, 2, 1 and 0 for the high byte of the signed
+ ; displacement, or the 8 KiB bank containing a diagonal's terms.
+ lda flags,y
+ and #$27
  cmp #32
- bcs @sloped
+ bcs sloped
  sta decoded
- ldy #8
- lda normal,x
+ lda flags,y
  and #64
- bne @y
+ bne alongY
  sec
  lda qx
- sbc (edge),y
+ sbc lineOffset,y
  tay
- lda qx+1
- jmp @high
-@y:
+ lda depthXHi
+ jmp depth
+alongY:
  sec
  lda qy
- sbc (edge),y
+ sbc lineOffset,y
  tay
- lda qy+1
-@high:
+ lda depthYHi
+depth:
  sbc decoded
- clc
- adc #>(axisDepth+$300)
  sta ptr+1
  lda (ptr),y
  sta termXL,x
  rts
-@sloped:
+sloped:
  sta termXH,x
- ldy #8
- lda (edge),y
+ lda lineOffset,y
  sta termXL,x
  txa
  ldy slopedCount
  sta slopedIndex,y
  inc slopedCount
  rts
+.endscope
+.endmacro
+
+walkGroup visit0,$8000,0
+walkGroup visit1,$8800,1
+walkGroup visit2,$9000,2
+walkGroup visit3,$9800,3
+
 
 ; The original lines are either axis-aligned, or have two precomputed
 ; signed dot-product terms. Their sum uses sixteenth units of distance.
@@ -558,7 +659,11 @@ findDepth:
  lda slopedCount
  bne :+
  rts
-: axisBlocks qx,0
+: ; Distance is immutable. Read the log table from its native bank
+ ; during the diagonal pass and return R7 to the actor tables.
+ lda #5
+ jsr switchA
+ axisBlocks qx,0
  axisBlocks qy,1
  lda #0
  sta dPtr
@@ -658,7 +763,7 @@ findDepth:
  lsr a
  .endrepeat
  clc
- adc #>distLog
+ adc #>distanceTable
  sta ptr+1
  tya
  .repeat 4
@@ -679,7 +784,8 @@ findDepth:
  lda slopedCount
  beq :+
  jmp @loop
-: rts
+: lda #1
+ jmp switchA
 
 
 ; The armor gallery is connected to the staircase by a single threshold.
@@ -767,7 +873,64 @@ resumeJoin:
  sta sid
  jmp setStart
 @end:
- jmp findDepth
+ jsr findDepth
+ ; All diagonal terms are ready. Reuse the now-dead index list for
+ ; links past nested intervals of the stationary turn fan. Each link
+ ; covers only a contiguous run of descendants of this angular range.
+ ; An empty screen interval or a fully sealed opening hides the run.
+ lda fanActive
+ beq @done
+ ldx spanCount
+ beq @done
+ txa
+ dex
+@link:
+ sta afterRange,x
+ lda #0
+ sta surfaceBank,x
+ cpx #0
+ beq @done
+ dex
+ lda xLeft+1,x
+ cmp xLeft,x
+ bcc @single
+ bne @inside
+ lda xRight,x
+ cmp xRight+1,x
+ bcc @single
+ bne @linked
+ ; Identical consecutive intervals can inherit their endpoints.
+ ; A skip past the first always covers the second. Do not chain
+ ; across solid walls or dynamic materials which can reverse X.
+ lda skin,x
+ cmp #16
+ bcc @linked
+ cmp #64
+ bcc :+
+ cmp #80
+ bcc @linked
+: ldy #128
+ lda normal,x
+ cmp normal+1,x
+ bne :+
+ ldy #255
+: tya
+ sta xLeft+1,x
+ jmp @linked
+@inside:
+ lda xRight,x
+ cmp xRight+1,x
+ bcc @single
+@linked:
+ lda afterRange+1,x
+ bne @link
+@single:
+ txa
+ clc
+ adc #1
+ bne @link
+@done:
+ rts
 
 ; Return with limitX set to the next cut, if any. The caller emits
 ; the left piece, then repeats with its right edge as the new origin.

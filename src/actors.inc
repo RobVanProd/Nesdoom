@@ -27,11 +27,14 @@ hideSprites:
 
 .ifdef SECTORS
 ; The PPU clips the left eight pixels. Thirteen 8x16 sprites mask the
-; right edge through the end of the HUD. Omit two transparent cells
-; on the gun's bottom row so the use cue fits on every scanline.
+; right edge through the end of the HUD. Leave room for the use cue
+; and sprite zero. The gloved hand uses four cells on the bottom row,
+; the narrower sidearm uses three.
 trim:
  lda #255
+ .ifndef HANGAR_LIGHTS
  sta oam+72
+ .endif
  sta oam+88
  .repeat 13,I
  lda #7+16*I
@@ -58,7 +61,9 @@ staticOam:
  .endif
  .byte 99,SIGHT,3,124
  .repeat 15,I
- .if .defined(SECTORS)
+ .ifdef HANGAR_LIGHTS
+ .byte 159+16*(I/5),PISTOL+I*2,2*(I < 10),108+8*(I .mod 5)
+ .elseif .defined(SECTORS)
  .byte 159+16*(I/5),PISTOL+I*2,2,108+8*(I .mod 5)
  .else
  .byte 143+16*(I/5),PISTOL+I*2,2,108+8*(I .mod 5)
@@ -362,7 +367,9 @@ mobnext:
  lda cool
  cmp #9
  bcc @idle
- .ifdef SECTORS
+ .ifdef HANGAR_LIGHTS
+ ldx #159
+ .elseif .defined(SECTORS)
  ldx #167
  .else
  ldx #135
@@ -461,6 +468,66 @@ expression:
 ; Consecutive pairs of CHR tiles form a rectangular 8x16 metasprite.
 meta:
  ldx oamidx
+.ifdef SECTORS
+ ; Every projected row is two, three or four hardware sprites wide.
+ ; The clipped height can be smaller than the source artwork. Keep
+ ; the DMA cursor in X and advance it by the width of one row.
+ .ifdef HANGAR_LIGHTS
+ ldy mflags
+ .endif
+ lda mwidth
+ cmp #3
+ beq row3
+ bcc row2
+ jmp row4
+ .repeat 3,K
+ .ident(.sprintf("row%d",2+K)):
+ .scope
+ W = 2+K
+loop:
+ lda my
+ .repeat W,I
+ sta oam+4*I,x
+ .endrepeat
+ clc
+ adc #16
+ sta my
+ .ifndef HANGAR_LIGHTS
+ lda mflags
+ .endif
+ .repeat W,I
+ .ifdef HANGAR_LIGHTS
+ lda costumes,y
+ iny
+ .endif
+ sta oam+4*I+2,x
+ .endrepeat
+ ; Center X is clamped to [16,240], so even the last
+ ; 8-pixel cell lies in [0,255]. Y ends before the gun.
+ lda mx
+ .repeat W,I
+ .if I
+ adc #8
+ .endif
+ sta oam+4*I+3,x
+ .endrepeat
+ lda basetile
+ .repeat W,I
+ sta oam+4*I+1,x
+ adc #2
+ .endrepeat
+ sta basetile
+ txa
+ clc
+ adc #(4*W)
+ tax
+ dec mheight
+ bne loop
+ stx oamidx
+ rts
+ .endscope
+ .endrepeat
+.else
 @row:
  ldy #0
  lda mx
@@ -494,6 +561,7 @@ meta:
  bne @row
  stx oamidx
  rts
+.endif
 
 .ifdef SECTORS
 statusLeft:

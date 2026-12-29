@@ -14,8 +14,7 @@ openPortal:
  inx
  cpx endCol
  bne @column
- inc pIndex
- jmp nextStrip
+ jmp (advanceStrip)
 
 ; Fast path for an open portal with a lower floor and an unchanged
 ; ceiling. Test projected actors at the same aperture as the general
@@ -49,8 +48,7 @@ drawDescent:
  inx
  cpx endCol
  bne @column
- inc pIndex
- jmp nextStrip
+ jmp (advanceStrip)
 
 ; The first four-pixel band becomes a bright edge if at least two
 ; bands are visible. For an aligned edge, write both halves together.
@@ -136,11 +134,6 @@ floorEdge:
 smallSteps:
  ldx col
 @column:
- lda bottomClip,x
- cmp topClip,x
- bne :+
- jmp @next
-: sta cutFloor
  projectedDepth
  cmp actDepth,x
  bcc :+
@@ -148,89 +141,158 @@ smallSteps:
  jsr testOpening
 : tay
  firstRowAt stepY2,@near
- cmp cutFloor
- bcc :+
- jmp @next
-: cmp topClip,x
- bcs :+
+ cmp bottomClip,x
+ bcs @next
+ cmp topClip,x
+ bcs @visible
 @near:
  lda topClip,x
-: sta bottomClip,x
+ cmp bottomClip,x
+ beq @next
+@visible:
+ sta clipMin
  pointColumn
  lda (stepY0),y
  sec
  sbc horizon
- bcc @all
- cmp cutFloor
- bcs @lip
- cmp topClip,x
- bcc @all
- sta clipMin
- ldy cutFloor
- sty clipMax
- sta cutFloor
- noteFloor
- lda floorInk
- jsr fillBand
-@lip:
- ; A step projects at or above its landing, even after clipping.
- ; Keep the endpoints in bottomClip and cutFloor on this hot path.
- lda cutFloor
- sec
- sbc bottomClip,x
- beq @next
- cmp #2
- bcc @one
- lda bottomClip,x
+ bcc @ground
+ cmp bottomClip,x
+ bcc @ground
+ ldy bottomClip,x
+ lda clipMin
+ sta bottomClip,x
+ cpy #50
+ bne @partial
+ ; A riser that reaches the bottom edge has no partial last row.
+ ; It runs from the half-tile lip to the end of this column.
  lsr a
  tay
  bcs @odd
  lda #$24
  sta (columnPtr),y
- jmp @more
+ jmp @whole
 @odd:
  lda (columnPtr),y
  and #$70
  ora #2
  sta (columnPtr),y
-@more:
+@whole:
  iny
- lda cutFloor
- sta clipMax
+ lda fillToBottom,y
+ sta jumpTo
  lda #RISER
- sta decoded
- jsr fillBandWhole
- jmp @next
-@one:
- lda bottomClip,x
- lsr a
- tay
- lda (columnPtr),y
- bcs @oneLower
- and #7
- ora #$20
- sta (columnPtr),y
- jmp @next
-@oneLower:
- and #$70
- ora #2
- sta (columnPtr),y
- jmp @next
-@all:
- lda topClip,x
- noteFloor
- sta clipMin
- lda cutFloor
- sta clipMax
- lda floorInk
- jsr fillBand
+ clc
+ jsr enterFill
 @next:
  inx
  cpx endCol
- beq :+
- jmp @column
-: inc pIndex
- jmp nextStrip
+ bne @column
+ jmp (advanceStrip)
+@partial:
+ sty clipMax
+ lda #RISER
+ jsr stepFace
+ jmp @next
+@ground:
+ ; An unobstructed landing can share a fill with its front face.
+ ; The transition from a riser to the floor needs no read-modify-
+ ; write, since the renderer owns both halves of that row.
+ ldy bottomClip,x
+ sty clipMax
+ cmp #128
+ bcc :+
+ jmp @all
+:
+ cmp topClip,x
+ bcs :+
+ jmp @all
+:
+ noteFloor
+ sta cutFloor
+ lda clipMin
+ sta bottomClip,x
+ cpy #50
+ bne @split
+ lda cutFloor
+ sec
+ sbc clipMin
+ cmp #2
+ bcc @split
+ lda cutFloor
+ lsr a
+ sta nextClip
+ lda clipMin
+ lsr a
+ tay
+ bcs @mid
+ lda #$24
+ sta (columnPtr),y
+ jmp @rest
+@mid:
+ lda (columnPtr),y
+ and #$70
+ ora #2
+ sta (columnPtr),y
+@rest:
+ iny
+ cpy nextClip
+ bcs @transition
+ sty runStart
+ tya
+ sec
+ sbc nextClip
+ tay
+ lda fillToBottom+25-256,y
+ sta jumpTo
+ ldy runStart
+ lda #RISER
+ clc
+ jsr enterFill
+@transition:
+ lda cutFloor
+ lsr a
+ bcc @base
+ lda floorInk
+ and #7
+ ora #$40
+ sta (columnPtr),y
+ iny
+@base:
+ lda fillToBottom,y
+ sta jumpTo
+ lda floorInk
+ clc
+ jsr enterFill
+ jmp @next
+@split:
+ lda cutFloor
+ sta clipMin
+ lda floorInk
+ jsr fillBand
+ lda bottomClip,x
+ cmp cutFloor
+ bne :+
+ jmp @next
+: sta clipMin
+ lda cutFloor
+ sta clipMax
+ lda #RISER
+ jsr stepFace
+ jmp @next
+@all:
+ lda topClip,x
+ sta bottomClip,x
+ noteFloor
+ sta clipMin
+ lda floorInk
+ jsr fillBand
+ jmp @next
+enterFill:
+ jmp (jumpTo)
+
+fillToBottom: .repeat 26,I
+ .byte <(fillSolid+3*I)
+.endrepeat
 
 smallFace:
  lda #RISER
@@ -299,8 +361,7 @@ ceilingOnly:
  inx
  cpx endCol
  bne @column
- inc pIndex
- jmp nextStrip
+ jmp (advanceStrip)
 
 ; The two kinds of portal with a front ceiling pay for a column
 ; pointer only on a visible band. If the ceiling is already hidden,
@@ -313,6 +374,18 @@ ceilingWall:
  setPlane ceilZ,stepY3
 drawCeiling:
  ldx col
+ lda ceilingInk
+ beq slowCeiling
+ lda paintID
+ cmp #3
+ beq slowCeiling
+ lda endCol
+ sec
+ sbc col
+ cmp #4
+ bcc slowCeiling
+ jmp startLintel
+slowCeiling:
 @column:
  projectedDepth
  sta qval
@@ -367,8 +440,7 @@ drawCeiling:
  cpx endCol
  beq :+
  jmp @column
-: inc pIndex
- jmp nextStrip
+: jmp (advanceStrip)
 
 ; A drop behind a rising ceiling gets no texture. Preserve the depth
 ; in Y if possible, saving it only while drawing the upper band.
@@ -430,57 +502,123 @@ wideDrop:
  cpx endCol
  beq :+
  jmp @column
-: inc pIndex
- jmp nextStrip
+: jmp (advanceStrip)
 
-; The far floor rises and the far ceiling drops. This is the full
-; four-surface case of enterColumn without any material dispatch.
+; At a narrowing portal all four projections use the same depth.
+; Round and saturation preserve the order
+;    front ceiling <= back ceiling <= back floor <= front floor.
+; A hidden back ceiling therefore hides both upper fills. The
+; corresponding lower test removes both floor fills. Draw top to
+; bottom, retaining the first call on any clipped half-tile.
 doubleStep:
  ldx col
 @column:
- lda topClip,x
- sta cutTop
- lda bottomClip,x
- cmp cutTop
- bne :+
- jmp @next
-: sta cutFloor
- pointColumn
  projectedDepth
  sta qval
  cmp actDepth,x
  bcc :+
- jsr testActor
- lda qval
- clc
-: clipAbove stepY1,@floor,1
+ jsr testOpening
+: tay
+ firstRowAt stepY3,@lower
+ cmp topClip,x
+ bcc @lower
+ beq @lower
+ cmp bottomClip,x
+ bcc :+
+ lda bottomClip,x
+ cmp topClip,x
+ bne :+
+ jmp @next
+: sta cutTop
+ pointColumn
+ lda (stepY1),y
+ sec
+ sbc horizon
+ bcc @face
+ cmp topClip,x
+ bcc @face
+ beq @face
+ cmp cutTop
+ bcc :+
+ lda cutTop
+: sta clipMax
+ ldy topClip,x
+ sty clipMin
+ sta topClip,x
  lda ceilingInk
  beq @sky
  jsr fillBand
  noteRoof
- jmp @floor
+ jmp @after
 @sky:
  jsr skyStrip
-@floor:
- clipBelow stepY0,@close
+@after:
+ lda cutTop
+ cmp topClip,x
+ beq @more
+@face:
+ ldy topClip,x
+ sty clipMin
+ lda cutTop
+ sta clipMax
+ sta topClip,x
+ jsr relief
+@more:
+ ldy qval
+@lower:
+ lda (stepY2),y
+ sec
+ sbc horizon
+ bcc @clamp
+ cmp bottomClip,x
+ bcs @next
+ cmp topClip,x
+ bcs @draw
+@clamp:
+ lda topClip,x
+ cmp bottomClip,x
+ beq @next
+@draw:
+ sta cutFloor
+ pointColumn
+ lda (stepY0),y
+ sec
+ sbc horizon
+ bcc @all
+ cmp bottomClip,x
+ bcs @step
+ cmp cutFloor
+ bcc @all
+ sta clipMin
+ ldy bottomClip,x
+ sty clipMax
+ sta bottomClip,x
  noteFloor
  lda floorInk
  jsr fillBand
-@close:
- clipAbove stepY3,@lower
- jsr relief
-@lower:
- clipBelow stepY2,@pass
- jsr drawStepFace
-@pass:
- lda cutTop
- sta topClip,x
+ lda cutFloor
+ cmp bottomClip,x
+ beq @next
+@step:
+ ldy bottomClip,x
+ sty clipMax
  lda cutFloor
  sta bottomClip,x
+ sta clipMin
+ jsr drawStepFace
 @next:
  inx
  cpx endCol
  beq :+
  jmp @column
-: inc pIndex
- jmp nextStrip
+: jmp (advanceStrip)
+@all:
+ lda cutFloor
+ ldy bottomClip,x
+ sty clipMax
+ sta bottomClip,x
+ noteFloor
+ sta clipMin
+ lda floorInk
+ jsr fillBand
+ jmp @next

@@ -378,7 +378,7 @@ def sky(bg, data, texture):
     bg.extend([bytes(16)] * (206 - len(bg)))
 
 
-def title(bank, data, glyph, patch, sectors=False):
+def title(bank, data, glyph, patch, sectors=False, lights=False):
     # No sprite tiles are needed while the title is on screen.
     abc = " -/1ABCDEFGHILMNOPRSTUV"
     for i, c in enumerate(abc):
@@ -427,7 +427,10 @@ def title(bank, data, glyph, patch, sectors=False):
     ]:
         run(0x2000 + 32 * r + (32 - len(s)) // 2, [abc.index(c) for c in s])
     if sectors:
-        for row, msg in [(15, "SECTOR RENDERER"), (27, "SELECT / D-PAD  TILT")]:
+        labels = [(15, "SECTOR RENDERER"), (27, "SELECT / D-PAD  TILT")]
+        if lights:
+            labels += [(19, "SELECT / B  LIGHTS")]
+        for row, msg in labels:
             run(0x2000 + 32 * row + (32 - len(msg)) // 2, [abc.index(c) for c in msg])
     run(0x23C0 + 8, [0xA5] * 8 + [0] * 8 + [0x55] * 8 + [0xFF] * 8 + [0x55] * 16)
     data["titleRuns"] = runs + [0]

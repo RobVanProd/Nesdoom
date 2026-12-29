@@ -18,11 +18,24 @@ planeLoPtr = negX
 ceilingInk = phaseV
 ; All E1M1 surfaces are within 64 height steps of the eye. Saturate
 ; the difference to the nearest representable projection at each end.
-.macro setPlane base, pointer
+.macro setPlane base, pointer, cached
+ .ifblank cached
+ ; Cold spans and actor centers look up just the heights used.
  ldy base,x
  lda (planeHiPtr),y
  sta pointer+1
  lda (planeLoPtr),y
+ .elseif base = floorZ
+ lda floorPages,x
+ sta pointer+1
+ lda floorRows,x
+ .elseif base = ceilZ
+ lda ceilingPages,x
+ sta pointer+1
+ lda ceilingRows,x
+ .else
+ .error "bad plane"
+ .endif
  sta pointer
 .endmacro
 
@@ -82,9 +95,11 @@ ceilingInk = phaseV
  sta cutFloor
 .endmacro
 
-; The traversal's list of sloped edges is dead after findDepth.
-; Cache the four axis phases there, indexed by the absolute normal.
-axisU = slopedIndex
+; The four cardinal normals index two gaps at the ends of the
+; attribute buffers and two bytes beyond the object bins.
+axisU = tintGrid+$3c
+.assert axisU+128 >= objectBin+ACTOR_COUNT .and axisU+192 < columns, error, "axis phases"
+afterRange = slopedIndex
 .macro tangentPhase origin, positive, negative
  lda origin
  sec
@@ -128,6 +143,7 @@ capJump = htptr
 rimJump = vx8
 runStart = yphase
 lastTextureStrip = lightStep
+textureColumn = dist
 
 ; Conservative upper bound on the number of rows exposed to lamps.
 ; A whole ceiling tile can also arise from two adjacent half tiles
@@ -162,9 +178,176 @@ floorReach = colors+4
 :
 .endmacro
 
+; The 128-entry projection rows depend on relative elevation only.
+; Reset all sector pointers after an eye change. With a stationary
+; eye only the four doors and two moving floors can invalidate rows.
+.macro trackPlane heights, pages, rows
+ ldy heights,x
+ lda (planeHiPtr),y
+ sta pages,x
+ lda (planeLoPtr),y
+ sta rows,x
+.endmacro
+preparePlanes:
+ ldx #NS-1
+: trackPlane floorZ,floorPages,floorRows
+ trackPlane ceilZ,ceilingPages,ceilingRows
+ dex
+ bpl :-
+ lda #0
+ sta dirtyPlanes
+ jmp clearSurfaces
+
+refreshMovers:
+ .repeat 4,I
+ ldx doorIds+I
+ trackPlane ceilZ,ceilingPages,ceilingRows
+ .endrepeat
+ ldx #59
+ trackPlane floorZ,floorPages,floorRows
+ ldx #70
+ trackPlane floorZ,floorPages,floorRows
+ lda #0
+ sta dirtyPlanes
+clearSurfaces:
+ ldx spanCount
+ beq @done
+: dex
+ sta surfaceBank,x
+ cpx #0
+ bne :-
+@done:
+ rts
+
+; A turn fan can visit hundreds of planes at the same eye height.
+; Instantiate the same dispatcher with both addressing modes. Walking
+; and cold views load a few row pointers without constructing a table.
+.macro prepareStrip cached
+ lda normal,y
+ sec
+ sbc yaw
+ sta angleKey
+ tax
+ lda scalePage,x
+ sta scalePtr+1
+ lda scaleByte,x
+ sta scalePtr
+ .ifnblank cached
+parallelStrip:
+ .endif
+ lda termXL,y
+ sta distance
+ ; Descents and ceiling-only openings need just one pointer.
+ ; Their class bytes all have bit 7 set. Storing one in sid keeps
+ ; a partial update from matching a real sector in the two-plane cache.
+ ldx fromSector,y
+ lda skin,y
+ cmp #192
+ bcc @both
+ cpx sid
+ beq @single
+ cmp #224
+ bcs @roof
+ cmp #208
+ bcs @rise
+ ; Static drops have a dry front edge in Hangar.
+ sta sid
+ lda sectorDeck,x
+ sta floorInk
+ setPlane floorZ,stepY0,cached
+ jmp drawDescent
+@roof:
+ sta sid
+ lda sectorRoof,x
+ sta ceilingInk
+ setPlane ceilZ,stepY1,cached
+ .ifblank cached
+ ldy pIndex
+ .endif
+ lda skin,y
+@single:
+ cmp #224
+ bcc @floorReady
+ cmp #240
+ bcs :+
+ jmp ceilingOnly
+: ldx toSector,y
+ jmp ceilingWall
+@floorReady:
+ cmp #208
+ bcs @small
+ jmp drawDescent
+@rise:
+ sta sid
+ lda sectorDeck,x
+ bne :+
+ lda movingAcid
+: sta floorInk
+ setPlane floorZ,stepY0,cached
+ .ifblank cached
+ ldy pIndex
+ .endif
+@small:
+ ldx toSector,y
+ setPlane floorZ,stepY2,cached
+ jmp smallSteps
+@both:
+ ; Adjacent spans often share the front sector. Its surface colors
+ ; and projected heights remain valid until the front side changes.
+ cpx sid
+ beq :++
+ stx sid
+ lda sectorDeck,x
+ bne :+
+ lda movingAcid
+: sta floorInk
+ lda sectorRoof,x
+ sta ceilingInk
+ setPlane floorZ,stepY0,cached
+ setPlane ceilZ,stepY1,cached
+ .ifblank cached
+ ldy pIndex
+ .endif
+ lda skin,y
+: cmp #16
+ bcs :+
+ sta paintID
+ lda toSector,y
+ sta nextSector
+ jmp markSolid
+: cmp #32
+ bcs :+
+ jmp wideDrop
+: ldx toSector,y
+ stx nextSector
+ cmp #64
+ bcc :+
+ jmp irregularStrip
+:
+ ; Both front surfaces and both faces of the narrowing portal are
+ ; present. Keep the same front-to-back priority without retesting
+ ; those material flags in every column.
+ cmp #48
+ and #15
+ sta paintID
+ lda #1
+ bcc :+
+ lda #4
+: sta backDelta
+ setPlane ceilZ,stepY3,cached
+ setPlane floorZ,stepY2,cached
+ jmp doubleStep
+.endmacro
+
+advanceStrip = sxsign
 rasterize:
  lda fanActive
- beq :+
+ bne @turning
+ lda #<narrowStrip
+ sta advanceStrip
+ lda #>narrowStrip
+ bne @mode
+@turning:
  lda fanYaw
  sec
  sbc yaw
@@ -173,7 +356,12 @@ rasterize:
  sta fanPtr
  lda #>fanMap
  sta fanPtr+1
-: lda #>copyWall
+ lda #<turnStrip
+ sta advanceStrip
+ lda #>turnStrip
+@mode:
+ sta advanceStrip+1
+ lda #>copyWall
  sta jumpTo+1
  lda #>rimWall
  sta rimJump+1
@@ -212,11 +400,24 @@ rasterize:
  jsr switchA
  lda #2
  jsr switch8
+ lda fanActive
+ beq @ready
+ lda eyeZ
+ cmp lastElevation
+ bne @reset
+ lda dirtyPlanes
+ beq @ready
+ jsr refreshMovers
+ jmp @ready
+@reset:
+ sta lastElevation
+ jsr preparePlanes
+@ready:
  lda #255
  sta sid
  sta lastTextureStrip
- lda #0
  sta pIndex
+ lda #0
  sta useLine
  sta ceilingReach
  lda clock
@@ -258,42 +459,69 @@ rasterize:
  .repeat 32,I
  sta bottomClip+I
  .endrepeat
-nextStrip:
+ ; The heading is fixed for a whole picture. Choose a successor
+ ; once. Keep the interval index live while discarding empty bins.
+ jmp (advanceStrip)
+narrowStrip:
  ldy pIndex
+ iny
  cpy spanCount
- bcc setupStrip
- jmp attributes
-setupStrip:
- lda fanActive
- bne @wide
- lda xLeft,y
- sta col
+ bcs finishedStrips
+ sty pIndex
+ ldx xLeft,y
+ stx col
  lda xRight,y
  sta endCol
- jmp @normal
-@wide:
+@prefix:
+ lda topClip,x
+ cmp bottomClip,x
+ beq :+
+ jmp coldStrip
+: inx
+ cpx endCol
+ bcs narrowStrip
+ stx col
+ jmp @prefix
+finishedStrips:
+ jmp attributes
+skipRange:
+ lda afterRange,x
+ tax
+ cpx spanCount
+ bcs finishedStrips
+ bcc projectRange
+repeatRange:
+ stx pIndex
+ ldx col
+ iny
+ bne checkStrip
+ ; Marker $ff also promises an unchanged normal. The depth base
+ ; can change but scalePtr and angleKey are still valid.
+ lda topClip,x
+ cmp bottomClip,x
+ beq checkStrip
+ ldy pIndex
+ jmp parallelStrip
+turnStrip:
  ldx pIndex
-@check:
+ inx
+ cpx spanCount
+ bcs finishedStrips
+projectRange:
  ldy xLeft,x
+ bmi repeatRange
  lda (fanPtr),y
  sta col
  ldy xRight,x
  lda (fanPtr),y
  cmp col
- bne :+
- inx
- cpx spanCount
- bcc @check
- jmp attributes
-: sta endCol
+ beq skipRange
+ sta endCol
  stx pIndex
- txa
- tay
-@normal:
- ; A near portal may already have hidden the full strip. Discard
- ; that prefix before loading sector tables. No further actor test
- ; is needed behind a closed opening.
  ldx col
+checkStrip:
+ ; Do not propagate a hidden-prefix test past a partially visible
+ ; range. Only a completely closed interval can use its skip link.
 @prefix:
  lda topClip,x
  cmp bottomClip,x
@@ -301,116 +529,17 @@ setupStrip:
  inx
  cpx endCol
  bcc :+
- inc pIndex
- jmp nextStrip
+ ldx pIndex
+ jmp skipRange
 : stx col
  jmp @prefix
 @visible:
- lda termXL,y
- sta distance
- lda normal,y
- sec
- sbc yaw
- sta angleKey
- tax
- lda scalePage,x
- sta scalePtr+1
- lda scaleByte,x
- sta scalePtr
- ; Descents and ceiling-only openings need just one pointer.
- ; Their class bytes all have bit 7 set. Storing one in sid keeps
- ; a partial update from matching a real sector in the two-plane cache.
- ldx fromSector,y
- lda skin,y
- cmp #192
- bcc @both
- cpx sid
- beq @single
- cmp #224
- bcs @roof
- cmp #208
- bcs @rise
- ; Static drops have a dry front edge in Hangar. No texture setup
- ; follows, so keep Y as the height index through this handoff.
- sta sid
- lda sectorDeck,x
- sta floorInk
- setPlane floorZ,stepY0
- jmp drawDescent
-@roof:
- sta sid
- lda sectorRoof,x
- sta ceilingInk
- setPlane ceilZ,stepY1
  ldy pIndex
- lda skin,y
-@single:
- cmp #224
- bcc @floorReady
- cmp #240
- bcs :+
- jmp ceilingOnly
-: ldx toSector,y
- jmp ceilingWall
-@floorReady:
- cmp #208
- bcs @small
- jmp drawDescent
-@rise:
- sta sid
- lda sectorDeck,x
- bne :+
- lda movingAcid
-: sta floorInk
- setPlane floorZ,stepY0
- ldy pIndex
-@small:
- ldx toSector,y
- setPlane floorZ,stepY2
- jmp smallSteps
-@both:
- ; Adjacent spans often share the front sector. Its surface colors
- ; and projected heights remain valid until the front side changes.
- cpx sid
- beq :++
- stx sid
- lda sectorDeck,x
- bne :+
- lda movingAcid
-: sta floorInk
- lda sectorRoof,x
- sta ceilingInk
- setPlane floorZ,stepY0
- setPlane ceilZ,stepY1
- ldy pIndex
- lda skin,y
-: cmp #16
- bcs :+
- sta paintID
- lda toSector,y
- sta nextSector
- jmp markSolid
-: cmp #32
- bcs :+
- jmp wideDrop
-: ldx toSector,y
- stx nextSector
- cmp #64
- bcs @irregular
- ; Both front surfaces and both faces of the narrowing portal are
- ; present. Keep the same front-to-back priority without retesting
- ; those material flags in every column.
- cmp #48
- and #15
- sta paintID
- lda #1
- bcc :+
- lda #4
-: sta backDelta
- setPlane ceilZ,stepY3
- setPlane floorZ,stepY2
- jmp doubleStep
-@irregular:
+setupStrip:
+ prepareStrip fast
+coldStrip:
+ prepareStrip
+irregularStrip:
  cmp #80
  sta surface
  and #15
@@ -601,8 +730,7 @@ skipColumn:
  cpx endCol
  beq :+
  jmp enterColumn
-: inc pIndex
- jmp nextStrip
+: jmp (advanceStrip)
 
 drawStepFace:
  ; The first half tile is a lip. For a short face write the lip
@@ -616,6 +744,18 @@ drawStepFace:
  sbc clipMin
  cmp #6
  bcc strip_tread
+ lda paintID
+ cmp #3
+ beq @door
+ ldy pIndex
+ cpy lastTextureStrip
+ beq :+
+ sty lastTextureStrip
+ stx textureColumn
+ jsr prepareTexture
+ ldx textureColumn
+: jmp texturedStep
+@door:
  jsr singleLip
  inc clipMin
  jmp texturedRelief
@@ -624,6 +764,20 @@ strip_tread:
  jmp stepFace
 strip_small:
  jmp smallFace
+
+.macro paintBottomRim
+ ldy previousBottom
+ sta previousBottom
+ cpy previousBottom
+ rol a
+ ora backwards
+ tax
+ ldy rimRow,x
+ lda bottomRim,x
+ sta (columnPtr),y
+ sty nextClip
+ ldx col
+.endmacro
 
 ; A solid closes this column. Clip both faces against the old opening,
 ; then choose a plain wall or one with silhouette tiles.
@@ -646,9 +800,27 @@ enterSolid:
  sbc horizon
  bcc @closed
  cmp bottomClip,x
- bcc :+
+ bcc @partial
+ ; The portal in front of us already reaches this wall. The carry
+ ; from the clip survives the load and stores through the height
+ ; subtraction. No floor write or tile-rounding test is necessary.
  lda bottomClip,x
-: sta cutFloor
+ sta cutFloor
+ sbc cutTop
+ bcc @closed
+ cmp #5
+ bcc solidBand
+ bit capMode
+ bmi solidBand
+ stx col
+ lda cutFloor
+ cmp #50
+ bcc :+
+ jmp noBottomRim
+: paintBottomRim
+ jmp capHead
+@partial:
+ sta cutFloor
  sec
  sbc cutTop
  bcc @closed
@@ -717,8 +889,7 @@ skipSolid:
  beq @done
  jmp enterSolid
 @done:
- inc pIndex
- jmp nextStrip
+ jmp (advanceStrip)
 checkCenter:
  lda qval
  cmp #56
@@ -752,29 +923,18 @@ testOpening:
  clc
  rts
 
+noBottomRim:
+ sta previousBottom
+ lda #25
+ sta nextClip
+ jmp capHead
+
 ; Rim tiles occupy whole rows, even at a half-tile wall boundary.
 ; Write them once and exclude those rows from both adjacent spans.
 rimmedWall:
  stx col
  lda cutFloor
- cmp #50
- bcc @bottom
- sta previousBottom
- lda #25
- sta nextClip
- jmp capHead
-@bottom:
- ldy previousBottom
- sta previousBottom
- cpy previousBottom
- rol a
- ora backwards
- tax
- ldy rimRow,x
- lda bottomRim,x
- sta (columnPtr),y
- sty nextClip
- ldx col
+ paintBottomRim
  iny
  lda bottomClip,x
  cmp #50
@@ -824,6 +984,41 @@ relief:
  sbc clipMin
  cmp #5
  bcs texturedRelief
+ cmp #3
+ bcs @plain
+ cmp #2
+ bcc @one
+ lda clipMin
+ lsr a
+ tay
+ bcs @split
+ lda #TREAD
+ sta (columnPtr),y
+ rts
+@split:
+ lda (columnPtr),y
+ and #$70
+ ora #4
+ sta (columnPtr),y
+ iny
+ jmp @upper
+@one:
+ lda clipMin
+ lsr a
+ tay
+ bcc @upper
+ lda (columnPtr),y
+ and #$70
+ ora #4
+ sta (columnPtr),y
+ rts
+@upper:
+ lda (columnPtr),y
+ and #7
+ ora #$40
+ sta (columnPtr),y
+ rts
+@plain:
  lda #TREAD
  jmp fillBand
 texturedRelief:
@@ -833,9 +1028,9 @@ texturedRelief:
  cpy lastTextureStrip
  beq :+
  sty lastTextureStrip
- stx col
+ stx textureColumn
  jsr prepareTexture
- ldx col
+ ldx textureColumn
 : jmp textured
 
 
@@ -857,8 +1052,11 @@ capHead:
  lsr a
  tay
  lda topClip,x
+ beq :+
+ cmp cutTop
  bne @clipped
- lda ceilingInk
+ jmp capWall
+: lda ceilingInk
  beq @clipped
  lda capFillTo,y
  sta capJump
@@ -1062,5 +1260,6 @@ fillBandWhole:
  jmp (jumpTo)
 
 .include "texture.inc"
+.include "lintel.inc"
 
 .include "planes.inc"

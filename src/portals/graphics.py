@@ -6,9 +6,10 @@ from font import glyph
 
 
 def graphics(out, b, g):
+    from portals import worklights
     from portals.surfaces import Atlas, install
 
-    atlas = Atlas()
+    atlas = Atlas(lights=b.lights)
     bg, slots = atlas.bg, atlas.slots
     ui = [bytes(16)]
     data = {}
@@ -16,7 +17,7 @@ def graphics(out, b, g):
     # R1 holds world tiles during play, then the dashboard below
     # it. Its 2 KiB alternate bank shares the unused tail of the title.
     title = [bytes(16)] * 256
-    art.title(title, data, glyph, g.wad.patch, sectors=True)
+    art.title(title, data, glyph, g.wad.patch, sectors=True, lights=b.lights)
     assert not any(map(any, title[144:]))
     mapping = {0: 0}
     # The end messages show up in the regular playfield.
@@ -28,6 +29,8 @@ def graphics(out, b, g):
         assert mapping[i] < 128
         bg[mapping[i]] = ui[i]
     install(atlas, g, b)
+    if b.lights:
+        worklights.panel_inks(bg, g.panels)
     free = set(range(144, 256))
 
     def hud_pattern(pattern, split=False):
@@ -51,20 +54,25 @@ def graphics(out, b, g):
     def number(c):
         t = art.raster(8, 8)
         art.text(t, glyph, str(c), 3, 1, 3)
+        if b.lights:
+            worklights.digits(t)
         return hud_pattern(art.planar(t), True)
 
     numbers = [number(i) for i in range(10)]
     data["tens"] = [numbers[i // 10] for i in range(100)]
     data["ones"] = [numbers[i % 10] for i in range(100)]
     t = art.raster(256, 8)
-    for x, label in ((18, "HP"), (82, "AM"), (146, "AR")):
-        art.text(t, glyph, label, x, 1, 3)
-        art.text(t, glyph, ":", x + 9, 1, 3)
-    art.text(t, glyph, "K", 195, 1, 3)
-    # Two dynamic digits are followed by the fixed total from THINGS.
-    art.text(t, glyph, str(b.constants["ENCOUNT"]), 226, 1, 3)
-    for y in range(7):
-        t.putpixel((219 - y // 2, y + 1), 2)
+    if b.lights:
+        worklights.panel(t, b.constants["ENCOUNT"])
+    else:
+        for x, label in ((18, "HP"), (82, "AM"), (146, "AR")):
+            art.text(t, glyph, label, x, 1, 3)
+            art.text(t, glyph, ":", x + 9, 1, 3)
+        art.text(t, glyph, "K", 195, 1, 3)
+        # Two dynamic digits are followed by the fixed total from THINGS.
+        art.text(t, glyph, str(b.constants["ENCOUNT"]), 226, 1, 3)
+        for y in range(7):
+            t.putpixel((219 - y // 2, y + 1), 2)
     row = [hud_pattern(p, True) for p in art.tiles(t)]
     # Sprite zero meets a single black-looking, nonzero pixel on line 217.
     pin = art.raster(8, 8)
@@ -145,6 +153,15 @@ def graphics(out, b, g):
                             c = 3
                         elif green > 68 and abs(red - blue) < 12:
                             c = 3
+                    if b.lights and h > 16:
+                        # Three inks in each 8x16 cell. Bring out the folds
+                        # in dark trousers, retaining a black outline.
+                        if y >= (h - 16):
+                            c = 1 + int(val > 29) + int(val > 79)
+                        elif y >= 16:
+                            c = 1 + int(val > 38) + int(val > 87)
+                        if name[4] == "F" and red > 168 and green > 55:
+                            c = 3
                 elif name.startswith(("MEDI", "STIM")):
                     c = 2 if red > green + 35 else 3 if v > 85 else 1
                 else:
@@ -182,6 +199,8 @@ def graphics(out, b, g):
         fixed[i * 4 : i * 4 + 4] = picture(name, 16, 16)
 
     def sidearm(kick):
+        if b.lights:
+            return worklights.sidearm(g.wad.patch, kick)
         # Half-width rows, from the centered front sight to the grip.
         # Mirror about the middle, with a darker right edge. Recoil
         # moves the body upward into the muzzle flash by four pixels.
@@ -263,6 +282,9 @@ def graphics(out, b, g):
         0x16,
         0x30,
     ]
+    if b.lights:
+        worklights.finish(data)
+        worklights.tables(out, b)
     for k, values in data.items():
         b.put(5, k, values)
     chrdata = b"".join(bg + fixed + actors[:128] + title + actors[128:])

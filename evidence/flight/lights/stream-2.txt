@@ -1,0 +1,4 @@
+Floor changes 44835, roof changes 56154. check/inputs/demo.pad batch=2 samples=7727 views=3817 play=3670 fans=960 kills=19 mode=2 cycles=69882.6->66174.4 peak=152947->151754
+Floor changes 10464, roof changes 15279. check/inputs/corridor.pad batch=2 samples=2254 views=1081 play=1081 fans=373 kills=13 mode=1 cycles=71477.4->68579.6 peak=120964->123177
+Floor changes 64818, roof changes 78881. check/inputs/sweep.pad batch=2 samples=10359 views=5133 play=5042 fans=1139 kills=29 mode=2 cycles=65545.2->62208.4 peak=152940->151688
+Floor changes 29076, roof changes 24618. check/inputs/overlook.pad batch=2 samples=6712 views=3310 play=3310 fans=2751 kills=4 mode=1 cycles=86078.7->76270.9 peak=163672->152483

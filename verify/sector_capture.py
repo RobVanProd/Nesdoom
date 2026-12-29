@@ -68,7 +68,31 @@ def locate(build, views):
         assert abs(r["show_pitch"]) <= 10
 
 
-def image_check(pictures, views, stats):
+def uniform_masks(build):
+    """The two medium-distance strides of the guard across from lift 70."""
+    chr_rom = (build / "Nesdoom.nes").read_bytes()[16 + 512 * 1024 :]
+
+    def cells(bank, tile, width):
+        # Consecutive tile pairs hold the top and bottom of each 8x16 cell.
+        data = np.frombuffer(chr_rom, np.uint8, width * 32, 1024 * bank + 16 * tile)
+        bits = np.unpackbits(data.reshape(width, 2, 2, 8)[..., None], axis=-1)
+        pixels = bits[:, :, 0] + 2 * bits[:, :, 1]
+        return np.hstack(pixels.reshape(width, 16, 8))
+
+    # OAM chooses palette 1 on the shoulders. The Lights cartridge
+    # assigns the head its own palette in the middle sprite.
+    costume = "costumes=" in (build / "constants.inc").read_text()
+    masks = [cells(bank, 4, 3) == 2 for bank in (6, 7)]
+    if costume:
+        for mask in masks:
+            mask[:, 8:16] = False
+    sight = np.zeros((240, 256), dtype=bool)
+    # The sight is earlier in OAM and hides a few shirt pixels.
+    sight[100:116, 124:132] = cells(4, 36, 1) != 0
+    return masks, sight
+
+
+def image_check(pictures, views, stats, build):
     """Detect the moving edges in the *unannotated* 256x240 frames.
 
     The reference core uses the default Nestopia palette. Ignore HUD,
@@ -102,6 +126,8 @@ def image_check(pictures, views, stats):
 
     start, stop = stats["movers"]["lift"]["stationary"]
     soldier = {}
+    masks, sight = uniform_masks(build)
+    matched = [0, 0]
     for v in views:
         if start <= v["frame"] <= stop:
             area = pictures[v["frame"], :142, 73:130].astype(np.int16)
@@ -112,12 +138,25 @@ def image_check(pictures, views, stats):
                 assert not len(uniform)
                 continue
             assert len(uniform) and v["z" + slot] == -48
-            assert int(uniform[0]) == v["sy" + slot] + 6
+            y, x = v["sy" + slot] + 1, v["sx" + slot] - 12 - v["scroll_x"]
+            patch = pictures[v["frame"], y : y + 16, x : x + 24].astype(np.int16)
+            shirt = (patch[:, :, 1] > 135) & (patch[:, :, 1] > patch[:, :, 0] + 110)
+            hidden = sight[y : y + 16, x : x + 24]
+            matches = [
+                i for i, mask in enumerate(masks) if np.array_equal(shirt, mask & ~hidden)
+            ]
+            assert len(matches) == 1, (v["frame"], x, y, matches)
+            matched[matches[0]] += 1
+            first = np.where(shirt.sum(axis=1) >= 4)[0]
+            assert len(first) and uniform[0] == y + first[0]
             soldier[v["lift"]] = int(uniform[0])
+    assert all(matched), matched
     ys = list(soldier.values())
     assert len(ys) >= 9 and ys[-1] - ys[0] >= 40 and all(b > a for a, b in zip(ys, ys[1:])), soldier
     return dict(
-        door_last_stripe_row_by_ceiling=striped, guard_first_green_row_by_lift_floor=soldier
+        door_last_stripe_row_by_ceiling=striped,
+        guard_first_green_row_by_lift_floor=soldier,
+        matching_guard_poses=matched,
     )
 
 
@@ -171,7 +210,7 @@ def audit(build, dest, full):
     stats = check(route, rows, "NTSC", None)
     assert motion_check(pics, rows) == stats["fine_scroll_steps"]
     if not full:
-        stats["rgb_measurements"] = image_check(pics, views, stats)
+        stats["rgb_measurements"] = image_check(pics, views, stats, build)
     active = [v for v in views if not v["show_map"] and v["show_mode"] == 1]
     intervals = [
         (v["frame"] - u["frame"])

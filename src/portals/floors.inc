@@ -19,6 +19,13 @@ deckFirstRow = clipMax
 deckCut = surface
 deckHeight = mass
 deckRoof = lightStep
+deckMask = farShade
+deckSpacing = qval
+.ifdef HANGAR_LIGHTS
+PLATE_PERIOD = 32
+.else
+PLATE_PERIOD = 16
+.endif
 
 projectDeck:
  ; Both passes use the same horizon. Keep the published limit of
@@ -127,11 +134,28 @@ selectRoof:
 @hidden:
  rts
 
+; The lit edition uses 128-unit floor plates under the light pools.
+; Each sample is four map units. Only the two lowest integer bits
+; and the top three fractional bits contribute to the plate index.
+.macro floorPhase hi,lo,out
+ lda hi
+ sta out
+ lda lo
+ .repeat 3
+ asl a
+ rol out
+ .endrepeat
+.endmacro
+
 ; A = height steps, Y = log2 spacing in the camera's fixed point.
 gridLines:
  sta deckHeight
  cpy #5
  bne @scaled
+ .ifdef HANGAR_LIGHTS
+ floorPhase px,fx,floU
+ floorPhase py,fy,floV
+ .else
  ; At four map units per sample just one high bit is needed.
  lda px
  lsr a
@@ -149,6 +173,7 @@ gridLines:
  lsr a
  .endrepeat
  sta floV
+ .endif
  jmp @origin
 @scaled:
  ; The scaled roof rounds the camera down by one or more full
@@ -208,6 +233,19 @@ gridLines:
  bne @scale
  jmp walkGrid
 @scale:
+ ; Roof panels always use the 16-sample period, with coordinates
+ ; scaled above. Pick the period once for the four directions.
+ lda #16
+ .ifdef HANGAR_LIGHTS
+ ldy deckRoof
+ bne :+
+ lda #PLATE_PERIOD
+:
+ .endif
+ sta deckSpacing
+ sec
+ sbc #1
+ sta deckMask
  lda #13
  sta mappedA
  sta $8001
@@ -236,7 +274,7 @@ gridLines:
  sta dPtr+1
  ldy deckAxis
  lda deckCoord,y
- and #15
+ and deckMask
  tay
 @distance:
  lda (ptr),y
@@ -256,7 +294,7 @@ gridLines:
 @farther:
  lda deckSide
  clc
- adc #16
+ adc deckSpacing
  tay
  lda deckRoof
  bne @high
@@ -281,7 +319,8 @@ gridLines:
 : rts
 
 ; At walking height depth = round(5*d/5). Each bearing has at
-; most three eligible lines, all in one bank, two pages apart.
+; most three eligible lines, all in one bank. Plate spacing is two
+; pages in the standard build and four in the lit build.
 ; Starting at d+32, skip it if it reaches the cutoff of 44.
 ; Testing the nearest joint for vertical projection suffices since
 ; the greatest vertical limit is 11. Preserve drawLines order by
@@ -292,11 +331,18 @@ gridLines:
  bcs mid
  jsr name
 mid:
+ .ifdef HANGAR_LIGHTS
+ lda ptr+1
+ sec
+ sbc #4
+ sta ptr+1
+ .else
  dec ptr+1
  dec ptr+1
  jsr name
  dec ptr+1
  dec ptr+1
+ .endif
  ldy deckDirection
  lda deckSide
  cmp verticalLimit,y
@@ -327,7 +373,7 @@ active:
  sta $8001
  ldx deckAxis
  lda deckCoord,x
- and #15
+ and #(PLATE_PERIOD-1)
  sta deckSide
  tax
  lda phaseByte,x
@@ -359,12 +405,10 @@ advance:
  jmp axis
 done:
  rts
-phaseByte: .repeat 16,I
- .byte (I .mod 8)*32
-.endrepeat
-phasePage: .repeat 16,I
- .byte 4+I/8
-.endrepeat
+ ; The first across-line call starts 32 distances ahead. Its
+ ; low byte repeats every eight distances, the page advances by four.
+ phaseByte = deckKeyByte
+ phasePage = deckKeyPage + 32
  .endscope
 
 ; Execute the drawing code from $8000 while the bank at $a000
@@ -417,9 +461,15 @@ upright:
  ldx deckLimit
  bne lines
  rts
+ .if !upper
+deckKeyPage:
+ .endif
 keyPage: .repeat 64,I
  .byte I/8
 .endrepeat
+ .if !upper
+deckKeyByte:
+ .endif
 keyByte: .repeat 64,I
  .byte (I .mod 8)*32
 .endrepeat
@@ -662,6 +712,8 @@ deckAlong:
  drawPosts 0, postGray, postGrayBack
 
 ; Select the empty entry for a clip past the across-line limit.
+.pushseg
+.segment "CODE"
 floorEntry: .repeat 23,I
  .if I<21
  .byte I+8
@@ -672,6 +724,7 @@ floorEntry: .repeat 23,I
 floorBound: .repeat 24,I
  .byte .min(21,I)
 .endrepeat
+.popseg
 ; Both switched code banks begin at $8000. Keep the three
 ; signed bearing tables page-aligned for indexed reads.
 .res (-( * - lightCeiling)) & $ff, $ff

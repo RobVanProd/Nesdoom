@@ -85,6 +85,22 @@ maxLag=$45
 
 vertexCached=$6000
 vertexDir=$6200
+; The last 130 bytes of the vertex-bearing table hold three compact
+; object arrays. The compiler checks that the vertices end before them.
+objectRange=$6400-ACTOR_COUNT
+objectAngle=objectRange-ACTOR_COUNT
+objectNext=objectAngle-ACTOR_COUNT-1
+objectHead=objectNext+ACTOR_COUNT
+objectMask=$06e7
+playerBin=$06e8
+actorTag=$06e9
+.ifdef HANGAR_LIGHTS
+ambientOnly=$05fe    ; Select+B suppresses the dynamic light pass
+poolDepth=$06ea      ; light-grid distance in front of the camera, 0 if absent
+poolScreen=$06eb     ; center of the selected lamp in half tiles
+shoeY=$06ec          ; last covered scanline, before the OAM +1 correction
+shoeScale=$06ee      ; log distance at the corresponding center
+.endif
 xLeft=$6400
 xRight=$6500
 fromSector=$6600
@@ -95,7 +111,16 @@ termXL=$6a00
 termXH=$6b00
 slopedIndex=$6c00
 columns=$7000
-distLog=$7800
+floorPages=$7800
+floorRows=$7880
+ceilingPages=$7900
+ceilingRows=$7980
+surfaceBank=$7a00
+surfaceLow=$7b00
+surfaceHigh=$7c00
+surfaceV=$7d00
+lastElevation=$06e3
+dirtyPlanes=$06e4
 dirAxis=$f9
 oldWhole=$fa
 oldFrac=$fb
@@ -106,6 +131,7 @@ visibleOam=$fe
 queued=$ff
 pendingOam=$06c0
 pendingHurt=$06c1
+pendingMask=pendingHurt
 pendingPause=$06c2
 hudIRQ=$06c3
 playCHR=$06c4
@@ -167,7 +193,6 @@ objectKind=objectSector+48
 objectAlive=$6e20
 objectBin=$6f80     ; 32 x 32 map-sample bins for a cheap rejection test
 binPtr=htptr
-actFlags=$6e60
 actDir=$6e80
 actSlope=$6ea0
 actClip=$6ec0

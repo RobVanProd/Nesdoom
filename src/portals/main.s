@@ -19,9 +19,11 @@ damageMask=$38
 .segment "GAME"
 .incbin "banks.bin",5*8192,7*8192
 .segment "TABLES"
-.incbin "banks.bin",13*8192,47*8192
-.segment "OTHER"
-.incbin "banks.bin",61*8192
+.incbin "banks.bin",13*8192,42*8192
+BANK_WORLD = 55
+.segment "MATERIALS"
+.incbin "banks.bin",56*8192,4*8192
+BANK_UPLOAD = 61
 .segment "CODE"
 reset:
  sei
@@ -129,6 +131,20 @@ tick:
  lda #5
  jsr switchA
  jsr drawSprites
+ .ifdef HANGAR_LIGHTS
+ ; Bank 55 also holds the shadow projector. Restore the sprite bank
+ ; and bank 5 for the text and HUD after finishing the roof.
+ lda ambientOnly
+ bne :+
+ lda #BANK_WORLD
+ jsr switch8
+ lda #BANK_UPLOAD
+ jsr switchA
+ jsr shadeFloor
+: jsr finishRoof
+ lda #5
+ jsr switchA
+ .endif
  jsr finishText
 @panel:
  jsr statusLeft
@@ -165,6 +181,9 @@ switch8:
 .include "edges.inc"
 .include "paint.inc"
 .include "objects.inc"
+.ifdef HANGAR_LIGHTS
+.include "worklights.inc"
+.endif
 
 .segment "RODATA"
 bits: .byte 1,2,4,8,16,32,64,128

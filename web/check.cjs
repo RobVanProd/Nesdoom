@@ -19,7 +19,9 @@ async function check(){
    await page.setContent(src);
    await page.waitForFunction(()=>!document.getElementById('play').disabled);
    assert.equal(await page.locator('#state').textContent(),'Ready');
-   assert.equal(await page.locator('#rate').textContent(),'30.05');
+   if(await page.locator('#pairs').isVisible()){
+    assert.equal(await page.locator('#name').textContent(),'Hangar Lights');
+   }else assert.equal(await page.locator('#rate').textContent(),'30.05');
    return page;
   }
   const p=await open(1366,800), click=id=>p.locator('#'+id).click();
@@ -32,6 +34,12 @@ async function check(){
     const dest=path.join(out,f.suggestedFilename());
     await f.saveAs(dest);
     return fs.readFileSync(dest);
+  }
+  const withLights=await p.locator('#pairs').isVisible();
+  if(withLights){
+   await snapshot(p,'lights');
+   assert.equal(hash(await file('rom')),await p.locator('#sha').textContent());
+   await click('arc');await state('Ready');
   }
   await snapshot(p,'ready');
   assert.equal(await p.locator('#edition').inputValue(),'vault');
@@ -138,6 +146,51 @@ async function check(){
   await p.waitForFunction(()=>+document.getElementById('feet').textContent>=24);
   await click('toggle');await state('Replay paused');
   await snapshot(p,'hangar');
+  if(withLights){
+   const compare=async(id,frame)=>{
+    await click(id);await state('Replay paused');
+    assert.equal(await count(),frame+1);
+    assert.equal(await p.locator('#refresh').textContent(),String(frame));
+    assert.equal(await p.locator('#warning').isVisible(),false);
+    return canvas();
+   };
+   const atStairs=await count(),litCart=await p.locator('#sha').textContent();
+   await p.locator('#hangarEdition').selectOption('hangar');
+   await state('Replay paused');assert.equal(await count(),atStairs);
+   assert.equal(await p.locator('#pairs').isVisible(),false);
+   assert.notEqual(await p.locator('#sha').textContent(),litCart);
+   await p.locator('#hangarEdition').selectOption('illuminated');
+   await state('Replay paused');assert.equal(await count(),atStairs);
+   assert.equal(await p.locator('#sha').textContent(),litCart);
+   if(await p.locator('#opt3').isVisible()){
+    await click('opt3');await state('Ready');
+    assert.equal(hash(unpack(await file('save'))),'0d64dbd26656a715e0900f92d04d74effaea522921235325fa5a5e8e25655d70');
+    await p.locator('#chapters').selectOption('1810');await state('Replay');
+    await click('toggle');await state('Replay paused');
+    assert((await count())>=1810);
+    await snapshot(p,'corridor');
+   }
+   const on=await compare('lamps',1500);
+   await snapshot(p,'landing');
+   assert.notEqual(on,await compare('lamps',1500));
+   assert.equal(on,await compare('lamps',1500));
+   const read=async()=>Promise.all(['health','ammo','kills'].map(id=>p.locator('#'+id).textContent()));
+   const shot=await compare('shot',1710);
+   assert.deepEqual(await read(),['75','36','4']);
+   const fired=unpack(await file('save'));
+   assert.notEqual(shot,await compare('shot',1710));
+   assert.deepEqual(await read(),['71','37','3']);
+   const spared=unpack(await file('save'));
+   assert.equal(fired.length,1721);assert.equal(spared.length,1721);
+   assert.equal(fired[1635],128);
+   fired[1635]=0;assert.deepEqual(fired,spared);
+   await p.keyboard.down('KeyL');await state('Live');await p.keyboard.up('KeyL');
+   await click('toggle');await state('Paused');
+   const branch=unpack(await file('save'));
+   assert.deepEqual(branch.subarray(0,1711),spared.subarray(0,1711));
+   assert.equal(branch[1711],96);
+   console.log('Passed lamp comparison, shot comparison, same-frame cartridge switch and takeover.');
+  }
   await click('help');
   await p.locator('#about summary').click();
   const source=await file('source');

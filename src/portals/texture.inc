@@ -2,6 +2,38 @@
 ; selects a narrow strip, then draws only its visible vertical interval.
 phasePtr = rowptr
 prepareTexture:
+ lda fanActive
+ beq deriveTexture
+ lda surfaceBank,y
+ beq @first
+ sta textureBank
+ lda termXH,y
+ sta uBase
+ lda surfaceLow,y
+ sta phasePtr
+ lda surfaceHigh,y
+ sta phasePtr+1
+ lda surfaceV,y
+ sta vPhase
+ rts
+@first:
+ ; Changing heading changes the ray, but leaves the tangent origin,
+ ; scale-table base and vertical material anchor at this edge alone.
+ jsr deriveTexture
+ ldy pIndex
+ lda uBase
+ sta termXH,y
+ lda phasePtr
+ sta surfaceLow,y
+ lda phasePtr+1
+ sta surfaceHigh,y
+ lda vPhase
+ sta surfaceV,y
+ lda textureBank
+ sta surfaceBank,y
+ rts
+
+deriveTexture:
  ldx normal,y
  txa
  and #63
@@ -157,6 +189,30 @@ textured:
  and #$f0
  ora #$02
  sta (columnPtr),y
+ iny
+ jmp copyWhole
+; A tall lower face has a lip followed by its texture. On an even
+; start the lip and the texture's first half-tile both use ink 2.
+; Exclude the entire tile from the copy in either case.
+texturedStep:
+ lda clipMax
+ lsr a
+ sta nextClip
+ bcc :+
+ tay
+ lda (columnPtr),y
+ and #$0f
+ ora #$40
+ sta (columnPtr),y
+: lda clipMin
+ lsr a
+ tay
+ lda #$22
+ bcc :+
+ lda (columnPtr),y
+ and #$70
+ ora #2
+: sta (columnPtr),y
  iny
 copyWhole:
  sty runStart

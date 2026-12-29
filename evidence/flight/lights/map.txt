@@ -1,0 +1,2 @@
+limit 129 poses 16503040 resolved columns 528097280 errors 0
+peaks: pieces 142, spans 121, stack 15, edges 11

@@ -11,7 +11,6 @@ RAYS = [round(atan((i - 15.5) / F) * 128 / pi) for i in range(32)]
 DOORS = [4, 68, 76, 81]
 DYNAMIC = set(DOORS + [59, 70])
 W, H = 576, 352
-EDGE_SIZE = 9
 
 
 def tile_material(name):
@@ -82,15 +81,23 @@ def camera_cells(g):
 
 
 def layout(g):
+    """Keep every circular boundary within one 8-page group.
+
+    Y selects the edge in eight parallel pages. Most cells draw every
+    endpoint from one vertex page, so the assembly skips the page test
+    there. A fourth group accepts mixed cells and any overflow.
+    """
     assert len(g.cells) < 255 and len(g.points) <= 512
     pos = [0] * len(g.cells)
-    per_page = 256 // EDGE_SIZE
-    free = [per_page] * 32
+    used = [0] * 4
     for i in sorted(range(len(g.cells)), key=lambda i: -len(g.cells[i].vertices)):
-        count = len(g.cells[i].vertices)
-        page = next(p for p, n in enumerate(free) if n >= count)
-        pos[i] = 0x8000 + page * 256 + (per_page - free[page]) * EDGE_SIZE
-        free[page] -= count
+        vertices = g.cells[i].vertices
+        pages = {g.index[p] // 256 for p in vertices}
+        choices = (0, 1, 3) if pages == {0} else (2, 3) if pages == {1} else (3,)
+        group = next(k for k in choices if used[k] + len(vertices) <= 256)
+        pos[i] = 0x8000 + 0x800 * group + used[group]
+        used[group] += len(vertices)
+    print("edge slots", *used)
     return pos
 
 
@@ -177,15 +184,15 @@ def portals(b, g):
     for i, c in enumerate(g.cells):
         sid = c.sector
         for j, (a, p) in enumerate(edges(c.vertices)):
-            nxt = cellptr[i] + EDGE_SIZE * ((j + 1) % len(c.vertices))
+            nxt = cellptr[i] + ((j + 1) % len(c.vertices))
             vid = g.index[p]
-            pointer = cellptr[i] + EDGE_SIZE * j
+            pointer = cellptr[i] + j
             child = 0
             dest = 255
             material = 0
             if (p, a) in g.halfedges:
                 h, back = g.halfedges[p, a]
-                child = cellptr[h] + EDGE_SIZE * ((back + 1) % len(g.cells[h].vertices))
+                child = cellptr[h] + ((back + 1) % len(g.cells[h].vertices))
                 dest = g.cells[h].sector
                 if dest == sid or (
                     sid not in DYNAMIC
@@ -246,14 +253,17 @@ def portals(b, g):
                     # records which orientation the wall is viewed from.
                     lo, hi = 2 * idx + int(a != u), 32 + idx // 16
                 normal_count[angle] += 1
-            # A ninth byte puts the distance in the edge record. The
-            # endpoint uses only the top bit of byte one for its page.
-            assert hi < 128
-            b.add(
-                0,
-                pointer - 0x8000,
-                [vid, ((vid >> 8) << 7) | hi, child, child >> 8, dest, angle, material, nxt, lo],
-            )
+            # The flag byte carries the vertex page, the Y axis bit,
+            # the diagonal flag, the child group and three high bits.
+            # Both opposite sides point at the edge after the shared one.
+            assert not hi & ~0x27
+            assert (pointer & 0x700) == 0 and (child & 0x700) == 0
+            group = (pointer >> 11) & 3
+            assert group == 3 or vid // 256 == int(group == 2)
+            flags_byte = ((vid >> 8) << 7) | (angle & 64) | ((child >> 8) & 24) | hi
+            fields = (vid, nxt, flags_byte, dest, child, angle, material, lo)
+            for page, value in enumerate(fields):
+                b.add(0, pointer - 0x8000 + page * 256, [value])
     for axis in (0, 1):
         for hi in (0, 1):
             b.add(
@@ -359,7 +369,7 @@ def environment(b, g):
     return atlas
 
 
-def build(out, file):
+def build(out, file, *, lights=False):
     from portals.graphics import graphics
     from portals.surfaces import profiles
 
@@ -372,6 +382,7 @@ def build(out, file):
     g = Geometry(wad)
     g.info()
     b = Banks()
+    b.lights = lights
     portals(b, g)
     projection(b)
     atlas = environment(b, g)
@@ -416,7 +427,8 @@ def build(out, file):
                     for i in range(64)
                 ],
             ),
-            ("clipRadial", [round(-10 * log2(cos(i * pi / 128))) for i in range(28)]),
+            ("clipRadial", [round(-10 * log2(cos(i * pi / 128))) for i in range(-27, 28)]),
+            ("actorDeflection", [abs(i) for i in range(-27, 28)]),
             (
                 "spriteX",
                 [min(240, max(16, 128 + round(160 * tan(i * pi / 128)))) for i in range(-27, 28)],
@@ -437,6 +449,8 @@ def build(out, file):
     from portals.music import compile_score
 
     compile_score(g.wad, out, b)
+    # These slots are populated by the assembler, including the transfer IRQ.
+    assert not any(b.used[i] for i in (4, 12, 55, 60, 61))
     b.finish(out)
     print(
         "used bytes", [(i, max(b.used[i], default=-1) + 1) for i in (0, 1, 2, 3, 4, 5, 59, 60, 61)]
@@ -488,6 +502,9 @@ def things(b, g, atlas):
     # A bin is 32 map samples square. Build a conservative eight-bit
     # visibility mask over every possible displacement of two samples
     # in two such bins. A pick-up in reach survives any heading.
+    # joinCuts starts at vertexCached + 384. The end of vertexDir
+    # shares its 512 bytes with the candidate list and polar coordinates.
+    assert len(g.points) <= min(384, 512 - 3 * len(actors) - 1)
     b.add(1, 0x1000, actor_mask(), "nearBin")
     b.put(5, "binStart", [x // 32 + 18 * (y // 32) for x, _, y, *_ in actors])
     b.put(5, "actorData", data)

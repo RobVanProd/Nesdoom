@@ -17,7 +17,30 @@ typedef struct {
     unsigned char mem[32768], written[2048];
     unsigned char bank[4], latch;
     unsigned stages[5];
+    unsigned char surfaces[2048];
+    unsigned lit_tiles, roof_tiles;
 } bus;
+/* LIGHTS compares Hangar Lights with the regular cartridge. The walls
+ * and apertures must match before decoration. Check the actual stores
+ * during both postpasses, including every read-modify-write on a seam. */
+static unsigned lights, shade, beams, done;
+static unsigned char pat[2][4096], material[256];
+
+/* The ceiling lamps share more patterns in Lights. The identical rim
+ * tiles allocated after them have different IDs. Pair the ROMs' two
+ * 256-entry edge tables, requiring the same pixels and palette votes. */
+static void pair_rims(void) {
+    for (unsigned i = 0; i < 256; ++i)
+        material[i] = i;
+    for (unsigned i = 0; i < 512; ++i) {
+        unsigned addr = 2 * 8192 + 0x1000 + i;
+        unsigned x = prg[addr], y = other[addr];
+        assert(!memcmp(pat[0] + 16 * x, pat[1] + 16 * y, 16));
+        assert(prg[13 * 8192 + x] == other[13 * 8192 + y]);
+        assert(material[x] == x || material[x] == y);
+        material[x] = y;
+    }
+}
 static unsigned enter, stop, phase[5];
 #pragma omp threadprivate(enter, stop, phase)
 static unsigned address(const char *file, const char *key) {
@@ -52,7 +75,7 @@ static unsigned execute(bus *b, unsigned entry, unsigned end) {
     uint64_t p = M6502_SYNC | M6502_RW;
     M6502_SET_ADDR(p, entry);
     M6502_SET_DATA(p, read8(b, entry));
-    unsigned stage = 0;
+    unsigned stage = 0, painting = 0;
     for (unsigned n = 1; n <= 600000; n++) {
         p = m6502_tick(&cpu, p);
         unsigned addr = M6502_GET_ADDR(p);
@@ -60,7 +83,18 @@ static unsigned execute(bus *b, unsigned entry, unsigned end) {
             if (p & M6502_SYNC) {
                 if (addr == end)
                     return n;
+                if (lights && !runidx && stage == 5) {
+                    if (addr == shade && b->bank[0] == 55 && b->bank[1] == 61)
+                        painting = 1;
+                    if (addr == beams)
+                        painting = 2;
+                    if (addr == done)
+                        painting = 0;
+                }
                 if (stage < 5 && addr == phase[stage]) {
+                    if (lights && stage == 3)
+                        memcpy(b->surfaces, b->mem + 0x7000, sizeof b->surfaces);
+
                     // The ceiling shader stops at ceilingReach. Check every uncovered tile before
                     // the plane pass.
                     if (!runidx && stage == 3 && end != 0xbfff) {
@@ -87,8 +121,25 @@ static unsigned execute(bus *b, unsigned entry, unsigned end) {
             M6502_SET_DATA(p, read8(b, addr));
         } else {
             unsigned char v = M6502_GET_DATA(p);
+            if (addr == 0x4015 && getenv("STREAM"))
+                continue; /* audio mode toggle */
             if (addr < 0x8000) {
                 assert(addr < 2048 || addr >= 0x6000);
+                if (painting && addr >= 0x7000 && addr < 0x7800) {
+                    unsigned char before = b->mem[addr], surface = b->surfaces[addr - 0x7000];
+                    const unsigned char *votes = prg + 13 * 8192;
+                    assert((addr & 64) == b->mem[0xfc] && (addr & 31) < 25);
+                    assert(votes[before] == votes[v]);
+                    if (before != v) {
+                        if (painting == 1) {
+                            assert(surface == 0x99 || surface == 0x55);
+                            ++b->lit_tiles;
+                        } else {
+                            assert(surface == 0x11 && before == 0x11);
+                            ++b->roof_tiles;
+                        }
+                    }
+                }
                 b->mem[addr] = v;
                 if (addr >= 0x7000 && addr < 0x7800)
                     b->written[addr - 0x7000] = 1;
@@ -102,6 +153,44 @@ static unsigned execute(bus *b, unsigned entry, unsigned end) {
         }
     }
     return 0;
+}
+
+/* Exercise the actual PRG code from shadeFloor up to (but excluding)
+ * the stamp selected for this actor. Input is synthesized by cast.py.
+ * Only the light and the camera/actor records are seeded here. The
+ * expected tile center comes from an independent geometric model. */
+static int cast_probes(const char *file) {
+    const unsigned begin = address(file, ".shadeFloor");
+    unsigned stops[] = {address(file, ".castNear"), address(file, ".castMid"),
+                        address(file, ".castFar")};
+    bus b = {.bank = {55, 61, 62, 63}};
+    unsigned char *m = b.mem;
+    int height, clearance, depth, center, scale, pixel, foot, pitch, count = 0;
+    while (scanf("%d%d%d%d%d%d%d%d", &height, &clearance, &depth, &center, &scale,
+                 &pixel, &foot, &pitch) == 8) {
+        unsigned i = count++ & 1;
+        assert(height >= 1 && height <= 36 && clearance > 0 && clearance <= 24);
+        assert(depth >= 0 && depth < 54 && center >= 0 && center < 64);
+        assert(pixel >= 16 && pixel <= 240 && foot >= 16 && foot < 160);
+        assert(scale >= 0 && scale < 96 && pitch >= -10 && pitch <= 10);
+        m[0x43] = i + 1; /* viscount */
+        m[0xa8] = 37;
+        m[0x400] = 32;
+        m[0x460] = 37 + clearance;
+        m[0x6f1] = pitch;
+        m[0x6ea] = depth;
+        m[0x6eb] = center;
+        m[0x6ec + i] = foot;
+        m[0x6ee + i] = scale;
+        m[0x5f4 + 4 * i] = 0;
+        m[0x5f5 + 4 * i] = m[0x460] - height;
+        m[0x5f6 + 4 * i] = pixel;
+        unsigned end = stops[(scale >= 60) + (scale >= 70)];
+        unsigned cycles = execute(&b, begin, end);
+        assert(cycles);
+        printf("%u %u\n", m[0x23], m[0x5d]);
+    }
+    return !count || !feof(stdin);
 }
 
 static bus initial[2];
@@ -238,8 +327,149 @@ static void print_record(const char *key, record r) {
            r.stages[4] - r.stages[3], r.cycles - r.stages[4]);
 }
 
+/* Run each version with an identical input queue, including through doors,
+ * combat and camera motion. The caller supplies the number of polls per
+ * submission, or zero for deterministic bursts from one to six polls.
+ * This checks reuse across pictures. It does not measure refresh timing. */
+static void identical(const bus *a, const bus *b, unsigned frame, unsigned start, unsigned len) {
+    for (unsigned j = start; j < start + len; j++)
+        if (a->mem[j] != b->mem[j]) {
+            fprintf(stderr, "sample %u, x=%u y=%u yaw=%u: $%04x differs (%02x != %02x)\n", frame,
+                    a->mem[10] * 4 + a->mem[11] / 64, a->mem[12] * 4 + a->mem[13] / 64, a->mem[14],
+                    j, a->mem[j], b->mem[j]);
+            exit(1);
+        }
+}
+
+/* Both editions use the same 32x25 playfield. Disregard intentional
+ * weapon changes (slots 8..24) and actor palette selection only. */
+static int actors_differ(const bus *a, const bus *b, unsigned dma) {
+    for (unsigned i = 0; i < 256; ++i) {
+        if (i >= 32 && i < 100)
+            continue;
+        unsigned x = a->mem[dma + i], y = b->mem[dma + i];
+        if (i >= 152 && (i & 3) == 2) {
+            x &= ~3u;
+            y &= ~3u;
+        }
+        if (x != y)
+            return 1;
+    }
+    return 0;
+}
+
+static int stream(const char *file, int batch) {
+    FILE *f = fopen(file, "rb");
+    assert(f && batch >= 0 && batch <= 31);
+    int key;
+    unsigned last = 0, frame = 0, view = 0, random = 17, world = 0, turns = 0, maxcost[2] = {0};
+    unsigned long long cost[2] = {0};
+    bus a[2] = {initial[0], initial[1]};
+    while ((key = fgetc(f)) != EOF) {
+        ++frame;
+        if (key & ~last & 16)
+            break;
+        last = key;
+    }
+    assert(key != EOF);
+    last = key;
+    unsigned char held[32], pressed[32];
+    for (;;) {
+        random = random * 1664525u + 1013904223u;
+        int n = batch ? batch : 1 + (random >> 16) % 6;
+        int count = 0;
+        while (count < n && (key = fgetc(f)) != EOF) {
+            held[count] = key;
+            pressed[count] = key & ~last;
+            last = key;
+            ++frame;
+            ++count;
+        }
+        if (!count)
+            break;
+        unsigned off = (view & 1) * 64, dma = off ? 0x700 : 0x200;
+        for (int i = 0; i < 2; i++) {
+            switchrun(i);
+            bus *b = &a[i];
+            unsigned char *m = b->mem;
+            if (view == 0) {
+                m[0xfe] = 7;
+                m[0x57] = 0xb0;
+            }
+            for (int j = 0; j < count; j++) {
+                int index = m[0x55];
+                m[0x680 + index] = held[j];
+                m[0x6a0 + index] = pressed[j];
+                m[0x55] = (index + 1) & 31;
+            }
+            assert(!m[0xff] && m[0xfc] == off);
+            unsigned char visible[256];
+            memcpy(visible, m + 256 * m[0xfe], 256);
+            memset(b->written, 0, sizeof b->written);
+            unsigned cycles = execute(b, enter, stop);
+            assert(cycles && !m[0xc6] && !m[0xf5] && m[0x55] == m[0x56]);
+            cost[i] += cycles;
+            if (cycles > maxcost[i])
+                maxcost[i] = cycles;
+            assert(!memcmp(visible, m + 256 * m[0xfe], 256));
+            assert(execute(b, stop, 0xbfff));
+            assert(m[0xff] && m[0xfd] == off && m[0x6c0] * 256u == dma);
+            for (unsigned x = 0; x < 32; x++) {
+                unsigned base = 128 * (x % 16) + 32 * (x / 16) + off;
+                for (unsigned y = 0; y < 25; y++) {
+                    assert(b->written[base + y]);
+                    assert(!b->written[(base + y) ^ 64]);
+                }
+            }
+            /* Treat the submission as consumed before the next batch.
+             * Scroll and vblank are covered by the separate emulator tests. */
+            m[0xfe] = m[0x6c0];
+            m[0x57] ^= 1;
+            m[0xff] = 0;
+        }
+        if (lights) {
+            assert(!actors_differ(a, a + 1, dma));
+            if (!a->mem[0xa1])
+                for (unsigned x = 0; x < 32; ++x) {
+                    unsigned i = 128 * (x % 16) + 32 * (x / 16) + off;
+                    for (unsigned j = i; j < i + 25; ++j)
+                        assert(material[a[0].surfaces[j]] == a[1].surfaces[j]);
+                }
+        } else {
+            for (unsigned x = 0; x < 32; x++)
+                identical(a, a + 1, frame, 0x7000 + 128 * (x % 16) + 32 * (x / 16) + off, 25);
+            identical(a, a + 1, frame, 0x6f00 + off, 28);
+            identical(a, a + 1, frame, 0x6f20 + off, 28);
+            identical(a, a + 1, frame, dma, 256);
+            identical(a, a + 1, frame, 0x6c8, 8); /* queued HUD digits */
+        }
+        identical(a, a + 1, frame, 0x640, 64);   /* camera and actor records */
+        identical(a, a + 1, frame, 0x06, 17);    /* position, health, shots */
+        identical(a, a + 1, frame, 0x42, 3);     /* target, visible, cooldown */
+        identical(a, a + 1, frame, 0xa6, 6);     /* physical heights and interact */
+        identical(a, a + 1, frame, 0x400, 192);  /* all live sector heights */
+        identical(a, a + 1, frame, 0x6d00, 336); /* actors, including offscreen */
+        identical(a, a + 1, frame, 0x5ea, 20);   /* pickups, lifts and actor CHR */
+        world += a->mem[6] == 1 && !a->mem[0xa1];
+        turns += a->mem[0x6c5] != 0;
+        view++;
+    }
+    assert(!ferror(f) && world);
+    fclose(f);
+    if (lights)
+        printf("Floor changes %u, roof changes %u. ", a[0].lit_tiles, a[0].roof_tiles);
+    printf("%s batch=%d samples=%u views=%u play=%u fans=%u kills=%u mode=%u "
+           "cycles=%.1f->%.1f peak=%u->%u\n",
+           file, batch, frame, view, world, turns, a->mem[17], a->mem[6], cost[1] / (double)view,
+           cost[0] / (double)view, maxcost[1], maxcost[0]);
+    return 0;
+}
+
 int main(int argc, char **argv) {
-    if (argc != 8) {
+    int cast = argc == 4 && !strcmp(argv[1], "--cast-probes");
+    if (cast)
+        ++argv;
+    if (!cast && argc != 8) {
         fprintf(stderr, "equivalence NEW_ROM NEW_LABELS xy-stride heading-stride compare(0|1) "
                         "OLD_ROM OLD_LABELS\n");
         return 1;
@@ -249,7 +479,16 @@ int main(int argc, char **argv) {
     fseek(f, 16, SEEK_SET);
     size_t bytes = fread(prg, 1, sizeof(prg), f);
     assert(bytes == sizeof(prg));
+    assert(fread(pat[0], 1, 4096, f) == 4096);
     fclose(f);
+    if (cast)
+        return cast_probes(argv[2]);
+    lights = getenv("LIGHTS") != NULL;
+    if (lights) {
+        shade = address(argv[2], ".shadeFloor");
+        beams = address(argv[2], ".finishRoof");
+        done = address(argv[2], ".finishText");
+    }
     enter = address(argv[2], ".tick");
     stop = address(argv[2], ".submitView");
     const char *stages[] = {".walkPortals", ".projectActors", ".rasterize", ".ground",
@@ -263,6 +502,9 @@ int main(int argc, char **argv) {
     assert(f);
     fseek(f, 16, SEEK_SET);
     assert(fread(other, 1, sizeof(other), f) == sizeof(other));
+    assert(fread(pat[1], 1, 4096, f) == 4096);
+    if (lights)
+        pair_rims();
     fclose(f);
     cand[1].enter = address(argv[7], ".tick");
     cand[1].stop = address(argv[7], ".submitView");
@@ -280,6 +522,8 @@ int main(int argc, char **argv) {
         assert(execute(&fresh, address(argv[z ? 7 : 2], ".initDMA"), 0xbfff));
         fresh.mem[6] = 1;
     }
+    if (getenv("STREAM"))
+        return stream(getenv("STREAM"), getenv("BATCH") ? atoi(getenv("BATCH")) : 3);
     bus probe;
     if (getenv("POSE")) {
         unsigned x, y, a, v;
@@ -338,12 +582,15 @@ int main(int argc, char **argv) {
                             prior += y0.cycles;
                             int page = a.mem[0x6c0] << 8;
                             int off = 64 * (yaw & 1);
-                            int d = memcmp(a.mem + 0x6f00 + off, b.mem + 0x6f00 + off, 28) ||
-                                    memcmp(a.mem + 0x6f20 + off, b.mem + 0x6f20 + off, 28) ||
-                                    memcmp(a.mem + page, b.mem + page, 256) ||
-                                    memcmp(a.mem + 0x68, b.mem + 0x68, 8) ||
-                                    memcmp(a.mem + 0x5f4, b.mem + 0x5f4, 10) ||
-                                    a.mem[0x42] != b.mem[0x42] || a.mem[0xab] != b.mem[0xab];
+                            int d =
+                                lights
+                                    ? actors_differ(&a, &b, page)
+                                    : memcmp(a.mem + 0x6f00 + off, b.mem + 0x6f00 + off, 28) ||
+                                          memcmp(a.mem + 0x6f20 + off, b.mem + 0x6f20 + off, 28) ||
+                                          memcmp(a.mem + page, b.mem + page, 256) ||
+                                          memcmp(a.mem + 0x68, b.mem + 0x68, 8);
+                            d = d || memcmp(a.mem + 0x5f4, b.mem + 0x5f4, 10) ||
+                                a.mem[0x42] != b.mem[0x42] || a.mem[0xab] != b.mem[0xab];
                             if (d && data++ < 5)
                                 fprintf(stderr, "state diff at %d,%d yaw %d pitch %d world %d\n", x,
                                         y, yaw, pitch, variant);
@@ -354,13 +601,15 @@ int main(int argc, char **argv) {
                                        q[2] - q[1], q[3] - q[2], q[4] - q[3], r.cycles - q[4],
                                        r.spans, r.visits, d);
                             }
+                            const unsigned char *ta = lights ? a.surfaces : a.mem + 0x7000;
+                            const unsigned char *tb = lights ? b.surfaces : b.mem + 0x7000;
                             for (int i = 0; i < 2048; i++)
-                                if (a.written[i] && a.mem[0x7000 + i] != b.mem[0x7000 + i]) {
+                                if (a.written[i] && (lights ? material[ta[i]] : ta[i]) != tb[i]) {
                                     if (mismatches++ < 4)
                                         fprintf(stderr,
                                                 "diff at %d,%d %d %d col %d y %d: %x != %x\n", x, y,
                                                 yaw, pitch, i / 128 + 16 * ((i / 32) % 2), i % 32,
-                                                a.mem[0x7000 + i], b.mem[0x7000 + i]);
+                                                ta[i], tb[i]);
                                     break;
                                 }
                         }
@@ -396,8 +645,10 @@ int main(int argc, char **argv) {
     assert(count > 0);
     printf("%llu poses, %i fills per pose, average CPU cycles %llu\n", count, 1 + !!both,
            cycles / count);
-    printf("Baseline %llu mean. Attribute/actor/HUD/interaction mismatches %llu\n", prior / count,
-           data);
+    if (lights)
+        puts("Compared pre-lighting surfaces and actor placement, including target and use.");
+    printf("Baseline %llu mean. %s mismatches %llu\n", prior / count,
+           lights ? "Actor/interaction" : "Attribute/actor/HUD/interaction", data);
     printf("Tile mismatch %llu, over 74k %llu, over 76k %llu\n", mismatches, over74, over76);
     print_record("slowest", slow);
     print_record("most strips", wide);

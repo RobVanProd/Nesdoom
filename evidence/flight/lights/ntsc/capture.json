@@ -1,0 +1,332 @@
+{
+  "refreshes": 7727,
+  "completed_views": 2938,
+  "fine_scroll_steps": 1340,
+  "first_view": 98,
+  "view_rate": 23.143,
+  "gap_histogram": {
+    "2": 1586,
+    "3": 1029,
+    "4": 245,
+    "5": 74,
+    "6": 3
+  },
+  "pixel_changes": 2236,
+  "sprite_peak": 8,
+  "input_backlog": 6,
+  "last": {
+    "mode": 2,
+    "x": 29900,
+    "y": 21772,
+    "yaw": 128,
+    "hp": 34,
+    "ammo": 21,
+    "frags": 19,
+    "doors": 15,
+    "shots": 19,
+    "blocks": 0,
+    "games": 1,
+    "items": 1
+  },
+  "errors": {
+    "late": 0,
+    "missed": 0,
+    "fault": 0,
+    "bad": 0
+  },
+  "mob_steps": 161,
+  "reused_spans": 1355,
+  "stairs": {
+    "floor_units": [
+      -8,
+      8,
+      24,
+      40,
+      56,
+      72,
+      88,
+      104
+    ],
+    "camera_units": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144
+    ],
+    "ascent_frames": [
+      474,
+      685,
+      708,
+      726,
+      1181,
+      1200,
+      1329,
+      1349
+    ],
+    "descent_frames": [
+      1899,
+      1921,
+      1940,
+      1959,
+      1979,
+      2001,
+      2020,
+      2107
+    ],
+    "look_down": [
+      1825,
+      1880
+    ],
+    "below": {
+      "enemy_floor": -8,
+      "player_floor": 40,
+      "enemy_ids": [
+        4,
+        5
+      ],
+      "first_visible": 807,
+      "views": 55
+    },
+    "above": {
+      "enemy_floor": 104,
+      "player_floor": 72,
+      "enemy_ids": [
+        3,
+        15
+      ],
+      "first_visible": 1200,
+      "views": 43
+    }
+  },
+  "movers": {
+    "door_1": {
+      "intermediate": [
+        3090,
+        3136
+      ],
+      "heights": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72
+      ]
+    },
+    "door_2": {
+      "intermediate": [
+        5140,
+        5188
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_3": {
+      "intermediate": [
+        5321,
+        5368
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_4": {
+      "intermediate": [
+        7289,
+        7335
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "lowering_wall": [
+      96,
+      88,
+      80,
+      72,
+      56,
+      48,
+      32,
+      24,
+      16,
+      0,
+      -8,
+      -16,
+      -24,
+      -32,
+      -40
+    ],
+    "lift": {
+      "cycles": 2,
+      "ride_heights": [
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "stationary": [
+        5927,
+        6001
+      ],
+      "camera": {
+        "show_x": 34700,
+        "show_y": 14540,
+        "show_yaw": 128,
+        "show_pitch": -3
+      },
+      "eye_heights": [
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144
+      ]
+    }
+  },
+  "map_views": 45,
+  "rgb_measurements": {
+    "door_last_stripe_row_by_ceiling": {
+      "0": 159,
+      "8": 143,
+      "16": 135,
+      "24": 127,
+      "32": 111,
+      "40": 103,
+      "48": 87,
+      "56": 79,
+      "64": 71,
+      "72": 55
+    },
+    "guard_first_green_row_by_lift_floor": {
+      "-48": 73,
+      "-40": 77,
+      "-32": 83,
+      "-24": 87,
+      "-16": 91,
+      "-8": 95,
+      "0": 99,
+      "8": 103,
+      "16": 111,
+      "24": 115,
+      "32": 117,
+      "40": 121,
+      "48": 125,
+      "56": 129,
+      "64": 133,
+      "72": 137,
+      "80": 141
+    },
+    "matching_guard_poses": [
+      14,
+      13
+    ]
+  },
+  "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+  "region": "NTSC",
+  "board": "MMC3 (mapper 4)",
+  "mirroring": "vertical",
+  "prg_sha256": "0fa5ed27463de492419a0d9ac9c977c5927fcb7d248b8933e1de9609b3e3c079",
+  "chr_sha256": "d7d8cb6e326726f2d057db1105647d38d4c9619c44af673d9cf50cb2ff1c1cb5",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
+  "prg_rom_kib": 512,
+  "chr_rom_kib": 16,
+  "cart_ram_kib": 8,
+  "sprite_zero_hit_xy": [
+    80,
+    217
+  ],
+  "core": "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz",
+  "fps": 60.0988139,
+  "seconds": 128.57159,
+  "rgb_size": [
+    256,
+    240
+  ],
+  "audio_peak": [
+    -16289,
+    20751
+  ],
+  "play_views": 2794,
+  "play_refreshes": 7340,
+  "play_picture_changes": 3560,
+  "play_scroll_changes": 1340,
+  "play_picture_change_rate": 29.149,
+  "play_view_rate": 22.877,
+  "sha256": {
+    "replay.pad": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9",
+    "trace.csv": "100732b1f8f81156171aadf39c4cd1eeed77a5d20435124ce46412f5236e1b33",
+    "raw.rgb": "05b303f03a8163158814adecb432b4d758bb204743fa4c8b6637bfc5654613c3",
+    "sound.s16": "cc5f5df73d5d6d2d31cd54e28688172d47e9960f3a7c62536ba0e0e01fb4fd32"
+  }
+}

@@ -166,6 +166,10 @@ initGame:
  .endrepeat
 .endmacro
 
+.ifdef BANK_UPLOAD
+.pushseg
+.segment "UPLOAD"
+.endif
 sendHalf:
  ; If drawing ever overruns, keep the old display for another refresh.
  ; A set flag at entry might be arbitrarily old. Only accept a fresh hit.
@@ -384,6 +388,9 @@ hudLeft: .byte 3,0,0,0,20
 hudRight:.byte 10,0,0,0,27
 .endif
 
+.ifdef BANK_UPLOAD
+.popseg
+.endif
 nmi:
  pha
  txa
@@ -422,6 +429,9 @@ nmi:
  lda #HUD_BANK
 @normal:
  sta playCHR
+ .ifdef HANGAR_LIGHTS
+ lda pendingMask
+ .else
  txa
  bne @map
  ldx pendingHurt
@@ -434,16 +444,20 @@ nmi:
  ; and 2C07. The dashboard's first black row ends that interval.
  lda #$f8
 @ready:
+ .endif
 .else
  lda #$1e
  ldx paused
  bne :+
  ldx hurt
 .endif
+ .ifndef HANGAR_LIGHTS
  cpx #7
  bcc :+
  lda #damageMask
-: sta playMask
+:
+ .endif
+ sta playMask
 .ifdef PACE25
  jsr nextRate
 .elseif .defined(PACE20)

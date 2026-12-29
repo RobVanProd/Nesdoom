@@ -12,19 +12,32 @@ for tool in ca65 ld65 nestopia fceumm mesen observer; do
         exit 1
     fi
 done
-make -j"${JOBS:-2}" all verify verify-sectors-pal verify-sectors-test verify-sectors-test-pal \
-    check-map OPENMP=-fopenmp replays FRONTEND=build/tools/nestopia \
+# LIGHTS=1 tests the optional edition without overwriting standard captures.
+if [ "${LIGHTS:-0}" = 1 ]; then
+    cart=sectors-lit
+    set -- verify-sectors-lit verify-sectors-lit-pal verify-sectors-test-lit \
+        verify-sectors-test-lit-pal check-map-lit
+else
+    cart=sectors
+    set -- all verify verify-sectors-pal verify-sectors-test verify-sectors-test-pal \
+        check-map replays
+fi
+make -j"${JOBS:-2}" "$@" OPENMP=-fopenmp FRONTEND=build/tools/nestopia \
     OTHER_FRONTEND=build/tools/fceumm THIRD_FRONTEND=build/tools/mesen
-for file in Nesdoom.nes game.lbl game.map constants.inc; do
-    cmp "$BUILD/$file" "$BUILD/sectors/$file"
-done
-"$PYTHON" verify/cartridge.py "$BUILD/Nesdoom.nes"
-for dir in sectors sectors-pal; do
+if [ "$cart" = sectors ]; then
+    for file in Nesdoom.nes game.lbl game.map constants.inc; do
+        cmp "$BUILD/$file" "$BUILD/sectors/$file"
+    done
+fi
+"$PYTHON" verify/cartridge.py "$BUILD/$cart/Nesdoom.nes"
+for dir in "$cart" "$cart-pal"; do
     "$PYTHON" verify/sector_timing.py "$BUILD/$dir" build/tools/observer
     "$PYTHON" verify/overlook.py "$BUILD/$dir" build/tools/nestopia build/tools/fceumm \
         build/tools/mesen --observer build/tools/observer
     "$PYTHON" verify/one_button.py "$BUILD/$dir/Nesdoom.nes" "$BUILD/$dir/choice" \
         build/tools/nestopia build/tools/fceumm build/tools/mesen
+    # The movies in replays/ carry the standard cartridge checksums.
+    if [ "$cart" = sectors-lit ]; then continue; fi
     region=NTSC
     if [ "$dir" = sectors-pal ]; then region=PAL; fi
     for action in open closed; do

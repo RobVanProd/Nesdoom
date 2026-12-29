@@ -140,6 +140,30 @@ def compare(rom, movie, native, trace, run=None):
                 stairs=stairs(views, pixels=False),
                 geometry=moving_geometry(views, last["frags"] == 19, pixels=False),
             )
+        elif bytes(int(r["pad"]) for r in ref) == (ROOT / "check/inputs/corridor.pad").read_bytes():
+            require(
+                values(views, "show_mode") == [1]
+                and last["show_sector"] == 60
+                and last["show_feet"] == -24
+                and last["door_1"] == 72
+                and last["shots"] == last["frags"] == 13,
+                "corridor replay",
+            )
+            result.update(route="corridor")
+        elif len(ref) == 1721:
+            from gallery import NAMES, buttons
+
+            pad = bytes(int(r["pad"]) for r in ref)
+            landing = next((k for k in NAMES if pad == buttons(k)), None)
+            require(
+                landing and values(views, "show_mode") == [1]
+                and last["show_sector"] == 35
+                and last["show_feet"] == 104
+                and last["show_eye"] == 144
+                and last["frags"] == (3 if landing == "pacifist" else 4),
+                "landing replay",
+            )
+            result.update(landing=landing)
         else:
             require(
                 values(views, "show_mode") == [1]

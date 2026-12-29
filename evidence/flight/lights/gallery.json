@@ -1,0 +1,98 @@
+{
+  "refreshes": 1721,
+  "taps": [
+    {
+      "start": 1422,
+      "lit": false,
+      "identical": 29,
+      "checked": 29
+    },
+    {
+      "start": 1463,
+      "lit": true,
+      "identical": 51,
+      "checked": 51
+    },
+    {
+      "start": 1526,
+      "lit": false,
+      "identical": 35,
+      "checked": 41
+    },
+    {
+      "start": 1579,
+      "lit": true,
+      "identical": 39,
+      "checked": 44
+    }
+  ],
+  "identical_tap_hold_select_first": 1721,
+  "branch": {
+    "changed_sample": 1635,
+    "button": "A",
+    "fired": {
+      "hp": 75,
+      "ammo": 36,
+      "frags": 4
+    },
+    "spared": {
+      "hp": 71,
+      "ammo": 37,
+      "frags": 3
+    }
+  },
+  "differences": [
+    {
+      "frame": 1440,
+      "fixture_pixels": 964,
+      "pool_pixels": 649,
+      "contact_pixels": 463,
+      "actor_x": 120,
+      "left": 104,
+      "right": 148,
+      "top": 128,
+      "bottom": 150
+    },
+    {
+      "frame": 1500,
+      "fixture_pixels": 964,
+      "pool_pixels": 649,
+      "contact_pixels": 404,
+      "actor_x": 112,
+      "left": 96,
+      "right": 140,
+      "top": 128,
+      "bottom": 150
+    },
+    {
+      "frame": 1555,
+      "fixture_pixels": 964,
+      "pool_pixels": 649,
+      "contact_pixels": 375,
+      "actor_x": 112,
+      "left": 96,
+      "right": 140,
+      "top": 128,
+      "bottom": 150
+    },
+    {
+      "frame": 1700,
+      "fixture_pixels": 964,
+      "pool_pixels": 649,
+      "contact_pixels": 0
+    }
+  ],
+  "controls": {
+    "chord_at": 1155,
+    "turn_at": 1174,
+    "audio_at": 1199,
+    "use_at": 1224,
+    "first_rise": 1232,
+    "last_height": 72
+  },
+  "rom_sha256": "5d82cf79a52f2987601837c05dd115f16122d48bb7fcc59de46ed158332a9d5d",
+  "emulator": [
+    "core NTSC=1 60.09881390 Hz output=256x240",
+    "core=Nestopia 2.0.0 f7f5868 audio=48000.0 Hz"
+  ]
+}

@@ -29,21 +29,69 @@ def staircase(rows):
         )
         return values
 
-    flight = list(range(-8, 105, 16))
-    ascent = sequence(465, 1510, "show_feet", flight)
-    descent = sequence(1690, 2110, "show_feet", reversed(flight))
-    for frame, feet in ascent + descent:
-        require(rows[frame]["show_eye"] == feet + 40, "camera did not ride the stair")
+    # The controller polls are fixed. Page flips can straddle takeoff,
+    # landing and camera settling as the cost of a view changes. Bound the
+    # two flights by the actual route through the armor gallery.
+    def entry(sector, after):
+        for r in rows[after:]:
+            if r["show_sector"] == sector:
+                return r["frame"]
+        raise ValueError(f"missing sector {sector} after refresh {after}")
+
+    flight = list(zip((24, 42, 43, 25, 26, 27, 36, 35), range(-8, 105, 16)))
+
+    def grounded(start, stop, steps):
+        view = rows[start:stop]
+        # A display page can catch a falling player halfway through a
+        # 16-unit drop, or still standing at the previous height. Require
+        # a monotone move between the adjacent floors and a settled eye
+        # on *every* tread. An ascent steps up immediately.
+        previous = steps[0][1]
+        for sector, z in steps:
+            entry_feet = [r["show_feet"] for r in view if r["show_sector"] == sector]
+            require(
+                all(h == z or (z < h <= previous and (h - z) % 8 == 0) for h in entry_feet)
+                and all(a >= b for a, b in zip(entry_feet, entry_feet[1:])),
+                f"feet on sector {sector}: {entry_feet}",
+            )
+            previous = z
+        require(
+            [s for s, _ in groupby(r["show_sector"] for r in view)]
+            == [s for s, _ in steps],
+            "skipped or reversed a stair sector",
+        )
+        result = []
+        for sector, z in steps:
+            for r in view:
+                if (r["show_sector"], r["show_feet"], r["show_eye"]) == (
+                    sector,
+                    z,
+                    z + 40,
+                ):
+                    result.append([r["frame"], z])
+                    break
+            else:
+                raise ValueError(f"camera never settled on sector {sector} at {z}")
+        return result
+
+    lower = entry(24, 93)
+    gallery = entry(29, lower)
+    pedestal = entry(32, gallery)
+    landing = entry(35, pedestal)
+    lobby = entry(41, landing)
+    ascent = grounded(lower, gallery, flight)
+    descent = grounded(landing, lobby, flight[::-1])
     guard = next(
         r
-        for r in rows[1180:1524]
+        for r in rows[lower:gallery]
         if r["show_feet"] < 104
-        and any(r[f"id{i}"] < 128 and r[f"z{i}"] == 104 for i in (0, 1))
+        and any(r[f"id{i}"] < 29 and r[f"z{i}"] == 104 for i in (0, 1))
     )
     aim = [
         r
-        for r in rows[1690:1910]
-        if r["show_yaw"] == 0
+        for r in rows[landing:lobby]
+        if r["show_sector"] == 35
+        and r["show_yaw"] == 0
         and r["show_pitch"] == -10
         and r["show_feet"] == 104
         and r["show_eye"] == 144
@@ -101,12 +149,13 @@ def report(current, baseline=None):
     result = dict(installed=read(current, True))
     if baseline:
         old = read(baseline, False)
-        require(
-            old["board"]["rom_sha256"]
-            == "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed",
-            "baseline is not NTSC compact-hud",
-        )
-        result["compact_hud"] = old
+        releases = {
+            "a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed": "compact_hud",
+            "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca": "renderer_lab",
+        }
+        release = releases.get(old["board"]["rom_sha256"])
+        require(release, "expected the NTSC compact HUD or renderer lab baseline")
+        result[release] = old
         result["rates"] = {
             route: [
                 src["routes"][route]["new_views"]["rate"]
