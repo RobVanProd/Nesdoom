@@ -1,0 +1,83 @@
+{
+  "rom_sha256": "faf4af98a629630668ad867381e07ac173c5b149d53d6d057949a7285a44dd36",
+  "region": "NTSC",
+  "board": "MMC3 (mapper 4)",
+  "mirroring": "vertical",
+  "prg_sha256": "673547e83ccc2c8faba978b74c3d9514da40f5ebbd2b4e187177aaf8d0cd5f90",
+  "chr_sha256": "65fd2c1e27b17d3d53d1110aba68e3be4f2b36d706718d24f7d25fe545a1e849",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
+  "prg_rom_kib": 512,
+  "chr_rom_kib": 16,
+  "cart_ram_kib": 8,
+  "sprite_zero_hit_xy": [
+    80,
+    217
+  ],
+  "playable_sha256": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matching_exit": {
+        "mode": 2,
+        "x": 29900,
+        "y": 21772,
+        "yaw": 128,
+        "ammo": 21,
+        "doors": 15,
+        "shots": 19,
+        "frags": 19,
+        "blocks": 0,
+        "games": 1,
+        "late": 0,
+        "missed": 0,
+        "fault": 0,
+        "bad": 0
+      }
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matching_exit": {
+        "mode": 2,
+        "x": 29900,
+        "y": 21772,
+        "yaw": 128,
+        "ammo": 21,
+        "doors": 15,
+        "shots": 19,
+        "frags": 19,
+        "blocks": 0,
+        "games": 1,
+        "late": 0,
+        "missed": 0,
+        "fault": 0,
+        "bad": 0
+      }
+    },
+    "Mesen 0.9.9": {
+      "result": "PASS",
+      "negative_control": "FAIL",
+      "matching_exit": {
+        "mode": 2,
+        "x": 29900,
+        "y": 21772,
+        "yaw": 128,
+        "ammo": 21,
+        "doors": 15,
+        "shots": 19,
+        "frags": 19,
+        "blocks": 0,
+        "games": 1,
+        "late": 0,
+        "missed": 0,
+        "fault": 0,
+        "bad": 0
+      }
+    }
+  }
+}

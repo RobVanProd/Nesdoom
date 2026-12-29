@@ -1,0 +1,11 @@
+{
+  "index": 180,
+  "pixels": 61440,
+  "different": 2328,
+  "raw_rgb_sha256": {
+    "dark": "a7dc8f0cc61682faf023bc85659d7ed7616a48304ec438f902ef8c0a9e1fe053",
+    "light": "f20dfe9df4727384e5b6555dd163baed06e4b8357d04364bfadd94c82bdfad5f"
+  },
+  "changed_refreshes": 763,
+  "compared": 1311
+}

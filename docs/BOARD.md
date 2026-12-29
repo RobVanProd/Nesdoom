@@ -1,5 +1,7 @@
 # Cartridge and console test
 
+This page covers Hangar’s 16 KiB graphics hardware and diagnostic cartridge. Use the [current hashes and diagnostic reports](../evidence/lab/hangar/) for this branch. For Arc Fault’s 128 KiB graphics hardware see [the Vault checklist](TESTING.md#4-verify-on-a-real-console).
+
 **Hardware target, emulator-verified.** No physical console or board was attached during development. The measurements in the repository are emulator results. Use this page to record a separate bench result.
 
 ## Cartridge

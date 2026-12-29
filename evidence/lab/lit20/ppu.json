@@ -1,0 +1,19 @@
+{
+  "hud_samples": 20153,
+  "first_marker_cycle": 2823048,
+  "ppudata_counts": true,
+  "verified_transfers": 6717,
+  "verified_ppudata_bytes": 5803488,
+  "max_marker_jitter_cycles": 6.5,
+  "window": {
+    "first_flip": 2,
+    "last_flip": 20150,
+    "flips": 6717,
+    "intervals": 6716,
+    "gap_counts": {
+      "3": 6716
+    },
+    "nominal_ntsc_rate": 20.03294
+  },
+  "comparison_passed": true
+}

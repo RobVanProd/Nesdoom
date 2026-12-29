@@ -1,0 +1,20 @@
+{
+  "rom_sha256": "1b8d4f6ea55a6d4e1f96fb4f8013d84f8919a99dd5b1984a3ea96f4688668e57",
+  "region": "NTSC",
+  "board": "MMC3 (mapper 4)",
+  "mirroring": "vertical",
+  "prg_sha256": "4e411b332f8a19d2386c705eacdf45ee6c6063945fed17c7dbcf13bd55863e1f",
+  "chr_sha256": "ac91c04602ac4f7ddee53fe485c92d3c45cafacef56e32aac13e2d3b1f844ae4",
+  "view_rows": 25,
+  "playfield_scanlines": [
+    8,
+    207
+  ],
+  "prg_rom_kib": 512,
+  "chr_rom_kib": 128,
+  "cart_ram_kib": 8,
+  "sprite_zero_hit_xy": [
+    80,
+    217
+  ]
+}

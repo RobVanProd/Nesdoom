@@ -141,10 +141,39 @@ def pack_diagonal(b, bank, base, proj, tangent):
     b.add(bank, base + 384, block_u)
 
 
+def portal_kind(g, sid, dest):
+    """Select the portal class from invariant sidedef properties.
+
+    A floor can be continuous, lower, a short step, a tall riser, or a
+    change of color. A ceiling can be continuous, receding, or lower.
+    Moving sectors keep the fully dynamic path, including their neighbors.
+    """
+    if dest >= 128:
+        return 0
+    if dest in DYNAMIC or sid in DYNAMIC:
+        return 15
+    before, after = g.sectors[sid], g.sectors[dest]
+    if after[0] >= after[1]:
+        return 0
+    surface = flags(dest,after) ^ flags(sid,before)
+    dz = (after[0] - before[0]) // 8
+    floor = 1 if dz<0 else 2 if 0<dz<4 else 3 if dz>=4 else 4 if surface & 38 else 0
+    ceiling = 2 if after[1]<before[1] else int(after[1]!=before[1] or bool(surface & 80))
+    kind = floor + 5*ceiling
+    # The short path for simple drops uses a constant deck tile.
+    assert kind != 1 or not (flags(sid, before) & 32)
+    assert 1 <= kind < 15
+    return kind
+
+
 def portals(b, g):
     cellptr = layout(g)
     diagonal = {}
     normal_count = Counter()
+    # One-sided wall and two-plane classes come first. The last four
+    # select only a floor or only a ceiling. Geometry and all heights
+    # are unchanged, including the dynamic class for moving neighbors.
+    order = (0, 6, 12, 13, 15, 3, 4, 7, 8, 9, 11, 14, 1, 2, 5, 10)
     for i, c in enumerate(g.cells):
         sid = c.sector
         for j, (a, p) in enumerate(edges(c.vertices)):
@@ -176,8 +205,19 @@ def portals(b, g):
                     material = 3
                 if g.lines[line][3] == 11:
                     material = 5
+            assert 0 <= material < 16
             dx, dy = p[0] - a[0], p[1] - a[1]
             angle = round(atan2(-dx, dy) * 128 / pi) & 255
+            # Assign the repeating wall families by side and orientation.
+            # Moving sectors still select their height class at draw time.
+            if material in (0, 1, 6, 7, 13, 14):
+                axis = (angle + 32) // 64 % 2
+                if sid in DYNAMIC:
+                    material = 13 + axis
+                else:
+                    floor, ceiling = g.sectors[sid][:2]
+                    material = (6 if ceiling - floor >= 13 * 8 else 0) + axis
+            material |= 16 * order.index(portal_kind(g, sid, dest))
             lo = hi = 0
             if dest == 255 or dest < 128:
                 if dx == 0 or dy == 0:
@@ -202,7 +242,9 @@ def portals(b, g):
                         assert max(map(abs, proj)) < 32768
                         pack_diagonal(b, bank, base, proj, (vx / length, vy / length))
                     idx = diagonal[pair]
-                    lo, hi = 0x80 + 2 * (idx % 16) + int(a != u), 32 + idx // 16
+                    # All 102 diagonals fit a 7-bit key. The remaining bit
+                    # records which orientation the wall is viewed from.
+                    lo, hi = 2 * idx + int(a != u), 32 + idx // 16
                 normal_count[angle] += 1
             # A ninth byte puts the distance in the edge record. The
             # endpoint uses only the top bit of byte one for its page.
@@ -247,7 +289,24 @@ def projection(b):
         for col in range(32):
             dot = cos(a) + sin(a) * (col - 15.5) / F
             table.append(min(84, round(10 * log2(1.28 / max(0.005, dot)))))
-    b.add(2, 0, table)
+    # For angles facing away from the view, every ray gets the
+    # same saturated value. Let these rows share their predecessor
+    # and keep the intervening 2 KiB for the other strip tables.
+    first, end = 96 * 32, 160 * 32
+    assert table[first:end] == table[first - 32:first] * 64
+    b.add(2, 0, table[:first])
+    b.add(2, end, table[end:])
+    rows = [32 * (i if not 96 <= i < 160 else 95) for i in range(256)]
+    b.add(2, first, rows, "scaleByte")
+    b.add(2, first + 256, [0x80 + (i >> 8) for i in rows], "scalePage")
+    # Both the height and texture tables use 128-byte rows. Clamp
+    # planes at height deltas -32..31 and texture phases at log
+    # distances 16..79, with their respective slot addresses.
+    bases = [128 * max(0, min(63, i - 32)) for i in range(128)]
+    b.add(2, first + 512, [0xA0 + (i >> 8) for i in bases], "planeHigh")
+    b.add(2, first + 640, bases, "planeLow")
+    b.add(2, 0x1300, [0x80 + (i >> 8) for i in bases[16:]], "phasePage")
+    b.add(2, 0x1380, [i << 4 for i in range(128)], "texturePhase")
     b.add(
         3,
         0,
@@ -322,11 +381,26 @@ def build(out, file):
     things(b, g, atlas)
     graphics(out, b, g)
     profiles(b, g)
+    # A height plus the 197-step texture bias minus eye height
+    # always indexes the upper half-page. Both lifts and all four
+    # moving ceilings remain inside the range of static heights.
+    assert all(15 <= z // 8 + 32 <= 65 for sec in g.sectors for z in sec[:2])
+    surfaces = [flags(i, s) for i, s in enumerate(g.sectors)]
+    # A zero requests the animated nukage tile.
+    floors = [0 if s & 32 else 0x55 if s & 2 else 0xCC if s & 4 else 0x99 for s in surfaces]
+    roofs = [0 if s & 64 else 0xAA if s & 16 else 0x11 for s in surfaces]
+    b.add(2, 0xF00, floors, "sectorDeck")
+    b.add(2, 0xF80, roofs, "sectorRoof")
+    # ROL packs row parity and the silhouette comparison into bits
+    # 1:0. Keep the raw height above them for a simultaneous row
+    # lookup, using bit 7 for the direction of the strip.
+    for key, offset in (("bottomRim", 0x1000), ("topRim", 0x1100)):
+        b.add(2, offset, [b.rims[key][(i & 3) | ((i >> 5) & 4)] for i in range(256)], key)
+    b.add(2, 0x1200, [max(0, ((i & 127) - 2) // 4) for i in range(256)], "rimRow")
     with (out / "object-tables.inc").open("w") as f:
         from math import tan
 
         for label, values in [
-            *b.rims.items(),
             ("rayTangents", [a + 64 for a in RAYS]),
             # Project a sprite center onto the closest ray. The edge
             # lookup instead gives the *first* ray clockwise of a vertex.
@@ -348,6 +422,8 @@ def build(out, file):
                 [min(240, max(16, 128 + round(160 * tan(i * pi / 128)))) for i in range(-27, 28)],
             ),
         ]:
+            where = "CODE" if label in ("rayTangents","heightPhase","heightPhaseHi") else "OAMCODE"
+            f.write(f'.segment "{where}"\n')
             f.write(label + ": .byte " + ",".join(map(str, values)) + "\n")
     with (out / "roof-tables.inc").open("w") as f:
         for key, values in b.roof.items():

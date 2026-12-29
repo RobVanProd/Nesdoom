@@ -1,0 +1,162 @@
+[
+  {
+    "image": "vault.nes",
+    "input": "lit30.pad",
+    "frames": 20107,
+    "pages": 10052,
+    "frags": 72,
+    "sound": 16132566,
+    "image_sha256": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+    "input_sha256": "b802f2966e41dc85fef55ef949c73aa1446148e2c5ab63265fe0ed484b7b73cf"
+  },
+  {
+    "image": "vault.nes",
+    "input": "light.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+    "input_sha256": "19526aa21f24259f1bf60050406e35cabc6630392ced77bf84e4b60e380d2756"
+  },
+  {
+    "image": "vault.nes",
+    "input": "dark.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+    "input_sha256": "58d00aef64c232f0e3dfa7811eaef17c0e3a3da2a271a7596b94f1f723c0c386"
+  },
+  {
+    "image": "meter.nes",
+    "input": "lit30.pad",
+    "frames": 20107,
+    "pages": 10052,
+    "frags": 72,
+    "sound": 16132566,
+    "image_sha256": "c9b2ba0465689c582e0e82d08a2ff5e4d1c19b7deccd7221ecf83e606021e2ac",
+    "input_sha256": "b802f2966e41dc85fef55ef949c73aa1446148e2c5ab63265fe0ed484b7b73cf"
+  },
+  {
+    "image": "meter.nes",
+    "input": "light.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "c9b2ba0465689c582e0e82d08a2ff5e4d1c19b7deccd7221ecf83e606021e2ac",
+    "input_sha256": "19526aa21f24259f1bf60050406e35cabc6630392ced77bf84e4b60e380d2756"
+  },
+  {
+    "image": "meter.nes",
+    "input": "dark.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "c9b2ba0465689c582e0e82d08a2ff5e4d1c19b7deccd7221ecf83e606021e2ac",
+    "input_sha256": "58d00aef64c232f0e3dfa7811eaef17c0e3a3da2a271a7596b94f1f723c0c386"
+  },
+  {
+    "image": "lit30.nes",
+    "input": "lit30.pad",
+    "frames": 20107,
+    "pages": 10052,
+    "frags": 72,
+    "sound": 16132566,
+    "image_sha256": "1b8d4f6ea55a6d4e1f96fb4f8013d84f8919a99dd5b1984a3ea96f4688668e57",
+    "input_sha256": "b802f2966e41dc85fef55ef949c73aa1446148e2c5ab63265fe0ed484b7b73cf"
+  },
+  {
+    "image": "lit30.nes",
+    "input": "light.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "1b8d4f6ea55a6d4e1f96fb4f8013d84f8919a99dd5b1984a3ea96f4688668e57",
+    "input_sha256": "19526aa21f24259f1bf60050406e35cabc6630392ced77bf84e4b60e380d2756"
+  },
+  {
+    "image": "lit30.nes",
+    "input": "dark.pad",
+    "frames": 1219,
+    "pages": 608,
+    "frags": 1,
+    "sound": 1047011,
+    "image_sha256": "1b8d4f6ea55a6d4e1f96fb4f8013d84f8919a99dd5b1984a3ea96f4688668e57",
+    "input_sha256": "58d00aef64c232f0e3dfa7811eaef17c0e3a3da2a271a7596b94f1f723c0c386"
+  },
+  {
+    "image": "lit25.nes",
+    "input": "lit25.pad",
+    "frames": 20083,
+    "pages": 8366,
+    "frags": 72,
+    "sound": 16113398,
+    "image_sha256": "0e1041c04ae42cab9e4bcb3bed3edca9a8550e3e4fd20473d2c68a561954c900",
+    "input_sha256": "ba6eb543e3030cd23fe2a5b127d7e5f57a335a07febe514bccbb2e04552256b0"
+  },
+  {
+    "image": "lit20.nes",
+    "input": "lit20.pad",
+    "frames": 20155,
+    "pages": 6717,
+    "frags": 72,
+    "sound": 16170903,
+    "image_sha256": "caf74b98196b96c8bb669f34196249fc16468b39316507051afb750a73604a29",
+    "input_sha256": "0b105dc2141f3edad6473f7d97e98f5f0bc68aaf7903e0aed593394be01dacbf"
+  },
+  {
+    "image": "Nesdoom.nes",
+    "input": "demo.pad",
+    "frames": 7635,
+    "pages": 2831,
+    "frags": 19,
+    "sound": 6171372,
+    "image_sha256": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+    "input_sha256": "2ac80c1af39717518a9ab1a5b49211df4d3f3b73fb679570fa87e35034cb6af9"
+  },
+  {
+    "image": "Nesdoom.nes",
+    "input": "sweep.pad",
+    "frames": 10267,
+    "pages": 4024,
+    "frags": 29,
+    "sound": 8273510,
+    "image_sha256": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+    "input_sha256": "469e4b61e34f4820de5239d525bcc2cd08bd9ca6c12e8c93bdd0f772f3c1e69e"
+  },
+  {
+    "image": "Nesdoom.nes",
+    "input": "overlook.pad",
+    "frames": 6620,
+    "pages": 1998,
+    "frags": 4,
+    "sound": 5360707,
+    "image_sha256": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+    "input_sha256": "4edb2d22fb1e5b621b1faf2103e2b700a2f49ba62c3323b5b098fd1d2234be77"
+  },
+  {
+    "image": "vault.nes",
+    "input": "lamp.pad",
+    "frames": 105,
+    "pages": 51,
+    "frags": 0,
+    "sound": 157276,
+    "image_sha256": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+    "input_sha256": "b32848785f1555327e173533b3657b2219f19f56119816acab0b4f9ed4b48cb9"
+  },
+  {
+    "image": "vault.nes",
+    "input": "branch.pad",
+    "frames": 882,
+    "pages": 439,
+    "frags": 4,
+    "sound": 777854,
+    "image_sha256": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+    "input_sha256": "77b0c2f947645ee522523cfcc17a6dc51b3dcb5849fcf25938122c8058721765"
+  }
+]

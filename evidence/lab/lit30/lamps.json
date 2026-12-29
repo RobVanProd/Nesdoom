@@ -1,0 +1,11 @@
+{
+  "refreshes": 1311,
+  "state_fields": 83,
+  "different_from_dark": 764,
+  "single_taps": 6,
+  "identical_after_taps": 1311,
+  "both_dark_inclusive": [
+    328,
+    399
+  ]
+}

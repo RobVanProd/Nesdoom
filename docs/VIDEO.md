@@ -1,5 +1,7 @@
 # What the recording shows
 
+This page covers the [earlier compact HUD release](../COMPACT-HUD.md). See [the current recording and reproduction notes](TESTING.md#3-capture-the-picture) for the two-cartridge field test.
+
 The main recording starts at power-on and runs through the exit in 7,727 NTSC refreshes. Nestopia 2.0.0 (libretro revision f7f5868) supplies both the 256 × 240 picture and 48 kHz stereo audio. The tested image is the ordinary playable mapper 4 ROM, SHA-256 beginning `a69c56534ea8`. The [cartridge settings](BOARD.md) appear in the introduction.
 
 The video on the left is a 4× nearest-neighbor enlargement of the emulator output. The game window includes the weapon, action cue, counters, automap and text. The panel on the right and the border labels are **added when preparing the recording**. The console does not draw those diagrams. No other renderer adds content to the game window. The sound is the ROM's own APU output.

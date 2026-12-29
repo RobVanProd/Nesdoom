@@ -1,0 +1,30 @@
+group 0 count 50000 mean 38427 >45.5k 3 >47.5k 0 >49k 0
+light writes 462563 shadow writes 134507
+peak 46045 (cast 7246 grid 4245 walls 22056 color 9868 sprites 2620). 4 70 63 198 0 0 0 0, rays through 0
+group 1 count 50000 mean 39385 >45.5k 0 >47.5k 0 >49k 0
+light writes 669 shadow writes 19140
+peak 45282 (cast 9345 grid 4351 walls 23515 color 6524 sprites 1537). 9 4 52 84 3 6 2 0, rays through 16
+group 2 count 50000 mean 40269 >45.5k 0 >47.5k 0 >49k 0
+light writes 550 shadow writes 20970
+peak 45078 (cast 9064 grid 4337 walls 23610 color 6524 sprites 1533). 9 1 54 82 3 16 2 0, rays through 21
+group 3 count 50000 mean 37845 >45.5k 0 >47.5k 0 >49k 0
+light writes 262583 shadow writes 111522
+peak 45028 (cast 8004 grid 4279 walls 23238 color 7031 sprites 2466). 9 96 14 198 -3 0 0 0, rays through 0
+group 4 count 50000 mean 40882 >45.5k 23 >47.5k 0 >49k 0
+light writes 651234 shadow writes 81739
+peak 46516 (cast 8671 grid 4337 walls 21146 color 9678 sprites 2674). 4 93 55 173 3 16 1 0, rays through 3
+group 5 count 50000 mean 40743 >45.5k 21 >47.5k 0 >49k 0
+light writes 462304 shadow writes 113570
+peak 46097 (cast 7353 grid 4245 walls 21364 color 10543 sprites 2582). 4 19 28 244 3 4 2 0, rays through 0
+group 6 count 50000 mean 36816 >45.5k 0 >47.5k 0 >49k 0
+light writes 448460 shadow writes 145181
+peak 44259 (cast 8330 grid 4279 walls 23636 color 6497 sprites 1507). 1 42 6 189 3 0 0 0, rays through 0
+group 7 count 50000 mean 38171 >45.5k 0 >47.5k 0 >49k 0
+light writes 434062 shadow writes 79547
+peak 44046 (cast 8012 grid 4279 walls 23636 color 6552 sprites 1557). 9 104 65 72 3 0 0 0, rays through 0
+group 8 count 50000 mean 37130 >45.5k 0 >47.5k 0 >49k 0
+light writes 0 shadow writes 0
+peak 43831 (cast 10529 grid 4351 walls 21328 color 6090 sprites 1523). 6 4 45 105 -3 2 2 0, rays through 32
+group 9 count 50000 mean 38570 >45.5k 0 >47.5k 0 >49k 0
+light writes 0 shadow writes 0
+peak 42236 (cast 9317 grid 4337 walls 20891 color 6138 sprites 1543). 8 71 55 27 3 16 1 0, rays through 31

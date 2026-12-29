@@ -1,0 +1,311 @@
+{
+  "rom_sha256": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+  "region": "NTSC",
+  "input_sha256": "4edb2d22fb1e5b621b1faf2103e2b700a2f49ba62c3323b5b098fd1d2234be77",
+  "refreshes": 6712,
+  "cores": {
+    "Nestopia 2.0.0 f7f5868": {
+      "sweeps": [
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 0,
+          "views": 186,
+          "view_rate": 16.279,
+          "gap_histogram": {
+            "3": 69,
+            "4": 109,
+            "5": 2,
+            "6": 5
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 10,
+          "views": 202,
+          "view_rate": 17.686,
+          "gap_histogram": {
+            "3": 121,
+            "4": 80
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": -10,
+          "views": 222,
+          "view_rate": 19.503,
+          "gap_histogram": {
+            "3": 203,
+            "4": 18
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 0,
+          "views": 188,
+          "view_rate": 16.479,
+          "gap_histogram": {
+            "3": 70,
+            "4": 115,
+            "6": 2
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 10,
+          "views": 203,
+          "view_rate": 17.748,
+          "gap_histogram": {
+            "3": 124,
+            "4": 78
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": -10,
+          "views": 221,
+          "view_rate": 19.358,
+          "gap_histogram": {
+            "3": 197,
+            "4": 23
+          }
+        }
+      ],
+      "fine_scroll_steps": 3093,
+      "view_rate_during_sweeps": 17.842,
+      "largest_sweep_gap": 6,
+      "largest_input_backlog": 6,
+      "peak_sprites_per_line": 8,
+      "peak_pieces": 129,
+      "peak_spans": 120,
+      "late": 0,
+      "missed": 0,
+      "fault": 0,
+      "bad": 0
+    },
+    "FCEUmm (SVN) e13f3b0": {
+      "sweeps": [
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 0,
+          "views": 186,
+          "view_rate": 16.279,
+          "gap_histogram": {
+            "3": 69,
+            "4": 109,
+            "5": 2,
+            "6": 5
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 10,
+          "views": 202,
+          "view_rate": 17.686,
+          "gap_histogram": {
+            "3": 121,
+            "4": 80
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": -10,
+          "views": 222,
+          "view_rate": 19.503,
+          "gap_histogram": {
+            "3": 203,
+            "4": 18
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 0,
+          "views": 188,
+          "view_rate": 16.479,
+          "gap_histogram": {
+            "3": 70,
+            "4": 115,
+            "6": 2
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 10,
+          "views": 203,
+          "view_rate": 17.748,
+          "gap_histogram": {
+            "3": 124,
+            "4": 78
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": -10,
+          "views": 221,
+          "view_rate": 19.358,
+          "gap_histogram": {
+            "3": 197,
+            "4": 23
+          }
+        }
+      ],
+      "fine_scroll_steps": 3079,
+      "view_rate_during_sweeps": 17.842,
+      "largest_sweep_gap": 6,
+      "largest_input_backlog": 7,
+      "peak_sprites_per_line": 8,
+      "peak_pieces": 129,
+      "peak_spans": 120,
+      "late": 0,
+      "missed": 0,
+      "fault": 0,
+      "bad": 0
+    },
+    "Mesen 0.9.9": {
+      "sweeps": [
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 0,
+          "views": 186,
+          "view_rate": 16.326,
+          "gap_histogram": {
+            "3": 70,
+            "4": 109,
+            "5": 1,
+            "6": 5
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": 10,
+          "views": 202,
+          "view_rate": 17.712,
+          "gap_histogram": {
+            "3": 122,
+            "4": 79
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            150.5
+          ],
+          "pitch": -10,
+          "views": 222,
+          "view_rate": 19.503,
+          "gap_histogram": {
+            "3": 203,
+            "4": 18
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 0,
+          "views": 188,
+          "view_rate": 16.479,
+          "gap_histogram": {
+            "3": 70,
+            "4": 115,
+            "6": 2
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": 10,
+          "views": 202,
+          "view_rate": 17.738,
+          "gap_histogram": {
+            "3": 123,
+            "4": 78
+          }
+        },
+        {
+          "sample": [
+            57.5,
+            145.5
+          ],
+          "pitch": -10,
+          "views": 221,
+          "view_rate": 19.358,
+          "gap_histogram": {
+            "3": 197,
+            "4": 23
+          }
+        }
+      ],
+      "fine_scroll_steps": 3098,
+      "view_rate_during_sweeps": 17.853,
+      "largest_sweep_gap": 6,
+      "largest_input_backlog": 6,
+      "peak_sprites_per_line": 8,
+      "peak_pieces": 129,
+      "peak_spans": 120,
+      "late": 0,
+      "missed": 0,
+      "fault": 0,
+      "bad": 0
+    }
+  },
+  "timing": {
+    "clean_trace_identical": true,
+    "submissions": 1998,
+    "completed_views": 1998,
+    "video_interrupts": 6708,
+    "tails": 3996,
+    "completed_halves": 3996,
+    "earliest_blank_marker": 27096,
+    "latest_blank_marker": 27102,
+    "max_tail_duration": 2495,
+    "latest_tail": 29597,
+    "cycles_to_vblank": 183,
+    "latest_nmi_ppu_done": 2132,
+    "cycles_to_ppu_deadline": 141
+  }
+}

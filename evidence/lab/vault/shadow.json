@@ -1,0 +1,38 @@
+{
+  "frames": {
+    "224": {
+      "dark_pixels": 63,
+      "x_bounds": [
+        114,
+        132
+      ],
+      "y_bounds": [
+        136,
+        142
+      ],
+      "bright_pixels": 669,
+      "mean_bright_x": 163.64,
+      "changed_full_screen": 2328
+    },
+    "226": {
+      "dark_pixels": 63,
+      "x_bounds": [
+        122,
+        140
+      ],
+      "y_bounds": [
+        136,
+        142
+      ],
+      "bright_pixels": 582,
+      "mean_bright_x": 93.31,
+      "changed_full_screen": 2241
+    }
+  },
+  "identical_unlit": true,
+  "shadow_shift_x": 8,
+  "floor_rows": [
+    128,
+    159
+  ]
+}

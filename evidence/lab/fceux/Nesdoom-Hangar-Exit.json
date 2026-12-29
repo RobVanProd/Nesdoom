@@ -1,0 +1,225 @@
+{
+  "rom": "81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca",
+  "fm2": "8dfbf710162ea56f0dab3dde49fc78c6a9303b141a2657d9891ad1f8e4c9fce7",
+  "inputs": 7727,
+  "first_view": 99,
+  "pages": 2832,
+  "nestopia_pages": 2831,
+  "frags": 19,
+  "final_mode": 2,
+  "final_hp": 32,
+  "match": "endpoint and displayed geometry",
+  "fields": 36,
+  "stairs": {
+    "floor_units": [
+      -8,
+      8,
+      24,
+      40,
+      56,
+      72,
+      88,
+      104
+    ],
+    "camera_units": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144
+    ],
+    "ascent_frames": [
+      471,
+      686,
+      707,
+      726,
+      1184,
+      1202,
+      1332,
+      1352
+    ],
+    "descent_frames": [
+      1901,
+      1920,
+      1940,
+      1961,
+      1981,
+      2000,
+      2019,
+      2107
+    ],
+    "look_down": [
+      1824,
+      1881
+    ],
+    "below": {
+      "enemy_floor": -8,
+      "player_floor": 40,
+      "enemy_ids": [
+        4,
+        5
+      ],
+      "first_visible": 809,
+      "views": 52
+    },
+    "above": {
+      "enemy_floor": 104,
+      "player_floor": 72,
+      "enemy_ids": [
+        3,
+        15
+      ],
+      "first_visible": 1202,
+      "views": 40
+    }
+  },
+  "geometry": {
+    "door_1": {
+      "intermediate": [
+        3089,
+        3135
+      ],
+      "heights": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72
+      ]
+    },
+    "door_2": {
+      "intermediate": [
+        5140,
+        5188
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_3": {
+      "intermediate": [
+        5321,
+        5366
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "door_4": {
+      "intermediate": [
+        7289,
+        7335
+      ],
+      "heights": [
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    "lowering_wall": [
+      96,
+      80,
+      72,
+      56,
+      48,
+      32,
+      24,
+      8,
+      0,
+      -8,
+      -16,
+      -32,
+      -40
+    ],
+    "lift": {
+      "cycles": 2,
+      "ride_heights": [
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "stationary": [
+        5928,
+        6001
+      ],
+      "camera": {
+        "show_x": 34700,
+        "show_y": 14540,
+        "show_yaw": 128,
+        "show_pitch": -3
+      },
+      "eye_heights": [
+        -8,
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144
+      ]
+    }
+  }
+}

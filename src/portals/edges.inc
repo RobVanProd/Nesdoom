@@ -52,7 +52,7 @@ south:
 
 ; Most endpoints have just been seen in the adjoining polygon.
 ; Only the first use at a position pays for the bearing subroutine.
-.macro bearingAtEnd
+.macro bearingAtEnd localAngle
 .local high,first,second,ready
  ldy #0
  lda (edge),y
@@ -77,14 +77,23 @@ high:
 second:
  jsr projectHighPage
 ready:
+ .if localAngle
  sec
  sbc yaw
+ .endif
 .endmacro
 projectLowPage:
  projectVertex 0
 projectHighPage:
  projectVertex 256
 
+leftAngle=$f8
+fanActive=$06c5
+fanYaw=$06c6
+fanStart=$06c7
+fanFailed=$06d0
+lastSweep=$06d1
+fanPtr=edge
 walkPortals:
  lda #0
  jsr switch8
@@ -104,13 +113,69 @@ walkPortals:
  dex
  bpl :-
  lda validSpans
- beq @camera
+ bne :+
+ jmp narrow
+:
  lda yaw
  cmp lastYaw
- bne @camera
+ bne @turn
  inc reuseCount
  rts
+@turn:
+ ldx fanActive
+ beq @open
+ sec
+ sbc fanYaw
+ cmp #65
+ bcs @open
+ inc reuseCount
+ lda yaw
+ sta lastYaw
+ rts
+@open:
+ lda fanFailed
+ bne narrow
+ lda cellVisits
+ cmp #12
+ bcc narrow
+ ; At a reversal keep most of the previous sweep in range. A
+ ; continuous turn still leads by 48 headings on each refill.
+ lda yaw
+ sec
+ sbc lastYaw
+ and #128
+ tax
+ eor lastSweep
+ beq @ahead
+ lda fanActive
+ beq @ahead
+ txa
+ eor #128
+ jmp @lead
+@ahead:
+ txa
+@lead:
+ stx lastSweep
+ bmi @left
+ lda #16
+ bne @offset
+@left:
+ lda #48
+@offset:
+ sta decoded
+ lda yaw
+ sec
+ sbc decoded
+ sta fanYaw
+ sec
+ sbc #27
+ sta fanStart
+ lda #1
+ sta fanActive
+ jmp buildSight
 @move:
+ lda #0
+ sta fanFailed
  ldx #3
 : lda qx,x
  sta lastPose,x
@@ -119,15 +184,19 @@ walkPortals:
  lda #1
  sta seenVertices
  inc tagFrame
- bne @camera
+ bne narrow
  lda #0
  tax
 : sta vertexCached,x
  sta vertexCached+256,x
+ sta diagonalTag,x
  inx
  bne :-
  inc tagFrame
-@camera:
+narrow:
+ lda #0
+ sta fanActive
+buildSight:
  lda yaw
  sta lastYaw
  lda #1
@@ -135,6 +204,7 @@ walkPortals:
  lda #0
  sta tasks
  sta spanCount
+ jsr newJoin
  sta slopedCount
  sta cellVisits
  sta sliceL
@@ -146,16 +216,30 @@ walkPortals:
  sta edge+1
  lda cellSector,x
  sta sid
+ lda fanActive
+ beq @narrow
+ lda #119
+ sta sliceR
+ lda fanStart
+ clc
+ adc #1
+ jmp @angle
+@narrow:
  lda #32
  sta sliceR
+ lda yaw
+ sec
+ adc bearings
+@angle:
+ sta leftAngle
  lda #255
  sta minAngle
  ; In the containing polygon all edges face the eye. Start with
  ; the first endpoint clockwise from the leftmost sample.
 startEdge:
- bearingAtEnd
- clc
- sbc bearings
+ bearingAtEnd 0
+ sec
+ sbc leftAngle
  cmp minAngle
  bcs @next
  sta minAngle
@@ -186,6 +270,21 @@ takePiece:
  sta sliceR
  lda stackSector,x
  sta sid
+setStart:
+ lda fanActive
+ beq :+
+ lda fanStart
+ sec
+ adc sliceL
+ sta leftAngle
+ jmp startPiece
+: ldx sliceL
+ lda bearings,x
+ sec
+ adc yaw
+ sta leftAngle
+ ; Descending directly into a child preserves the left edge of
+ ; the aperture. Only siblings and suspended pieces recalculate it.
 startPiece:
  inc cellVisits
  beq traversalStop
@@ -194,9 +293,13 @@ startPiece:
  jmp visitEdge
 
 traversalStop:
- inc traversalError
+ lda fanActive
+ beq :+
+ sta fanFailed
+ jmp narrow
+: inc traversalError
 noPieces:
- jmp findDepth
+ jmp resumeJoin
 
 nextBoundary:
  ldy #7
@@ -205,14 +308,11 @@ nextBoundary:
  dec guard
  beq traversalStop
 visitEdge:
- bearingAtEnd
- tay
- ldx sliceL
+ bearingAtEnd 0
  sec
- sbc bearings,x
- beq nextBoundary
- cmp #129
- bcc @forward
+ sbc leftAngle
+ bpl @forward
+ cmp #128
  ; A nearly collinear diagonal can round to 129 angular units
  ; in the containing polygon. Only there may the successor span
  ; exceed a half-turn. Never grant that tolerance to an entry edge.
@@ -222,9 +322,19 @@ visitEdge:
  beq @limit
  bne nextBoundary
 @forward:
- cmp #55
+ ldx fanActive
+ beq :+
+ sec
+ adc sliceL
+ jmp @clip
+: cmp #54
  bcs @limit
+ ldx sliceL
+ sec
+ adc bearings,x
+ tay
  lda angleColumn,y
+@clip:
  cmp sliceR
  bcc @set
 @limit:
@@ -238,7 +348,12 @@ visitEdge:
  beq @solid
  cmp #128
  bcs @open
- tax
+ cmp #35
+ bne :+
+ jsr keepJoin
+ bcs @step
+ lda nextSector
+: tax
  lda floorZ,x
  cmp ceilZ,x
  bcs @solid
@@ -284,12 +399,38 @@ visitEdge:
  inc tasks
  jmp @step
 @solid:
+ lda joinEdge+1
+ cmp #1
+ bne @ordinary
+@divide:
+ jsr findJoinCut
+ jsr emitSpan
+ lda limitX
+ cmp joinStop
+ beq @step
+ sta sliceL
+ lda joinStop
+ sta limitX
+ jmp @divide
+@ordinary:
  jsr emitSpan
 @step:
  lda limitX
  sta sliceL
  cmp sliceR
- bcs :+
+ bcs :++
+ lda fanActive
+ beq :+
+ lda fanStart
+ sec
+ adc sliceL
+ sta leftAngle
+ jmp nextBoundary
+: ldx sliceL
+ lda bearings,x
+ sec
+ adc yaw
+ sta leftAngle
  jmp nextBoundary
 : jmp takePiece
 
@@ -297,8 +438,9 @@ emitSpan:
  ldx spanCount
  cpx #255
  bne :+
- inc traversalError
- rts
+ pla
+ pla
+ jmp traversalStop
 : lda sliceL
  sta xLeft,x
  lda limitX
@@ -309,8 +451,6 @@ emitSpan:
  sta toSector,x
  ldy #5
  lda (edge),y
- sec
- sbc yaw
  sta normal,x
  iny
  lda (edge),y
@@ -327,8 +467,6 @@ emitSpan:
  sta decoded
  ldy #8
  lda normal,x
- clc
- adc yaw
  and #64
  bne @y
  sec
@@ -412,6 +550,10 @@ inside=negX
 outside=sliceL
 outsideHi=minAngle
 part=targetX
+diagonalKey=$c8
+diagonalTag=$7e00
+diagonalRange=$7f00
+diagonalPhase=$7f80
 findDepth:
  lda slopedCount
  bne :+
@@ -427,10 +569,36 @@ findDepth:
  dec slopedCount
  ldy slopedCount
  ldx slopedIndex,y
+ ; Opposite sides of the same segment share a distance and
+ ; tangent. Only a change to the sampled X or Y invalidates them.
+ lda termXL,x
+ lsr a
+ tay
+ lda diagonalTag,y
+ cmp tagFrame
+ bne @compute
+ lda diagonalPhase,y
+ sta termXH,x
+ lda termXL,x
+ and #1
+ beq @install
+ lda #0
+ sec
+ sbc termXH,x
+ sta termXH,x
+@install:
+ lda diagonalRange,y
+ sta termXL,x
+ jmp @next
+@compute:
+ sty diagonalKey
+ lda tagFrame
+ sta diagonalTag,y
  lda termXH,x
  sta $8001
  lda termXL,x
- and #$fe
+ and #$1e
+ ora #128
  sta ptr+1
  ora #1
  sta dPtr+1
@@ -448,6 +616,8 @@ findDepth:
  clc
  adc (dPtr),y
  sta termXH,x
+ ldy diagonalKey
+ sta diagonalPhase,y
  lda termXL,x
  lsr a
  bcc :+
@@ -503,7 +673,130 @@ findDepth:
  tay
  lda (ptr),y
  sta termXL,x
+ ldy diagonalKey
+ sta diagonalRange,y
+@next:
  lda slopedCount
  beq :+
  jmp @loop
 : rts
+
+
+; The armor gallery is connected to the staircase by a single threshold.
+; Multiple disjoint convex cells on either side of the armor pedestal can
+; reach it. Save the first opening and extend it only at a shared edge.
+; Process a non-adjacent piece normally, retaining the occluder in the gap.
+; At the end of the stack, walk the joined piece once, front to back.
+; Solid textures depend on the previous column. Keep every old division
+; so each silhouette starts with exactly the same rim state as before.
+.pushseg
+.segment "RODATA"
+joinEdge=$06d2
+joinLeft=$06d4
+joinRight=$06d5
+joinStamp=$06d6
+joinStop=$06d7
+joinCuts=$6180
+newJoin:
+ sta joinEdge+1
+ inc joinStamp
+ bne @done
+ ldx #119
+: lda #0
+ sta joinCuts,x
+ dex
+ bpl :-
+ inc joinStamp
+@done:
+ lda #0
+ rts
+keepJoin:
+ lda sid
+ cmp #29
+ bne @reject
+ lda joinEdge+1
+ cmp #1
+ beq @reject
+ cmp #0
+ bne @more
+ lda edge
+ sta joinEdge
+ lda edge+1
+ sta joinEdge+1
+ lda sliceL
+ sta joinLeft
+ lda limitX
+ sta joinRight
+ sec
+ rts
+@more:
+ ldx sliceL
+ cpx joinRight
+ bne @left
+ lda limitX
+ sta joinRight
+ bne @mark
+@left:
+ ldx limitX
+ cpx joinLeft
+ bne @reject
+ lda sliceL
+ sta joinLeft
+@mark:
+ lda joinStamp
+ sta joinCuts,x
+ sec
+ rts
+@reject:
+ clc
+ rts
+resumeJoin:
+ lda joinEdge+1
+ cmp #$80
+ bcc @end
+ sta edge+1
+ lda joinEdge
+ sta edge
+ lda #1
+ sta joinEdge+1
+ lda joinLeft
+ sta sliceL
+ lda joinRight
+ sta sliceR
+ lda #29
+ sta sid
+ jmp setStart
+@end:
+ jmp findDepth
+
+; Return with limitX set to the next cut, if any. The caller emits
+; the left piece, then repeats with its right edge as the new origin.
+findJoinCut:
+ lda limitX
+ sta joinStop
+ ldx sliceL
+@scan:
+ inx
+ cpx joinStop
+ bcs @done
+ lda joinCuts,x
+ cmp joinStamp
+ bne @scan
+ stx limitX
+@done:
+ rts
+.popseg
+
+; At a stationary point each edge has a fixed world bearing. Keep the
+; visible angular intervals for a 64-unit turn plus the field of view.
+; The screen samples themselves remain the original 32 nonuniform rays.
+; An endpoint is between -91 and +92 from yaw, so the 184-entry
+; circular slice covers every endpoint without a page crossing.
+; Copy the same ROM table used by visitEdge into the fixed bank.
+.pushseg
+.segment "RODATA"
+.align 256
+fanMap:
+.incbin "banks.bin",angleColumn-$8000+165,91
+.incbin "banks.bin",angleColumn-$8000,93
+.popseg

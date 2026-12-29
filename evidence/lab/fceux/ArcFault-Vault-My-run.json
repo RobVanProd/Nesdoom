@@ -1,0 +1,14 @@
+{
+  "rom": "cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b",
+  "fm2": "1d8f5e9d596f38c45a97856df396dbf272a7d9553bd9f8b6e6656d2ccac870b1",
+  "inputs": 974,
+  "first_view": 96,
+  "pages": 439,
+  "nestopia_pages": 439,
+  "frags": 4,
+  "final_mode": 1,
+  "final_hp": 99,
+  "match": "all fields from first view",
+  "fields": 39,
+  "samples": 878
+}

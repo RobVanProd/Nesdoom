@@ -1,0 +1,10 @@
+lit25.abuse 915 refreshes, 341 views, peak 8 sprites, 818 IRQ intervals OK
+lit25.tap 737 refreshes, 267 views, peak 7 sprites, 640 IRQ intervals OK
+lit25.retreat 1032 refreshes, 390 views, peak 8 sprites, 935 IRQ intervals OK
+lit25.strobe 722 refreshes, 261 views, peak 7 sprites, 625 IRQ intervals OK
+lit25.hard 2147 refreshes, 855 views, peak 8 sprites, 2050 IRQ intervals OK
+lit25.stress 5923 refreshes, 2428 views, peak 8 sprites, 5826 IRQ intervals OK
+lit25.near 1918 refreshes, 759 views, peak 8 sprites, 1821 IRQ intervals OK
+lit25.again 2188 refreshes, 872 views, peak 8 sprites, 2091 IRQ intervals OK
+lit25.flash3 1241 refreshes, 477 views, peak 8 sprites, 1144 IRQ intervals OK
+lit25.lift 2893 refreshes, 1166 views, peak 8 sprites, 2796 IRQ intervals OK

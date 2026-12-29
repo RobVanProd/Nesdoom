@@ -142,20 +142,31 @@ class Atlas:
         return self.used[key]
 
     def palettes(self, b):
-        def choose(votes):
-            if votes & LAMP:
-                return 0
-            if votes & ACID:
-                return 3
-            if votes & (DISPLAY | CARPET | SKY):
-                return 2
-            if votes & COPPER:
-                return 1
-            return 0
+        # A nibble is enough to collect every priority level. OR the
+        # left and right votes together, then resolve two cells per load.
+        def packed(votes):
+            return (
+                int(bool(votes & COPPER))
+                | 2 * bool(votes & (DISPLAY | CARPET | SKY))
+                | 4 * bool(votes & ACID)
+                | 8 * bool(votes & LAMP)
+            )
 
-        b.add(13, 0, self.classes, "tileVote")
-        for i in range(4):
-            b.add(13, 256 * (1 + i), [choose(v) << (2 * i) for v in range(256)], f"color{i}")
+        def choose(votes):
+            if votes & 8:
+                return 0
+            if votes & 4:
+                return 3
+            if votes & 2:
+                return 2
+            return votes & 1
+
+        masks = [packed(v) for v in self.classes]
+        colors = [choose(v) | (choose(v >> 4) << 2) for v in range(256)]
+        b.add(13, 0x000, masks, "voteLeft")
+        b.add(13, 0x100, [v << 4 for v in masks], "voteRight")
+        b.add(13, 0x200, colors, "pairTop")
+        b.add(13, 0x300, [v << 4 for v in colors], "pairBottom")
 
 
 def patterns(a):
@@ -597,6 +608,7 @@ def install(a, g, b):
     src, lut = [bytes(16)] * (206 - 18), {}
     art.sky(src, lut, g.wad.texture)
     sky = [a.tile(t, SKY) for t in src[-18:]]
+    assert 0x11 not in sky  # Only ceiling and half-tile fills can expose CEILING.
     b.add(
         31,
         0x1C00,
@@ -715,6 +727,7 @@ def profiles(b, g):
                     band = sample(family, h % 128, row)
                     dest.append(panels[band][u])
             assert len(dest) == used
+            assert 0x11 not in dest
             bank = (14, 15, 16, 17, 18, 19, 20, 21, 56, 57, 59)[family]
             b.add(bank, 1024 * u, dest)
 
@@ -723,6 +736,7 @@ def ceiling(a, b):
     # Rotate the offsets to the nearest light and the lattice basis
     # independently. One table per heading within a quarter turn. 32
     # units represent a lighting bay. We only visit potential centers.
+    center_rows = []
     for j in range(64):
         ang = (j - 32) * pi / 128
         c, s = cos(ang), sin(ang)
@@ -733,14 +747,91 @@ def ceiling(a, b):
                 z, u = round(32 * (c * x + s * y)), round(32 * (c * y - s * x))
                 if -15 <= z <= 110 and abs(u) <= min(106, z + 34):
                     centers.append((z, u))
-        assert len(centers) <= 31
-        b.add(22, j * 128, offsets + [q for p in sorted(centers) for q in p] + [128])
+        assert len(centers) <= 22
+        # The bias keeps the rotated near and far limits unsigned
+        # even at the largest possible camera offset (23).
+        centers.sort()
+        b.add(22, j * 64, offsets)
+        center_rows.append(centers)
+    # Transpose the candidates. All 64 headings for light N occupy
+    # one pair of arrays, addressed by the same X as the next light.
+    packed_centers = []
+    for k in range(22):
+        packed_centers.extend(row[k][0] + 32 if k < len(row) else 255 for row in center_rows)
+        packed_centers.extend(row[k][1] if k < len(row) else 0 for row in center_rows)
+    b.add(23, 0, packed_centers, "lampCenters")
+    # A lamp of height p half-tiles has top row horizon-(p+h)//2.
+    # Test the bottom edge once per light grid. The projected height
+    # falls monotonically with depth, so no nearer lamp can be visible.
+    # Pattern width, height and lit scanlines, in order of projected size.
+    sizes = [(1, 1, 2), (2, 1, 3), (3, 1, 6), (4, 2, 10), (5, 2, 14), (6, 3, 19), (8, 4, 26)]
+
+    def lamp_size(p):
+        return sizes[sum(p >= k for k in (5, 8, 12, 15, 19, 25))]
+
+    clearances = [
+        1,
+        3,
+        5,
+        8,
+        11,
+        13,
+        15,
+        9,
+        11,
+        12,
+        13,
+        15,
+        8,
+        9,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        13,
+        14,
+        15,
+        15,
+    ]
+    heights = sorted(set(clearances[1:]))
+    assert len(heights) == 10
+    elevation = [[min(63, round(40 * h / max(z, 1))) for z in range(88)] for h in heights]
+    near, far = [], []
+    for row in elevation:
+        for horizon in range(2, 23):
+            near.append(
+                next((d for d in range(5, 88) if row[d] < 2 * horizon + lamp_size(row[d])[1]), 88)
+            )
+
+        for delta in range(22):
+            far.append(
+                next(
+                    (
+                        d
+                        for d in range(5, 88)
+                        if row[d] < 2 or row[d] + lamp_size(row[d])[1] < 2 * (delta + 1)
+                    ),
+                    88,
+                )
+            )
+
     # Unsigned side distance by depth, then ceiling clearance by depth.
     # Outputs are half tiles, projected at the renderer's 160-pixel focus.
-    b.add(23, 0, [min(127, round(40 * u / max(z, 1))) for z in range(88) for u in range(78)])
-    b.add(
-        23, 88 * 78, [min(63, round(40 * h / max(z, 1))) for h in range(1, 16) for z in range(88)]
-    )
+    side = []
+    width = [min(78, d) for d in range(88)]
+    pointers = []
+    for d in range(88):
+        pointers.append(0xA000 + len(packed_centers) + len(side))
+        if d >= 5:
+            side.extend(round(40 * u / d) for u in range(width[d]))
+    assert max(side) < 40
+    b.put(23, "projectedSide", side)
+    b.put(23, "projectedHeight", [p for row in elevation for p in row])
+    b.put(23, "sideWidth", width)
+    b.put(23, "sideLo", pointers)
+    b.put(23, "sideHi", [x >> 8 for x in pointers])
 
     def lamp(w, h, bright):
         # A black metal rim and a one-pixel cool band at the diffuser edge.
@@ -760,21 +851,45 @@ def ceiling(a, b):
 
     data = []
     start = []
-    for width, height, lit in [
-        (1, 1, 2),
-        (2, 1, 3),
-        (3, 1, 6),
-        (4, 2, 10),
-        (5, 2, 14),
-        (6, 3, 19),
-        (8, 4, 26),
-    ]:
+    for width, height, lit in sizes:
         start.append(len(data))
         data += lamp(width, height, lit)
     assert len(data) <= 256
-    # The code bank ($8000) can address the patterns while $a000 is
-    # temporarily mapped to the light projection tables.
-    b.lamps = {"lampStart": start, "lampStrips": data}
+    # The projection bank also holds strip addresses and patterns.
+    # Keep it mapped while iterating the depth-sorted candidates.
+    b.put(23, "fixtureTop", [(p + lamp_size(p)[1]) // 2 for p in range(64)])
+    b.put(23, "fixtureWidth", [lamp_size(p)[0] for p in range(64)])
+    b.put(23, "lampStart", [start[sizes.index(lamp_size(p))] for p in range(64)])
+    b.put(23, "lampStrips", data)
+
+    # The 64-byte rotation records use the lower half of bank 22.
+    # Map this even-numbered bank at $A000 with the other lamp data.
+    def rotation_data(label, values, align=1):
+        b.put(22, label, values, align)
+        b.constants[label] += 0x2000
+
+    for octave, offsets in enumerate(((0, 19), (16, 5), (24, 3))):
+        n = str(octave)
+        rotation_data("bayHigh" + n, [(v * (8 >> octave)) % 24 for v in range(256)], 256)
+        rotation_data("bayLow" + n, [v >> (5 + octave) for v in range(256)], 256)
+        for axis, origin in zip("XY", offsets):
+            rotation_data(
+                "bay" + axis + n, [(origin - (4 * v + 1) // 3 + 16) & 31 for v in range(24)]
+            )
+    rotation_data("nearLight", near)
+    rotation_data("farLight", far)
+    rotation_data("lightHeight", [0] + [heights.index(h) for h in clearances[1:]])
+    rotation_data("offsetPage", [0xA0 + j // 4 for j in range(64)])
+    rotation_data("offsetByte", [j * 64 for j in range(64)])
+    rotation_data("negOffset", [(-j) & 31 for j in range(32)])
+    # The caller keeps these address tables in its own code bank.
+    elevation_rows = [b.constants["projectedHeight"] + 88 * i for i in range(len(heights))]
+    b.lamps = {
+        "farRow": [22 * i for i in range(len(heights))],
+        "nearRow": [21 * i for i in range(len(heights))],
+        "elevLo": [v & 255 for v in elevation_rows],
+        "elevHi": [v >> 8 for v in elevation_rows],
+    }
     print("after ceiling", len(a.slots), "patterns left")
 
 

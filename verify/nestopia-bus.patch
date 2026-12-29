@@ -1,0 +1,28 @@
+--- a/source/core/NstCpu.cpp
++++ b/source/core/NstCpu.cpp
+@@ -23,6 +23,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include <cstring>
++#include <cstdio>
+ #include <ctime>
+ #include "NstCpu.hpp"
+ #include "NstHook.hpp"
+@@ -897,6 +898,17 @@
+ 
+ 		inline void Cpu::PokeBus(const uint address,const uint data)
+ 		{
++			// Optional NESDOOM analyzer. Record CPU writes only. The fourth field
++			// is the number of PPUDATA writes since the previous recorded event.
++			static unsigned long writes7 = 0;
++			if (address == 0x2007)
++				++writes7;
++			if (address == 0x2000 || address == 0xc000)
++			{
++				std::fprintf(stderr, "W %llu %04X %02X %lu\n", (unsigned long long)((ticks + cycles.count) / 12),
++				             (unsigned)address, (unsigned)(data & 0xff), writes7);
++				writes7 = 0;
++			}
+ 			busData = busDataInternal = data & 0xFF;
+ 			map.Poke8( address, data );
+ 		}

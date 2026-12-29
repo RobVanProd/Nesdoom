@@ -1,3 +1,6 @@
+movingAcid=$c8
+phaseBias=uMask
+stripBias=phaseU
 ; Whole tile codes. On a mixed tile mask each nibble to three bits.
 CEILING = $11
 LIP = $22
@@ -10,29 +13,42 @@ TREAD = $cc
 
 ; Each horizontal interval can have walls behind a lower ledge and
 ; under a higher ceiling. Keep the remaining vertical opening per column.
-heightBias = phaseU
+planeHiPtr = camLogX
+planeLoPtr = negX
 ceilingInk = phaseV
 ; All E1M1 surfaces are within 64 height steps of the eye. Saturate
 ; the difference to the nearest representable projection at each end.
 .macro setPlane base, pointer
- lda base,x
- clc
- adc heightBias
- tay
- lda planeHigh,y
+ ldy base,x
+ lda (planeHiPtr),y
  sta pointer+1
- lda planeLow,y
+ lda (planeLoPtr),y
  sta pointer
 .endmacro
 
 ; Projection is monotone along either side of a portal. If a surface
 ; is already occluded, leave the aperture and adjoining tile alone.
-.macro clipAbove pointer, done
+; The depth comparison leaves carry clear on the common path.
+; The optional actor test restores that same carry and A = depth.
+; With the signed bias the initial row is in [-40,90], so BMI
+; detects the part above the top of the screen without an SEC.
+.macro firstRowAt pointer, above
+ lda (pointer),y
+ adc stripBias
+ bmi above
+.endmacro
+
+.macro clipAbove pointer, done, firstPlane
+ .ifblank firstPlane
  ldy qval
  lda (pointer),y
  sec
  sbc horizon
  bcc done
+ .else
+ tay
+ firstRowAt pointer,done
+ .endif
  cmp cutTop
  bcc done
  beq done
@@ -66,40 +82,171 @@ ceilingInk = phaseV
  sta cutFloor
 .endmacro
 
+; The traversal's list of sloped edges is dead after findDepth.
+; Cache the four axis phases there, indexed by the absolute normal.
+axisU = slopedIndex
+.macro tangentPhase origin, positive, negative
+ lda origin
+ sec
+ rol a
+ .repeat 4
+ asl a
+ .endrepeat
+ sta axisU+positive
+ ; The low five bits are always $10. Negate modulo 256 by
+ ; complementing the three bits above that half-sample offset.
+ eor #$e0
+ sta axisU+negative
+.endmacro
+
+screenBase = wallPalette
+.macro pointColumn
+ lda screenBase,x
+ sta columnPtr
+ lda screenHi,x
+ sta columnPtr+1
+.endmacro
+
+.macro projectedDepth
+ txa
+ tay
+ lda (scalePtr),y
+ clc
+ adc distance
+ bpl :+
+ lda #127
+:
+.endmacro
+
 ; Scratch bytes shared with the actor pass.
 previousTop = tf
 previousBottom = ang
 capMode = mdx
 backwards = mdy
 jumpTo = xphase
+capJump = htptr
+rimJump = vx8
 runStart = yphase
+lastTextureStrip = lightStep
+
+; Conservative upper bound on the number of rows exposed to lamps.
+; A whole ceiling tile can also arise from two adjacent half tiles
+; of the steel deck. Watch the mixed writes as well as full runs.
+ceilingReach = textureRowIndex
+
+; The smallest half-row where a deck or carpet fill can begin.
+; Every complete tile has an upper half, so rounding this minimum
+; up to the next tile row also covers pairs of separate carpet fills.
+; The sector renderer uses tintGrid, leaving colors free as scratch.
+floorReach = colors+4
+.macro noteFloor
+ cmp floorReach
+ bcs :+
+ sta floorReach
+:
+.endmacro
+
+.macro noteHalf
+ cmp #CEILING
+ bne :+
+ jsr markMixed
+:
+.endmacro
+.macro noteRoof
+ cpy ceilingReach
+ bcc :+
+ beq :+
+ bit ceilingInk
+ bmi :+
+ sty ceilingReach
+:
+.endmacro
+
 rasterize:
- lda #>copyWall
+ lda fanActive
+ beq :+
+ lda fanYaw
+ sec
+ sbc yaw
+ clc
+ adc #64
+ sta fanPtr
+ lda #>fanMap
+ sta fanPtr+1
+: lda #>copyWall
  sta jumpTo+1
+ lda #>rimWall
+ sta rimJump+1
+ lda #>capFloor
+ sta capJump+1
+ ; Bias both table pointers by the eye height once for this view.
+ lda #>planeHigh
+ sta planeHiPtr+1
+ sta planeLoPtr+1
  lda #64
  sec
  sbc eyeZ
- sta heightBias
+ sta planeHiPtr
+ ora #128
+ sta planeLoPtr
+ ; Vertical texture phase wraps every sixteen height steps.
+ clc
+ adc #5
+ sta phaseBias
+ lda yaw
+ lsr a
+ sta skyPhase
  lda #10
  sec
  sbc pitch
  sta scrollY
- lda pitch
  asl a
- sta decoded
- lda #20
- sec
- sbc decoded
  sta horizon
+ lda #0
+ sec
+ sbc horizon
+ sta stripBias
  ; The whole strip pass keeps R6 selected. Switching between
  ; projection tables and a texture needs one data write.
  lda #3
  jsr switchA
  lda #2
  jsr switch8
+ lda #255
+ sta sid
+ sta lastTextureStrip
  lda #0
  sta pIndex
  sta useLine
+ sta ceilingReach
+ lda clock
+ lsr a
+ lsr a
+ lsr a
+ and #3
+ tay
+ lda ripples,y
+ sta movingAcid
+ tangentPhase qy,0,128
+ tangentPhase qx,192,64
+ ; Bake the current draw page into the low bytes of all columns.
+ ; The floor overlay takes over this scratch array after rasterize.
+ lda paintOffset
+ .repeat 8,I
+ sta screenBase+2*I
+ .endrepeat
+ eor #128
+ .repeat 8,I
+ sta screenBase+2*I+1
+ .endrepeat
+ eor #32
+ .repeat 8,I
+ sta screenBase+2*I+17
+ .endrepeat
+ eor #128
+ .repeat 8,I
+ sta screenBase+2*I+16
+ .endrepeat
  ; The renderer seeds every aperture on every view. Straight-line
  ; stores avoid the counter and indexed stores in this hot loop.
  lda #0
@@ -107,6 +254,7 @@ rasterize:
  sta topClip+I
  .endrepeat
  lda #50
+ sta floorReach
  .repeat 32,I
  sta bottomClip+I
  .endrepeat
@@ -116,69 +264,190 @@ nextStrip:
  bcc setupStrip
  jmp attributes
 setupStrip:
+ lda fanActive
+ bne @wide
+ lda xLeft,y
+ sta col
+ lda xRight,y
+ sta endCol
+ jmp @normal
+@wide:
+ ldx pIndex
+@check:
+ ldy xLeft,x
+ lda (fanPtr),y
+ sta col
+ ldy xRight,x
+ lda (fanPtr),y
+ cmp col
+ bne :+
+ inx
+ cpx spanCount
+ bcc @check
+ jmp attributes
+: sta endCol
+ stx pIndex
+ txa
+ tay
+@normal:
+ ; A near portal may already have hidden the full strip. Discard
+ ; that prefix before loading sector tables. No further actor test
+ ; is needed behind a closed opening.
+ ldx col
+@prefix:
+ lda topClip,x
+ cmp bottomClip,x
+ bne @visible
+ inx
+ cpx endCol
+ bcc :+
+ inc pIndex
+ jmp nextStrip
+: stx col
+ jmp @prefix
+@visible:
  lda termXL,y
  sta distance
- ldx normal,y
- bmi @west
- lda xLeft,y
- sta col
- lda xRight,y
- sta endCol
- lda #0
- beq @order
-@west:
- lda xRight,y
+ lda normal,y
  sec
- sbc #1
- sta col
- lda xLeft,y
- sec
- sbc #1
- sta endCol
- lda #4
-@order:
- sta backwards
+ sbc yaw
+ sta angleKey
+ tax
  lda scalePage,x
  sta scalePtr+1
  lda scaleByte,x
  sta scalePtr
- lda skin,y
- sta paintID
- lda #0
- sta lightStep
- sta wallLower
+ ; Descents and ceiling-only openings need just one pointer.
+ ; Their class bytes all have bit 7 set. Storing one in sid keeps
+ ; a partial update from matching a real sector in the two-plane cache.
  ldx fromSector,y
- stx sid
- lda planeType,x
- sta farShade
- tax
- lda planeFloor,x
- cmp #NUKAGE
- bne :+
- lda clock
- lsr a
- lsr a
- lsr a
- and #3
- tay
- lda ripples,y
- ldy pIndex
-: sta floorInk
- lda planeCeil,x
+ lda skin,y
+ cmp #192
+ bcc @both
+ cpx sid
+ beq @single
+ cmp #224
+ bcs @roof
+ cmp #208
+ bcs @rise
+ ; Static drops have a dry front edge in Hangar. No texture setup
+ ; follows, so keep Y as the height index through this handoff.
+ sta sid
+ lda sectorDeck,x
+ sta floorInk
+ setPlane floorZ,stepY0
+ jmp drawDescent
+@roof:
+ sta sid
+ lda sectorRoof,x
  sta ceilingInk
- ldx toSector,y
- stx nextSector
- cpx #255
+ setPlane ceilZ,stepY1
+ ldy pIndex
+ lda skin,y
+@single:
+ cmp #224
+ bcc @floorReady
+ cmp #240
+ bcs :+
+ jmp ceilingOnly
+: ldx toSector,y
+ jmp ceilingWall
+@floorReady:
+ cmp #208
+ bcs @small
+ jmp drawDescent
+@rise:
+ sta sid
+ lda sectorDeck,x
  bne :+
+ lda movingAcid
+: sta floorInk
+ setPlane floorZ,stepY0
+ ldy pIndex
+@small:
+ ldx toSector,y
+ setPlane floorZ,stepY2
+ jmp smallSteps
+@both:
+ ; Adjacent spans often share the front sector. Its surface colors
+ ; and projected heights remain valid until the front side changes.
+ cpx sid
+ beq :++
+ stx sid
+ lda sectorDeck,x
+ bne :+
+ lda movingAcid
+: sta floorInk
+ lda sectorRoof,x
+ sta ceilingInk
+ setPlane floorZ,stepY0
+ setPlane ceilZ,stepY1
+ ldy pIndex
+ lda skin,y
+: cmp #16
+ bcs :+
+ sta paintID
+ lda toSector,y
+ sta nextSector
  jmp markSolid
-: lda floorZ,x
+: cmp #32
+ bcs :+
+ jmp wideDrop
+: ldx toSector,y
+ stx nextSector
+ cmp #64
+ bcs @irregular
+ ; Both front surfaces and both faces of the narrowing portal are
+ ; present. Keep the same front-to-back priority without retesting
+ ; those material flags in every column.
+ cmp #48
+ and #15
+ sta paintID
+ lda #1
+ bcc :+
+ lda #4
+: sta backDelta
+ setPlane ceilZ,stepY3
+ setPlane floorZ,stepY2
+ jmp doubleStep
+@irregular:
+ cmp #80
+ sta surface
+ and #15
+ sta paintID
+ bcc movingPortal
+ lda surface
+ ; Select both sides from one byte. Bits 6/7 enable the front
+ ; surfaces. All four plane heights are still read at run time.
+ .repeat 4
+ lsr a
+ .endrepeat
+ tay
+ lda planeFloorDelta-5,y
+ sta backDelta
+ lda planeFaces-5,y
+ sta faceBits
+ and #1
+ sta backCeil
+ beq :+
+ setPlane ceilZ,stepY3
+: lda backDelta
+ beq :+
+ bmi :+
+ setPlane floorZ,stepY2
+: jmp frontPlanes
+
+movingPortal:
+ lda floorZ,x
  cmp ceilZ,x
  bcc :+
  jmp markSolid
 : lda #0
- sta mass
  sta backCeil
  sta faceBits
+ ldy sid
+ lda planeType,y
+ sta farShade
  ; Continuing through a portal with the same plane and material
  ; leaves no boundary to project on that side. Complete it later.
  lda planeType,x
@@ -191,8 +460,7 @@ setupStrip:
  sta backDelta
  beq strip_floorType
  bpl strip_rise
- inc wallLower
- bne strip_paintFloor
+ jmp strip_paintFloor
 strip_rise:
  setPlane floorZ,stepY2
  jmp strip_paintFloor
@@ -215,37 +483,65 @@ strip_ceiling:
 strip_ceilType:
  lda surface
  and #80
- beq frontPlanes
-strip_paintCeil:
+ beq :+
+ jmp strip_paintCeil
+: lda backDelta
+ bpl :+
+ jmp drawDescent
+: bne @rise
  lda faceBits
+ bne @plain
+ jmp openPortal
+@plain:
+ jmp frontPlanes
+@rise:
+ cmp #4
+ bcs @plain
+ jmp smallSteps
+strip_paintCeil:
+ bit faceBits
+ bvs @both
+ lda backCeil
+ bne :+
+ jmp ceilingOnly
+: jmp drawCeiling
+@both:
+ lda backDelta
+ bpl :+
+ lda backCeil
+ bne :+
+ jmp wideDrop
+: lda faceBits
  ora #128
  sta faceBits
  jmp frontPlanes
 markSolid:
+ ; Only the solid wall silhouette depends on horizontal order.
+ ; Every aperture and actor test is local to a single screen column.
+ lda #0
+ bit angleKey
+ bpl :+
+ ldy endCol
+ dey
+ ldx col
+ dex
+ stx endCol
+ sty col
+ lda #128
+: sta backwards
  ldx paintID
  lda outline,x
- ora backwards
  sta capMode
  lda #0
  sta previousTop
  lda #50
  sta previousBottom
- lda #1
- sta mass
  ldy pIndex
  jsr prepareTexture
- inc lightStep
- lda #192
- sta faceBits
+ ldx col
+ jmp enterSolid
 frontPlanes:
- ldx sid
- bit faceBits
- bvc :+
- setPlane floorZ,stepY0
-: bit faceBits
- bpl :+
- setPlane ceilZ,stepY1
-: ldx col
+ ldx col
 enterColumn:
  lda topClip,x
  sta cutTop
@@ -254,56 +550,37 @@ enterColumn:
  bne :+
  jmp skipColumn
 : sta cutFloor
- lda screenLo,x
- ora paintOffset
- sta columnPtr
- lda screenHi,x
- sta columnPtr+1
- txa
- tay
- lda (scalePtr),y
- clc
- adc distance
- bpl :+
- lda #127
-: sta qval
+ pointColumn
+ projectedDepth
+ sta qval
  cmp actDepth,x
  bcc :+
  jsr testActor
+ lda qval
+ clc
 :
  bit faceBits
  bpl strip_floor
- clipAbove stepY1, strip_floor
+ clipAbove stepY1, strip_floor, 1
  lda ceilingInk
  bne strip_ceil
- stx col
  jsr skyStrip
  jmp strip_floor
 strip_ceil:
  jsr fillBand
+ noteRoof
 strip_floor:
  bit faceBits
  bvc strip_close
  clipBelow stepY0, strip_close
- lda floorInk
-strip_ground:
- ; Mark the front lip of a descending tread when it is wide enough.
- ldy wallLower
- beq strip_flat
- ldy clipMin
- iny
- cpy clipMax
- bcs strip_flat
- jsr singleLip
- inc clipMin
- lda floorInk
-strip_flat:
+ noteFloor
+ lda backDelta
+ bpl :+
+ jsr floorEdge
+ jmp strip_close
+: lda floorInk
  jsr fillBand
 strip_close:
- lda mass
- beq :+
- jmp solidBand
-:
  lda backCeil
  beq strip_lower
  clipAbove stepY3, strip_lower
@@ -313,92 +590,139 @@ strip_lower:
  beq strip_pass
  bmi strip_pass
  clipBelow stepY2, strip_pass
- ; A tread has just one bright leading lip. Repeating the lip
- ; through a tall riser would turn a single ledge into fake stairs.
- lda clipMax
- sec
- sbc clipMin
- cmp #2
- bcc strip_lip
- jsr singleLip
- inc clipMin
- lda backDelta
- cmp #4
- bcc strip_small
- jsr relief
- jmp strip_pass
-strip_small:
- lda #RISER
- jsr fillBand
- jmp strip_pass
-strip_lip:
- jsr singleLip
+ jsr drawStepFace
 strip_pass:
  lda cutTop
  sta topClip,x
  lda cutFloor
  sta bottomClip,x
- jmp skipColumn
-solidBand:
- lda cutFloor
- sta clipMax
- lda cutTop
- sta clipMin
- sta bottomClip,x
- cmp cutFloor
- bcs @checkUse
- jsr textured
- lda capMode
- bmi @checkUse
- lda clipMax
+skipColumn:
+ inx
+ cpx endCol
+ beq :+
+ jmp enterColumn
+: inc pIndex
+ jmp nextStrip
+
+drawStepFace:
+ ; The first half tile is a lip. For a short face write the lip
+ ; and the adjacent solid color together, even on a tall step that
+ ; only peeks through by a few pixels.
+ lda backDelta
+ cmp #4
+ bcc strip_small
+ tya
  sec
  sbc clipMin
+ cmp #6
+ bcc strip_tread
+ jsr singleLip
+ inc clipMin
+ jmp texturedRelief
+strip_tread:
+ lda #TREAD
+ jmp stepFace
+strip_small:
+ jmp smallFace
+
+; A solid closes this column. Clip both faces against the old opening,
+; then choose a plain wall or one with silhouette tiles.
+enterSolid:
+ pointColumn
+ projectedDepth
+ sta qval
+ cmp actDepth,x
+ bcc :+
+ jsr testOpening
+: tay
+ firstRowAt stepY1,@top
+ cmp topClip,x
+ bcs :+
+@top:
+ lda topClip,x
+: sta cutTop
+ lda (stepY0),y
+ sec
+ sbc horizon
+ bcc @closed
+ cmp bottomClip,x
+ bcc :+
+ lda bottomClip,x
+: sta cutFloor
+ sec
+ sbc cutTop
+ bcc @closed
  cmp #5
- bcc @checkUse
- ; Apply an edge inside the current wall, from far to near within
- ; this span. When the projected height changes by a half tile the
- ; new pattern joins the previous strip at the same pixel.
- lda clipMin
- beq @base
- cmp previousTop
- sta previousTop
- rol a
- and #3
- ora capMode
- tay
- lda topRim,y
- sta decoded
- lda clipMin
- lsr a
- tay
- lda decoded
- sta (columnPtr),y
-@base:
- lda previousBottom
- cmp clipMax
- lda clipMax
- sta previousBottom
- rol a
- and #3
- ora capMode
- tay
- lda bottomRim,y
- sta decoded
- ldy clipMax
- cpy #50
- beq @checkUse
- dey
- tya
- lsr a
- tay
- lda decoded
- sta (columnPtr),y
-@checkUse:
+ bcc solidBand
+ bit capMode
+ bmi solidBand
+ jmp rimmedWall
+@closed:
+ ; If no wall is visible the ceiling still has first claim.
+ lda cutTop
+ cmp bottomClip,x
+ bcc :+
+ lda bottomClip,x
+ sta cutTop
+: sta cutFloor
+solidBand:
+ ; A closed opening always reaches this path, since the clipped wall
+ ; cannot be taller than its opening.
+ lda topClip,x
+ cmp bottomClip,x
+ beq skipSolid
+ cmp cutTop
+ beq solidGround
+ sta clipMin
+ lda cutTop
+ sta clipMax
+ lda ceilingInk
+ beq @emptyRoof
+ jsr fillBand
+ noteRoof
+ jmp solidGround
+@emptyRoof:
+ jsr skyStrip
+solidGround:
+ lda bottomClip,x
+ cmp cutFloor
+ beq solidTexture
+ sta clipMax
+ lda cutFloor
+ sta clipMin
+ noteFloor
+ lda floorInk
+ jsr fillBand
+solidTexture:
+ lda cutTop
+ cmp cutFloor
+ beq checkUse
+ sta clipMin
+ lda cutFloor
+ sta clipMax
+ jsr textured
+checkUse:
  cpx #16
- bne skipColumn
+ beq checkCenter
+skipSolid:
+ lda backwards
+ bne @reverse
+ inx
+ cpx endCol
+ beq @done
+ jmp enterSolid
+@reverse:
+ dex
+ cpx endCol
+ beq @done
+ jmp enterSolid
+@done:
+ inc pIndex
+ jmp nextStrip
+checkCenter:
  lda qval
  cmp #56
- bcs skipColumn
+ bcs skipSolid
  lda paintID
  cmp #5
  bne :+
@@ -410,21 +734,72 @@ solidBand:
  beq @found
  dey
  bpl :-
- jmp skipColumn
+ jmp skipSolid
 @found:
  iny
  sty useLine
-skipColumn:
- lda backwards
+ jmp skipSolid
+
+testOpening:
+ lda topClip,x
+ sta cutTop
+ lda bottomClip,x
+ cmp cutTop
  beq :+
- dex
- jmp :++
-: inx
-: cpx endCol
- beq :+
- jmp enterColumn
-: inc pIndex
- jmp nextStrip
+ sta cutFloor
+ jsr testActor
+: lda qval
+ clc
+ rts
+
+; Rim tiles occupy whole rows, even at a half-tile wall boundary.
+; Write them once and exclude those rows from both adjacent spans.
+rimmedWall:
+ stx col
+ lda cutFloor
+ cmp #50
+ bcc @bottom
+ sta previousBottom
+ lda #25
+ sta nextClip
+ jmp capHead
+@bottom:
+ ldy previousBottom
+ sta previousBottom
+ cpy previousBottom
+ rol a
+ ora backwards
+ tax
+ ldy rimRow,x
+ lda bottomRim,x
+ sta (columnPtr),y
+ sty nextClip
+ ldx col
+ iny
+ lda bottomClip,x
+ cmp #50
+ bne @partial
+ tya
+ asl a
+ noteFloor
+ lda capFillFrom,y
+ sta capJump
+ lda floorInk
+ jmp (capJump)
+@partial:
+ sta clipMax
+ tya
+ asl a
+ cmp clipMax
+ bcs @head
+ noteFloor
+ lda floorInk
+ sta decoded
+ jsr fillBandWhole
+@head:
+ jmp capHead
+
+.include "descent.inc"
 
 ; A leading tread edge is always exactly one half tile.
 singleLip:
@@ -443,14 +818,211 @@ singleLip:
  sta (columnPtr),y
  rts
 
+relief:
+ lda clipMax
+ sec
+ sbc clipMin
+ cmp #5
+ bcs texturedRelief
+ lda #TREAD
+ jmp fillBand
+texturedRelief:
+ ; pIndex runs from 0 through 254. A single marker initialized
+ ; to 255 identifies the strip already prepared for this view.
+ ldy pIndex
+ cpy lastTextureStrip
+ beq :+
+ sty lastTextureStrip
+ stx col
+ jsr prepareTexture
+ ldx col
+: jmp textured
+
+
+; With no earlier portal crossing a screen edge the rim bounds
+; the entire flat run. Enter at the needed length and fall through
+; into the next part of the same column, keeping Y on the rim row.
+.align $100
+capFloor:
+ .repeat 25
+ sta (columnPtr),y
+ iny
+ .endrepeat
+capHead:
+ lda cutTop
+ bne @top
+ tay
+ jmp copyRim
+@top:
+ lsr a
+ tay
+ lda topClip,x
+ bne @clipped
+ lda ceilingInk
+ beq @clipped
+ lda capFillTo,y
+ sta capJump
+ lda ceilingInk
+ noteRoof
+ ldy #0
+ jmp (capJump)
+@clipped:
+ tya
+ asl a
+ cmp topClip,x
+ bcc capWall
+ beq capWall
+ sta clipMax
+ lda topClip,x
+ sta clipMin
+ lda ceilingInk
+ beq @sky
+ jsr fillBand
+ noteRoof
+ jmp capWall
+@sky:
+ jsr skyStrip
+ jmp capWall
+capCeiling:
+ .repeat 25
+ sta (columnPtr),y
+ iny
+ .endrepeat
+capWall:
+ lda cutTop
+ cmp previousTop
+ sta previousTop
+ rol a
+ ora backwards
+ tax
+ lda topRim,x
+ sta (columnPtr),y
+ iny
+ ldx col
+ jmp copyRim
+.assert >capFloor = >capWall, error, "rim kernels cross page boundary"
+
+; A mixed upper tile counts as part of the visible ceiling.
+markMixed:
+ iny
+ cpy ceilingReach
+ bcc :+
+ sty ceilingReach
+: dey
+ rts
+
+profileScale:
+.repeat 128,I
+ .if I<30
+ .byte 0
+ .elseif I>=90
+ .byte 15
+ .else
+ .byte (I-30)/4
+ .endif
+.endrepeat
+
+capFillFrom: .repeat 26,I
+ .byte <(capFloor+3*I)
+.endrepeat
+capFillTo: .repeat 26,I
+ .byte <(capCeiling+3*(25-I))
+.endrepeat
+fillZero: .byte <fillTail
+fillJump: .repeat 25,I
+ .byte <(fillSolid+3*(24-I))
+.endrepeat
+
+ripples: .byte NUKAGE,$b3,$bb,$3b
+
+; Remaining two-plane classes 5 through 11 in compiler order.
+planeFaces: .byte 64,64,192,192,192,193,193
+planeFloorDelta: .byte 4,0,1,4,0,255,0
+outline: .byte 0,0,128,128,128,128,0,0,128,128,128,128,128,0,0,128
+.align $100
+.assert <planeHigh = 0 .and <planeLow = 128, error, "plane pointer alignment"
+.macro textureRows
+ .repeat 25
+ lda (texturePtr),y
+ sta (columnPtr),y
+ iny
+ .endrepeat
+.endmacro
+; Both loops use the same offsets. Only their return paths differ.
+; Finish a rimmed wall directly in the next solid-column test.
+rimWall:
+ textureRows
+ lda #2
+ sta $8001
+ jmp checkUse
+
+screenLo: .repeat 32,I
+ .byte <(columns+128*(I .mod 16)+32*(I/16))
+.endrepeat
+screenHi: .repeat 32,I
+ .byte >(columns+128*(I .mod 16)+32*(I/16))
+.endrepeat
+
+attributes:
+ lda #32
+ sta rays
+ jmp ground
+
+textureBanks: .byte 14,15,16,17,18,19,56,57,20,59,17,21,16,128+14,128+15,16
+.assert >rimWall = >(*-1), error, "strip tables cross transfer page"
+.align $100
+; Both copy targets start at page offset zero. The general copy and
+; fill kernels share one page. Their indirect jumps change only the
+; low byte of jumpTo, keeping the final half-tile flag in carry.
+copyWall:
+ .assert <copyWall = <rimWall, error, "copy offsets differ"
+ textureRows
+copyTail:
+ lda #2
+ sta $8001
+ rts
+fillSolid:
+ .repeat 25
+ sta (columnPtr),y
+ iny
+ .endrepeat
+.assert >copyWall = >(*-1), error, "span kernels cross page boundary"
+fillTail:
+ bcc @done
+ lda (columnPtr),y
+ eor decoded
+ and #$0f
+ eor decoded
+ and #$77
+ sta (columnPtr),y
+ noteHalf
+@done:
+ rts
+
+; Count backwards from the page boundary for the copy jump.
+; Negated lengths -25 .. -1 are already suitable Y indices.
+.res $e7-(*-copyWall),$ff
+copyJump: .repeat 25,I
+ .byte <(copyWall+5*I)
+.endrepeat
+
 ; Pair two four-pixel bands in a tile ID. Each band code occupies one
 ; nibble. Writes to half a tile preserve the adjoining material.
 fillBand:
  sta decoded
+ lda clipMin
+ bne @start
+ ; A strip reaching the top edge cannot start on a half tile.
+ ; Keep the bottom parity in carry and go straight to the run.
  lda clipMax
  lsr a
- sta nextClip
- lda clipMin
+ tay
+ lda fillZero,y
+ sta jumpTo
+ ldy #0
+ lda decoded
+ jmp (jumpTo)
+@start:
  lsr a
  tay
  bcc @whole
@@ -460,146 +1032,34 @@ fillBand:
  eor decoded
  and #$77
  sta (columnPtr),y
+ noteHalf
  iny
 @whole:
- sty runStart
+fillBandWhole:
+ ; Y points at the next whole row. ASL clears C, so the one's
+ ; complement of 2*Y - clipMax - 1 is the remaining height.
+ ; Keep its low bit in C through the indirect jump and all stores.
  tya
- sec
- sbc nextClip
- bcs fillTail
+ asl a
+ sbc clipMax
+ eor #$ff
+ cmp #4
+ bcs @long
+ lsr a
+ beq fillTail
+ lda decoded
+ sta (columnPtr),y
+ iny
+ jmp fillTail
+@long:
+ lsr a
+ sty runStart
  tay
- lda fillJump+25-256,y
+ lda fillZero,y
  sta jumpTo
  ldy runStart
  lda decoded
  jmp (jumpTo)
-fillTail:
- lda clipMax
- lsr a
- bcc @done
- lda (columnPtr),y
- eor decoded
- and #$0f
- eor decoded
- and #$77
- sta (columnPtr),y
-@done:
- rts
-
-relief:
- lda clipMax
- sec
- sbc clipMin
- cmp #5
- bcc @flat
- lda lightStep
- bne :+
- txa
- pha
- ldy pIndex
- jsr prepareTexture
- inc lightStep
- pla
- tax
-: jmp textured
-@flat:
- lda #TREAD
- jmp fillBand
-
-
-; Two short unrolled loops live on one CPU page, so each span
-; need only set the low byte of its indirect jump. The count is
-; start minus end, from -25 through -1. An empty run skips the jump.
-.align $100
-copyWall:
- .repeat 25
- lda (texturePtr),y
- sta (columnPtr),y
- iny
- .endrepeat
- jmp copyTail
-fillSolid:
- .repeat 25
- sta (columnPtr),y
- iny
- .endrepeat
- jmp fillTail
-.assert >copyWall = >(*-1), error, "span kernels cross page boundary"
-copyJump: .repeat 25,I
- .byte <(copyWall+5*I)
-.endrepeat
-fillJump: .repeat 25,I
- .byte <(fillSolid+3*I)
-.endrepeat
-
-planeHigh:
-.repeat 128,I
- .if I < 32
- .byte $a0
- .elseif I >= 96
- .byte $bf
- .else
- .byte $a0+(I-32)/2
- .endif
-.endrepeat
-planeLow:
-.repeat 128,I
- .if I < 32
- .byte 0
- .elseif I >= 96
- .byte $80
- .else
- .byte (I .mod 2)*128
- .endif
-.endrepeat
-ripples: .byte NUKAGE,$b3,$bb,$3b
-planeFloor:
-.repeat 128,I
- .if I & 32
- .byte NUKAGE
- .elseif I & 2
- .byte CARPET
- .elseif I & 4
- .byte TREAD
- .else
- .byte DECK
- .endif
-.endrepeat
-planeCeil:
-.repeat 128,I
- .if I & 64
- .byte 0
- .elseif I & 16
- .byte GLOW
- .else
- .byte CEILING
- .endif
-.endrepeat
-outline: .byte 0,0,128,128,128,128,0,0,128,128,128,128,128,0,0,128
-scaleByte: .repeat 256,I
- .byte (I .mod 8)*32
-.endrepeat
-scalePage: .repeat 256,I
- .byte $80+I/8
-.endrepeat
-screenLo: .repeat 32,I
- .byte <(columns+128*(I .mod 16)+32*(I/16))
-.endrepeat
-screenHi: .repeat 32,I
- .byte >(columns+128*(I .mod 16)+32*(I/16))
-.endrepeat
-
-postLo: .repeat 256,I
- .byte <(columns+128*((I/8) .mod 16)+32*(I/128))
-.endrepeat
-postHi: .repeat 256,I
- .byte >(columns+128*((I/8) .mod 16)+32*(I/128))
-.endrepeat
-
-attributes:
- lda #32
- sta rays
- jmp ground
 
 .include "texture.inc"
 

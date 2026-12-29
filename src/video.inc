@@ -135,7 +135,11 @@ initGame:
 ; page. The two regions split their transfers at different rows.
 .ifdef SECTORS
  FIRST_ROW=1
+ .ifdef INSTRUMENTS
+ VIEW_ROWS=23
+ .else
  VIEW_ROWS=25
+ .endif
  ATTR_ROWS=7
 .else
  FIRST_ROW=2
@@ -198,6 +202,9 @@ sendHalf:
 .ifdef SECTORS
  .ifdef PAL
  pushColumns 0,11,18
+ .elseif .defined(INSTRUMENTS)
+ ; 11 x 23 + 20 before the NMI. Keep 95 playfield tiles for vblank.
+ pushColumns 0,12,20
  .else
  pushColumns 0,12,9
  .endif
@@ -219,6 +226,13 @@ sendHalf:
  sta $8000
  lda actorQueued+1
  sta $8001
+.ifdef WALL_BANKS
+ ; Switch wall materials during the same forced blank as the sentries.
+ lda #0
+ sta $8000
+ lda pendingSkin
+ sta $8001
+.endif
  lda bankSelect
  sta $8000
 :
@@ -243,6 +257,12 @@ finishHalf:
  sta $2007
  .endrepeat
  pushColumns 11,5,25
+ .elseif .defined(INSTRUMENTS)
+ .repeat 3,R
+ lda columns+128*11+20+R,x
+ sta $2007
+ .endrepeat
+ pushColumns 12,4,23
  .else
  .repeat 16,R
  lda columns+128*11+9+R,x
@@ -250,18 +270,37 @@ finishHalf:
  .endrepeat
  pushColumns 12,4,25
  .endif
- ; All four counters now fit the same tile row. Send two pairs.
+ ; Two counters per half. On the taller panel, the top digits
+ ; start one tile row earlier and the lower patterns are 16 IDs later.
  lda front
  sta $2000
  ldx attrOffset
  .repeat 2,I
+ .ifdef INSTRUMENTS
+ lda destAttr
+ sta $2006
+ lda hudUpper+I,x
+ sta $2006
+ lda queuedDigits+I*2,x
+ sta $2007
+ lda queuedDigits+I*2+1,x
+ sta $2007
+ .endif
  lda destAttr
  sta $2006
  lda hudLeft+I,x
  sta $2006
  lda queuedDigits+I*2,x
+ .ifdef INSTRUMENTS
+ clc
+ adc #16
+ .endif
  sta $2007
  lda queuedDigits+I*2+1,x
+ .ifdef INSTRUMENTS
+ ; The preceding index is at most 227, so carry remains clear.
+ adc #16
+ .endif
  sta $2007
  .endrepeat
  ldx copyOffset
@@ -332,7 +371,14 @@ finishHalf:
  .endrepeat
  rts
 .ifdef SECTORS
+.ifdef PACE20
+.ifdef INSTRUMENTS
+hudUpper: .byte $24,$2c,0,0,$34,$3c
+.endif
+hudLeft: .byte $44,$4c,0,0,$54,$5c
+.else
 hudLeft: .byte $44,$4c,0,0,$54,$59
+.endif
 .else
 hudLeft: .byte 3,0,0,0,20
 hudRight:.byte 10,0,0,0,27
@@ -398,6 +444,14 @@ nmi:
  bcc :+
  lda #damageMask
 : sta playMask
+.ifdef PACE25
+ jsr nextRate
+.elseif .defined(PACE20)
+ ; Keep at least one refresh free after the visible page changes.
+ ; The decrement below leaves a value of one until the next NMI.
+ lda #2
+ sta cooldown20
+.endif
  inc pubtick
  bne @dma
  inc pub_hi
@@ -454,7 +508,11 @@ nmi:
  ; transfer routine in advance of the sprite-zero hit.
  lda mode
  beq :+
+.ifdef INSTRUMENTS
+ lda #192
+.else
  lda #208
+.endif
  sta hudIRQ
  sta $c000
  sta $c001
@@ -506,6 +564,12 @@ nmi:
  sta keys
 .endif
 
+.ifdef PACE20
+ lda cooldown20
+ beq :+
+ dec cooldown20
+:
+.endif
  inc nmic
  bne :+
  inc nmi_hi

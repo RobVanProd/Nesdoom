@@ -1,0 +1,20 @@
+{
+  "first_refresh": 96,
+  "last_refresh": 20125,
+  "refreshes": 20030,
+  "refreshes_with_direction": 19079,
+  "refreshes_with_fire": 5169,
+  "refresh_gaps": 20029,
+  "refresh_gaps_with_rgb_change": 15065,
+  "page_gaps": 10014,
+  "page_gaps_with_camera_change": 9474,
+  "page_gaps_with_position_change": 4999,
+  "page_gaps_with_turn": 5495,
+  "page_gaps_with_rgb_change": 9343,
+  "page_gaps_with_camera_and_shot_counter_change": 460,
+  "shots": 483,
+  "shot_counter_end": 227,
+  "shot_wraps": 1,
+  "defeated": 72,
+  "lowest_hp": 81
+}

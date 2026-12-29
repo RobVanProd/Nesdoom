@@ -191,10 +191,12 @@ int main(int argc, char **argv) {
     }
     // Check the layout descriptor in unused reset-bank space. Older
     // builds and NROM do not have this descriptor.
-    if (rom[6] == 0x41 && n == 540688 && !memcmp(rom + 16 + 0x7fff0, "VIEW", 4)) {
+    if (rom[6] == 0x41 && (n == 540688 || n == 589840 || n == 655376) &&
+        !memcmp(rom + 16 + 0x7fff0, "VIEW", 4)) {
         top = rom[16 + 0x7fff4];
         bottom = rom[16 + 0x7fff5];
-        if (top != 8 || bottom != 208 || rom[16 + 0x7fff6] != 217 || rom[16 + 0x7fff7] != 25)
+        if (top != 8 || (bottom != 208 && bottom != 192) || rom[16 + 0x7fff6] != 217 ||
+            rom[16 + 0x7fff7] * 8 != bottom - top)
             return 3;
     }
     fclose(f);
@@ -268,6 +270,9 @@ int main(int argc, char **argv) {
         } else
             pad = c;
         unsigned oldv = nvid;
+#ifdef TRACE_FRAME
+        fprintf(stderr, "FRAME %u\n", frame);
+#endif
         retro_run();
         if (nvid != oldv + 1)
             return 6;

@@ -1,54 +1,33 @@
 ; A regular grid of ceiling fixtures. The map selects the ceiling height,
 ; the eye projects the centers. Draw only on intact ceiling tiles.
-lampDepth = topClip
-lampSide = bottomClip
-lampCount = col
-lampLimit = limitX
-lampZ = farShade
+lampSide = backCeil
 lampAngle = angleKey
 lampY = cutTop
 lampX = endCol
 lampW = backDelta
-lampH = faceBits
 lampPos = floorInk
+lampHorizon = scrollY
+lampNear = nextClip
+lampFar = nearShade
 
-; The high byte counts groups of four 8-unit map samples. Since
-; 16 = 1 (mod 3), adding the two nibbles preserves the bay phase.
-.macro bayCoord hi,lo,origin
- lda hi
- and #15
- sta decoded
- lda hi
- .repeat 4
- lsr a
- .endrepeat
- clc
- adc decoded
+; Each octave uses a different bay period. The high byte is
+; already aligned to the number of fractional bits kept below it.
+.macro bayCoord high,low,xorigin,yorigin
+ ldx px
+ ldy fx
+ lda high,x
+ ora low,y
  tax
- lda lo
- .repeat 5
- lsr a
- .endrepeat
- ora three,x
+ lda xorigin,x
+ sta camU
+ ldx py
+ ldy fy
+ lda high,x
+ ora low,y
  tax
- lda origin,y
- sec
- sbc toBay,x
- sta hi
+ lda yorigin,x
+ sta camV
 .endmacro
-
-lightX: .byte 0,16,24
-lightY: .byte 19,5,3
-lightHeight: .byte 1,3,5,8,11,13,15,9,11,12,13,15,8,9,9,10,11,11,12,13,13,14,15,15
-lampShift: .repeat 24,I
- .byte (I >= 7)+(I >= 12)
-.endrepeat
-three: .repeat 32,I
- .byte (I .mod 3)*8
-.endrepeat
-toBay: .repeat 24,I
- .byte (4*I+1)/3
-.endrepeat
 
 lightCeiling:
  lda pitch
@@ -70,69 +49,91 @@ lightCeiling:
  bcc :+
  lda #23
 : tax
- lda lightHeight,x
- sta lampZ
- lda lampShift,x
- tay
- lda px
- sta camU
- lda py
- sta camV
- lda fx
- sta floU
- lda fy
- sta floV
- tya
+ stx lampAngle
+ lda #22
+ sta mappedA
+ sta $8001
+ ldy lightHeight,x
+ lda elevLo,y
+ sta stepY0
+ lda elevHi,y
+ sta stepY0+1
+ ; The top and bottom of a projected light move monotonically
+ ; toward the horizon with depth. Only visit the corresponding
+ ; interval for this ceiling height, pitch and exposed row limit.
+ lda pitch
+ clc
+ adc #12
+ sta lampHorizon
+ .ifdef ceilingReach
+ sec
+ sbc ceilingReach
+ bcs @reach
+ lda #0
+@reach:
+ .else
+ lda #0
+ .endif
+ clc
+ adc farRow,y
  tax
- beq @placed
-: lsr camU
- ror floU
- lsr camV
- ror floV
- dex
- bne :-
+ lda farLight,x
+ sta lampFar
+ lda lampHorizon
+ clc
+ adc nearRow,y
+ tax
+ lda nearLight-2,x
+ cmp lampFar
+ bcc :+
+ rts
+: sta lampNear
+ ldx lampAngle
+ cpx #7
+ bcs :+
+ bayCoord bayHigh0,bayLow0,bayX0,bayY0
+ jmp @placed
+: cpx #12
+ bcs :+
+ bayCoord bayHigh1,bayLow1,bayX1,bayY1
+ jmp @placed
+: bayCoord bayHigh2,bayLow2,bayX2,bayY2
 @placed:
- bayCoord camU, floU, lightX
- bayCoord camV, floV, lightY
+ ldy camU
+ ldx camV
  lda yaw
  clc
  adc #32
  sta lampAngle
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
- lsr a
- tax
- beq @angle
-@rotate:
- lda camV
- tay
- lda #0
- sec
- sbc camU
+ bpl @east
+ cmp #192
+ bcs @north
+ lda negOffset,y
+ sta camU
+ lda negOffset,x
  sta camV
- sty camU
- dex
- bne @rotate
+ jmp @angle
+@north:
+ lda negOffset,x
+ sta camU
+ sty camV
+ jmp @angle
+@east:
+ cmp #64
+ bcc @angle
+ stx camU
+ lda negOffset,y
+ sta camV
 @angle:
- lda #22
- jsr switchA
  lda lampAngle
  and #63
- lsr a
- ora #$a0
+ tax
+ stx lampAngle
+ lda offsetPage,x
  sta ptr+1
- lda #0
- ror a
+ lda offsetByte,x
  sta ptr
- ; Rotate the camera's offset from the nearest grid point.
- lda camU
- clc
- adc #16
- and #31
- tay
+ ldy camU
  lda (ptr),y
  sta floD
  tya
@@ -140,11 +141,7 @@ lightCeiling:
  tay
  lda (ptr),y
  sta floE
- lda camV
- clc
- adc #16
- and #31
- tay
+ ldy camV
  lda (ptr),y
  sec
  sbc floE
@@ -155,161 +152,190 @@ lightCeiling:
  lda (ptr),y
  clc
  adc floD
+ sec
+ sbc #32
  sta floD
- ldy #64
- ldx #0
-@visit:
- lda (ptr),y
- cmp #128
- beq @ready
- clc
+ ; Move the near and far tests into the table's depth coordinates.
+ lda lampNear
+ sec
+ sbc floD
+ sta lampNear
+ lda lampFar
+ sec
+ sbc floD
+ sta lampFar
+ ; Centers in the bearing table are sorted by depth. Stop as
+ ; soon as the far limit is reached, and discard points outside
+ ; the 90-degree cone before paying for the full projection.
+ lda #23
+ sta mappedA
+ sta $8001
+ .repeat 22,I
+  .scope
+ lda lampCenters+128*I,x
+ cmp lampNear
+ bcc next
+ cmp lampFar
+ bcc hit
+ rts
+hit:
  adc floD
- cmp #5
- bcc @next
- cmp #88
- bcs @next
- sta lampDepth,x
- iny
- lda (ptr),y
+ tay
+ lda lampCenters+128*I+64,x
+ jsr center
+next:
+  .endscope
+ .endrepeat
+ rts
+
+.macro smallLight index
+ .local skip
+ cpx #32
+ bcs skip
+ lda screenLo,x
+ sta columnPtr
+ lda screenHi,x
+ sta columnPtr+1
+ lda (columnPtr),y
+ cmp #CEILING
+ bne skip
+ lda lampStrips+index
+ sta (columnPtr),y
+skip:
+ inx
+.endmacro
+
+; Address the triangular side table only after rejecting the
+; outside of the projection cone. X is the same bearing on return.
+center:
  clc
  adc floE
- sta lampSide,x
- inx
- iny
- bne @visit
-@next:
- iny
- iny
- bne @visit
-@ready:
- stx lampLimit
- lda #23
- jsr switchA
- ldy lampZ
- lda elevLo-1,y
- sta stepY0
- lda elevHi-1,y
- sta stepY0+1
- ldx #0
-@center:
- cpx lampLimit
- bcs @done
- stx lampCount
- ldy lampDepth,x
+ sta lampSide
+ bpl :+
+ eor #255
+ clc
+ adc #1
+: cmp sideWidth,y
+ bcc :+
+ rts
+: tax
  lda (stepY0),y
- cmp #2
- bcc @reject
  sta lampPos
  lda sideLo,y
  sta stepY1
  lda sideHi,y
  sta stepY1+1
- lda lampSide,x
- jsr absacc
- cmp #78
- bcs @reject
+ txa
  tay
+ ; sideWidth limits the projected offset to 39 half tiles.
+ ; Carry is still clear from the successful comparison.
  lda (stepY1),y
- cmp #40
- bcs @reject
- ldy lampSide,x
+ bit lampSide
  bpl :+
  eor #255
  sec
- bcs :++
-: clc
 : adc #32
- sta lampX
- jsr fixture
- ldx lampCount
-@reject:
- inx
- bne @center
-@done:
- rts
 
+; A holds the center in half tiles. Only intact ceiling tiles
+; receive light. At a distance the fixture fits a single tile row.
 fixture:
  ldy lampPos
- ldx fixtureSize,y
- lda fixtureWidth,x
- sta lampW
- lda fixtureHeight,x
- sta lampH
- clc
- adc lampPos
- lsr a
- sta lampY
- lda pitch
- clc
- adc #12
  sec
- sbc lampY
- sta lampY
- clc
- adc lampH
- beq @empty
- bmi @empty
- lda lampX
- sec
- sbc lampW
+ sbc fixtureWidth,y
  cmp #128
  ror a
- sta lampX
- lda lampStart,x
  tax
-@columns:
+ lda lampHorizon
+ sec
+ sbc fixtureTop,y
+ cpy #12
+ bcc :+
+ jmp lampLarge
+:
+ ora paintOffset
+ cpy #5
+ bcs :+
+ jmp lampOne
+:
+ cpy #8
+ bcc lampTwo
+ tay
+ .repeat 3,I
+ smallLight 3+I
+ .endrepeat
+ ldx lampAngle
+ rts
+lampTwo:
+ tay
+ .repeat 2,I
+ smallLight 1+I
+ .endrepeat
+ ldx lampAngle
+ rts
+lampOne:
+ tay
+ smallLight 0
+ ldx lampAngle
+ rts
+lampLarge:
+ sta lampY
+ stx lampX
+ lda fixtureWidth,y
+ sta lampW
+ ldx lampStart,y
+ cpy #19
+ bcc lampDouble
+ cpy #25
+ bcc lampTriple
+ jmp lampQuad
+
+; The lower edge of a visible lamp cannot reach the status area.
+; Only a leading row can run off the top. Test its signed Y, and
+; keep the final row unconditional since nearLight clipped the rest.
+.macro tallLight name,rows
+ .local columns,off,next
+name:
+columns:
  ldy lampX
  cpy #32
- bcs @off
+ bcs off
  lda screenLo,y
  ora paintOffset
  sta columnPtr
  lda screenHi,y
  sta columnPtr+1
  ldy lampY
- lda lampH
- sta decoded
-@vertical:
- cpy #25
- bcs @skip
- lda (columnPtr),y
- cmp #CEILING
- bne @skip
- lda lampStrips,x
- sta (columnPtr),y
-@skip:
- inx
- iny
- dec decoded
- bne @vertical
-@next:
+ .repeat rows,I
+  .scope
+  .if I < rows-1
+   bmi skip
+  .endif
+  lda (columnPtr),y
+  cmp #CEILING
+  bne skip
+  lda lampStrips,x
+  sta (columnPtr),y
+skip:
+  inx
+  .if I < rows-1
+   iny
+  .endif
+  .endscope
+ .endrepeat
+next:
  inc lampX
  dec lampW
- bne @columns
-@empty:
+ bne columns
+ ldx lampAngle
  rts
-@off:
- txa
- clc
- adc lampH
- tax
- jmp @next
+off:
+ .repeat rows
+ inx
+ .endrepeat
+ jmp next
+.endmacro
+tallLight lampDouble,2
+tallLight lampTriple,3
+tallLight lampQuad,4
 
-fixtureSize: .repeat 64,I
- .byte (I >= 5) + (I >= 8) + (I >= 12) + (I >= 15) + (I >= 19) + (I >= 25)
-.endrepeat
-fixtureWidth: .byte 1,2,3,4,5,6,8
-fixtureHeight: .byte 1,1,1,2,2,3,4
-sideLo: .repeat 88,I
- .byte <($a000+78*I)
-.endrepeat
-sideHi: .repeat 88,I
- .byte >($a000+78*I)
-.endrepeat
-elevLo: .repeat 15,I
- .byte <($a000+88*(78+I))
-.endrepeat
-elevHi: .repeat 15,I
- .byte >($a000+88*(78+I))
-.endrepeat
 .include "ceiling.inc"

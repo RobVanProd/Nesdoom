@@ -12,13 +12,20 @@ CARTS = $(MMC3) $(NROM)
 DIAGS = sectors-test sectors-test-pal testcart testcart-pal
 FRONTENDS = $(foreach v,FRONTEND OTHER_FRONTEND THIRD_FRONTEND,$(if $($(v)),"$($(v))"))
 .PHONY: all $(CARTS) verify $(addprefix verify-,$(CARTS))
-.PHONY: replays chips nrom-replays nrom-chips check-map
+.PHONY: replays chips nrom-replays nrom-chips check-map arc verify-arc
 
 # Older releases generated NROM symbols at the top level. Update the matching
 # debug files as a set so the ROM inspector can check this copy, too.
 all: sectors
 	cp "$(BUILD)/sectors/game.lbl" "$(BUILD)/sectors/game.map" "$(BUILD)/sectors/constants.inc" "$(BUILD)/"
 	cp "$(BUILD)/sectors/Nesdoom.nes" "$(BUILD)/Nesdoom.nes"
+
+# The original, self-contained game needs neither an IWAD nor map conversion.
+arc:
+	ARC_BUILD="$(BUILD)/arc" PYTHON="$(PYTHON)" CA65="$(CA65)" LD65="$(LD65)" sh arc/build.sh
+
+verify-arc: arc
+	BUILD="$(BUILD)" PYTHON="$(PYTHON)" sh check/verify_arc.sh
 
 $(CARTS): DIR = $(BUILD)/$@
 $(CARTS): REGION = $(if $(filter pal %-pal,$@),-D PAL)

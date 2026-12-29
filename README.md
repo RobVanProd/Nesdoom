@@ -1,145 +1,79 @@
-# Nesdoom · Hangar on the NES · Compact HUD
+# Nesdoom · Two ways to build a first-person game for the NES
 
-A playable 6502 demake of **E1M1, Hangar**, built from the shareware DOOM map. Walk up the computer-room stairs, fight guards above and below you, open the four doors, ride the secret lift and reach the exit. The cartridge also plays an NES arrangement of the level music.
+**Hangar** runs an adaptation of DOOM’s E1M1 map on a custom 6502 sector engine. **Arc Fault** is an original game designed around a stricter timing target. Both cartridges read controller 1, simulate the world and build the picture on the NES. The tests below run in emulators. A physical console check is still open.
 
-**This one-level adaptation uses a custom 6502 engine.** It uses the level’s lines, sector floors and ceilings, including diagonal walls. A build tool turns the map and assets into cartridge data. During play the NES CPU moves the player and enemies, handles collisions, projects the geometry and selects tiles and sprites. The MMC3 cartridge provides banking, RAM and a scanline interrupt. The game needs no extra processor or video stream. The results below are from emulators. Testing on a physical NES remains open.
+| Arc Fault · Vault, lamp off | Same cartridge, same camera, lamp on |
+| :---: | :---: |
+| ![Dark chamber with steps on the left and a sentry in front of the shutter](docs/lab/dark.png) | ![Dithered amber halo on the ceiling, blue pool and shadow on the deck](docs/lab/light.png) |
 
-[Build](#build) · [Controls](#controls) · [Renderer](docs/ENGINE.md) · [One-minute demonstration](docs/VIDEO.md#one-minute-demonstration) · [Reproduce the tests](docs/VERIFY.md) · [Console checklist](docs/BOARD.md)
+The pictures come from refresh 180 in two power-on runs. Only **2,328 of 61,440 pixels** changed. Look above the barrel and directly under the sentry. The CPU places the light and shadows. The NES picture processor draws the dots from 8×8 patterns stored on the cartridge. [Inspect the method](docs/ARC.md) · [Study Halls of Karmak](study/mmc5/) · [Reproduce the captures](docs/TESTING.md) · [Read the measurements](evidence/lab/)
 
-## What the cartridge does
+## Start playing
 
-At the start of a view the CPU knows the player's position, eye height and facing. It follows openings in the map and projects walls, steps and floors in 32 vertical strips. It builds a 32 × 25 grid of tile numbers. The PPU looks up their patterns, applies palettes and draws sprites. A different position or a moving door can change the visible geometry every time through the loop.
-
-**The key tradeoff is bandwidth.** An uncompressed two-bit 256 × 200 image takes 12,800 bytes. Each view here uses 800 tile numbers, 56 attribute bytes and eight counter digits, plus sprite data. The two side masks leave 240 × 200 visible pixels. The 8-pixel strips, coarser detail at a distance and variable update rate are visible in play.
-
-## Try changing one button
-
-Build the game and press Start. Take a different route, stand still in front of the first door, turn around, or back away while it opens. **The ordinary cartridge reads controller 1.** You can play without an input movie.
-
-To try this on a touch screen or save your own button presses, build the optional [offline Nestopia player](verify/play/). It also lets you take control during a replay.
-
-**Pick a view after the ROM has been built.** Choose a step from 0 to 7, a facing from 0 to 255 and a vertical look from −10 to +10. The [browser](verify/play/README.md#pick-a-view-after-building-the-game) or a separate [Python script](docs/VERIFY.md#choose-a-stair-and-a-heading) generates a walk there from power-on using only buttons. Try step 7, facing 0, look −3 for a view back down, then choose your own numbers. You can save the inputs and replay them independently in FCEUX.
-
-For a controlled comparison, load [closed](replays/Door-closed-NTSC.fm2) and [open](replays/Door-open-NTSC.fm2) separately in FCEUX, using the same NTSC ROM and New PPU. Both start at power-on. The files each contain 1,661 controller samples. On sample **1,155**, one taps B and the other leaves the controller idle. Every later input is identical.
-
-| From the same starting position | Leave the door closed | Press B once |
-| --- | ---: | ---: |
-| Final door opening in map units | 0 | 72 |
-| Blocked movement attempts | 81 | 0 |
-| Final sector | 3 | 7 |
-| Shots fired | 1 | 1 |
-| Kills | 0 | 1 |
-
-Compare the two controller streams with only Python, even without the ROM.
-
-```sh
-python3 verify/play/inputs.py replays/Door-closed-NTSC.fm2 replays/Door-open-NTSC.fm2
-```
-
-Then [repeat the experiment with a different wait](docs/VERIFY.md#one-button-experiment). The [NTSC](evidence/mmc3/ntsc/one-button.json) and [PAL](evidence/mmc3/pal/one-button.json) reports give the outcomes for each core. The [ordinary game loop](src/portals/main.s), [collision and door code](src/portals/world.inc) and [projection code](src/portals/paint.inc) are the evidence for how the game works. An FM2 file supplies button presses to the emulator. It carries no pictures or sound.
-
-A pair of videos alone cannot rule out branching playback. For an independent check, build the playable image, let a tester choose the route after the build and interrupt the approach to the door. Try turning back, waiting or missing the guard deliberately. The [console checklist](docs/BOARD.md) explains how to document the board and test. These results apply to the two ROM hashes below. They cannot establish how an unrelated video was made.
-
-## Keep all 901 inputs fixed and change one floor byte
-
-In a second experiment, the [test script](verify/stair_byte.py) makes two copies of the original cartridge. It changes one byte in each copy, the fifth stair’s floor height. Every instruction, graphics tile and other map byte stays the same. All three players follow identical controller inputs and fire once on sample 657.
-
-| Fifth stair | Rise | Player’s feet | Eye height | Blocked moves | Kills |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Original | 16 | 72 | 112 | 0 | 1 |
-| Test A | 24 | 80 | 120 | 0 | 1 |
-| Test B | 32 | 56 | 96 | 2 | 0 |
-
-The player can step up 24 units. At 32 the player stays on the fourth stair. In the two successful climbs the same guards stand at +104. Their first green pixels appear on rows 76 and 80 at input 565. [Repeat the experiment](docs/VERIFY.md#change-one-floor-byte) to check the byte, the inputs, the projected guards and the hits. The two modified ROMs are test cases only.
-
-## What changed on this branch
-
-The [previous build](https://github.com/RobVanProd/Nesdoom/tree/c51b1963cb24932466ca7585f9ed4706ebdc2dda) and this one use the same cartridge capacity. The playfield grew from 176 to 200 pixels high. A single status row now shows health, ammo, armor and kills. A smaller pistol keeps the lower steps in view, and enemies can remain visible farther down the screen. The updated copper panels and steel columns use fewer speckles at a distance.
-
-Both builds received the same 2,254 controller bytes from power-on on the [corridor route](replays/Corridor-NTSC.fm2). Both landed 13 shots and finished at the same position. In the [same 2,087-refresh excerpt](evidence/mmc3/ntsc/Before-and-after.json) the earlier build projected 603 new views and this one projected 584. Including scroll, playfield pixels changed on 1,311 and 1,322 refreshes respectively. The taller view costs a little projection speed. A pan reuses the last projection.
-
-## Watch the height change
-
-In the [controller replay](verify/sector_route.py), seven 16-unit steps take the player's feet from −8 to +104 and the camera from +32 to +144. From the third step the guards are 48 units below you. Higher up the stairs, two guards stand 32 units above you. Turn around on the landing and look back down.
-
-The lift is the clearest test. From refresh 5,927 through 6,000, **X, Y, facing and tilt stay fixed**. The moving floor carries the player up 152 map units. The guard opposite stays at −48. His first green pixels move from row 73 to 141, then the rising lip hides him.
-
-![Measured heights from the displayed pages of the NTSC replay. Seven steps raise the eye 112 units, the first door opens 72 units and the lift rises 152 units.](docs/heights.svg)
-
-The first plot samples each settled tread. The other two use time. [Read the 2,210 displayed views](evidence/mmc3/ntsc/views.csv) or [check the pixels before annotation](evidence/mmc3/ntsc/capture.json). The video’s diagrams and controller indicator are added beside the capture. The ROM draws the entire game window and HUD.
-
-## Build
-
-Use GNU Make, Python 3.12, [ca65 and ld65](https://github.com/cc65/cc65) on your PATH, and your own **shareware DOOM1.WAD v1.9**. A ZIP containing the WAD, including a nested directory, also works. On Linux, `sh verify/tools.sh asm` can build the [tested assembler and linker](docs/VERIFY.md#tools) under `build/tools`.
+Use Python 3.12, GNU Make and the cc65 assembler and linker. On Linux the setup script builds the tested tool versions. If you already have ca65 and ld65, you can skip that script.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+sh verify/tools.sh asm
 export PATH="$PWD/build/tools:$PATH"
-export WAD=/path/to/DOOM1.WAD
-make
-sha256sum build/Nesdoom.nes
+make arc
 ```
 
-Replace the WAD path with your local file, for example `export WAD=/path/to/doom-box.zip`. Run make from the repository root. The default build writes **`build/Nesdoom.nes`** and an identical copy in `build/sectors/`. Open the complete image in a mapper 4 emulator with normal CPU timing and sprite limits.
+Load **`build/arc/vault.nes`** in an NTSC NES emulator that supports MMC3 with normal timing and the eight-sprites-per-line limit. Arc Fault includes its own art, rooms and sounds. To build Hangar, supply your own shareware **DOOM1.WAD v1.9** or a ZIP containing it.
 
-| Target | Output under `build/` |
-| --- | --- |
-| `make` | NTSC game, `Nesdoom.nes` |
-| `make sectors-pal` | PAL game, `sectors-pal/Nesdoom.nes` |
-| `make replays` | `Hangar.fm2` and `Hangar-29.fm2` alongside each region’s game |
-| `make sectors-test sectors-test-pal` | [Self-running TV checks](docs/BOARD.md) in `sectors-test/` and `sectors-test-pal/` |
-| `make chips` | Headerless PRG and CHR images for both regions |
-| `make check-map` | Exhaustive host check of the horizontal portal traversal |
-| `make lab` | Original [Sector Nine test range](docs/NROM.md) with no WAD required |
+```sh
+export WAD=/path/to/DOOM1.WAD
+make
+make sectors-pal
+python check/movies.py build/arc build/play-kit --hangar build/sectors/Nesdoom.nes
+```
 
-Download the [verified input movies](replays/) or generate them locally. Use the matching regional ROM and movie in FCEUX with **New PPU**. Select the game, then play the movie from power-on. The Hangar replay clears the level with 19 kills. Hangar-29 clears all 29 enemies. Only the separate diagnostic ROM drives itself.
+Use **`build/Nesdoom.nes`** for NTSC Hangar or **`build/sectors-pal/Nesdoom.nes`** for PAL. The last command pairs six NTSC games and editions with input movies for FCEUX with New PPU enabled. Leave off `--hangar` and its argument for Arc Fault alone. The [offline player](web/) also supports touch, gamepads, takeover and exporting a new input movie.
 
-## Controls
+| Controller 1 | Arc Fault | Hangar |
+| --- | --- | --- |
+| Start | Start or toggle map. Hold B while starting for 72 sentries instead of 48 | Start or toggle map |
+| Up / Down | Walk forward or back | Walk forward or back |
+| Left / Right | Turn | Turn |
+| A | Fire | Fire pistol with vertical auto-aim |
+| B | Use breaker or shutter. Hold with Left / Right to strafe | Use a door or exit with the D-pad released. Hold with a direction to run or turn faster |
+| Select + Up / Down | Look up or down | Look up or down |
+| Select + B | Cycle two lamp positions and off with the D-pad released | — |
+| Select alone | — | Cycle music, effects and silence |
 
-| Controller 1 | Action |
-| --- | --- |
-| Start | Enter, pause on the automap, resume, or restart after death or exit |
-| Up / Down | Walk forward / back up |
-| Left / Right | Turn |
-| Hold B with the D-pad | Run or turn faster |
-| Tap B with the D-pad released | Use the facing door at `B //` or the exit at `B GO` |
-| A | Fire the pistol with vertical auto-aim |
-| Select + Up / Down | Look up / down by shifting the horizon. Release Select to level out |
-| Tap Select in play | Cycle music and effects, effects alone, and silence |
+**Arc Fault** — Clear each wave, find the breaker, press B close to it, then use B at the exit shutter. In the first bay the breaker is up the stairs to the left. A freight lift moves when you step onto it. Start opens the map. B on the map changes the lamp setting.
 
-## What was tested
+**Hangar** — Turn left toward the computer room. Climb both flights, aim at the guards above you and look back down from the landing. Compare [two input movies](replays/) named Door-closed and Door-open. The only difference is a single B press at input 1,155. [NTSC results](evidence/lab/hangar/ntsc/one-button.json)
 
-**Validated in emulators. A physical console test is still open.** Nestopia 2.0.0 emulates NTSC at 60.0988 refreshes per second. The game polls the controller every refresh. Projection and display take multiple refreshes.
+## What sustained its rate
 
-| NTSC run | Newly rendered views/s | Changes to the playfield per second, including scroll |
+Each number below counts completed views delivered to the display. NTSC refreshes at about 60.10 Hz. One new page every two refreshes gives 30.05 views/s. The PPU can also scroll a picture between pages. A completed page can repeat the same pixels.
+
+| Game and NTSC input | Earlier compact HUD | This branch |
 | --- | ---: | ---: |
-| [Stairs, doors, lift and exit](evidence/mmc3/ntsc/capture.json) | 16.93 | 26.85 |
-| [Continuous corridor excerpt](evidence/mmc3/ntsc/Corridor.json) | 16.82 | 38.07 |
-| [All 29 enemies](evidence/mmc3/ntsc/full-capture.json) | 18.11 | 28.57 |
+| [Arc Fault · Vault, 12 bays, endurance](evidence/lab/vault/compare.json) | — | **30.05** |
+| [Hangar, stairs to exit](evidence/lab/hangar/routes.json) | 16.93 | **22.00** |
+| Hangar, all 29 enemies | 18.11 | **23.45** |
+| Hangar, corridor excerpt | 16.81 | **21.64** |
+| Hangar, turns at the stair overlook | 8.47 | **17.84** |
 
-The two complete runs count active gameplay, excluding the map and exit screen. New views can be visually identical when the camera is stationary. In the main recording, updates took two to eight refreshes. Repeated turns looking down the [dense staircase](evidence/mmc3/ntsc/overlook.json) averaged **8.47 views/s**. See the [recording guide](docs/VIDEO.md) for the frame counts and sampling method.
+In **333.25 seconds of active Vault play**, the display received 10,015 pages. All 10,014 intervals lasted two refreshes. The camera changed between 9,474 page pairs and the playfield pixels changed between 9,343. The player fired 483 times and defeated 72 sentries. These results cover the supplied route through the 12 bays. The [movement counts](evidence/lab/vault/motion.json), [PPU register test](evidence/lab/vault/ppu.json) and [cycle measurements](evidence/lab/vault/tour-cycles.json) answer different questions.
 
-| Hardware target | Configuration |
+Hangar keeps the map’s oblique walls and 85 sectors. Some views pass through many more openings than others. The engine has variable frame times, a sampled collision map, a single weapon, two visible world actors at a time and a subset of map actions. The player’s height changes with steps and lifts. Looking up or down shifts the horizon independently. The project uses its own 6502 code, with no engine code from DOOM or Wolfenstein 3D.
+
+## Inspect a build
+
+Both targets use an unmodified console design with mapper 4, vertical mirroring, 512 KiB of program ROM and 8 KiB of cartridge RAM. Vault uses 128 KiB of graphics ROM and Hangar uses 16 KiB. The mapper supplies memory banking and scanline interrupts. All projection and game logic run on the NES CPU.
+
+| File | SHA-256 |
 | --- | --- |
-| NES | Standard NTSC 2A03 / 2C02 or PAL 2A07 / 2C07, normal clock |
-| Cartridge | NES 2.0, MMC3 mapper 4, vertical mirroring |
-| Memory | 512 KiB PRG ROM, 16 KiB CHR ROM, 8 KiB volatile cartridge RAM, 2 KiB internal CPU RAM |
-| Picture | 256 × 240 output, 240 × 200 visible play area, 32 independently projected strips, 8 sprites per scanline |
-
-The [NTSC](evidence/mmc3/ntsc/result.json) and [PAL](evidence/mmc3/pal/result.json) tests cover 11 controller routes on Nestopia, FCEUmm and Mesen. FCEUX separately played all nine FM2 files, including the door experiment and corridor route. The [timing check](docs/VERIFY.md#timing) measures when PPU writes finish. The [hardware checklist](docs/BOARD.md) includes a diagnostic cartridge and a place to record a bench result.
-
-## Scope and provenance
-
-The earlier [mapper 0 versions](docs/NROM.md) use a flattened grid and remain buildable. The default build uses a convex portal traversal, variable-height sectors and a sampled collision map. Both engines are project-specific 6502 implementations. Neither id’s DOOM engine nor the Wolfenstein 3D engine is linked.
-
-This is one adapted level. Expect 8-pixel strips, stepped projection, reduced textures, up to two visible world actors at once, a single weapon, simplified enemy behavior and a subset of map actions. The game has one floor and ceiling per sector. Looking vertically is a horizon shift. Independent eye height drives the perspective on steps, falls and moving floors. The converter targets this particular IWAD.
-
-| SHA-256 | Digest |
-| --- | --- |
+| Arc Fault · Vault NTSC | `cc35f8eb6dca9d4142687950addc2ca86c1c0276a819bed2826d0b6a8009e46b` |
+| Hangar NTSC | `81bda49f17d2597b5179f3de8392acb4b2ca586373d7bb22a3d9a88fbcc960ca` |
+| Hangar PAL | `fec4b475fe55ba9b0b37e6ceeaf62608dc651f04535ce47b0a75ae4aa82f65dd` |
 | Input DOOM1.WAD | `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771` |
-| NTSC, 540,688 bytes | `a69c56534ea8077d24ded252562a765b0be8c43420f88f02ea595a3c2f68f5ed` |
-| PAL, 540,688 bytes | `73a4168e3f87ddea814abf03205ad7548405fc2b68a45ec16ba60bfd65c3a546` |
 
-The source distribution excludes the IWAD, DOS files, generated graphics, music data, ROMs and video. DOOM and its game data belong to their respective owners. Build locally with your own copy.
+[Arc Fault renderer](docs/ARC.md) · [Experiments, timing and console test](docs/TESTING.md) · [Hangar sector engine](docs/ENGINE.md) · [Earlier compact HUD release](COMPACT-HUD.md) · [Older mapper 0 builds](docs/NROM.md)
+
+This source tree omits the IWAD, game binaries, converted DOOM assets and video. DOOM and its game data belong to their respective owners. Use your own copy for local builds. The Arc Fault screenshots above are native emulator output at 3× integer scale.

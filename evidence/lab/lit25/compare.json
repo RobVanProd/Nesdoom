@@ -1,0 +1,311 @@
+{
+  "mode": 25,
+  "route": "tour",
+  "refreshes": 20175,
+  "all_views": 8366,
+  "playing_views": 8336,
+  "intervals": {
+    "3": 3334,
+    "2": 5001
+  },
+  "elapsed": 332.8518,
+  "rate": 25.04117,
+  "elevated": 627,
+  "peaks": {
+    "missed": 0,
+    "late": 0,
+    "fault": 0,
+    "bad": 0,
+    "line218": 0,
+    "line222": 0,
+    "peak_oam": 8,
+    "maxsteps": 3
+  },
+  "bays": [
+    {
+      "bay": 1,
+      "begin": 96,
+      "end": 1952,
+      "frags": 4,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 2,
+      "begin": 1954,
+      "end": 3166,
+      "frags": 8,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 3,
+      "begin": 3168,
+      "end": 4997,
+      "frags": 14,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 4,
+      "begin": 5000,
+      "end": 5878,
+      "frags": 18,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 5,
+      "begin": 5880,
+      "end": 7894,
+      "frags": 24,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 6,
+      "begin": 7896,
+      "end": 9152,
+      "frags": 30,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 7,
+      "begin": 9154,
+      "end": 10548,
+      "frags": 36,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 8,
+      "begin": 10551,
+      "end": 12264,
+      "frags": 42,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 9,
+      "begin": 12267,
+      "end": 14242,
+      "frags": 50,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 10,
+      "begin": 14244,
+      "end": 16008,
+      "frags": 56,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 11,
+      "begin": 16011,
+      "end": 18344,
+      "frags": 64,
+      "height": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "door": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "bay": 12,
+      "begin": 18346,
+      "end": 20100,
+      "frags": 72,
+      "height": [
+        0
+      ],
+      "door": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    }
+  ],
+  "comparisons": {
+    "bus-observer.csv": {
+      "compared": 20082,
+      "fields": 84,
+      "matching_fields": 84,
+      "adjacent_draw_marker_differences": {},
+      "nmi_offset": 0
+    },
+    "mesen.csv": {
+      "compared": 20082,
+      "fields": 84,
+      "matching_fields": 83,
+      "adjacent_draw_marker_differences": {
+        "12 vs 13": 23,
+        "13 vs 3": 8,
+        "9 vs 12": 6
+      },
+      "nmi_offset": 0
+    },
+    "fceumm.csv": {
+      "compared": 20082,
+      "fields": 84,
+      "matching_fields": 83,
+      "adjacent_draw_marker_differences": {
+        "12 vs 13": 25,
+        "13 vs 3": 8,
+        "9 vs 12": 6
+      },
+      "nmi_offset": -1
+    }
+  }
+}

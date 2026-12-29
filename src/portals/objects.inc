@@ -27,6 +27,11 @@ binRow: .repeat 11,I
 ; THINGS. Check their bearing in the same angular space as wall vertices.
 actorOctant=phasekey
 projectActors:
+ lda #60
+ jsr switch8
+ jmp actorsInView
+.segment "OAMCODE"
+actorsInView:
  lda #255
  .repeat 32,I
  sta actDepth+I
@@ -239,6 +244,7 @@ nextObject:
 
 ; Test a projected center against the open aperture at its own range.
 ; A nearer wall closes a column before this routine can mark it visible.
+.segment "CODE"
 testActor:
  lda #255
  sta actDepth,x
@@ -265,6 +271,7 @@ testActor:
 @hide:
  rts
 
+.segment "OAMCODE"
 sectorActors:
  lda #255
  sta pickFirst
@@ -624,6 +631,7 @@ smallPalette: .byte 1,0,3,1,2,2,3,3,2
 
 ; The character and pose select a bank separately for each of the two
 ; sprite slots. Pattern numbers stay odd, keeping the PPU's A12 timing.
+.segment "OAMCODE"
 animation:
  lda actorEven,y
  sta decoded
@@ -666,4 +674,5 @@ animation:
 actorEven: .byte 6,12,14
 actorTiles: .byte 128,192
 
+.segment "CODE"
 .include "chase.inc"

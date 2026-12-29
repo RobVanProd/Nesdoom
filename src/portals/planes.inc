@@ -1,33 +1,16 @@
 ; Only draw full sky tiles that are exposed above a wall. Half tiles at a
 ; boundary share the same packed upper/lower codes as the other surfaces.
 skyStrip:
- lda #31
- sta $8001
- lda yaw
- lsr a
- clc
- adc col
- and #31
- sta decoded
- lsr a
- lsr a
- lsr a
- ora #$9c
- sta texturePtr+1
- lda decoded
- asl a
- asl a
- asl a
- asl a
- asl a
- clc
- adc #10
- sec
- sbc pitch
- sta texturePtr
  lda clipMax
  lsr a
- sta nextClip
+ sta decoded
+ bcc @head
+ tay
+ lda (columnPtr),y
+ and #$0f
+ ora #$40
+ sta (columnPtr),y
+@head:
  lda clipMin
  lsr a
  tay
@@ -38,23 +21,33 @@ skyStrip:
  sta (columnPtr),y
  iny
 @full:
- cpy nextClip
+ tya
+ sec
+ sbc decoded
  bcs @end
-: lda (texturePtr),y
- sta (columnPtr),y
- iny
- cpy nextClip
- bcc :-
-@end:
- lda clipMax
- and #1
- beq :+
- lda (columnPtr),y
- and #$0f
- ora #$40
- sta (columnPtr),y
-: lda #2
+ sty runStart
+ tay
+ lda copyJump+25-256,y
+ sta jumpTo
+ txa
+ clc
+ adc skyPhase
+ and #31
+ tay
+ ; The wall scale rows already have the sky's 32-byte stride.
+ ; 31 + (255 >> 1) fits in a byte, so the addition left C clear.
+ lda scaleByte,y
+ adc scrollY
+ sta texturePtr
+ lda scalePage,y
+ ora #$1c
+ sta texturePtr+1
+ ; The scale rows live in R6. Switch only after both reads.
+ lda #31
  sta $8001
+ ldy runStart
+ jmp (jumpTo)
+@end:
  rts
 
 ; The overlay pass executes from PRG bank 12 at $8000. The interrupt
@@ -62,14 +55,35 @@ skyStrip:
 ground:
  lda #12
  jsr switch8
+ lda #7
+ sta bankSelect
+ sta $8000
+ .ifdef ceilingReach
+ lda ceilingReach
+ beq @deckOnly
+ .endif
  jsr lightCeiling
  jsr projectDeck
  jsr selectRoof
+ .ifdef ceilingReach
+ jmp @ready
+@deckOnly:
+ jsr projectDeck
+ lda #0
+ sta nextClip
+@ready:
+ .endif
  lda #4
  jsr switch8
+ lda #7
+ sta bankSelect
+ sta $8000
+ lda nextClip
+ beq :+
  jsr projectRoof
- lda #13
- jsr switchA
+: lda #13
+ sta mappedA
+ sta $8001
  ldx paintOffset
  jsr chooseColors
  txa
@@ -77,55 +91,40 @@ ground:
  tax
  jmp chooseColors
 
-; Resolve material votes from all four tiles sharing a 16 x 16 palette.
-; X selects a half of one of the two pictures in work RAM. The first
-; two quadrants share a row with the blank strip above the playfield.
-.macro vote first, row, quadrant
- .if row < 0
- ldy columns+128*(first),x
- lda tileVote,y
- ldy columns+128*(first+1),x
- .else
- ldy columns+128*(first)+row,x
- lda tileVote,y
- ldy columns+128*(first+1)+row,x
- ora tileVote,y
- ldy columns+128*(first)+row+1,x
- ora tileVote,y
- ldy columns+128*(first+1)+row+1,x
+; Each tile casts a four-bit material vote in one 16 x 16 cell.
+; Keep adjacent cells in opposite nibbles and resolve both at once.
+; X selects a half of one of the two pictures in work RAM.
+.macro cellVote operation,table,first,row
+ ldy columns+128*(first)+.max(0,row),x
+ operation table,y
+ .if row >= 0
+ ldy columns+128*(first)+(row)+1,x
+ ora table,y
  .endif
- ora tileVote,y
+.endmacro
+
+.macro votePair first,row,pair
+ cellVote lda,voteLeft,first,row
+ cellVote ora,voteLeft,first+1,row
+ cellVote ora,voteRight,first+2,row
+ cellVote ora,voteRight,first+3,row
  tay
- .if quadrant = 0
- lda color0,y
- sta decoded
- .elseif quadrant = 1
- lda color1,y
- ora decoded
- sta decoded
- .elseif quadrant = 2
- lda color2,y
- ora decoded
- sta decoded
- .else
- lda color3,y
- ora decoded
- .endif
+ lda pair,y
 .endmacro
 
 .segment "COLORS"
 chooseColors:
  .repeat 7,R
  .repeat 4,C
- vote C*4,4*R-1,0
- vote C*4+2,4*R-1,1
+ ; The top two cells share a row with the blank upper border.
+ votePair C*4,4*R-1,pairTop
  .if R < 6
- vote C*4,4*R+1,2
- vote C*4+2,4*R+1,3
+ sta decoded
+ votePair C*4,4*R+1,pairBottom
+ ora decoded
  .else
  ; Preserve the two status palettes in the lower quadrants.
- lda hudPalette+2*C,x
- ora decoded
+ ora hudPalette+2*C,x
  .endif
  sta tintGrid+R*4+C,x
  .endrepeat

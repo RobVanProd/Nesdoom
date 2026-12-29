@@ -1,42 +1,41 @@
 ; Reflect the joint at the horizon. Test every destination against
 ; the actual sky, lights and walls before painting on a ceiling.
 projectRoof:
- drawLines 1, roofBank, roofVertical, roofAlong, roofAcross, roofReverse
+ drawLines 1, roofBank, roofPages, roofVertical, roofAlong, roofAcross, roofReverse
 
-.macro beam C,S,style
-.local skip
- ldy #S
+acrossLine roofAcross,0,1,roofStep,0,roofBeam
+acrossLine roofReverse,1,1,roofStep,0,roofBack
+
+; At a cardinal bearing the crosswise beam has one address
+; and one tile pattern across the whole width.
+roofLevel:
+ ldy deckEntry
  lda (ptr),y
- cmp deckBound
- bcs skip
- tay
- lda roofAddress,y
- adc deckRow
- tax
- lda columns+128*((C) .mod 16)+32*((C)/16),x
- cmp #CEILING
- bne skip
- lda style,y
- sta columns+128*((C) .mod 16)+32*((C)/16),x
-skip:
-.endmacro
-
-roofAcross:
- .repeat 32,C
- beam C,C,roofBeam
- .endrepeat
+ cmp #255
+ bcc :+
  rts
-
-roofReverse:
+: eor #255
+ adc deckOrigin
+ tax
+ ldy #0
+ lda (ptr),y
+ tay
+ lda roofBeam,y
+ tay
  .repeat 32,C
- beam 31-C,C,roofBack
+ lda columns+128*(C .mod 16)+32*(C/16),x
+ cmp #CEILING
+ bne :+
+ tya
+ sta columns+128*(C .mod 16)+32*(C/16),x
+:
  .endrepeat
  rts
 
 roofAlong:
  drawPosts 1, roofRight, roofLeft
 
-roofAddress: .repeat 184,I
- .byte 255-I/8
-.endrepeat
+; Both switched code banks begin at $8000. Keep the three
+; signed bearing tables page-aligned for indexed reads.
+.res (-( * - chooseColors)) & $ff, $ff
 .include "roof-tables.inc"

@@ -1,4 +1,7 @@
 # Preserve the hashes of input movies and measurement exports on all platforms.
 replays/*.fm2 -text linguist-generated=true
+check/inputs/**/*.pad -text -diff linguist-generated=true
 evidence/** -text linguist-generated=true
 docs/heights.svg -text linguist-generated=true
+# Preserve the leading space on blank patch context lines.
+*.patch -whitespace

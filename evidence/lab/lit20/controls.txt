@@ -1,0 +1,10 @@
+lit20.abuse 915 refreshes, 273 views, peak 8 sprites, 818 IRQ intervals OK
+lit20.tap 737 refreshes, 214 views, peak 7 sprites, 640 IRQ intervals OK
+lit20.retreat 1032 refreshes, 312 views, peak 8 sprites, 935 IRQ intervals OK
+lit20.strobe 722 refreshes, 209 views, peak 7 sprites, 625 IRQ intervals OK
+lit20.hard 2147 refreshes, 684 views, peak 8 sprites, 2050 IRQ intervals OK
+lit20.stress 5923 refreshes, 1943 views, peak 8 sprites, 5826 IRQ intervals OK
+lit20.near 1918 refreshes, 608 views, peak 8 sprites, 1821 IRQ intervals OK
+lit20.again 2188 refreshes, 698 views, peak 8 sprites, 2091 IRQ intervals OK
+lit20.flash3 1241 refreshes, 382 views, peak 8 sprites, 1144 IRQ intervals OK
+lit20.lift 2893 refreshes, 933 views, peak 8 sprites, 2796 IRQ intervals OK

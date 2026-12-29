@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the light | Halls of Karmak on NES</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#10151a;color:#f3ebdf;font:17px/1.55 system-ui,-apple-system,sans-serif;--accent:#ffac61;--ice:#7fe5d7}
+main{max-width:1090px;margin:auto;padding:32px 28px 80px}h1,h2,h3,p,figure{margin:0}header{padding:0 0 25px;display:flex;justify-content:space-between;color:var(--ice);align-items:center}small,header,.label,button,.note{font:600 12px/1.4 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:.06em}header,.label{text-transform:uppercase}header span:last-child{color:#aaa9a6}h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.055em;line-height:1.04;font-weight:760}
+h2{font-size:26px;letter-spacing:-.035em;margin:0 0 8px}h3{font-size:19px;line-height:1.3;letter-spacing:-.018em;margin:0 0 7px}p{color:#c6c9cb}a{color:var(--ice)}.intro{font-size:clamp(16px,2vw,20px);color:#dddcd9;margin:16px 0 26px;max-width:820px;line-height:1.5}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}button{cursor:pointer;color:#d6dde2;background:transparent;border:1px solid #52606b;border-radius:6px;padding:10px 14px;font-size:13px;letter-spacing:.01em}button[aria-pressed=true]{color:#13171b;background:var(--accent);border-color:var(--accent)}
+button:hover{border-color:var(--accent)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--ice);outline-offset:4px}#mode button[aria-pressed=true]{background:var(--ice);border-color:var(--ice)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel{padding:18px 0 24px;border-top:1px solid #3c454d;border-bottom:1px solid #3c454d}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start;margin:18px 0 0}
+canvas{width:100%;image-rendering:pixelated;display:block;touch-action:pan-y;cursor:crosshair;background:#000;aspect-ratio:256/240;object-fit:contain}
+figure{background:#000;border-radius:8px;overflow:hidden}.caption{font-size:13px;color:#bbc3c9;padding:12px 16px;background:#1b242d}
+b{color:#f5eee5}.meter{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0 18px;gap:10px}
+.num{font-size:34px;letter-spacing:-.04em;color:var(--accent);font-weight:730;line-height:1.2;font-variant-numeric:tabular-nums}
+.unit{font-size:13px;color:#c5c9ca;margin-top:2px;line-height:1.28}
+.readout{background:#1b242d;margin-top:17px;border-radius:6px;display:grid;grid-template-columns:80px 1fr;gap:16px;padding:16px;align-items:center}.readout canvas{aspect-ratio:1;cursor:auto}
+#read{font:13px/1.6 ui-monospace,monospace;white-space:pre-line;color:#d9ebed}
+.label{color:var(--ice);margin-bottom:6px}.note{font-size:12px;letter-spacing:0;color:#aebac2;margin-top:12px}#explain{font-size:16px}
+.swatch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#d0d2d0}
+.swatch span{height:13px;width:13px;display:inline-block;border-radius:2px;margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:28px}
+.facts p{font-size:16px}.facts .label{font-size:12px}
+details{margin-top:26px;color:#c3cbd0;border-top:1px solid #3c454d;padding-top:16px;overflow-wrap:anywhere;font-size:15px}summary{cursor:pointer;color:#ffba79;font-weight:640}details p{margin-top:12px}
+footer{font-size:14px;margin-top:23px;color:#adb7be}code{color:#ffcc9d} .small{font-size:14px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:16px}.twins img{display:block;width:100%;image-rendering:pixelated}.twins figure{border:1px solid #344149}@media(max-width:540px){.twins{grid-template-columns:1fr;gap:10px}}@media(max-width:760px){main{padding:22px 16px 45px}.grid,.facts{grid-template-columns:1fr;gap:19px}header{font-size:10px}button{padding:9px 10px;font-size:12px}#scene button{padding:10px 14px}.readout{margin-top:12px}h1{font-size:42px}.panel{padding-top:14px}.grid{margin-top:13px}.intro{margin-bottom:20px}}
+.linepicker{display:flex;gap:14px;align-items:center;font-size:15px}.linepicker input{min-width:32px;flex:1;accent-color:var(--accent);cursor:pointer}.linepicker b{font:600 15px monospace;color:var(--ice)}
+#sprite canvas{cursor:auto}.signature{font:13px/1.4 monospace;margin-top:17px;color:#aec1c8}
+#sprite,#clock{border-top:0}#clock{margin-top:14px;border:1px solid #3c454d;border-radius:10px;padding:24px}
+.pace{margin:24px 0}.pace strong{font-size:20px;color:var(--accent)}.pace h3{margin:0}.band{position:relative;height:34px;background:#060b10;margin:8px 0}.band i{position:absolute;top:0;bottom:0;border-right:1px solid #10151a}.two{background:var(--ice)}.three{background:var(--accent)}.ticks{font:600 13px monospace;display:grid;grid-template-columns:95fr 85fr 91fr 89fr;margin:12px 0 0;color:#c6c9cb}.ticks span{border-top:1px solid #6a8090;border-left:1px solid #6a8090;padding:7px;min-height:26px}
+@media(max-width:540px){#clock{padding:12px}.band i{border-right:0}.linepicker{gap:6px}.linepicker button{font-size:12px;padding:9px}.ticks{font-size:11px}}
+</style></head><body><main>
+<header><span>NES graphics study  /  01</span><span>NTSC &nbsp; · &nbsp; MMC5</span></header>
+<h1>Inside the light</h1>
+<p class="intro">How Benj Edwards gets soft shadows and sharp metal out of an NES. Compare unfiltered frames from <i>Halls of Karmak</i> and the graphics selections the cartridge made for each one.</p>
+<section class="panel"><div class="flex">
+<div class="tabs" id="scene" role="group" aria-label="Captured view"><button data-value="up">Light Lab</button><button data-value="demo">First hall</button><button data-value="before">Earlier release</button></div>
+<div class="tabs" id="mode" role="group" aria-label="Layer"><button data-value="picture">Picture</button><button data-value="palette">Palettes</button><button data-value="bank">Banks</button></div></div>
+<div class="grid">
+<div><figure><canvas width="768" height="720" id="main" tabindex="0" aria-label="Captured NES image with optional attribute overlay. Select a tile with the pointer or arrow keys."></canvas><figcaption class="caption" id="caption"></figcaption></figure>
+<div class="note">Tap a tile or use the arrow keys. Views are frozen for inspection.</div></div>
+<div>
+<div id="kicker" class="label"></div>
+<h2 id="headline"></h2>
+<div class="meter">
+<div><div class="num" id="nump"></div><div class="unit">Different patterns</div></div>
+<div><div class="num" id="numb"></div><div class="unit">4 KiB banks</div></div>
+<div><div class="num" id="numm"></div><div class="unit">Mixed blocks</div></div>
+</div>
+<p id="explain"></p><div class="swatch" id="legend"></div>
+<div class="readout"><canvas width="8" height="8" id="tile" aria-label="Eight by eight screen pixels at the selected location"></canvas><div id="read"></div></div>
+<p class="small" style="margin-top:10px">The magnifier shows the final pixels. The numbers describe the background, which can sit behind a weapon or enemy sprite.</p>
+</div></div></section>
+<section id="sprite" class="panel">
+<div class="flex">
+<div><p class="label">Halls of Karmak &nbsp; / &nbsp; Benj Edwards</p><h2>Two refreshes, one background</h2></div>
+<button id="boxes" aria-pressed="false">Show sprite boxes</button></div>
+<p>These pictures are 1/60 second apart. The big enemy disappears, a smaller one takes its place to the left, and the shadow on the floor stays put. All 704 background tile numbers and extended attributes in the world rows agree.</p>
+<div class="twins" style="margin:18px 0 14px">
+<figure><canvas width="768" height="720" id="field223" aria-label="Refresh 223, large enemy in front of the light"></canvas><figcaption class="caption">Refresh 223 &nbsp; · &nbsp; <b id="s223">7 sprites</b> on the selected line</figcaption></figure>
+<figure><canvas width="768" height="720" id="field224" aria-label="Refresh 224, small enemy left of the light"></canvas><figcaption class="caption">Refresh 224 &nbsp; · &nbsp; <b id="s224">4 sprites</b> on the selected line</figcaption></figure>
+</div>
+<div class="linepicker"><label for="row">Scanline <b id="rowval">92</b></label><input type="range" min="8" max="183" value="92" id="row"><button id="resetline">Line 92</button></div>
+<p id="rowhelp" class="small" style="margin:6px 0 12px">Turn on sprite boxes or move the slider to see which entries cross a scanline.</p>
+<p>At line 92 there are <b>10 distinct entries across the pair</b>, including one shared entry. The NES can draw only eight sprites on a line. Spreading them over two refreshes keeps each below eight, at the cost of visible flicker.</p>
+<p style="margin-top:12px">The large enemy occupies a 5×4 group of 8×16 sprites. The gun uses the same <b>14 sprites</b> on both refreshes, in rows of four, five and five. Its lower position keeps it clear of the line through the enemy.</p>
+<div class="signature">Nestopia &nbsp; · &nbsp; NTSC NES &nbsp; · &nbsp; MMC5 &nbsp; · &nbsp; 1.6.0-preview.10 &nbsp; · &nbsp; BX Foundry</div>
+</section>
+<section style="margin:26px 0;border-bottom:1px solid #3c454d;padding-bottom:24px">
+<p class="label">Same input &nbsp; / &nbsp; First hall &nbsp; / &nbsp; Refresh 224</p>
+<h2>How much changed?</h2>
+<div class="twins"><figure><img id="old" alt="Earlier release with flat floor and plain ceiling"><figcaption class="caption">1.5.8 &nbsp; · &nbsp; 74 distinct patterns</figcaption></figure><figure><img id="new" alt="New release with a pool of light and shadow"><figcaption class="caption">1.6.0 &nbsp; · &nbsp; 152 distinct patterns</figcaption></figure></div>
+<p style="margin-top:16px">Look directly above the gun. A patch of dark dots on the blue floor separates the hovering enemy from the ground. Light on the side walls gives the corridor depth. The gun and the bottom display were already detailed in the earlier build.</p>
+<p style="margin-top:10px">Look at where the detail is concentrated. In the newer shot, <b>441 of the 660 background positions</b> behind the action have a completely solid pattern. In the four rows below the playfield, the status bar uses 103 distinct background patterns in just 120 positions. The Light Lab is denser, with only 117 solid positions in its 660-tile sample.</p>
+<p style="margin-top:10px">The same inputs produced a difference in just <b>2,335 of 42,240 pixels</b> across the play area in this pair of captures. The background used different pattern data at <b>149 of 660</b> tile locations. Each pattern can place a handful of dots. The builds differ elsewhere too, so these counts describe the pictures, not the isolated cost of shadows.</p>
+</section><section class="facts">
+<article><p class="label">01 &nbsp; / &nbsp; Color</p><h3>Place color in smaller areas</h3><p>Each NES background tile is 8×8 pixels. The normal attribute table gives four neighboring tiles one shared palette. MMC5 extended attributes let each of the four tiles pick separately. Look at the edges of the lamp and the wall behind it.</p></article>
+<article><p class="label">02 &nbsp; / &nbsp; Shading</p><h3>Turn small dots into a falloff</h3><p>Look at a patch of blue floor. The light grows stronger where more dots hold a bright color. A CRT or a soft display makes the dots blend. Edwards describes calculating the shadow position on the CPU and assembling it from gradient tiles.</p></article>
+<article><p class="label">03 &nbsp; / &nbsp; Cartridge</p><h3>Select detail as the view changes</h3><p>The 2 MiB cartridge has 1 MiB each of program and graphics ROM. In extended mode, six bits per tile select a graphics bank, alongside an eight-bit tile number. With the high bank bits held fixed, that allows 16,384 choices across a single view. Only one 8×8 pattern appears in any tile location.</p></article>
+<article><p class="label">04 &nbsp; / &nbsp; Arithmetic</p><h3>Give multiplication to MMC5</h3><p>The cartridge has an 8×8-bit hardware multiplier. During 360 gameplay refreshes I recorded 25,023 result-byte reads. Every byte matched the product of the two most recent operands. A product can take one or two reads, so this count measures reads. The trace alone cannot assign those reads to particular effects.</p></article>
+</section>
+<section class="panel" id="clock">
+<p class="label">First hall &nbsp; / &nbsp; Controller replay</p><h2>How fast the room changes</h2>
+<p>The CPU can prepare one background while the other is on screen. In the newer release I matched the tile numbers sent in <b>two groups of 352</b> to all 32 × 22 world positions. The graphics stay on the cartridge. These 704 bytes cover the background tile numbers. Palette, attribute, sprite and status data add separate work.</p>
+<div class="pace">
+<div class="flex"><h3>With lighting &nbsp; · &nbsp; 1.6.0</h3><strong>28.37 pages/s</strong></div>
+<div class="band" id="p-demo" aria-label="149 short intervals and 20 long intervals"></div>
+<p class="small">149 intervals of two refreshes, 20 of three.</p>
+<div class="flex" style="margin-top:20px"><h3>Earlier build &nbsp; · &nbsp; 1.5.8</h3><strong>20.03 pages/s</strong></div>
+<div class="band" id="p-before" aria-label="119 intervals of three refreshes"></div>
+<p class="small">119 intervals of three refreshes.</p>
+<div class="ticks"><span>Idle</span><span>Turn</span><span>Turn + fire</span><span>Advance</span></div>
+</div>
+<p class="small">Each bar represents one background page interval. Teal is two refreshes and amber is three. The recordings start together. Short gaps at the edges fall outside complete intervals. The action labels describe the controller inputs.</p>
+<p style="margin-top:10px">This sample spans about six seconds. A new page can show the same geometry, and the sprites can move on a held page. The two versions have other differences, so the comparison cannot isolate the cost of lighting.</p>
+</section>
+<details><summary>Measurement notes and limits</summary>
+<p>I downloaded version 1.6.0-preview.10 from <a href="https://www.bxfoundry.com/karmak_nes/">BX Foundry</a>. I also downloaded the official <a href="https://www.bxfoundry.com/karmak_nes/?v=noshadows">1.5.8-preview.1 version</a> linked on the same page. Both hashes match the author's web player. The player on that site uses Mesen CE. These captures use Nestopia at commit <code>f7f5868</code> in NTSC mode. I checked the scenes separately in Mesen. I did not test a physical NES.</p>
+<p>Starting from power-on with no buttons for 135 refreshes, hold Up for six to enter Light Lab, or Start for six to enter the first hall. Release for 154 refreshes, hold Right for 75, release for 10, then hold Left and A for 91, Up for 94 and release for 26. Indexing starts at zero. The multiplier count covers refreshes 200 through 559 in the Start run.</p>
+<p>I logged CPU accesses to the mapper and the emulator’s actual extended nametable fetches, sampling one scanline per tile row. MMC5 register <code>$5104</code> selects mode 1 during drawing. The two upper bits of each extended byte select a palette. Its six low bits combine with <code>$5130</code> to select a 4 KiB bank. The multiplier ports are <code>$5205</code> and <code>$5206</code>.</p>
+<p>The sampled window covers columns 1–30 and rows 1–22, 660 background positions. “Different patterns” counts unique 16-byte pattern contents after removing duplicates at different addresses. “Mixed blocks” counts the aligned 16×16 blocks entirely inside that window whose four tile selections use more than one palette. There are 140 complete blocks. These are observations of these three frames. No claim about arbitrary scenes, the original Drive clip or steady game speed follows from them.</p>
+<p>For each of 360 refreshes, 200–559, I read the MMC5 nametable selection at background fetches and checked the PPUCTRL page bit. I matched all 704 sampled tile numbers per refresh to the most recent uploads to the displayed page, and all extended attributes to writes in $5C00–$5FFF. The rates use 60.0988 Hz multiplied by the number of complete page intervals divided by their total refreshes. The lighting build switched pages 170 times from refresh 201 to 559. The earlier build switched 120 times from 201 to 558. For the sprite count I read the OAM entries after DMA. At line 92 the shared entry has the same coordinates, pattern number and flags. The count is of sprite slots, including transparent pixels.</p>
+<p>ROM SHA-256 &nbsp; <code>230d824da95b096621620f52b34629c8bc6b4d3c95c183c8931bc283f3cbc805</code><br>Earlier release &nbsp; <code>8a579633c861f307a85f43540bbdd998d10ccf80ae7993b9114f535c5bf4965a</code></p>
+</details>
+<footer>Game and captured imagery by Benj Edwards &nbsp;·&nbsp; <a href="https://www.bxfoundry.com/karmak_nes/">Play Halls of Karmak at BX Foundry</a><br>This offline study includes three analytical screenshots and measured metadata. The game ROM is available from its author.</footer>
+</main><script>
+const frames=__FRAMES__;
+const get=id=>document.getElementById(id);
+get('old').src=frames.before.image;get('new').src=frames.demo.image;
+let view='up',mode='picture',x=16,y=6,active=false;
+const rgb=['#a8adbc','#ef9f4a','#e56776','#55cfd3'];
+let img={};const cv=get('main'),g=cv.getContext('2d');
+function render(){
+ let f=frames[view];const pic=img[view];if(!pic?.complete)return;
+ for(let k of ['scene','mode']) get(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===(k==='scene'?view:mode)));
+ get('kicker').textContent='Capture '+f.n+'  /  660 tile locations';
+ get('headline').textContent=mode==='picture'?(view==='up'?'A shadow under the lamp':view==='before'?'The same hall before lighting':'A pool of light on the floor'):mode==='palette'?'Four choices per block':'Where the patterns live';
+ get('nump').textContent=f.unique;
+ get('numb').textContent=f.banks;
+ get('numm').textContent=f.mixed.length;
+ get('caption').textContent=f.label+'   ·   Nestopia   ·   256 × 240 pixels   ·   '+({picture:'Unfiltered',palette:'Background palettes',bank:'Background graphics banks'})[mode];
+ get('legend').innerHTML=mode==='palette'?rgb.map((c,i)=>'<span style="background:'+c+'"></span> '+i).join(''):'';
+ get('explain').textContent=mode==='picture'?(view==='up'?'The dark patch beneath the flying enemy crosses a bright pool on the floor. Zoom in on the dots around either edge. The upper light and lower reflection have different shapes.':view==='before'?'There is no pool of light on the floor here. Compare the walls and the area under the hovering enemy with First hall. Both builds use the same mapper.':'Wide areas of solid blue leave room for a few precise highlights and a dark shadow. The gun and HUD carry much of the fine linework. Try Palettes to see how the floor meets the wall.'):mode==='palette'?f.mixed.length+' of the 140 full blocks in this sample mix palettes. White outlines mark the blocks. Overlay colors identify palette numbers, independent of the colors in the artwork.':'Every square identifies a 4 KiB graphics bank by color. Neighboring cells can reach different banks. This view uses '+f.addresses+' pattern addresses, which resolve to '+f.unique+' different bitmaps.';
+ g.imageSmoothingEnabled=false;
+ g.drawImage(pic,0,0,768,720);
+ if(mode!=='picture'){
+  f.positions.forEach(([id,pal],i)=>{
+   let xx=i%30+1,yy=1+Math.floor(i/30);
+   g.globalAlpha=.79;g.fillStyle=mode==='palette'?rgb[pal]:'hsl('+((id>>8)*137.5%360)+' 68% 55%)';
+   g.fillRect(24*xx,24*yy,23,23);
+  });
+  g.globalAlpha=1;
+  if(mode==='palette'){
+   g.strokeStyle='#fff';g.lineWidth=2;for(let k of f.mixed)g.strokeRect((k%32)*24+1,(k>>5)*24+1,46,46);
+  }
+ }
+ if(active){g.lineWidth=4;g.strokeStyle='#15191a';g.strokeRect(x*24-1,y*24-1,26,26);g.lineWidth=2;g.strokeStyle='white';g.strokeRect(x*24,y*24,24,24)}
+ let [t,p]=f.positions[(y-1)*30+x-1];get('read').textContent='Tile ('+x+', '+y+')\nBank '+(t>>8)+'  ·  ID '+(t&255)+'\nPalette '+p;
+ get('tile').getContext('2d').drawImage(pic,8*x,8*y,8,8,0,0,8,8)
+}
+for(let k of ['scene','mode'])get(k).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(k==='mode'){mode=b.dataset.value}else{view=b.dataset.value;active=false;x=view==='up'?16:15;y=view==='up'?6:15}render()}));
+function clamp(){x=Math.max(1,Math.min(30,x));y=Math.max(1,Math.min(22,y));active=true;render()}
+function choose(e){let r=cv.getBoundingClientRect();x=Math.floor((e.clientX-r.left)*32/r.width);y=Math.floor((e.clientY-r.top)*30/r.height);clamp()}
+cv.addEventListener('pointerdown',choose);
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')choose(e)});
+cv.addEventListener('keydown',e=>{let a=['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].indexOf(e.key);if(a<0)return;e.preventDefault();x+=[0,0,-1,1][a];y+=[1,-1,0,0][a];clamp()});
+const objectPics=[];
+for(let n of [223,224]){
+ const src=new Image;
+ src.onload=paintPair;
+ src.src=n===223?frames.other:frames.demo.image;
+ objectPics.push(src);
+}
+let outline=false;
+function paintPair(){
+ let y=+get('row').value;
+ get('rowval').textContent=String(y);
+ get('boxes').setAttribute('aria-pressed',outline);
+ get('boxes').textContent=outline?'Hide sprite boxes':'Show sprite boxes';
+ for(let n of [223,224]){
+  let pic=objectPics[n-223];
+  if(!pic||!pic.naturalWidth)continue;
+  let c=get('field'+n).getContext('2d');
+  c.imageSmoothingEnabled=false;
+  c.drawImage(pic,0,0,768,720);
+  let touched=0;
+  for(const [x,sy] of frames.objects[n]){
+    const on=sy<=y&&y<sy+16;
+    if(on)touched++;
+    if(!outline)continue;
+    c.strokeStyle=on?'#ffb86a':'#82fff1ad';
+    c.lineWidth=on?3:1.6;
+    c.strokeRect(x*3+1,sy*3+1,22,46);
+  }
+  if(outline){
+    c.fillStyle='#fff6d8be';
+    c.fillRect(0,y*3,768,2);
+  }
+  get('s'+n).textContent=touched+(touched===1?' sprite':' sprites');
+ }
+ get('rowhelp').textContent=outline?'Amber boxes cross the white line. Teal boxes are elsewhere. The count includes transparent parts of each sprite.':'Turn on sprite boxes or move the slider to see which entries cross a scanline.';
+}
+get('boxes').onclick=()=>{outline=!outline;paintPair()};
+get('row').oninput=()=>{outline=true;paintPair()};
+get('resetline').onclick=()=>{get('row').value=92;outline=true;paintPair()};
+for(let key of ['demo','before']){
+ const f=frames.cadence[key].flips;
+ for(let i=1;i<f.length;i++){
+   let d=document.createElement('i');
+   d.className=f[i]-f[i-1]===2?'two':'three';
+   d.style.left=(f[i-1]-200)/3.6+'%';
+   d.style.width=(f[i]-f[i-1])/3.6+'%';
+   d.title='Refresh '+f[i-1]+' to '+f[i]+'  ·  '+(f[i]-f[i-1])+' refreshes';
+   get('p-'+key).append(d)
+ }
+}
+for(let k of ['up','demo','before']){img[k]=new Image;img[k].onload=render;img[k].src=frames[k].image}
+</script></body></html>

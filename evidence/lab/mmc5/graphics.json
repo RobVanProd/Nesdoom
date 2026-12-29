@@ -1,0 +1,58 @@
+{
+  "sha256": {
+    "current": "230d824da95b096621620f52b34629c8bc6b4d3c95c183c8931bc283f3cbc805",
+    "earlier": "8a579633c861f307a85f43540bbdd998d10ccf80ae7993b9114f535c5bf4965a"
+  },
+  "first_hall_difference": {
+    "changed": 2335,
+    "total": 42240
+  },
+  "world_cells": 660,
+  "status_cells": 120,
+  "palette_groups": 140,
+  "sprite_comparison": {
+    "refreshes": [
+      223,
+      224
+    ],
+    "scanline": 92,
+    "sprites": [
+      7,
+      4
+    ],
+    "combined_entries": 10,
+    "common_gun_entries": 14
+  },
+  "samples": {
+    "demo": {
+      "refresh": 224,
+      "solid_cells": 441,
+      "distinct_status_patterns": 103,
+      "pattern_addresses": 179,
+      "distinct_world_patterns": 152,
+      "banks_4k": 31,
+      "mixed_palette_groups": 35,
+      "product_bytes_read_refreshes_200_through_559": 25023
+    },
+    "before": {
+      "refresh": 224,
+      "solid_cells": 536,
+      "distinct_status_patterns": 103,
+      "pattern_addresses": 83,
+      "distinct_world_patterns": 74,
+      "banks_4k": 18,
+      "mixed_palette_groups": 37,
+      "product_bytes_read_refreshes_200_through_559": 17519
+    },
+    "up": {
+      "refresh": 386,
+      "solid_cells": 117,
+      "distinct_status_patterns": 18,
+      "pattern_addresses": 332,
+      "distinct_world_patterns": 292,
+      "banks_4k": 29,
+      "mixed_palette_groups": 47,
+      "product_bytes_read_refreshes_200_through_559": 2329
+    }
+  }
+}

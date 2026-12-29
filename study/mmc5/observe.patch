@@ -1,0 +1,71 @@
+--- a/source/core/NstCpu.cpp
++++ b/source/core/NstCpu.cpp
+@@ -23,6 +23,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include <cstring>
++#include <cstdio>
+ #include <ctime>
+ #include "NstCpu.hpp"
+ #include "NstHook.hpp"
+@@ -862,6 +863,7 @@
+ 		uint Cpu::PeekBus(const uint address)
+ 		{
+ 			const uint data = map.Peek8( address );
++            if(address==0x5205||address==0x5206) std::fprintf(stderr,"R %04X %u\n",address,data);
+ 
+ 			// $4015 is read over the CPU's internal data bus and
+ 			// leaves the external (open) bus unchanged.
+@@ -897,7 +899,10 @@
+ 
+ 		inline void Cpu::PokeBus(const uint address,const uint data)
+ 		{
+-			busData = busDataInternal = data & 0xFF;
++			if (address >= 0x2000 && address<=0x2007 || address==0x4014 || (address>=0x5000&&address<0x6000)) {
++            std::fprintf(stderr, "%llu %04X %02X\n", (unsigned long long)((ticks + cycles.count) / 12), (unsigned)address,(unsigned)(data&255));
++        }
++        busData = busDataInternal = data & 0xFF;
+ 			map.Poke8( address, data );
+ 		}
+ 
+--- a/source/core/board/NstBoardMmc5.cpp
++++ b/source/core/board/NstBoardMmc5.cpp
+@@ -22,6 +22,7 @@
+ //
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
++#include <cstdio>
+ #include <cstring>
+ #include "NstBoard.hpp"
+ #include "NstBoardMmc5.hpp"
+@@ -910,7 +911,9 @@
+ 				if ((address & 0x3FF) < 0x3C0)
+ 				{
+ 					exRam.tile = exRam.mem[address];
+-					return FetchByte<NT>( address );
++					uint v=FetchByte<NT>( address );
++                    if((ppu.GetScanline()&7)==4) std::fprintf(stderr,"T %d %d %d %d %d\n",ppu.GetScanline(),address,(int)v, (int)exRam.tile,(int)banks.chrHigh);
++                    return v;
+ 				}
+ 				else
+ 				{
+--- a/source/core/NstPpu.cpp
++++ b/source/core/NstPpu.cpp
+@@ -23,6 +23,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include <cstring>
++#include <cstdio>
+ #include "NstCpu.hpp"
+ #include "NstPpu.hpp"
+ #include "NstState.hpp"
+@@ -1517,6 +1518,9 @@
+ 				cpu.SetOamDMACycle(0);
+ 				cpu.SetOamDMA(false);
+ 			}
++            std::fprintf(stderr,"O ");
++            for(uint i=0; i<256; ++i) std::fprintf(stderr,"%02X",int(oam.ram[i]));
++            std::fprintf(stderr,"\n");
+ 		}
+ 
+ 		NES_PEEK_A(Ppu,4014)

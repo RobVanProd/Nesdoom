@@ -1,0 +1,44 @@
+--- a/source/core/NstCpu.cpp
++++ b/source/core/NstCpu.cpp
+@@ -23,6 +23,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include <cstring>
++#include <cstdio>
+ #include <ctime>
+ #include "NstCpu.hpp"
+ #include "NstHook.hpp"
+@@ -885,7 +886,8 @@
+ 
+ 		inline void Cpu::PokeRam(const uint address,const uint data)
+ 		{
+-			ram.mem[address] = busData = busDataInternal = data & 0xFF;
++			if(address == 0x4a) std::fprintf(stderr,"M %u %u\n",(unsigned)data,(unsigned)cycles.count);
++            ram.mem[address] = busData = busDataInternal = data & 0xFF;
+ 		}
+ 
+ 		inline uint Cpu::PeekBus16(const uint address)
+@@ -1459,6 +1461,7 @@
+ 				pc = Pull16();
+ 				flags.Unpack( packed );
+ 			}
++			std::fprintf(stderr, "R 0 %u\n",(unsigned)cycles.count);
+ 
+ 			if (!interrupt.low || flags.i)
+ 			{
+@@ -2090,6 +2093,7 @@
+ 
+ 			if (!jammed)
+ 			{
++				std::fprintf(stderr, "I %u %u\n",(unsigned)(vector==NMI_VECTOR),(unsigned)cycles.count);
+ 				/* Present the interrupt sequence as a BRK-shaped pseudo
+ 				 * instruction so cycle-type queries (IsWriteCycle) map the
+ 				 * stack pushes to the correct cycles within the sequence.
+@@ -2157,6 +2161,7 @@
+ 
+ 			NST_ASSERT( cycles.count >= cycles.frame && interrupt.nmiClock >= cycles.frame );
+ 
++			std::fprintf(stderr, "F %u %u\n",(unsigned)cycles.clock[0],(unsigned)cycles.frame);
+ 			cycles.count -= cycles.frame;
+ 			ticks += cycles.frame;
+ 
